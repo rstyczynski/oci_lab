@@ -2,8 +2,6 @@
 
 ## Product vision
 
-**Core vision accepted in Sprint 0**
-
 `oci_lab` gives engineers a repeatable sandbox on Oracle Cloud Infrastructure
 (OCI) for rehearsing realistic failures with OCI Full Stack Disaster Recovery
 (FSDR). Engineers can see which steps FSDR runs, verify that a Linux VM recovers
@@ -28,11 +26,6 @@ includes instructions to reset it for another exercise or tear it down.
    Failover plan, and verify that the recovered VM boots and can be reached in
    the standby region. Define how to reset the lab for the next run.
 
-Inception will define the exact checks, scenario order, and any release scope
-changes. Oracle's tutorial shows the drill and switchover and prepares a
-Failover plan. See [Oracle's QuickDR walkthrough](https://docs.oracle.com/en/learn/full-stack-dr-quickvm-dr/)
-and [FSDR plan behavior for moving instances](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/built-in-plan-groups.html).
-
 ## Architecture direction
 
 Use Oracle's single-VM recovery pattern. The VM runs in the primary region
@@ -43,5 +36,6 @@ Oracle-published Terraform can provision. See [Oracle's QuickDR tutorial for
 moving instances](https://docs.oracle.com/en/learn/full-stack-dr-quickvm-dr/)
 and the [Oracle FSDR Terraform module](https://github.com/oracle-terraform-modules/terraform-oci-fsdr).
 
-[Sprint 0 setup](progress/sprint_0/sprint_0_setup.md) records the product
-intent, review criteria, and decisions that will inform the initial plan.
+## Sandbox walkthrough
+
+[Walk through the sandbox design and roadmap.](progress/sprint_0/sprint_0_increment_demo.md)

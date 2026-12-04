@@ -7,6 +7,12 @@ Mode: managed
 Test: none
 Regression: none
 
+The accepted roadmap starts with Inception for the single Linux VM lab,
+followed by an OCI recovery experiment in Elaboration. Construction makes the
+validated workflow repeatable, and Transition checks that an engineer can
+follow it independently. The [roadmap decision](progress/sprint_0/sprint_0_design.md)
+records the rationale and the scope of the next sprint.
+
 Backlog Items:
 
 * PBI-001. Establish the product vision

@@ -31,3 +31,4 @@ validation goals for the drill, switchover, and failover using the same VM.
 
 [PBI-002](../../BACKLOG.md#pbi-002-derive-the-initial-project-plan-from-the-vision)
 derives the initial roadmap and next sprint proposal from the accepted vision.
+The Product Owner accepted the [roadmap](sprint_0_design.md) on 2026-12-04.
