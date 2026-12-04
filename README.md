@@ -7,35 +7,120 @@
 (FSDR). Engineers can see which steps FSDR runs, verify that a Linux VM recovers
 in the standby environment, and repeat the exercise to compare outcomes.
 
-## Proposed first-release outcome
+The lab is for engineers who know OCI and Linux and are new to FSDR. Once
+a tenancy administrator grants sandbox access, an engineer can complete the
+lab independently using the supplied configuration and walkthrough. The
+walkthrough explains how to prepare recovery, interpret FSDR plan results,
+verify the recovered VM, and clean up before another run.
 
-An engineer can provision an isolated lab with a single OCI Compute VM running
-Linux, simulate a primary-site outage, and run an FSDR failover. The engineer
-can verify that the VM boots and is reachable in the standby region. The lab
-includes instructions to reset it for another exercise or tear it down.
+### System boundary
+
+The lab includes the configuration, instructions, and disposable OCI
+resources for one Linux VM in an isolated sandbox spanning two availability
+domains (ADs) in one OCI region. The engineer uses the lab to provision
+the workload and its recovery configuration, run
+the supported exercises, inspect results, verify guest recovery, and account
+for lab resources during cleanup. The scope includes resources created
+during recovery. The OCI tenancy, identity administration, and shared
+services are external dependencies. Production workloads remain outside
+the sandbox. Lab workloads and test endpoints use private IP addresses.
+An OCI Security Zone enforces private networking in the sandbox compartment.
+
+### Tenancy administrator prerequisites
+
+- Provide the sandbox compartment and an approved, subscribed OCI region
+  with two usable availability domains.
+- Enable Cloud Guard in the tenancy and authorize Security Zone
+  configuration for the sandbox compartment.
+- Grant the engineer compartment-scoped access to provision and remove lab
+  resources, configure and run FSDR plans, and read execution results. Set
+  up the IAM policies that allow FSDR to act on the lab resources.
+- Confirm regional service limits and quotas and capacity in both ADs.
+  Specify the approved guest access path and communicate spending or
+  evidence-retention limits.
+
+With these prerequisites in place, the engineer owns the exercise from
+provisioning through cleanup. The
+[Sprint I.1 boundary analysis](progress/I.1/sprint_I.1_setup.md#pbi-003--system-boundary-and-stakeholders)
+records what the project still needs to validate.
+
+## First-release outcome
+
+Once access is granted, an engineer can launch an automated exercise that
+provisions an isolated lab with a single Linux VM, forces off the primary VM
+to simulate a crash, and runs an FSDR Failover plan. The exercise verifies
+standby boot, private login, marker recovery and teardown, then repeats
+from a clean rebuild. In an optional final exercise, the engineer can
+trigger and observe failover in OCI while automation handles the other steps.
 
 ## Scenarios to learn and validate
 
 1. **Recovery drill.** Start a temporary copy of the Linux VM in the standby
-   region while the primary VM stays available. Verify the copy boots, then
+   AD while the primary VM stays available. Verify the copy responds to a
+   guest check, then
    stop the drill and confirm the temporary resources are cleaned up.
-2. **Planned switchover.** Move the VM to the standby region while both regions
-   are available. Verify the VM is reachable and the DR protection groups swap
+2. **Planned switchover.** Move the VM to the standby AD while both ADs
+   are available. Verify the guest responds and the DR protection groups swap
    primary and standby roles.
-3. **Unplanned failover.** Simulate loss of the primary site, run the FSDR
-   Failover plan, and verify that the recovered VM boots and can be reached in
-   the standby region. Define how to reset the lab for the next run.
+3. **Crash failover.** Simulate a primary VM crash, run the FSDR Failover
+   plan, and verify recovery in the standby AD. This is the first-release
+   scenario.
+4. **Failback after crash failover.** Reconcile resources left at the old
+   primary, prepare it to receive the workload, and run a planned
+   switchover back. Verify the guest and the original protection-group roles.
+5. **Return switchover.** After a planned switchover, verify that the
+   reverse direction is ready and run a second planned switchover to the
+   original AD. Verify the guest and the original protection-group roles.
+
+Recovery drill, planned switchover, failback and return switchover follow
+the first release.
+The follow-on guest checks use OCI Compute Run Command. The
+[guest verification exception](progress/I.1/sprint_I.1_setup.md#run-command-exception-path)
+describes SSH through OCI Bastion if a live check establishes the need.
+
+### Extended failover exercises
+
+After the single-VM foundation, rehearse recovery with an attached data
+block volume, OCI File Storage (FSS), and Oracle Base Database Service
+(DBCS), one dependency at a time. Then rehearse recovery with all three
+dependencies in one exercise. Verify the recovered data and access for
+each dependency from the recovered VM. The
+[Sprint I.1 use-case analysis](progress/I.1/sprint_I.1_setup.md#failover-with-additional-dependencies)
+defines the individual success criteria and feasibility questions.
+
+### Private DNS and load balancer exercises
+
+Keep the application FQDN stable across failover, switchover and return.
+Update its A record in the OCI private DNS zone visible to the lab VCN so
+clients reach the active private endpoint. Use a separate name for drill
+traffic. Verify FSDR's load balancer backend updates from a private test
+client outside the recovered workload. The
+[Sprint I.1 private connectivity use cases](progress/I.1/sprint_I.1_setup.md#private-dns-and-load-balancer-recovery)
+define the checks.
 
 ## Architecture direction
 
-Use Oracle's single-VM recovery pattern. The VM runs in the primary region
-and FSDR recreates it in the standby region during failover. Keep the lab to
-the Linux VM and the OCI resources needed to recover it. Use Oracle's
-QuickDR tutorial as the reference for the topology and assess which parts
-Oracle-published Terraform can provision. See [Oracle's QuickDR tutorial for
-moving instances](https://docs.oracle.com/en/learn/full-stack-dr-quickvm-dr/)
-and the [Oracle FSDR Terraform module](https://github.com/oracle-terraform-modules/terraform-oci-fsdr).
+Use Oracle's moving-instance pattern within one region. The VM runs in the
+primary AD and FSDR recreates it in the standby AD from replicated storage.
+Assess which resources Oracle-published Terraform can provision for that
+configuration. [Oracle FSDR protection groups](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/overview-protection-groups.html)
+and [Oracle FSDR Terraform module](https://github.com/oracle-terraform-modules/terraform-oci-fsdr).
+
+Cross-region recovery is a
+[follow-on use case](progress/I.1/sprint_I.1_setup.md#cross-region-failover).
+Its cost estimate must account for applicable inter-region data-transfer
+charges, including replication traffic. [OCI Block Volume replication costs](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumereplication.htm).
 
 ## Sandbox walkthrough
 
-[Walk through the sandbox design and roadmap.](progress/sprint_0/sprint_0_increment_demo.md)
+[Review the Sprint I.1 Inception baseline and Elaboration handoff.](progress/I.1/sprint_I.1_increment_demo.md)
+
+[Read the original Sprint 0 vision and roadmap walkthrough.](progress/sprint_0/sprint_0_increment_demo.md)
+
+[Read the Sprint I.1 initial analysis of the lab's scope, use cases, and risks.](progress/I.1/sprint_I.1_setup.md#analysis)
+
+[Read the Software Requirements Specification for the lab's behavior and release acceptance criteria.](docs/srs.md)
+
+[Review the E.1 candidate architecture and editable diagram.](docs/architecture.md)
+
+[See the Product Backlog for the approved delivery order.](BACKLOG.md#product-delivery-priorities)

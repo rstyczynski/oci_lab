@@ -95,3 +95,109 @@ Test: Review confirms that the milestone decision has explicit supporting eviden
 Create the Construction plan from the validation evidence, including the updated backlog, delivery order, resource assumptions, and remaining risks.
 
 Test: Review confirms that the Construction plan follows accepted decisions, unresolved risks, resource assumptions, and the milestone assessment.
+
+## Product delivery priorities
+
+### PBI-017. Rehearse cross-AD crash failover in a private lab
+
+Status: Proposed
+
+Give an engineer new to FSDR a repeatable, automated exercise for recovering one Linux VM in another availability domain in the same OCI region. The engineer can launch the exercise after access is granted and review recovery and cleanup evidence for each run. [UC-01](docs/srs.md#uc-01-prepare-the-lab), [UC-02](docs/srs.md#uc-02-recover-from-a-primary-vm-crash) and [UC-05](docs/srs.md#uc-05-tear-down-and-repeat).
+
+Test: Demonstrate Security Zone enforcement, plan readiness, forced primary power-off, standby boot, private guest login, and marker recovery in two unattended runs separated by a clean rebuild, with verified teardown after each run.
+
+### PBI-018. Fail back after crash failover
+
+Status: Proposed
+
+Give the engineer a way to restore the recovered workload to its original availability domain after a crash. The exercise includes reconciling resources left at the old primary and confirming that reverse protection is ready before the return. [UC-06](docs/srs.md#uc-06-fail-back-after-crash-failover).
+
+Test: Demonstrate a successful return and verify guest response in the original AD, restoration of the original protection-group roles, and protection readiness.
+
+### PBI-019. Run and stop a recovery drill
+
+Status: Proposed
+
+Let the engineer rehearse recovery with a temporary standby guest while the primary remains available. End the exercise with the temporary resources removed and the lab ready for another run. [UC-03](docs/srs.md#uc-03-run-and-stop-a-recovery-drill).
+
+Test: Verify that the standby guest responds while the primary remains reachable, then verify resource removal and readiness after Stop Drill.
+
+### PBI-020. Perform a planned switchover between availability domains
+
+Status: Proposed
+
+Let the engineer rehearse an orderly move of the workload while both availability domains are available. The exercise ends with the workload serving from the destination AD and the protection groups in their exchanged roles. [UC-04](docs/srs.md#uc-04-perform-a-planned-switchover).
+
+Test: Demonstrate one planned move and verify the destination guest responds and the protection groups exchange roles.
+
+### PBI-021. Return after planned switchover
+
+Status: Proposed
+
+Let the engineer restore the original placement after a successful planned move. Confirm reverse readiness before the return and verify that the lab is protected again afterward. [UC-07](docs/srs.md#uc-07-return-after-planned-switchover).
+
+Test: Demonstrate a second planned move and verify the guest in the original AD, the original protection-group roles, and protection readiness.
+
+### PBI-022. Recover an attached data block volume during failover
+
+Status: Proposed
+
+Extend the crash exercise to cover a Linux VM with an attached data volume. The engineer can verify that the recovered workload can use the expected data on that volume. [UC-08](docs/srs.md#uc-08-fail-over-with-an-attached-data-block-volume).
+
+Test: Verify that the recovered VM has the recovered data volume attached and mounted and reads the expected test file from it.
+
+### PBI-023. Recover OCI File Storage during failover
+
+Status: Proposed
+
+Extend the crash exercise to a VM that depends on shared file storage. The engineer can verify that the recovered workload reaches the destination export and can use the recovered files. [UC-09](docs/srs.md#uc-09-fail-over-with-oci-file-storage).
+
+Test: Verify that the recovered VM mounts the destination export and reads the expected test file from it.
+
+### PBI-024. Recover Base Database Service during failover
+
+Status: Proposed
+
+Extend the exercise to a workload that depends on Oracle Base Database Service. The engineer can verify the database role change and application-side data access. Confirm feasibility and estimate the cost of both database systems before authorizing the live exercise. [UC-10](docs/srs.md#uc-10-fail-over-with-oracle-base-database-service).
+
+Test: Verify the standby database becomes primary and a client on the recovered VM queries the expected test row from it.
+
+### PBI-025. Recover the block volume, File Storage, and database together
+
+Status: Proposed
+
+Combine the three individually verified dependency exercises in one failover. The engineer can see which dependencies recovered and identify any that failed. [UC-11](docs/srs.md#uc-11-fail-over-with-block-volume-file-storage-and-database-together).
+
+Test: Demonstrate all three data checks passing from the recovered VM in the same failover and verify that each check has its own recorded outcome.
+
+### PBI-026. Preserve the private application name across recovery transitions
+
+Status: Proposed
+
+Keep the application name usable from a private client after failover, switchover, or return. Preserve the active application name during a drill by using a separate drill name. [UC-12](docs/srs.md#uc-12-preserve-the-private-application-fqdn).
+
+Test: Verify that the application name resolves to the active private endpoint after the DNS cache window, reaches the service, and remains intact during a drill.
+
+### PBI-027. Reach the active workload through a private load balancer
+
+Status: Proposed
+
+Let a private client outside the workload reach the active application backend after an FSDR transition. When the exercise includes the database, the engineer also verifies that the application reaches the active database. [UC-13](docs/srs.md#uc-13-reach-the-active-workload-through-a-private-load-balancer).
+
+Test: Verify FSDR updates backend routing, a private client reaches the active backend, the app reaches the active database when included, and any drill route is removed after the drill.
+
+### PBI-028. Rehearse crash failover across OCI regions
+
+Status: Proposed
+
+Extend the single-VM crash exercise to recovery in a second OCI region. The engineer verifies recovery and cleanup across regions. Estimate applicable inter-region transfer charges before authorizing the live exercise. [UC-14](docs/srs.md#uc-14-recover-the-linux-vm-in-a-second-oci-region).
+
+Test: Demonstrate standby-region boot, private guest login and marker recovery, verify cleanup in both regions, and review the transfer-cost estimate.
+
+### PBI-029. Guide an engineer through the private cross-AD failover lab
+
+Status: Proposed
+
+Give an engineer new to FSDR a guided walkthrough of the already automated cross-AD crash exercise. Explain what happens during setup, failover, recovery verification and teardown so the engineer can connect each observation to the expected outcome. [UC-01](docs/srs.md#uc-01-prepare-the-lab), [UC-02](docs/srs.md#uc-02-recover-from-a-primary-vm-crash) and [UC-05](docs/srs.md#uc-05-tear-down-and-repeat).
+
+Test: Observe an engineer complete the walkthrough independently and use the evidence to explain the failover result, recovered marker and verified teardown.

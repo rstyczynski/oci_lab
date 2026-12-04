@@ -53,7 +53,7 @@ After installing only the method and generic-bootstrap artifacts, bootstrap crea
 
 `BACKLOG.md` and `PLAN.md` are created before the first sprint. Progress artifacts, including `PROGRESS_BOARD.md` and sprint-specific records under `progress/`, are created and maintained by the RUP Strikes Back cycle when a sprint starts; do not create placeholder progress files in advance unless the Product Owner explicitly requests a pre-sprint artifact. Such a file does not start the sprint.
 
-Before the first code-bearing sprint, define the project’s test profile in this patch or a referenced project rule. The project uses `docs/test-profile.md` for this purpose. It must map the generic test and regression fields to the actual project’s build, smoke-test, unit-test, integration-test, and applicable operational-validation commands. Do not claim that the submodule’s sample shell-test commands apply to the project. A test-profile template does not satisfy this gate: PBI-009 must replace its pending command fields with the candidate architecture's actual commands before Sprint 2 starts.
+Before the first code-bearing sprint, define the project’s test profile in this patch or a referenced project rule. The project uses `docs/test-profile.md` for this purpose. It must map the generic test and regression fields to the actual project’s build, smoke-test, unit-test, integration-test, and applicable operational-validation commands. Do not claim that the submodule’s sample shell-test commands apply to the project. A test-profile template does not satisfy this gate: PBI-009 must replace its pending command fields with the candidate architecture's actual commands before E.1 starts.
 
 ## P0.2. Generic artifacts bootstrap Sprint 0
 
@@ -101,7 +101,27 @@ This is not a waterfall handoff. Every iteration consciously considers the relev
 
 ## P1.1. Use progressive plan refinement as a first-class outcome
 
-The plan is an evolving project artifact, not a one-time bootstrap output. Sprint 0 creates the initial project plan. Sprint 1 establishes or revises the Inception plan and evaluates the Lifecycle Objectives decision. Sprint 2 establishes or revises the Construction plan from technical evidence and evaluates the Lifecycle Architecture decision. Later iterations continue to refine scope, risks, ordering, quality expectations, and release plans when evidence requires it.
+Sprint 0 creates the initial project plan. Inception refines that plan
+against the agreed requirements, backlog and risks. Elaboration uses
+validation evidence to refine the remaining plan and assess Lifecycle
+Architecture. Later iterations continue to refine scope, risks, ordering,
+quality expectations and release plans from evidence.
+
+After establishing and prioritizing the Product Backlog, use the sprint
+procedure to update the root [PLAN.md](../PLAN.md). Assign every
+outstanding backlog item in the Product Owner-approved scope to a named
+sprint. Group related items around a coherent outcome and record the
+sprint's lifecycle phase, objective, order and assigned PBI IDs. Check
+coverage of the approved backlog against the plan as part of the Lifecycle
+Objectives review. Record any Product Owner-approved deferral and its
+rationale. Future sprints have `Status: Planned` and are activated through
+the sprint procedure.
+
+For `oci_lab`, assign the approved lab use-case backlog to Elaboration
+sprints whose objectives are architecture validation. Preserve the
+backlog acceptance criteria when planning those experiments. Construction
+assignments are determined from the validation evidence and the Product
+Owner's Lifecycle Architecture decision.
 
 ## P1.2. Materialize durable Inception requirements and architecture artifacts
 
@@ -143,8 +163,8 @@ General RUP supplies the analysis discipline; the canonical RUP Strikes Back pro
 
 ## P1.4. Use core technologies in their native areas
 
-By explicit Product Owner direction on 2026-11-26, every sprint, including
-E.16, must use selected core technologies for their native responsibilities.
+Every sprint must use selected core technologies for their native
+responsibilities.
 Do not replace their existing capabilities with custom orchestration,
 frameworks or competing control planes. External logic and scripts may supply
 small checks, adapters and glue; they support the core technology and never
@@ -159,11 +179,10 @@ the Product Owner. A Product Owner decision is required before substituting
 technology or building a custom replacement, including in YOLO mode. Do not
 silently weaken the requirement or conceal a technology mismatch in a script.
 
-[AGENTS.md](../AGENTS.md#use-core-technologies-for-their-native-responsibilities)
-makes the rule applicable to all project work. The
-[architecture](../docs/architecture.md#native-technology-responsibilities)
-defines the current native responsibility boundaries. This is a local policy;
-it does not change the canonical method submodule.
+The [SRS](../docs/srs.md#non-functional-requirements) records the project's
+native-technology requirement. The
+[candidate architecture](../docs/architecture.md#native-technology-responsibilities)
+describes the proposed ownership boundaries for review.
 
 ## P2. Project lifecycle phases set emphasis; they do not prohibit refinement
 

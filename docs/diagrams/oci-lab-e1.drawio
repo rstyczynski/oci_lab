@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="oci-lab-e1" name="E.1 Private Cross-AD Failover">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1100" pageHeight="720" dx="1100" dy="720">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="OCI Lab | E.1 candidate architecture" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#17314a;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1020" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Private single-VM failover · one OCI region · two availability domains" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#17314a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="55" width="1020" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="region" value="One OCI region · sandbox Security Zone · private VCN" style="rounded=1;arcSize=4;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;strokeWidth=1.5;strokeColor=#69849a;fillColor=#f7fafc;" vertex="1" parent="1">
+          <mxGeometry x="235" y="100" width="820" height="545" as="geometry" />
+        </mxCell>
+        <mxCell id="ad1" value="Primary availability domain" style="rounded=1;arcSize=4;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;strokeWidth=1.5;strokeColor=#8aacc9;fillColor=#edf5fb;" vertex="1" parent="1">
+          <mxGeometry x="257" y="251" width="340" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="ad2" value="Standby availability domain" style="rounded=1;arcSize=4;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;strokeWidth=1.5;strokeColor=#88ad9d;fillColor=#eef8f3;" vertex="1" parent="1">
+          <mxGeometry x="687" y="251" width="345" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="terraform" value="Terraform&lt;br&gt;Declared lab resources" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#e8eff8;strokeColor=#557da5;" vertex="1" parent="1">
+          <mxGeometry x="25" y="125" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="operator" value="Lab engineer&lt;br&gt;Approved private access" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#69849a;" vertex="1" parent="1">
+          <mxGeometry x="25" y="296" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fsdr" value="OCI Full Stack DR&lt;br&gt;Paired protection groups · standby Failover plan" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#e7eff9;strokeColor=#557da5;" vertex="1" parent="1">
+          <mxGeometry x="480" y="153" width="328" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="primary" value="Linux VM&lt;br&gt;Primary private subnet" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#557da5;" vertex="1" parent="1">
+          <mxGeometry x="305" y="306" width="235" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="group" value="Boot volume group" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#557da5;" vertex="1" parent="1">
+          <mxGeometry x="305" y="432" width="235" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="standby" value="Recovered Linux VM&lt;br&gt;Standby private subnet" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#507f6d;" vertex="1" parent="1">
+          <mxGeometry x="736" y="306" width="243" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="replica" value="Standby volume group replica" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#507f6d;" vertex="1" parent="1">
+          <mxGeometry x="736" y="432" width="243" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" value="Private Object Storage&lt;br&gt;FSDR execution logs" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#17314a;strokeWidth=1.5;fillColor=#fff4dc;strokeColor=#a47838;" vertex="1" parent="1">
+          <mxGeometry x="520" y="558" width="248" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="declare" value="provisions lab" edge="1" parent="1" source="terraform" target="region" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;dashed=1;entryX=0;entryY=0.11;exitX=1;exitY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="run Failover" edge="1" parent="1" source="operator" target="fsdr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.24;entryX=0;entryY=0.55;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="208" y="313" />
+              <mxPoint x="208" y="189" />
+              <mxPoint x="469" y="189" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="login1" value="source SSH" edge="1" parent="1" source="operator" target="primary" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;dashed=1;exitX=1;exitY=0.63;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="login2" value="standby SSH via private VCN" edge="1" parent="1" source="operator" target="standby" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;dashed=1;exitX=0.76;exitY=1;entryX=0;entryY=0.62;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155" y="399" />
+              <mxPoint x="654" y="399" />
+              <mxPoint x="654" y="346" />
+            </Array>
+            <mxPoint x="-105" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="attached" value="boot volume" edge="1" parent="1" source="primary" target="group" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="copy" value="cross-AD replication" edge="1" parent="1" source="group" target="replica" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="recover" value="recreates VM" edge="1" parent="1" source="fsdr" target="standby" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.7;entryX=0.9;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="199" />
+              <mxPoint x="955" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="restore" value="restored boot volume" edge="1" parent="1" source="replica" target="standby" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="record" value="plan results" edge="1" parent="1" source="fsdr" target="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#375775;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="644" y="260" />
+              <mxPoint x="644" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
