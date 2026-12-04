@@ -304,7 +304,7 @@ OCI services and their native capabilities over custom solutions whenever
 they meet the goal. Review which OCI capability owns each operation. If
 custom logic is required, record the native options considered, the
 specific gap, and why the custom logic is necessary. Apply the
-[local native-technology rule](../RUPStrikesBack.patch/RUP_patch.md#p14-use-core-technologies-in-their-native-areas).
+[local native-technology rule](../RUP_patch.md#p14-use-core-technologies-in-their-native-areas).
 
 **NFR-08 — Support technical decisions with sources (all use cases).**
 Record a reference to relevant product documentation or a technology blog

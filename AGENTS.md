@@ -6,7 +6,7 @@ This project uses the `RUPStrikesBack` submodule as its agentic delivery method.
 
 The Codex method entry point is `.agents/skills/rup-strikes-back/SKILL.md`. Its references map Codex invocation to the canonical manager, agent-role, and rule procedures in `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/`.
 
-The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PLAN.md` is the sprint plan and identifies the active sprint. When present, `RUPStrikesBack.patch/` is an optional local wrapper; its root `RUP_patch.md` is the compatibility entry point for the full local policy at `RUPStrikesBack.patch/RUP_patch.md`.
+The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PLAN.md` is the sprint plan and identifies the active sprint. The root [RUP_patch.md](RUP_patch.md) defines local method policy. [USER_PREFERENCES.md](USER_PREFERENCES.md) records durable Product Owner preferences.
 
 The shared Codex iteration rules are in [codex_adoption.md](RUPStrikesBack/rules/generic/codex_adoption.md). Apply the project's explicit local refinements, including its phase-based sprint IDs and mandatory handover under P9.
 
@@ -38,10 +38,10 @@ Do not start a RUP cycle automatically. Start one only when the Product Owner ex
 
 Before executing the cycle:
 
-1. Read the shared Codex rules. When the local wrapper is present, read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
+1. Read the shared Codex rules and [RUP_patch.md](RUP_patch.md). Read [USER_PREFERENCES.md](USER_PREFERENCES.md) before drafting or revising project narrative artifacts or a sprint review.
 2. Read the Codex skill's manager adapter and only the phase adapters selected by the iteration profile.
 3. Read the canonical submodule procedures identified by those adapters.
-4. Apply the local wrapper only where it conflicts with or refines the generic method.
+4. Apply local policy where it explicitly refines or overrides the shared method.
 
 Codex does not natively register the submodule's Claude slash commands. An explicit request to use the `rup-strikes-back` skill for the active sprint is the Codex invocation.
 

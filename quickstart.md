@@ -9,14 +9,16 @@ git init -b main
 gh repo create rstyczynski/oci_lab --public --source=. --remote=origin
 ```
 
-If the directory is already a Git repository, skip `git init`. If `origin` already points to the public `rstyczynski/oci_lab` repository, proceed to the bootstrap.
+If the directory is already a Git repository, skip `git init`. Preserve any existing `origin`. If this is an existing checkout of `oci_lab`, initialize the recorded submodule with `git submodule update --init -- RUPStrikesBack`, then verify the setup.
 
 ## 2. Bootstrap RUPStrikesBack
 
-Open `oci_lab` in Codex and paste the following prompt.
+For a first-time setup, open `oci_lab` in Codex and paste the following prompt. The release's overlay includes hidden adapters and provides a generic portfolio. Review collisions with existing files before applying it. See [local bootstrap policy](RUP_patch.md#p00-establish-the-git-baseline-during-bootstrap) for local-only setup and publication choices.
+
+The root [local method policy](RUP_patch.md) and [Product Owner preferences](USER_PREFERENCES.md) govern work in this project. For upstream proposals, use [rup-register-patch](.agents/skills/rup-register-patch/SKILL.md). The [handover procedure](RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover) governs sprint reviews.
 
 ```text
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/feature/version-2.1-patch-bootstrap/RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://github.com/rstyczynski/RUPStrikesBack/blob/2.5.1/bootstrap/BOOTSTRAP_PROMPT.md
 
 Preserve the existing public origin.
 Push the bootstrap commit to main and set main to track origin/main.
@@ -34,7 +36,7 @@ git config -f .gitmodules --get submodule.RUPStrikesBack.branch
 git submodule status
 ```
 
-Expect `PUBLIC`, `main` as the default branch, a clean working tree with `main` tracking `origin/main`, and an initialized submodule tracking `feature/version-2.1-patch-bootstrap`.
+Expect `PUBLIC`, `main` as the default branch, a clean working tree with `main` tracking `origin/main`, and an initialized submodule tracking `release/2.5.1`.
 
 ## 4. Start the product vision in managed mode
 
