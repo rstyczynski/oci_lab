@@ -35,7 +35,7 @@ See the [current sprint definitions](../../PLAN.md).
 
 ### Testing strategy
 
-Review this proposal against the accepted vision and the
+Review this roadmap against the accepted vision and the
 [PBI-002 acceptance criterion](../../BACKLOG.md#pbi-002-derive-the-initial-project-plan-from-the-vision).
 The review checks that each iteration contributes to a repeatable single-VM
 lab and that Inception leaves the team with enough information to choose and

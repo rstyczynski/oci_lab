@@ -2,7 +2,7 @@
 
 ## Sprint 0 - Vision and initial plan
 
-Status: Progress
+Status: Done
 Mode: managed
 Test: none
 Regression: none
@@ -11,7 +11,9 @@ The accepted roadmap starts with Inception for the single Linux VM lab,
 followed by an OCI recovery experiment in Elaboration. Construction makes the
 validated workflow repeatable, and Transition checks that an engineer can
 follow it independently. The [roadmap decision](progress/sprint_0/sprint_0_design.md)
-records the rationale and the scope of the next sprint.
+records the rationale and the scope of the next sprint. The
+[closure summary](progress/sprint_0/sprint_0_documentation.md) records the
+review and the Product Owner's handover decision.
 
 Backlog Items:
 
