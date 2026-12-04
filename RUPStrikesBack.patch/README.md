@@ -6,10 +6,11 @@ method; this package supplies the local policy and bootstrap materials.
 
 ## Bootstrap the method
 
-For a new project without this wrapper, use the master bootstrap prompt in
-the method repository's root README on branch `release/2.2.0`. It pins the
-submodule to the `2.2.0` release tag and copies this bundled wrapper from
-that revision. For an existing installation, use the [upgrade guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/UPGRADE.md).
+For a new project without this wrapper, use the
+[2.4.0 bootstrap prompt](https://github.com/rstyczynski/RUPStrikesBack/blob/2.4.0/bootstrap/BOOTSTRAP_PROMPT.md).
+It pins the submodule to the `2.4.0` release tag and installs the generic
+overlay from `bootstrap/project/`. For an existing installation, use the
+[2.4.0 upgrade guide](https://github.com/rstyczynski/RUPStrikesBack/blob/2.4.0/UPGRADE.md).
 
 When this wrapper is already installed, ask Codex from the project root to
 read and execute `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md`.
@@ -22,16 +23,16 @@ bootstrap
 Read and execute this bootstrap prompt.
 ```
 
-The bootstrap flow:
+The local bootstrap flow works as follows.
 
 1. Confirms that the project is a Git repository and preserves an existing
    `origin` remote.
-2. Adds the `RUPStrikesBack` submodule at the `2.2.0` release or inspects
+2. Adds the `RUPStrikesBack` submodule at the `2.4.0` release or inspects
    the existing submodule without advancing its pin.
-3. Copies the bundled wrapper from the pinned submodule if absent, then
-   overlays the contents of `RUPStrikesBack.patch/bootstrap/` onto the
-   project root, including `.agents/`, while retaining this local patch
-   directory and its operator prompt.
+3. Reads the pinned method's
+   [shared Codex rules](../RUPStrikesBack/rules/generic/codex_adoption.md)
+   and the local policy, then overlays `RUPStrikesBack.patch/bootstrap/`
+   onto the project root, including `.agents/`.
 4. Stops if a non-bootstrap project artifact would be overwritten, so the
    Product Owner can decide how to handle the conflict.
 5. Commits only the method, local wrapper, and generic bootstrap artifacts.
@@ -45,7 +46,7 @@ an explicit Product Owner request.
 ## Propose a local improvement upstream
 
 Run this in Codex from the root of the downstream project after installing
-the 2.2.0 skills. The skill leaves the project's backlog and method pin
+the 2.4.0 skills. The skill leaves the project's backlog and method pin
 unchanged. It registers the proposal in a separate method checkout.
 Submission through a proposal-only fork PR is optional.
 
@@ -55,7 +56,7 @@ Use $rup-register-patch to register the following RUP Strikes Back changes.
 Classify the proposal and keep it local for review.
 ```
 
-The [contribution guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/CONTRIBUTING.md)
+The [contribution guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.4.0/CONTRIBUTING.md)
 describes the optional submission and maintainer approval workflow.
 
 ## Start Sprint 0

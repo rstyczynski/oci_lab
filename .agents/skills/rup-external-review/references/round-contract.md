@@ -2,7 +2,10 @@
 
 ## File convention
 
-Use the current sprint's evidence directory and stable phase ID, for example `progress/E.1/`. For round N:
+Resolve the current sprint and its evidence directory under the project's
+adopted convention (P0.3 when the wrapper applies), for example
+`progress/sprint_1/` in a numeric plan or `progress/E.1/` in a phase-ID plan.
+Use the same sprint ID in the record. For round N:
 
 - `sprint_<ID>_review-<N>-prompt.md`: coordinator's outbound review prompt.
 - `sprint_<ID>_review-<N>.md`: original expert review.

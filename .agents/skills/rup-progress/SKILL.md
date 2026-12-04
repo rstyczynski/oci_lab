@@ -9,17 +9,20 @@ Use this skill for every mutation of `PROGRESS_BOARD.md`.
 
 ## Mandatory procedure
 
-1. Read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
+1. Read `RUPStrikesBack/rules/generic/codex_adoption.md` and any project
+   policy in the root `RUP_patch.md` or `RUPStrikesBack.patch/RUP_patch.md`.
+   Treat absent local files as optional.
 2. Read the Progress Tracking section in
    `RUPStrikesBack/rules/generic/GENERAL_RULES.md` and the canonical procedure
    for the phase or sprint operation causing the update.
 3. Read `PLAN.md`, the current board, and the active sprint evidence before
    changing a row.
 4. Preserve the canonical four-column board. A backlog-item row must name the
-   Sprint that assigns it in `PLAN.md`; never create an unscheduled or
-   standalone PBI row.
+   sprint that assigns it in `PLAN.md`. For a child authorized by P6, use
+   the parent's active assignment and cite the accepted design record.
+   Unscheduled backlog items have no standalone board row.
 5. Update only the affected sprint and assigned-PBI rows. Do not rewrite prior
    sprint history, alter `BACKLOG.md`, or change `PLAN.md` from this skill.
 
 Stop when the source procedure does not define a valid state transition or the
-PBI is not assigned to the Sprint.
+row has neither a direct sprint assignment nor an authorized P6 parent assignment.

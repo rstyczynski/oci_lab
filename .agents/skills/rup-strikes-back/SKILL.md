@@ -28,9 +28,10 @@ pinned method revision.
 - `BACKLOG.md` defines Product Owner priorities and backlog-item acceptance signals.
 - `PLAN.md` defines sprint selection, status, mode, and test/regression expectations.
 - `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/` are the canonical RUP Strikes Back agentic method.
-- When present, `RUPStrikesBack.patch/` is an optional local wrapper over that method. Its root `RUP_patch.md` is the compatibility entry point for `RUPStrikesBack.patch/RUP_patch.md`, which supplies local policies and overrides.
+- `RUPStrikesBack/rules/generic/codex_adoption.md` supplies the shared Codex iteration profile, sprint evidence and handover rules.
+- Read project policy in the root `RUP_patch.md` and `RUPStrikesBack.patch/RUP_patch.md` when present. Apply the project's explicit refinements and preferences where relevant.
 
-Read the applicable adapter reference and the canonical RUP Strikes Back procedure it identifies before acting. When the optional wrapper is present, read its root `RUP_patch.md` and `RUPStrikesBack.patch/RUP_patch.md` first, then apply the local patch where it refines or overrides the source procedure.
+Read the applicable adapter reference and the canonical procedure it identifies before acting.
 
 ## Codex wrapper behavior
 
@@ -47,7 +48,7 @@ artifact in addition to this routing skill:
 
 For a request that changes more than one of these artifacts, read every
 applicable specialized skill before editing. These skills are thin adapters to
-the canonical procedures; they do not replace the local patch or the RUP
+the canonical procedures; they do not replace applicable project policy or the RUP
 method.
 
 Start a cycle only when the user explicitly requests it and exactly one sprint is marked `Status: Progress`. If no sprint is active, report the condition and ask the Product Owner to select one. Do not change a sprint’s status merely because it is discussed.

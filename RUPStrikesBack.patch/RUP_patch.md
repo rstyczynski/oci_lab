@@ -59,15 +59,16 @@ Before the first code-bearing sprint, define the project’s test profile in thi
 
 `RUPStrikesBack.patch/bootstrap/` contains reusable RUP roadmap, backlog, sprint-plan, and test-profile templates, a generic `AGENTS.md`, and Codex skill adapters. `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` is the operator-only bootstrap prompt and is deliberately kept outside the overlay. These artifacts are inputs to Sprint 0 only; they are not product requirements or active product backlog items. The bootstrap plan preselects Sprint 0 with `Status: Progress`, but execution still requires an explicit Product Owner request.
 
-The `2.2.0` release distributes this wrapper inside the method repository. When a
-project has no local wrapper, bootstrap copies the complete bundled directory
-from its pinned `RUPStrikesBack/RUPStrikesBack.patch/` into the project root
-before applying the overlay. An existing local wrapper is preserved; conflicts
-or missing required files require Product Owner direction. Do not source the
-wrapper from another project's checkout or update the pinned method as an
-incidental bootstrap step.
+For a new project without a local wrapper, the pinned 2.4.0 method supplies
+the [operator prompt](../RUPStrikesBack/bootstrap/BOOTSTRAP_PROMPT.md) and
+the generic overlay at `RUPStrikesBack/bootstrap/project/`. The method's
+[shared Codex rules](../RUPStrikesBack/rules/generic/codex_adoption.md)
+apply alongside this project's refinements. An existing local wrapper is
+preserved. Conflicts or missing required files require Product Owner direction.
+Do not source a wrapper from another project's checkout or update the pinned
+method as an incidental bootstrap step.
 
-At project initialization, overlay the complete contents of `RUPStrikesBack.patch/bootstrap/` onto the project root, including hidden directories. Do not copy `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` into the project root. The Product Owner explicitly requests execution of the preselected Sprint 0 and supplies the initial product intent through the working conversation. PBI-001 creates and accepts the project `README.md` as the vision product. Sprint 0 then derives this project’s real roadmap and proposes the next sprint from that vision. The generic later-sprint entries are initial hypotheses: Sprint 0 or subsequent iterations may retain, refine, split, reorder, or replace them. After Sprint 0, the root project artifacts—not the generic templates—are the sources of truth for the project’s scope and delivery work.
+When initializing with this local wrapper, overlay the complete contents of `RUPStrikesBack.patch/bootstrap/` onto the project root, including hidden directories. Do not copy `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` into the project root. The Product Owner explicitly requests execution of the preselected Sprint 0 and supplies the initial product intent through the working conversation. PBI-001 creates and accepts the project `README.md` as the vision product. Sprint 0 then derives this project’s real roadmap and proposes the next sprint from that vision. The generic later-sprint entries are initial hypotheses: Sprint 0 or subsequent iterations may retain, refine, split, reorder, or replace them. After Sprint 0, the root project artifacts—not the generic templates—are the sources of truth for the project’s scope and delivery work.
 
 The generic bootstrap is deliberately tailored over its first three iterations. Sprint 0 proposes an initial lifecycle and iteration plan from the vision. Sprint 1 tests and refines that plan against business context, requirements, scope, risks, and an initial architecture. Sprint 2 refines it again from technical-validation evidence and the Lifecycle Architecture assessment. In each of these iterations, the agent must propose additions, removals, mergers, splits, reordered work, or a simpler path when the project’s size, uncertainty, existing assets, constraints, or risk profile justify it. In managed mode, the Product Owner accepts each material plan change. The plan must record the decision and rationale; generic tasks are defaults, never mandatory ceremony.
 
