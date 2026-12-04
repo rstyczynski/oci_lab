@@ -49,9 +49,17 @@ records what the project still needs to validate.
 Once access is granted, an engineer can launch an automated exercise that
 provisions an isolated lab with a single Linux VM, forces off the primary VM
 to simulate a crash, and runs an FSDR Failover plan. The exercise verifies
-standby boot, private login, marker recovery and teardown, then repeats
+standby boot, guest verification through OCI Compute Run Command, marker recovery and teardown, then repeats
 from a clean rebuild. In an optional final exercise, the engineer can
 trigger and observe failover in OCI while automation handles the other steps.
+
+E.1 validates the disposable landing zone and one private smoke VM. The
+[E.1 live walkthrough](progress/E.1/sprint_E.1_increment_demo.md) shows
+provisioning, the VM response, and teardown. The
+[E.1 operator guide](progress/E.1/user_manual.md) covers fixture setup,
+preflight and the smoke run. E.2 validates native volume group recovery,
+E.3 validates FSDR crash failover, and E.4 covers failback and planned
+transitions. [Elaboration plan](PLAN.md#elaboration-validation-plan).
 
 ## Scenarios to learn and validate
 
@@ -126,6 +134,13 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 [See the Product Backlog for the approved delivery order.](BACKLOG.md#product-delivery-priorities)
 
 ## Recent updates
+
+### Sprint E.1 — Disposable private landing zone
+
+E.1 closed on 2026-12-04 after the Product Owner accepted the live
+Frankfurt run. The private VM returned the expected Run Command marker,
+and teardown restored the empty baseline.
+[E.1 closure summary](progress/E.1/sprint_E.1_documentation.md).
 
 ### Sprint I.1 — Inception baseline
 

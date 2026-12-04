@@ -1,0 +1,18 @@
+tests/unit.tftest.hcl... in progress
+  run "private_cross_ad_plan"... pass
+  run "reject_same_ad"... pass
+  run "reject_public_workload"... pass
+  run "reject_missing_compute_exposure_policy"... pass
+  run "preserve_existing_zone"... pass
+tests/unit.tftest.hcl... tearing down
+tests/unit.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+E.1 residual inventory and catalog checks passed.
+E.1 Run Command target and exact output checks passed.
+E.1 existing Security Zone discovery checks passed.

@@ -1,0 +1,6 @@
+# Test targets are run with the project's native commands in docs/test-profile.md.
+smoke:test_e1.sh
+unit:test_e1_guard.py
+unit:test_e1_lifecycle.sh
+unit:infra/lab/tests/unit.tftest.hcl
+integration:run-e1.sh

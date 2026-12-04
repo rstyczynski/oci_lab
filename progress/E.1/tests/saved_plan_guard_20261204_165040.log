@@ -1,0 +1,3 @@
+Provider-generated saved plan accepted by the create guard.
+E.1 scope check failed: wrong privacy or placement for the primary VM
+Public-IP modification of the saved plan rejected.

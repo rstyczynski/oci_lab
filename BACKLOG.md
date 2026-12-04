@@ -104,7 +104,7 @@ Status: Proposed
 
 Give an engineer new to FSDR a repeatable, automated exercise for recovering one Linux VM in another availability domain in the same OCI region. The engineer can launch the exercise after access is granted and review recovery and cleanup evidence for each run. [UC-01](docs/srs.md#uc-01-prepare-the-lab), [UC-02](docs/srs.md#uc-02-recover-from-a-primary-vm-crash) and [UC-05](docs/srs.md#uc-05-tear-down-and-repeat).
 
-Test: Demonstrate Security Zone enforcement, plan readiness, forced primary power-off, standby boot, private guest login, and marker recovery in two unattended runs separated by a clean rebuild, with verified teardown after each run.
+Test: Demonstrate Security Zone enforcement, plan readiness, forced primary power-off, standby boot, successful guest command execution, and marker recovery in two unattended runs separated by a clean rebuild, with verified teardown after each run.
 
 ### PBI-018. Fail back after crash failover
 
@@ -182,9 +182,9 @@ Test: Verify that the application name resolves to the active private endpoint a
 
 Status: Proposed
 
-Let a private client outside the workload reach the active application backend after an FSDR transition. When the exercise includes the database, the engineer also verifies that the application reaches the active database. [UC-13](docs/srs.md#uc-13-reach-the-active-workload-through-a-private-load-balancer).
+Let a private client outside the workload reach a small HTTP server on the active backend VM after an FSDR transition. The server returns a simple VM identity marker so the engineer can verify which backend answered. When the exercise includes the database, the engineer also verifies that the application reaches the active database. [UC-13](docs/srs.md#uc-13-reach-the-active-workload-through-a-private-load-balancer).
 
-Test: Verify FSDR updates backend routing, a private client reaches the active backend, the app reaches the active database when included, and any drill route is removed after the drill.
+Test: Verify FSDR updates backend routing, private HTTP requests through the load balancer return HTTP 200 and the expected VM marker before and after the transition, the app reaches the active database when included, and any drill route is removed after the drill.
 
 ### PBI-028. Rehearse crash failover across OCI regions
 
@@ -201,3 +201,17 @@ Status: Proposed
 Give an engineer new to FSDR a guided walkthrough of the already automated cross-AD crash exercise. Explain what happens during setup, failover, recovery verification and teardown so the engineer can connect each observation to the expected outcome. [UC-01](docs/srs.md#uc-01-prepare-the-lab), [UC-02](docs/srs.md#uc-02-recover-from-a-primary-vm-crash) and [UC-05](docs/srs.md#uc-05-tear-down-and-repeat).
 
 Test: Observe an engineer complete the walkthrough independently and use the evidence to explain the failover result, recovered marker and verified teardown.
+
+### PBI-030. Validate the disposable private landing zone
+
+Establish a repeatable, isolated OCI foundation for the recovery exercises. An engineer verifies its private design and runs a guest smoke check on one disposable Linux VM before later recovery work depends on it.
+
+Test: Verify the active Security Zone and its public-subnet denial where configured, confirm that the smoke VM has zero public IP addresses and returns the expected guest command output, and verify that teardown restores the starting child inventory.
+
+### PBI-031. Validate cross-AD volume group replication and activation
+
+Status: Proposed
+
+Prove that a disposable VM's boot volume replicates as part of a volume group to a second availability domain in the same OCI region. Activate the group replica through OCI Block Volume and verify its contents on a temporary private VM while the source VM stays running.
+
+Test: Verify a standby sync newer than the source marker write, activate the volume group replica, boot the temporary VM from the activated volume, read the exact marker through OCI Compute Run Command, and verify teardown.

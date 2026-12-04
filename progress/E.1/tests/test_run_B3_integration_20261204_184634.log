@@ -1,0 +1,14 @@
+2026-12-04T18:46:34Z preflight
+2026-12-04T18:47:06Z terraform-setup
+2026-12-04T18:48:09Z security-zone
+2026-12-04T18:48:17Z subnet-denial-policy-absent
+2026-12-04T18:48:17Z smoke-vm
+2026-12-04T18:49:51Z smoke-verified
+2026-12-04T18:49:51Z cleanup
+2026-12-04T18:51:56Z cleanup-verified
+Smoke VNIC public IP present: false; IPv6 addresses: 0
+Run Command: SUCCEEDED; exit code: 0
+Exact command output matched.
+The existing Assurance zone and policy IDs matched after teardown.
+Starting inventory: 0; final inventory: 0
+Apply complete! Resources: 0 added, 0 changed, 8 destroyed.

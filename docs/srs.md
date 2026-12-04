@@ -69,9 +69,9 @@ With the lab ready, A-01 records the synthetic marker expected at the
 recovery point, forces off the identified primary lab VM, and confirms
 that the guest is unavailable. The engineer runs the FSDR Failover plan
 and inspects its step results. Success requires a VM boot in the standby
-AD, authorized guest login over the approved private path, and the
-expected marker read from the recovered guest. If a plan step fails, the
-guest is unreachable, or the marker differs or is missing, the engineer
+AD, successful OCI Compute Run Command execution on that private guest,
+and the expected marker read from the recovered guest. If a plan step fails, the
+guest command fails, or the marker differs or is missing, the engineer
 records the failed check and retains the available evidence. A successful
 run leaves the recovered workload available in the standby AD.
 FR-02 and FR-03 apply.
@@ -210,8 +210,8 @@ UC-13 and UC-14).** Make readiness and plan-step results available to
 the engineer and identify unsuccessful or incomplete steps.
 
 **FR-03 — Crash recovery (UC-02).** Support simulated loss of the
-identified primary lab VM and verify a booted standby guest, private
-guest login and the expected marker.
+identified primary lab VM and verify a booted private standby guest and
+the expected marker through OCI Compute Run Command.
 
 **FR-04 — Drill lifecycle (UC-03).** Provide a temporary standby guest
 while the primary stays available, then remove the drill resources and
@@ -321,8 +321,8 @@ The first release is UC-01, UC-02 and UC-05 in one region across two
 ADs. Acceptance requires a representative engineer to launch the
 automated exercise once access is granted. Two unattended runs must
 demonstrate private provisioning, Security Zone enforcement, plan
-readiness, forced primary VM loss, standby boot, private login and
-marker recovery, with verified teardown after each run. Document any
+readiness, forced primary VM loss, standby boot, guest command execution
+and marker recovery, with verified teardown after each run. Document any
 demonstrated technology limit and obtain Product Owner agreement on
 any manual exception to acceptance. In an optional final exercise, the
 engineer may trigger and observe the native FSDR Failover plan while
@@ -339,7 +339,7 @@ evidence of a verification blocker.
 
 **Sandbox feasibility.** The tenancy must provide a subscribed multi-AD
 region, a dedicated compartment, Cloud Guard and scoped permissions,
-capacity in each AD, and a private access path. The exact tenancy, AD
+capacity in each AD, and private access to OCI services for Oracle Cloud Agent. The exact tenancy, AD
 pair, permissions and capacity remain to be verified. An unmet
 prerequisite blocks exercise readiness.
 

@@ -1,16 +1,21 @@
 # OCI lab candidate architecture
 
-Status: Approved by the Product Owner as the E.1 candidate architecture
+Status: Approved candidate architecture for the landing zone and cross-AD recovery
 
-This is the PBI-009 candidate for the first Elaboration increment, E.1.
+This is the PBI-009 candidate for Elaboration. E.1 validates the disposable
+landing zone and a private smoke VM. E.2 proves volume group replication
+and native activation. E.3 evaluates FSDR crash failover.
 The [SRS](srs.md#release-scope-and-acceptance) owns requirements and
 acceptance criteria. The [test profile](test-profile.md) owns the planned
 commands and validation evidence. The [Elaboration plan](../PLAN.md#elaboration-validation-plan)
-owns sprint assignments. E.1 will refine the design from the first live run.
+owns sprint assignments. The [accepted E.1 design](../progress/E.1/sprint_E.1_design.md)
+details the experiment scope and implementation choices. The [implementation
+record](../progress/E.1/sprint_E.1_implementation.md) tracks validation of
+this candidate architecture.
 
 [Open the editable Draw.io architecture diagram](diagrams/oci-lab-e1.drawio).
 
-## E.1 topology
+## Cross-AD recovery topology
 
 Use one disposable compartment, one OCI region with two availability
 domains (ADs), and one private VCN. Start with one Linux VM in the
@@ -27,25 +32,27 @@ the target AD and subnet independently after recovery.
 ## Native technology responsibilities
 
 **Tenancy and network.** The administrator enables Cloud Guard and grants
-scoped operator and FSDR permissions. Create the Security Zone before the
-lab resources. Use a custom OCI recipe that denies public subnets, public
-load balancers and public database access. Configure the recipe and zone
+scoped operator and FSDR permissions. Verify any existing Security Zone
+that covers the lab child. For an uncovered child, create a disposable
+zone before the lab resources with a custom recipe that denies public
+subnets, public VM exposure, public load balancers and public database
+access. Configure the recipe and zone
 through the Cloud Guard reporting region. Keep workload and test endpoints
-private. Use the approved private access path for guest SSH. OCI Cloud
-Shell Private Networking is a candidate when permitted in the region.
-The Run Command exception and conditional OCI Bastion fallback remain
-defined in the SRS.
+private. A disposable service gateway and HTTPS egress to the regional
+Oracle Services Network let the Oracle Cloud Agent reach OCI services.
+The operator submits OCI Compute Run Command requests through the OCI
+API. The lab subnets allow zero ingress and use a child-scoped agent
+policy. The follow-on Run Command exception remains defined in the SRS.
 [Security Zone policies](https://docs.oracle.com/en-us/iaas/Content/security-zone/using/security-zone-policies.htm#deny-public-access) ·
 [Cloud Guard reporting region](https://docs.oracle.com/en-us/iaas/Content/cloud-guard/using/settings-view-report-region.htm) ·
-[FSDR IAM policies](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/policies.html) ·
-[Cloud Shell private networking](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/cloudshellintro_topic-Cloud_Shell_Networking.htm) ·
+[OCI Compute Run Command](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/runningcommands.htm) ·
 [SRS Run Command exception](srs.md#run-command-exception).
 
 **Provisioning.** Use Terraform with the Oracle OCI provider and isolate
 state for each disposable run. Use the provider's direct resources for
 the initial volume group, protection groups and plan. They expose replica
 placement, peer association and plan configuration directly. The
-Oracle-published FSDR module remains a reuse option if E.1 confirms that
+Oracle-published FSDR module remains a reuse option if E.3 confirms that
 its two regional provider inputs can represent the same-region pairing
 and required member mappings. Give each resource one provisioning owner.
 [OCI provider volume group](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/core_volume_group.html) ·
@@ -53,12 +60,14 @@ and required member mappings. Give each resource one provisioning owner.
 [OCI provider DR plan](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/disaster_recovery_dr_plan.html) ·
 [Oracle FSDR module](https://registry.terraform.io/modules/oracle-terraform-modules/fsdr/oci).
 
-**Recovery and evidence.** The E.1 runner runs OCI prechecks, uses OCI
+**Recovery and evidence.** E.2 activates the replica through OCI Block
+Volume and checks the exact source marker from a temporary private VM.
+The E.3 recovery workflow runs OCI prechecks, uses OCI
 Compute to force off the lab VM, and starts the FSDR Failover plan.
 The optional final exercise gives the engineer the failover trigger
 in the OCI Console while the runner carries out the rest of the run.
 FSDR owns recovery order, replica activation and VM creation. OCI Object
-Storage holds the plan logs. The runner verifies private guest access
+Storage holds the plan logs. The runner verifies successful Run Command execution on the private guest
 and the recovered synthetic marker. Replica sync metadata is readiness
 evidence. The recovered marker establishes whether the expected data
 survived. Preserve the plan results and relevant logs before disassociating
@@ -78,14 +87,14 @@ recovery before retrying. Rebuild and repeat from verified clean state.
 [Terraform destroy planning](https://developer.hashicorp.com/terraform/cli/commands/plan#planning-modes) ·
 [SRS teardown and repeat](srs.md#uc-05-tear-down-and-repeat).
 
-## Assumptions E.1 will test
+## Assumptions for Elaboration
 
-E.1 must confirm the tenancy, two ADs and shape capacity, scoped policies,
-Security Zone enforcement, same-region pairing and VNIC mapping, and
-private guest access. A successful FSDR plan and successful guest and
-marker checks are separate observations. E.1 will also determine which
-resources remain after success or interruption and whether the same run
-can be repeated after teardown. The initial cost estimate should count
+E.1 checks tenancy and AD access, scoped policies, Security Zone
+enforcement, and guest command execution on a private VM. E.2 validates
+replica freshness, native activation and marker recovery. E.3 validates
+same-region pairing, VNIC mapping and FSDR execution, with separate
+guest and marker checks. Each exercise accounts for residual resources
+and verifies teardown. The initial cost estimate should count
 compute hours, boot and replica storage, FSDR member-hours, and retained
 logs. Record actual effort and costs from the first live run. OCI bills
 replica storage and applies no network charge to same-region Block Volume

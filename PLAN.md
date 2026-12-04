@@ -54,13 +54,14 @@ Backlog Items:
 
 ## Elaboration validation plan
 
-The Product Owner assigned all twelve lab use-case backlog items to
-Elaboration in the approved delivery order. Each sprint validates a
-coherent capability and retains separate acceptance evidence for its
-assigned PBIs. E.1 establishes the cross-AD prototype and E.2 tests
-failback. E.7 reviews the accumulated evidence for Lifecycle
-Architecture and a proposed Construction plan. Construction assignments
-remain open until the Product Owner makes that decision.
+The Product Owner approved a sequence on 2026-12-04 that validates the
+landing zone and smoke VM in E.1, native volume group recovery in E.2,
+and FSDR crash failover in E.3. This isolates storage recovery before
+orchestration is introduced. E.4 validates failback, drills and planned
+transitions. The storage, database, network and cross-region exercises
+follow in their existing dependency order. E.8 reviews the accumulated
+evidence for Lifecycle Architecture and a proposed Construction plan.
+Construction assignments remain open until the Product Owner decides.
 
 The planned sprints use managed mode. Test and regression levels are
 provisional until the [test profile](docs/test-profile.md) and each
@@ -69,20 +70,59 @@ iteration's test design define the applicable checks. Review the
 for the scope and rationale.
 
 <a name="sprint-2---elaboration-1-architecture-risk-reduction"></a>
+<a name="sprint-e1---validate-private-cross-ad-crash-failover"></a>
 
-## Sprint E.1 - Validate private cross-AD crash failover
+## Sprint E.1 - Validate the disposable private landing zone
+
+Status: Done
+Mode: managed
+Test: smoke, unit, integration
+Regression: smoke, unit, integration
+
+Formerly Sprint 2. Use the existing Security Zone when it covers the
+child, or create a disposable zone for an uncovered child. Validate the
+private VCN and subnets, zero public IPs, Run Command on one disposable
+Linux VM and teardown. Check public-subnet denial when the active
+recipe includes that control. On 2026-12-04 the Product Owner narrowed
+E.1 to this slice so landing-zone risks can be resolved before recovery
+work begins. See the [revised E.1 design](progress/E.1/sprint_E.1_design.md).
+
+The Product Owner accepted the live handover on 2026-12-04. The
+[closure summary](progress/E.1/sprint_E.1_documentation.md) records the
+landing-zone, VM smoke and teardown results.
+
+Backlog Items:
+
+* PBI-030. Validate the disposable private landing zone
+
+## Sprint E.2 - Validate cross-AD volume group replication and activation
 
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
 Regression: smoke, unit, integration
 
-Formerly Sprint 2. Establish the private single-VM prototype and validate
-Security Zone enforcement, replica readiness, standby guest and marker
-recovery, and teardown and rebuild. Capture the first-run evidence and use
-it to refine the requirements and architecture. Before building the
-prototype, refine PBI-011 into independently reviewable `PBI-XX.YY`
-sub-PBIs during E.1 setup and design.
+Use the validated landing zone and keep the source VM running. Replicate
+its boot volume as a group, activate the standby replica through OCI
+Block Volume, then prove a temporary private VM in the standby AD can
+boot from the activated volume and return the exact source marker.
+Verify teardown.
+
+Backlog Items:
+
+* PBI-031. Validate cross-AD volume group replication and activation
+
+## Sprint E.3 - Validate FSDR crash failover
+
+Status: Planned
+Mode: managed
+Test: smoke, unit, integration
+Regression: smoke, unit, integration
+
+Use the validated landing zone and volume group replication to exercise
+FSDR crash failover. Verify prechecks, forced primary loss, FSDR
+execution, private standby boot and marker recovery in two unattended
+attempts with verified teardown after each.
 
 Backlog Items:
 
@@ -92,39 +132,25 @@ Backlog Items:
 * PBI-014. Stabilize the architecture baseline
 * PBI-017. Rehearse cross-AD crash failover in a private lab
 
-## Sprint E.2 - Validate failback after crash failover
+## Sprint E.4 - Validate failback, drills and planned transitions
 
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
 Regression: smoke, unit, integration
 
-Use the validated crash-failover lab to reconcile the old primary, prepare
-reverse protection, and verify return to the original AD and restored
-protection-group roles.
-
-Backlog Items:
-
-* PBI-018. Fail back after crash failover
-
-## Sprint E.3 - Validate drill and planned transitions
-
-Status: Planned
-Mode: managed
-Test: smoke, unit, integration
-Regression: smoke, unit, integration
-
-Validate a recovery drill with the primary still reachable and verified
-drill cleanup. Then demonstrate a planned switchover and a separate return
+Use the E.3 evidence to validate failback after a crash. Then verify
+recovery drill isolation and cleanup, planned switchover, and return
 switchover with guest and role checks in each direction.
 
 Backlog Items:
 
+* PBI-018. Fail back after crash failover
 * PBI-019. Run and stop a recovery drill
 * PBI-020. Perform a planned switchover between availability domains
 * PBI-021. Return after planned switchover
 
-## Sprint E.4 - Validate block volume and File Storage recovery
+## Sprint E.5 - Validate block volume and File Storage recovery
 
 Status: Planned
 Mode: managed
@@ -140,7 +166,7 @@ Backlog Items:
 * PBI-022. Recover an attached data block volume during failover
 * PBI-023. Recover OCI File Storage during failover
 
-## Sprint E.5 - Validate database and combined recovery
+## Sprint E.6 - Validate database and combined recovery
 
 Status: Planned
 Mode: managed
@@ -148,7 +174,7 @@ Test: smoke, unit, integration
 Regression: smoke, unit, integration
 
 Confirm feasibility and cost for both database systems. Validate database
-recovery independently, then use the E.4 evidence and the database result
+recovery independently, then use the E.5 evidence and the database result
 to validate all three dependencies in one failover.
 
 Backlog Items:
@@ -156,23 +182,24 @@ Backlog Items:
 * PBI-024. Recover Base Database Service during failover
 * PBI-025. Recover the block volume, File Storage, and database together
 
-## Sprint E.6 - Validate private DNS and load balancer continuity
+## Sprint E.7 - Validate private DNS and load balancer continuity
 
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
 Regression: smoke, unit, integration
 
-From an authorized private client, verify that the application name and
-load balancer route reach the active workload after supported transitions.
-Keep drill traffic separate and verify cleanup.
+From an authorized private client, verify that the application name
+reaches the active workload after supported transitions. Confirm the
+private load balancer serves HTTP from the expected VM. Keep drill
+traffic separate and verify cleanup.
 
 Backlog Items:
 
 * PBI-026. Preserve the private application name across recovery transitions
 * PBI-027. Reach the active workload through a private load balancer
 
-## Sprint E.7 - Validate cross-region recovery and assess the architecture
+## Sprint E.8 - Validate cross-region recovery and assess the architecture
 
 Status: Planned
 Mode: managed
@@ -180,7 +207,7 @@ Test: smoke, unit, integration
 Regression: smoke, unit, integration
 
 Validate recovery and cleanup across regions after estimating applicable
-transfer charges. Review the evidence and remaining risks across E.1–E.7
+transfer charges. Review the evidence and remaining risks across E.1–E.8
 and prepare a Construction plan for Product Owner review.
 
 Backlog Items:

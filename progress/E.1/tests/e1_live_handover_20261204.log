@@ -1,0 +1,20 @@
+2026-12-04T19:12:37Z preflight
+2026-12-04T19:13:10Z terraform-setup
+2026-12-04T19:14:04Z security-zone
+2026-12-04T19:14:11Z subnet-denial-policy-absent
+2026-12-04T19:14:11Z smoke-vm
+2026-12-04T19:15:53Z smoke-verified
+2026-12-04T19:15:53Z cleanup
+2026-12-04T19:17:51Z cleanup-verified
+
+OCI profile ocs1, region eu-frankfurt-1, child oci-lab-e1-disposable
+Zone Assurance Managed Security Zone ACTIVE
+Zone target, recipe and policy IDs unchanged after teardown
+Subnet 10.254.231.0/27, public IP assignment prohibited true
+Subnet 10.254.231.32/27, public IP assignment prohibited true
+VM state RUNNING
+Primary VNIC true, public IP present false, IPv6 addresses 0
+Run Command SUCCEEDED, exit code 0
+Exact output match, synthetic marker e1-e339263465586466eb9009cd-smoke
+Apply complete! Resources: 0 added, 0 changed, 8 destroyed.
+Inventory before 0, after 0, equal true
