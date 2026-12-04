@@ -1,4 +1,4 @@
 [submodule "RUPStrikesBack"]
 	path = RUPStrikesBack
 	url = https://github.com/rstyczynski/RUPStrikesBack.git
-	branch = feature/version-2.1-patch-bootstrap
+	branch = release/2.2.0

@@ -8,6 +8,11 @@ description: Manage, promote, prioritize, or review Product Backlog items in BAC
 Use this skill for every mutation of `BACKLOG.md`, including promotion of a
 proposal, adding a PBI, reprioritizing items, and changing a PBI's status.
 
+For a proposal to change the shared method, use
+[rup-register-patch](../rup-register-patch/SKILL.md). Link approved shared work
+from the upstream `RSB_BACKLOG.md` after the maintainer's selection is recorded.
+Keep the downstream backlog unchanged during intake.
+
 ## Mandatory procedure
 
 1. Read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.

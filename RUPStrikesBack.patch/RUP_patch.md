@@ -59,7 +59,7 @@ Before the first code-bearing sprint, define the project’s test profile in thi
 
 `RUPStrikesBack.patch/bootstrap/` contains reusable RUP roadmap, backlog, sprint-plan, and test-profile templates, a generic `AGENTS.md`, and Codex skill adapters. `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` is the operator-only bootstrap prompt and is deliberately kept outside the overlay. These artifacts are inputs to Sprint 0 only; they are not product requirements or active product backlog items. The bootstrap plan preselects Sprint 0 with `Status: Progress`, but execution still requires an explicit Product Owner request.
 
-Branch `feature/version-2.1-patch-bootstrap` distributes this wrapper inside the method repository. When a
+The `2.2.0` release distributes this wrapper inside the method repository. When a
 project has no local wrapper, bootstrap copies the complete bundled directory
 from its pinned `RUPStrikesBack/RUPStrikesBack.patch/` into the project root
 before applying the overlay. An existing local wrapper is preserved; conflicts

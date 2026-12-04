@@ -1,13 +1,29 @@
 ---
 name: rup-strikes-back
-description: Run the RUP Strikes Back planning or sprint workflow in Codex when the Product Owner explicitly requests it.
+description: Run the RUP Strikes Back planning or sprint workflow, or handle maintainer review and releases of the shared method, on explicit request.
 ---
 
 # RUP Strikes Back for Codex
 
-Use this skill only for an explicit request to plan, start, inspect, or manage a RUP Strikes Back sprint.
+Use this skill for an explicit RUP planning or sprint request, or a request to propose or release changes to the shared method.
+
+## Upstream method contributions
+
+Use [rup-register-patch](../rup-register-patch/SKILL.md) for proposal intake
+and [rup-upgrade](../rup-upgrade/SKILL.md) for downstream method adoption.
+For maintainer review, implementation, or release, follow the upstream
+`CONTRIBUTING.md` from the designated methodology branch in a separate method
+checkout or worktree.
+
+Record the RUPStrikesBack maintainer's approval of the scope, version, and
+branch point before creating a release branch or applying any proposal.
+Obtain the maintainer's approval of the verified final commit before tagging
+it. Intake or submission alone leaves the release pending.
 
 ## Sources of truth
+
+Use these sources for downstream planning and sprint work at the project's
+pinned method revision.
 
 - `BACKLOG.md` defines Product Owner priorities and backlog-item acceptance signals.
 - `PLAN.md` defines sprint selection, status, mode, and test/regression expectations.

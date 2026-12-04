@@ -7,8 +7,9 @@ method; this package supplies the local policy and bootstrap materials.
 ## Bootstrap the method
 
 For a new project without this wrapper, use the master bootstrap prompt in
-the method repository's root README on branch `feature/version-2.1-patch-bootstrap`. It installs the submodule
-and copies this bundled wrapper from the same pinned method revision.
+the method repository's root README on branch `release/2.2.0`. It pins the
+submodule to the `2.2.0` release tag and copies this bundled wrapper from
+that revision. For an existing installation, use the [upgrade guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/UPGRADE.md).
 
 When this wrapper is already installed, ask Codex from the project root to
 read and execute `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md`.
@@ -25,9 +26,8 @@ The bootstrap flow:
 
 1. Confirms that the project is a Git repository and preserves an existing
    `origin` remote.
-2. Adds (or inspects) the `RUPStrikesBack` submodule on
-   `feature/version-2.1-patch-bootstrap`, without updating its
-   pinned revision.
+2. Adds the `RUPStrikesBack` submodule at the `2.2.0` release or inspects
+   the existing submodule without advancing its pin.
 3. Copies the bundled wrapper from the pinned submodule if absent, then
    overlays the contents of `RUPStrikesBack.patch/bootstrap/` onto the
    project root, including `.agents/`, while retaining this local patch
@@ -41,6 +41,22 @@ The bootstrap flow:
 Bootstrap establishes a generic portfolio only. It does not define a product
 or execute a sprint. It preselects Sprint 0 with `Status: Progress`, ready for
 an explicit Product Owner request.
+
+## Propose a local improvement upstream
+
+Run this in Codex from the root of the downstream project after installing
+the 2.2.0 skills. The skill leaves the project's backlog and method pin
+unchanged. It registers the proposal in a separate method checkout.
+Submission through a proposal-only fork PR is optional.
+
+```text
+Use $rup-register-patch to register the following RUP Strikes Back changes.
+[List the files, diff, or patch sections to submit.]
+Classify the proposal and keep it local for review.
+```
+
+The [contribution guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/CONTRIBUTING.md)
+describes the optional submission and maintainer approval workflow.
 
 ## Start Sprint 0
 
