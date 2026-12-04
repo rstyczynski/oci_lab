@@ -4,14 +4,14 @@
 |--------|---------------|--------------|-------------|
 | Sprint 0 | Done | PBI-001 | Done |
 | Sprint 0 | Done | PBI-002 | Done |
-| Sprint I.1 | under_design | PBI-003 | under_design |
-| Sprint I.1 | under_design | PBI-004 | under_design |
-| Sprint I.1 | under_design | PBI-005 | under_design |
-| Sprint I.1 | under_design | PBI-006 | under_design |
-| Sprint I.1 | under_design | PBI-007 | under_design |
-| Sprint I.1 | under_design | PBI-008 | under_design |
-| Sprint I.1 | under_design | PBI-009 | under_design |
-| Sprint I.1 | under_design | PBI-010 | under_design |
+| Sprint I.1 | Done | PBI-003 | Done |
+| Sprint I.1 | Done | PBI-004 | Done |
+| Sprint I.1 | Done | PBI-005 | Done |
+| Sprint I.1 | Done | PBI-006 | Done |
+| Sprint I.1 | Done | PBI-007 | Done |
+| Sprint I.1 | Done | PBI-008 | Done |
+| Sprint I.1 | Done | PBI-009 | Done |
+| Sprint I.1 | Done | PBI-010 | Done |
 | Sprint E.1 | Planned | PBI-011 | Planned |
 | Sprint E.1 | Planned | PBI-012 | Planned |
 | Sprint E.1 | Planned | PBI-013 | Planned |

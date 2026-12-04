@@ -1,6 +1,7 @@
 # Sprint I.1 design — Inception baseline
 
-Review status: Lifecycle Objectives approved. Product Owner handover review pending.
+Review status: Lifecycle Objectives approved. The Product Owner accepted the
+[handover](sprint_I.1_handover.md) and sprint documentation on 2026-12-04.
 
 The [Sprint I.1 plan](../../PLAN.md#sprint-i1---inception-baseline) assigns
 PBI-003 through PBI-010. The [approved scope decisions](sprint_I.1_setup.md#product-owner-decisions)

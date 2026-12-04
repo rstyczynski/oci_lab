@@ -124,3 +124,12 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 [Review the E.1 candidate architecture and editable diagram.](docs/architecture.md)
 
 [See the Product Backlog for the approved delivery order.](BACKLOG.md#product-delivery-priorities)
+
+## Recent updates
+
+### Sprint I.1 — Inception baseline
+
+Inception closed on 2026-12-04 with an approved requirements baseline,
+candidate architecture and acceptance profile for the private single-VM lab.
+The [closure summary](progress/I.1/sprint_I.1_documentation.md) links the
+review evidence and the Elaboration starting point.

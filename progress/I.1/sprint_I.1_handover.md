@@ -13,7 +13,14 @@ The [reader guide](user_manual.md) describes the local prerequisites.
 The [preflight record](tests/handover_preflight.md) records the local
 document walkthrough rehearsal and the PowerPoint checks.
 
-## Review status
+## Handover decision
 
-The joint walkthrough, Product Owner feedback and handover decision are
-pending. I.1 remains in progress.
+On 2026-12-04 the joint walkthrough used the delivered SRS, candidate
+architecture, test profile and baseline review. It traced the private
+single-VM release from scope through standby recovery and verified teardown,
+including the stop condition when a standby precheck fails. Live OCI
+behavior and measurements remain E.1 work.
+
+The Product Owner accepted the I.1 handover, approved the sprint
+documentation and requested closure on 2026-12-04. See the
+[closure summary](sprint_I.1_documentation.md).

@@ -24,7 +24,7 @@ Backlog Items:
 
 ## Sprint I.1 - Inception baseline
 
-Status: Progress
+Status: Done
 Mode: managed
 Test: none
 Regression: none
@@ -37,6 +37,9 @@ requirements; establish and prioritize the Product Backlog; define the initial
 release scope, acceptance criteria, and exclusions; identify constraints,
 assumptions, and major risks; define a candidate architecture; then review the
 Inception baseline for consistency and viability.
+
+The Product Owner accepted the handover and sprint documentation on
+2026-12-04. See the [closure summary](progress/I.1/sprint_I.1_documentation.md).
 
 Backlog Items:
 
