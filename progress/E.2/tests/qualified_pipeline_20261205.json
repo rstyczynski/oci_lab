@@ -1,0 +1,21 @@
+{
+  "pid": 76889,
+  "expected_A3_attempt": 5,
+  "status": "awaiting_manager_E2_B3_and_live_handover",
+  "gates": {
+    "A3": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "B1_B2": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "B3_E1": {
+      "status": "passed",
+      "exit_code": 0
+    }
+  },
+  "detached_from_chat_process": true,
+  "observed_utc": "2026-12-05T08:44:29.183387+00:00"
+}

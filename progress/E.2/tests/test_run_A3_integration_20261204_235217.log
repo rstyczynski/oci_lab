@@ -1,0 +1,22 @@
+Command: bash tests/integration/run-e2.sh --fixture <protected fixture> --execute
+A3 process exit: 1
+Observed at: 2026-12-05T00:07:18.571439+00:00
+Marker Run Command: FAILED, exit 1, sudo password/terminal required
+Original failure cleanup: FAILED, 409 Conflict, group replication enabled
+Scoped native recovery: empty-member update rejected 400; full-member replication-disable accepted
+Resumed cleanup: same saved state, child lock, native clone discovery and guarded Terraform destroy
+2026-12-04T23:52:17Z preflight
+2026-12-04T23:52:52Z terraform-setup
+2026-12-04T23:54:50Z security-zone
+2026-12-04T23:54:57Z subnet-denial-policy-absent
+2026-12-04T23:54:57Z smoke-vm
+2026-12-04T23:55:21Z smoke-verified
+2026-12-04T23:55:21Z e2-marker-write
+2026-12-04T23:59:12Z cleanup
+2026-12-04T23:59:12Z e2-native-cleanup
+2026-12-05T00:05:45Z cleanup
+2026-12-05T00:05:45Z e2-native-cleanup
+Final inventory equality: PENDING
+Recovery cleanup exit: 0
+2026-12-05T00:12:01Z cleanup-verified
+Initial/final inventory: 0/0, exact match. Original A3 gate remains FAILED.

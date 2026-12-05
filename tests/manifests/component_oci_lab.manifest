@@ -4,3 +4,9 @@ unit:test_e1_guard.py
 unit:test_e1_lifecycle.sh
 unit:infra/lab/tests/unit.tftest.hcl
 integration:run-e1.sh
+unit:infra/lab/tests/replication.tftest.hcl
+unit:test_e2_guard.py
+smoke:test_e2.sh
+unit:test_e2_plan.py
+unit:test_e2_lifecycle.sh
+integration:run-e2.sh

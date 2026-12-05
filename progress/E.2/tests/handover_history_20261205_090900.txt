@@ -1,0 +1,139 @@
+Historical handover preparation/live observations. Original relative-link context progress/E.2/. Current record supersedes pending cloud snapshots.
+
+# Sprint E.2 handover
+
+## Current readiness
+
+E.2 remains Progress in YOLO mode; PBI-031 remains unit_tested while full
+integration regression is unfinished. A3 attempt 5 passed with original exit
+0 and exact cleanup at 08:29:21 UTC. B1 smoke and B2 full unit regression
+passed. E.1 B3 passed with original exit 0 and exact cleanup at 08:44:27 UTC.
+E.2 B3 and the developer-led live review started at 08:45:34 UTC and remain
+in progress. No Product Owner reaction or acceptance is inferred.
+
+The [test record](sprint_E.2_tests.md#current-gate-outcome) owns gate outcomes.
+[PBI-031](../../BACKLOG.md#pbi-031-validate-cross-ad-volume-group-replication-and-activation)
+owns acceptance. The [operating guide](user_manual.md) owns prerequisites,
+cost assumptions and cleanup; the [walkthrough](sprint_E.2_increment_demo.md)
+and matching [presentation draft](sprint_E.2_increment_demo.pptx) prepare the
+journey. [Local P9](../../RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover)
+requires actual live developer-led operation before closure.
+
+## Technical preflight and rehearsal
+
+Attempt 5 used the intended approved fixture and native runner. Its preflight,
+source provisioning, marker write, newer sync, activation, private boot,
+exact recovered marker, three source RUNNING samples and exact cleanup
+passed without plugin mutation. The [independent receipt](tests/A3_attempt5_receipt_20261205.json)
+and [whole-command log](tests/test_run_A3_integration_20261205_080855.log)
+retain the result on frozen source. This was an unattended technical rehearsal:
+human inspection pauses, questions, alternative inputs and feedback were
+skipped. It is not recorded as the live handover.
+
+The [walkthrough inspection check](tests/walkthrough_inspection_20261205_081633.log)
+executed the timestamp/source-state/byte-comparison commands against actual
+attempt-4 evidence. That attempt recovered the exact marker but lost its
+original process exit during launcher interruption; guarded cleanup was
+reconciled separately. It cannot replace attempt 5's whole-command pass.
+
+Native PowerPoint open and shared-layout propagation were verified on a
+private disposable copy of the canonical 19-slide draft. The
+[native receipt](tests/native_presentation_inspection_20261205.json) and
+[render/package receipt](tests/handover_presentation_validation_20261205.json)
+record the actual checks. Application access is resolved. Verified A3/B1/B2 outcomes and the launcher-interruption explanation are
+reconciled in the current draft. Final regression/live-review results remain
+to be incorporated before final presentation validation. Native deck inspection is not product handover.
+
+## Live review to perform
+
+Start with the exact empty baseline after E.1 regression cleanup and the
+protected fixture. Explain that Terraform provisions and destroys the source,
+Block Volume replicates and activates, Compute boots the clone, and Run Command
+writes/reads the marker. Narrow checks guard ownership, freshness and output;
+they do not replace native lifecycle services.
+
+Operate the final E.2 B3 exercise in this chat. Show the real private source,
+marker completion and strictly newer replica sync, activation lineage, exact
+boot attachment, private standby and exact recovered marker. Show all three
+source RUNNING observations and final baseline equality. Pause for inspection
+and allow questions or a requested repeat. Record only actual feedback.
+
+Show the material failures and their measured repairs: sudo permissions,
+replication-disable prerequisite, CLI launch syntax and intermittent guest-agent
+unavailability. The last symptom has no proven root cause or isolated fix;
+unchanged attempts 4 and 5 recovered the marker without reset. Sampled RUNNING
+states cannot prove continuous guest availability or a production recovery SLO.
+FSDR failover remains E.3 scope.
+
+Existing authorization covers this scoped test deployment and cleanup. No
+additional activation, internal phase or deployment approval is required.
+No external-access blocker or session-history archiving requirement applies.
+Final live steps, observations and questions will be recorded here as they occur.
+
+
+## Live review observations
+
+Fresh read-only preflight passed at 08:45:16 UTC on the intended approved fixture
+after E.1 cleanup. The developer started actual E.2 B3 in this chat at 08:45:34
+UTC, explaining the user goal, native lifecycle ownership, complete recovery
+path and sampled-availability limit. The actual saved Terraform plan contained
+exactly nine managed creates, including one source boot-volume group, with no
+FSDR resources; setup began 08:46:07 UTC. The actual starting inventory was [].
+
+The Product Owner was invited asynchronously to inspect, ask questions or request
+a repeat while operations proceed. No response or satisfaction is inferred.
+The [live observation ledger](tests/live_handover_observations_20261205.json)
+retains contemporaneous inspection outcomes; the review remains in progress.
+
+
+At 08:48:20 UTC, the developer inspected the actual source-instance/VNIC/zone
+responses: source RUNNING, expected AD, run ownership, sole primary VNIC in the
+expected private subnet, no public IPv4/IPv6 and inherited zone ACTIVE. Guest
+smoke remained ACCEPTED. The conditional public-subnet-denial probe is absent
+from the active recipe and was explained as skipped, not passed. Neither guest
+access nor recovered contents is inferred from API placement alone.
+
+
+The original source guest smoke returned SUCCEEDED and exact expected bytes
+at 08:48:39 UTC. The developer independently compared the saved bytes (33 bytes)
+and recorded this observation. The source marker write then began and remained
+ACCEPTED at 08:51:26 UTC. No completion timestamp or replica freshness is inferred
+before that write returns. The runner's bounded native wait and cleanup remain
+unchanged. No additional Product Owner feedback has arrived.
+
+
+Marker write returned SUCCEEDED at 08:52:19.418711 UTC. During live inspection
+at 08:52 UTC the replica was AVAILABLE but still reported sync 08:47:56 UTC,
+older than the completed marker. The developer explained why state alone does
+not establish copied contents; the native runner correctly waits for a strictly
+newer sync before activation. Exact recovery and cleanup remain unverified.
+
+
+Later native sync 08:53:10 UTC passed the strict freshness and source/destination
+checks, with source RUNNING before activation at 08:55:34 UTC. Activation returned
+AVAILABLE. At 08:56:59 UTC the developer independently inspected exact replica
+lineage, sole boot member, private standby RUNNING in the expected AD, exact
+activated boot attachment and sole private primary VNIC without public IPv4/IPv6.
+Recovered-marker Run Command remains ACCEPTED; guest bytes and final cleanup
+are not inferred from those API checks.
+
+
+At live result inspection, actual expected and recovered synthetic marker text
+were displayed and compared byte-for-byte: both were
+`e1-426effb56864899f86dc31ef-e2-marker` (37 bytes). All three native source
+snapshots were RUNNING. The original runner recorded marker verification and
+started native cleanup at 08:57:42 UTC; Terraform replication-disable began
+08:59:03 UTC. The developer explained the three repaired failure cases and the
+intermittent agent symptom with unproved root cause. No reset was used in this
+run, and no FSDR, continuous-availability or production recovery SLO is claimed.
+Actual footprint was two E5 Flex VMs at 1 OCPU/8 GB each and one 47 GB activated
+boot volume. Final cleanup and original process exit remain pending. The open
+inspection/questions/repeat invitation has received no feedback; no Product
+Owner satisfaction or explicit acceptance is invented.
+
+
+At 09:02 UTC Terraform retained zero resource objects. Final native inventory
+converged from three identities to one volume-group replica identity; exact []
+equality and original exit remain pending. The strict inventory guard is not
+bypassed. Handover remains in progress until that final result is inspected and
+final materials are reconciled. No operator access or approval blocker exists.

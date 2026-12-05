@@ -1,0 +1,82 @@
+Historical pre-acceptance snapshot; original relative-link context progress/E.2/. Superseded by current accepted record.
+
+# Sprint E.2 handover
+
+## Current readiness
+
+All native live steps and all required quality gates passed. The developer-led
+review ran in this chat from 08:45:34 UTC through exact cleanup at 09:04:59 UTC.
+PBI-031 is tested and E.2 is implemented/Progress in YOLO mode. Final handover
+material acceptance, P8, local completion commit and closure are pending one
+required native check of the current exported deck.
+
+The [test record](sprint_E.2_tests.md#current-gate-outcome) owns gate results;
+[final B3 receipt](tests/B3_E2_receipt_20261205.json) verifies exact acceptance.
+The [operating guide](user_manual.md), [walkthrough](sprint_E.2_increment_demo.md)
+and [19-slide review deck](sprint_E.2_increment_demo.pptx) form the review path.
+[Local P9](../../RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover)
+owns handover requirements. The [live ledger](tests/live_handover_observations_20261205.json)
+retains contemporaneous developer inspections and feedback opportunities.
+
+## Preflight, rehearsal and live journey
+
+Attempt 5 was an unattended technical rehearsal on unchanged source, with human
+inspection/questions skipped. It passed original exit 0 and exact cleanup.
+Fresh read-only preflight passed at 08:45:16 UTC before the live invitation.
+Actual final E.2 B3 started at 08:45:34 UTC from [] baseline. The developer
+explained the user goal, native lifecycle owners and complete recovery path,
+then inspected the actual nine-create native plan with no FSDR resources.
+
+Private source placement and ACTIVE inherited zone passed. Source guest smoke
+returned exact expected output; marker write completed 08:52:19.418711 UTC.
+An initially stale AVAILABLE replica was correctly rejected. Later native sync
+08:53:10 UTC was strictly newer with exact source/destination identity. Source
+was RUNNING before activation. Native activation returned AVAILABLE with one
+verified boot member; the private standby booted from that exact attached boot
+volume, with no public IPv4/IPv6. Actual expected and recovered text were shown
+and compared in this chat: e1-426effb56864899f86dc31ef-e2-marker (37 bytes).
+All three source snapshots were RUNNING. Marker verification recorded 08:57:42.
+
+Native clone removal and guarded Terraform replication-disable/destroy followed.
+The developer inspected inventory convergence without bypassing the guard.
+Final initial/final inventories were both [], Terraform objects zero, source
+hashes unchanged. Cleanup verified 09:04:59 UTC and original process exited 0.
+Fresh documented plan-only execution then passed without apply at 09:06:38 UTC.
+
+## Failures, limits and feedback
+
+The developer explained the repaired sudo requirement, native replication-disable
+prerequisite and supported native CLI VNIC options. Intermittent guest-agent
+socket refusal has no proven root cause; unchanged runs later succeeded without
+reset. Sampled RUNNING states do not prove continuous guest availability or a
+production recovery SLO. The inherited recipe lacks conditional public-subnet
+denial, so that probe is skipped, not passed. FSDR failover remains E.3 scope.
+Actual exercise footprint was two E5 Flex VMs at 1 OCPU/8 GB each and one 47 GB
+activated boot. Retained aggregate planning estimate is USD 0.695, rounded USD 1,
+under stated assumptions; actual billing is unknown.
+
+The Product Owner received an asynchronous invitation to inspect, ask questions
+or request repeats while operations proceeded. No response was received. No
+satisfaction or explicit acceptance is invented. YOLO requires no separate
+internal phase/deployment approval; it does not waive material quality checks.
+
+## Remaining native presentation check
+
+All 19 final slides are rendered; changed slides 1, 11, 15, 17 and 18 were
+visually inspected. Saved notes, package, fonts, layout and import checks pass.
+Earlier native PowerPoint open and shared-layout mutation proof remain valid
+for unchanged geometry/inheritance, with all 12 normalized master/layout parts
+matching. The current final export itself has not been opened natively.
+
+PowerPoint/Finder returned cgWindowNotFound, VS Code native access timed out,
+and the connected document-control surface has no PowerPoint session. Restore
+an unlocked interactive desktop with PowerPoint accessible so the developer can
+perform the final native check. The presentation skill's implementation guide
+requires: “Check the exported file in PowerPoint with two slides sharing a layout.”
+The [presentation receipt](tests/handover_presentation_validation_20261205.json)
+records exact reuse scope and pending check; no new native inspection is claimed.
+The current export is concrete and reviewable at its canonical path.
+
+[Earlier handover snapshots](tests/handover_history_20261205_090900.txt) retain
+chronology and original path context. Current results above supersede stale
+cloud/access questions there. No session-history archiving rule applies.

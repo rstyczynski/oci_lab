@@ -1,0 +1,21 @@
+..E.
+======================================================================
+ERROR: test_replication_disable_is_scoped_in_place_update (__main__.StoragePlanTests.test_replication_disable_is_scoped_in_place_update)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 80, in test_replication_disable_is_scoped_in_place_update
+    e2_guard.check_plan(plan, expected, 'disable-replication', state)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/integration/e2_guard.py", line 29, in check_plan
+    require(change['actions'] in ([['delete'], ['no-op']] if mode == 'destroy' else [['create']]),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'unexpected volume group action')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/integration/e1_guard.py", line 14, in require
+    raise ValueError(message)
+ValueError: unexpected volume group action
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (errors=1)

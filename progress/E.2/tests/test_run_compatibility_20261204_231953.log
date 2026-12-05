@@ -1,0 +1,26 @@
+UTC: 20261204_231953
+Provider: existing locked OCI 9.15.0 cache; no live OCI calls.
+$ terraform -chdir=infra/lab test -filter=tests/unit.tftest.hcl -no-color
+tests/unit.tftest.hcl... in progress
+  run "private_cross_ad_plan"... pass
+  run "reject_same_ad"... pass
+  run "reject_public_workload"... pass
+  run "reject_missing_compute_exposure_policy"... pass
+  run "preserve_existing_zone"... pass
+tests/unit.tftest.hcl... tearing down
+tests/unit.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.
+Exit: 0
+$ python3 -B tests/unit/test_e1_guard.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+Exit: 0
+$ bash tests/unit/test_e1_lifecycle.sh
+E.1 residual inventory and catalog checks passed.
+E.1 Run Command target and exact output checks passed.
+E.1 existing Security Zone discovery checks passed.
+Exit: 0

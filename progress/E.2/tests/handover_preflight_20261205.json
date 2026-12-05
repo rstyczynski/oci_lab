@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "observed_utc": "2026-12-05T08:45:16.406888+00:00",
+  "log": "progress/E.2/tests/handover_preflight_20261205_084444.log",
+  "source_hashes_unchanged": true,
+  "E1_cleanup_verified_before_preflight": true,
+  "preflight_stages": [
+    "2026-12-05T08:44:44Z preflight",
+    "2026-12-05T08:45:16Z preflight-verified"
+  ],
+  "live_handover_complete": false
+}

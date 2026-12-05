@@ -1,0 +1,6 @@
+Command: bash tests/integration/run-e2.sh --fixture <protected fixture> --plan-only
+Exit: 0
+2026-12-05T09:05:48Z preflight
+2026-12-05T09:06:18Z e2-plan-only
+2026-12-05T09:06:38Z e2-plan-verified
+2026-12-05T09:06:38Z preflight-verified

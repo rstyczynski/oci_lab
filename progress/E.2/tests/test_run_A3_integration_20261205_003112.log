@@ -1,0 +1,17 @@
+Command: bash tests/integration/run-e2.sh --fixture <protected fixture> --execute
+Attempt: 3
+Exit code: 1
+2026-12-05T00:31:13Z preflight
+2026-12-05T00:31:42Z terraform-setup
+2026-12-05T00:33:16Z security-zone
+2026-12-05T00:33:22Z subnet-denial-policy-absent
+2026-12-05T00:33:22Z smoke-vm
+2026-12-05T00:33:45Z smoke-verified
+2026-12-05T00:33:45Z e2-marker-write
+2026-12-05T00:37:35Z e2-replica-sync
+2026-12-05T00:41:54Z e2-activate
+2026-12-05T00:42:59Z e2-standby-boot
+2026-12-05T01:13:42Z cleanup
+2026-12-05T01:13:42Z e2-native-cleanup
+2026-12-05T01:14:59Z e2-disable-replication
+2026-12-05T01:19:34Z cleanup-verified

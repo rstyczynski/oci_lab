@@ -1,0 +1,6 @@
+tests/replication.tftest.hcl... in progress
+  run "storage_only_cross_ad_plan"... pass
+tests/replication.tftest.hcl... tearing down
+tests/replication.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.

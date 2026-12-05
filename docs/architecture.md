@@ -15,6 +15,12 @@ this candidate architecture.
 
 [Open the editable Draw.io architecture diagram](diagrams/oci-lab-e1.drawio).
 
+The [E.2 design](../progress/E.2/sprint_E.2_design.md) records storage-only
+configuration and native activation. Its runner reuses E.1's isolated Terraform
+lifecycle and adds native Block Volume activation and Compute launch/cleanup.
+The [E.2 test record](../progress/E.2/sprint_E.2_tests.md) distinguishes passing
+offline checks and read-only planning from verified live recovery and the completed native presentation check.
+
 ## Cross-AD recovery topology
 
 Use one disposable compartment, one OCI region with two availability
@@ -113,3 +119,14 @@ adopting that step.
 [FSDR built-in plan groups](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/built-in-plan-groups.html) ·
 [Oracle example of a DNS plan step](https://docs.oracle.com/en/solutions/full-stack-dr-weblogic-platform/prepare-your-scripts.html) ·
 [Follow-on sprint objectives](../PLAN.md#elaboration-validation-plan).
+
+E.2's source teardown retains Terraform ownership: a guarded in-place native
+UpdateVolumeGroup disables replication before destroy. The [accepted refinement](../progress/E.2/sprint_E.2_design.md#native-terraform-teardown-prerequisite--2026-12-05)
+records the pinned-provider setting and immutable membership/scope boundary.
+The [current test record](../progress/E.2/sprint_E.2_tests.md#current-outcome--2026-12-05)
+records verified activation/private boot attachment and automatic teardown,
+including exact guest marker recovery on attempt 4 after the prior plugin timeout.
+Its interrupted cleanup was reconciled. Attempt 5 passed original whole-command
+A3 and exact cleanup; B1/B2 regression passed. Full integration regression
+passed; final native presentation QA passed; see the closure summary.
+The first failed run required bounded native recovery.

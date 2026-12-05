@@ -1,0 +1,4 @@
+Maintained local document paths inspected: 168
+Missing paths: 0
+
+Scope: local path existence; anchors and live commands are separate checks.

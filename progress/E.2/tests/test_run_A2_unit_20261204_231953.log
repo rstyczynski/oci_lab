@@ -1,0 +1,17 @@
+UTC: 20261204_231953
+Provider: existing locked OCI 9.15.0 cache; no live OCI calls.
+$ terraform -chdir=infra/lab test -filter=tests/replication.tftest.hcl -no-color
+tests/replication.tftest.hcl... in progress
+  run "storage_only_cross_ad_plan"... pass
+tests/replication.tftest.hcl... tearing down
+tests/replication.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+Exit: 0
+$ python3 -B tests/unit/test_e2_guard.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+Exit: 0

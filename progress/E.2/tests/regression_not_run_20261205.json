@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-12-05T07:22:26.783273+00:00",
+  "B1_B2": {
+    "status": "stopped_after_A3_failure",
+    "expected_attempt": 3,
+    "gates": {}
+  },
+  "B3_E1": {
+    "status": "stopped_after_upstream_failure",
+    "gate": "B3_integration",
+    "selection": "E1",
+    "expected_A3_attempt": 3
+  },
+  "B3_E2": "not started",
+  "formal_regression_gates_executed": false
+}

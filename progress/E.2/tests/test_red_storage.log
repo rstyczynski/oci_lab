@@ -1,0 +1,50 @@
+tests/replication.tftest.hcl... in progress
+  run "storage_only_cross_ad_plan"... fail
+
+Warning: Value for undeclared variable
+
+  on tests/replication.tftest.hcl line 36, in run "storage_only_cross_ad_plan":
+  36:     enable_volume_replication = true
+
+The module under test does not declare a variable named
+"enable_volume_replication", but it is declared in run block
+"storage_only_cross_ad_plan".
+
+Error: Test assertion failed
+
+  on tests/replication.tftest.hcl line 39, in run "storage_only_cross_ad_plan":
+  39:     condition = length(oci_core_volume_group.boot) == 1 && length(oci_disaster_recovery_dr_protection_group.primary) == 0 && length(oci_disaster_recovery_dr_protection_group.standby) == 0 && length(oci_disaster_recovery_dr_plan.failover) == 0 && length(oci_objectstorage_bucket.logs) == 0
+    ├────────────────
+    │ Diff:
+    │ --- actual
+    │ +++ expected
+    │ - false
+    │ + true
+
+
+Storage validation must replicate without provisioning FSDR or its bucket.
+
+Error: Invalid index
+
+  on tests/replication.tftest.hcl line 43, in run "storage_only_cross_ad_plan":
+  43:     condition = one(oci_core_volume_group.boot[0].volume_group_replicas).availability_domain == var.lab.standby_ad && oci_core_volume_group.boot[0].availability_domain == var.lab.primary_ad
+    ├────────────────
+    │ oci_core_volume_group.boot is empty tuple
+
+The given key does not identify an element in this collection value: the
+collection has no elements.
+
+Error: Invalid index
+
+  on tests/replication.tftest.hcl line 43, in run "storage_only_cross_ad_plan":
+  43:     condition = one(oci_core_volume_group.boot[0].volume_group_replicas).availability_domain == var.lab.standby_ad && oci_core_volume_group.boot[0].availability_domain == var.lab.primary_ad
+    ├────────────────
+    │ oci_core_volume_group.boot is empty tuple
+
+The given key does not identify an element in this collection value: the
+collection has no elements.
+
+tests/replication.tftest.hcl... tearing down
+tests/replication.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.

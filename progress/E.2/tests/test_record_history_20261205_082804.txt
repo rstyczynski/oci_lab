@@ -1,0 +1,598 @@
+Historical narrative from progress/E.2/sprint_E.2_tests.md. Relative paths describe that original location; current instructions and outcomes are in the maintained test record.
+
+# Sprint E.2 test results
+
+## Latest formal attempt 5 — cleanup pending
+
+The [current native receipt](tests/A3_attempt5_receipt_20261205.json) verifies
+marker completion 08:15:46.682852Z, strictly newer sync 08:16:23Z, native
+activation lineage, private standby and exact activated boot attachment.
+Exact recovered marker and all three source RUNNING observations passed at
+08:21:30Z without a plugin reset. Native cleanup then began, followed by
+guarded Terraform replication-disable at 08:22:47Z. Its
+[whole-command gate log](tests/test_run_A3_integration_20261205_080855.log)
+is still RUNNING; no A3 cleanup/exit or regression pass is inferred.
+The detached supervisor will observe actual exit before launching B1/B2.
+
+## Current verified recovery and formal retry — 2026-12-05
+
+Attempt 4 returned the exact marker with three source RUNNING samples and
+verified native freshness, lineage and private boot attachment, without any
+plugin mutation. Its launcher interruption during source teardown left the
+original process exit unobserved. Guarded cleanup was resumed and restored
+exact empty inventories with zero Terraform resources at 08:07:57Z. The
+[final recovery receipt](tests/A3_attempt4_receipt_20261205.json) maps those
+facts without assigning a fabricated exit code. The early diagnostic plugin
+query returned 400 plugin not present; its observer stopped before mutation
+or console capture. No reset-assisted acceptance is claimed.
+
+Attempt 5 now runs under a detached supervisor to obtain a whole-command A3
+exit. Its [pipeline receipt](tests/qualified_pipeline_20261205.json) records
+actual progress. A3 success alone permits exact full B1/B2, then E.1 B3; any
+failure stops downstream work. Remaining E.2 B3/live handover stays manager-led.
+Product/test source hashes are unchanged. Existing passed A1/A2 remain the
+applicable local gates; no redundant local checks are called regression.
+
+Current method pin is 2.6.1 at 54556d07243e0d6a71c5bd598e47136d7b8e14a0,
+adopted by project commit 12eba28 outside this sprint execution. Current
+manager/adoption/test rules were reread. E.2 remains Progress/YOLO; no quality
+or handover waiver is introduced. The [native presentation inspection](tests/native_presentation_inspection_20261205.json)
+now verifies actual PowerPoint open and shared-layout propagation on a private
+test copy; the canonical draft is unchanged. Earlier access-blocked snapshots
+below are historical and do not require new operator action.
+
+The [current static audit](tests/local_links_20261205_081245.log) passes
+203 local paths, 45 anchors, whitespace and unchanged tested-source hashes.
+A read-only process check verifies the detached supervisor is alive under
+parent PID 1. Source smoke on attempt 5 passed at 08:12:07Z; the source marker
+request remains queued. No original interruption is turned into exit 0.
+
+The documented read-only native inspection commands were executed against
+attempt 4; [all exited 0](tests/walkthrough_inspection_20261205_081633.log).
+This verifies copyable guidance and retained evidence, not a fresh live gate.
+
+## Native diagnostic continuation — 2026-12-05 07:34 UTC
+
+Current escalation executed native instance-update help successfully (exit 0).
+This supersedes the earlier default-execution access diagnosis; actual native
+mutation still requires the execution mechanism to admit the bounded action.
+The approved scope already covers the diagnostic retry and cleanup. Attempt 3
+remains failed/clean. A fourth A3 is running using the unchanged tested runner, with a separate
+bounded exact-owned standby diagnostic observer admitted through explicit
+environment escalation. The [live gate log](tests/test_run_A3_integration_20261205_073552.log)
+and [observer receipt](tests/A3_attempt4_diagnostic_20261205.json) retain actual
+status; no success or native mutation outcome is inferred from launch. No
+regression watcher is resumed prematurely. Estimated five total E2 exercises
+including clean regression plus one E1 remain below the USD 1 planning estimate
+under the retained same-day assumptions; this is not billing or a hard cap.
+
+The [admitted diagnostic scope](tests/native_diagnostic_scope_20261205.json)
+records environment escalation, exact target guards and worker bounds. The
+observer waits for initial health before diagnosing a reset; no early unknown
+status is treated as the historical INVALID/socket-refused condition.
+
+The [attempt-4 snapshot](tests/A3_attempt4_receipt_20261205.json) verifies
+unchanged source hashes and observed source-plugin RUNNING health. Exact
+recovered marker, observer intervention and current-run cleanup remain
+unverified until native evidence establishes them.
+
+Current [documentation verification](tests/local_links_20261205_074202.log)
+passed 198 local paths, 45 anchors and whitespace. The actual current gate
+continues independently; this static audit is not formal regression.
+
+## Current outcome — 2026-12-05
+
+E.2 is the sole Progress sprint, Mode YOLO, with smoke/unit/integration Test
+and full-suite Regression unchanged. Method pin remains 2.5.2 at
+`dbe0ae9040a07659406334971287ef073b282e59`. PBI-031 remains unit_tested.
+This section supersedes the historical running and authorization-pending
+snapshots below. No retry exhaustion, completed handover or closure is claimed.
+
+A1 and A2 passed on the unchanged tested sources. A2 includes two native
+Terraform cases, two evidence-guard tests, four saved-plan tests and the
+synthetic Bash lifecycle. Attempt 3 of A3 exited 1 after the recovered-marker
+Run Command timed out. Native cleanup and guarded Terraform replication-disable
+and destroy completed; cleanup-verified was recorded at 01:19:34Z. Initial and
+final inventories are exactly equal and empty. The downstream B1/B2 watcher
+stopped_after_A3_failure, and E.1 B3 stopped_after_upstream_failure. Neither
+watcher executed a gate; full B1/B2/B3 remains required after successful A3.
+
+### Current acceptance trace for PBI-031
+
+Implementation is `e2_verify` in the [native runner](../../tests/integration/run-e2.sh),
+with evidence and saved-plan guards in [e2_guard.py](../../tests/integration/e2_guard.py).
+UT-1/UT-2 cover native Terraform replication/default behavior; UT-3/UT-4 cover
+identity, freshness and saved-plan restrictions; UT-5 covers exact marker,
+source samples, native launch arguments and failure/cleanup behavior. These
+synthetic checks support the live IT-1 journey and full IT-2 E.1 regression;
+they do not replace either.
+
+Actual marker write completed at 00:37:35.239107Z. The correctly identified
+replica was AVAILABLE with sync 00:38:39Z, strictly newer than the write.
+Native activation was AVAILABLE with one verified boot member of the requested
+lineage. Standby Compute was RUNNING, privately addressed, and attached that
+exact activated boot volume. Two source samples were RUNNING. The final
+source-after-read sample and exact recovered marker were not obtained, because
+the guest command timed out. Thus PBI-031 is incomplete even though native
+activation and automatic teardown are proved. The final
+[attempt-3 receipt](tests/A3_attempt3_receipt_20261205.json) retains the evidence
+mapping and frozen source hashes.
+
+### Access and diagnostic limits
+
+Source Run Command plugin was RUNNING; standby reported INVALID and a local
+Unix socket connection-refused error. Root cause remains unproved. The
+[agent receipt](tests/A3_attempt3_agent_diagnostic_20261205.json) records native
+responses, protected console capture and successful temporary-history deletion.
+The retrieved console excerpt ended during dracut pre-mount, but retrieval did
+not specify offset/length. It is not evidence that guest boot stalled there.
+A future diagnostic capture must explicitly retrieve the complete available
+snapshot or label the byte range, using the native console-history API.
+
+The earlier exact-owned standby-only plugin DISABLED update was rejected
+before execution. During this resume, even the native instance-update help
+command was again rejected by the environment with "rejected by user" and no
+further reason. No configuration changed. The old standby is now cleaned up;
+its prepared mutation inputs must never be reused. Existing sprint authority
+covers scoped tests and ordinary repairs, but does not bypass this actual
+tool rejection. No unchanged fourth deployment was started. Native PowerPoint
+inspection remains unavailable, and its access/manual-check question is
+unanswered. No session-history archiving rule applies.
+
+### Artifacts — current outcome
+
+- [Latest passed A1 smoke](tests/test_run_A1_smoke_20261205_002646.log).
+- [Latest passed A2 unit](tests/test_run_A2_unit_20261205_002646.log).
+- [Completed failed A3 attempt 3 and verified cleanup](tests/test_run_A3_integration_20261205_003112.log).
+- [Final attempt-3 receipt](tests/A3_attempt3_receipt_20261205.json).
+- [Agent diagnostic and access results](tests/A3_attempt3_agent_diagnostic_20261205.json).
+- [Regression watcher stop receipts](tests/regression_not_run_20261205.json).
+- [Current local link, anchor, whitespace and source-hash audit](tests/local_links_20261205_072547.log).
+
+## Historical runner-resume qualification snapshot
+
+Current method: 2.5.2, dbe0ae9040a07659406334971287ef073b282e59.
+Terraform 1.16.1 and OCI CLI 3.63.0 were rechecked locally. Test and Regression
+remain smoke, unit, integration, full scope. Earlier sections below retain
+the previous partial-run observations; this snapshot supersedes their claims
+that the guarded runner or integration selection is missing.
+
+A1 passed `bash tests/smoke/test_e2.sh`: locked provider initialization,
+format/validate, both runners' syntax/help, lifecycle test syntax and Python
+in-memory compilation. A2 passed the native storage-only Terraform case,
+two E.2 evidence tests, three E.2 saved-plan tests and the synthetic Bash
+recovery lifecycle. The latter validates launch JSON, sampled source liveness,
+activation/marker/cleanup, marker mismatch, stale sync and implicit-execution
+refusal. It is unit evidence, not a live integration run.
+
+After the shared lifecycle hooks changed, development compatibility passed
+all five E.1 Terraform cases, four Python tests and the Bash inventory,
+Run Command and inherited-zone checks. These remain development compatibility
+observations: formal B1/B2/B3 must follow successful A3.
+
+Read-only preflight and Terraform saved-plan generation passed using retained
+settings from a completed E.1 run with cleanup-verified. Both AD inventories
+and resource search found an empty child; the inherited Security Zone was
+active. The E.2 guard accepted exactly nine creates, including one source
+volume group with cross-AD replication, and no FSDR resources. The protected
+raw plan remains outside Git; its SHA-256 and sanitized resource/action list
+are retained below. This verifies current access and plan scope, not capacity
+at creation time or actual replicated data.
+
+A3 is pending explicit deployment authorization. Its exact selector is
+`bash tests/integration/run-e2.sh --fixture "$E2_FIXTURE" --execute`, with the
+protected fixture staged as described in the [operating guide](user_manual.md).
+The E.2 manifest now has a runnable integration selection. No integration
+failure, retry exhaustion or flaky deferral is asserted for an unrun gate.
+
+Formal B1 selects `bash tests/smoke/test_e2.sh`, which includes E.1 smoke.
+Formal B2 selects `terraform -chdir=infra/lab test -no-color` (both Terraform
+files), `python3 -B tests/unit/test_e1_guard.py`,
+`python3 -B tests/unit/test_e2_guard.py`, `python3 -B tests/unit/test_e2_plan.py`,
+`bash tests/unit/test_e1_lifecycle.sh` and `bash tests/unit/test_e2_lifecycle.sh`.
+Formal B3 selects both `bash tests/integration/run-e1.sh --fixture "$E2_FIXTURE" --runs 1`
+and the E.2 --execute command above, with teardown between attempts. No
+partition or regression-scope reduction was introduced.
+
+## Historical acceptance trace before live execution
+
+Cross-AD source planning is covered by UT-1 and the live-read-only plan receipt.
+Actual sync strictly newer than the marker completion is implemented in
+e2_verify/replica_ready and covered offline by UT-3/UT-5; its live result is pending.
+Native activation and single boot-member lineage are implemented in
+e2_verify/activated_boot and covered by UT-3/UT-5; their live result is pending.
+Private standby launch and boot attachment have implemented checks, but no
+actual boot or public-address result exists for E.2. Exact marker recovery and
+source RUNNING observations have synthetic positive/negative coverage under
+UT-5; both live checks remain pending. Teardown implements native clone cleanup,
+the guarded Terraform destroy and baseline inventory comparison; actual E.2
+cleanup remains unverified. No acceptance criterion is weakened by YOLO mode.
+
+## Artifacts — current runner resume
+
+- [A1 smoke](tests/test_run_A1_smoke_20261204_233502.log).
+- [A2 unit](tests/test_run_A2_unit_20261204_233605.log).
+- [Shared E.1 development compatibility](tests/test_run_compatibility_20261204_233947.log).
+- [Expected UT-4 failure before implementation](tests/test_red_plan_resume.log).
+- [Sanitized native plan/preflight receipt](tests/e2_plan_preflight_20261204_233546.json).
+- [Public price basis and calculation](tests/price_basis_20261205.json).
+- [Current link, anchor and whitespace audit](tests/local_links_20261204_234236.log):
+  97 local paths, 27 Markdown anchors and `git diff --check` passed.
+
+Raw OCI responses, fixture, native plan and operator log remain in protected
+temporary evidence outside Git. No OCI mutation, apply, activation, guest
+command, cloud deletion or remote write was performed by this resume. The
+earlier rejected schema-generation command was not retried. Fresh preparation
+does not reuse a stale plan for apply. The plan receipt predates only narrative
+documentation updates, not a later infrastructure change.
+
+## Results
+
+Historical partial implementation snapshot; see the current snapshot above.
+
+A1 local smoke passed: Terraform recursive formatting, configuration validation,
+two Bash syntax checks and E.1 runner help. A2 passed the new storage-only mock
+plan (one case). An additional compatibility check passed all five E.1 Terraform
+mock cases, four Python unit tests, and Bash lifecycle tests. These compatibility
+checks are development evidence, not formal Phase B qualification after A3.
+
+The cached locked OCI provider was already installed in a private temporary data
+directory. Commands and exit codes are recorded in the logs below. A fresh
+provider download was not claimed. The initial storage mock failed as expected
+before enable_volume_replication was implemented; this is test-first evidence,
+not an infrastructure incident or exhausted quality-gate failure.
+
+A3 live integration is pending: the guarded E.2 entry point is unfinished and
+resource deployment authorization is required. Formal B1/B2/B3 are pending after
+A3. No failure retries or flaky deferrals were used. A YOLO integration threshold
+cannot establish PBI-031 acceptance when its required live checks are unrun.
+
+## Acceptance coverage
+
+Cross-AD group placement and zero FSDR resources have mock-plan evidence.
+Fresh sync after marker flush, native activation, private standby boot from the
+activated boot volume, exact Run Command marker recovery, source liveness and
+teardown all remain unverified. [Design](sprint_E.2_design.md) defines IT-1;
+[operating preparation](user_manual.md) defines the approval boundary.
+
+## Artifacts
+
+- [A1 local smoke](tests/test_run_A1_smoke_20261204_231147.log).
+- [A2 storage unit](tests/test_run_A2_unit_20261204_231147.log).
+- [E.1 compatibility checks](tests/test_run_compatibility_20261204_231147.log).
+- [Expected failing test before implementation](tests/test_red_storage.log).
+- [Earlier successful readiness smoke log](tests/readiness_smoke_20261205.log).
+
+- [Preliminary passing storage unit result](tests/preliminary_storage_unit.log), superseded by timestamped A2.
+- [Local documentation path check](tests/local_links_20261204_231256.log). Anchors were not automatically checked.
+
+`git diff --check` passed after the retained changes. Formal phase ordering remains
+A1/A2 complete, A3 pending, B1/B2/B3 pending; no completion commit exists.
+
+## YOLO resume verification — 2026-12-05 local date
+
+Fresh A1 passed format, validate, both Bash syntax checks, E.1 help and
+in-memory compilation of the E.2 evidence helper. Fresh A2 passed the
+storage-only Terraform test and both UT-3 evidence tests. The tests first
+failed because the helper did not exist, then passed after implementation.
+The negative assertions include equal and older subsecond sync, missing or
+timezone-free sync metadata, wrong identities, wrong scope, unavailable groups,
+foreign lineage, extra group members and missing or duplicate boot candidates.
+
+Development compatibility checks passed all five E.1 Terraform cases, four
+Python tests, and the Bash inventory, Run Command and inherited-zone checks.
+These are not formal Phase B: A3 still has no runnable guarded selection or
+live result. Gate commands and exit codes are in the timestamped logs.
+The UTC filenames begin 20261204 because the local date was already December 5
+in Europe/Warsaw. Checks used the existing locked provider cache. A separate
+fresh smoke invocation also downloaded and initialized provider 9.15.0 and
+passed; the timestamped A1 log is the retained qualification evidence.
+
+## Artifacts — resume
+
+- [A1 smoke](tests/test_run_A1_smoke_20261204_231953.log).
+- [A2 unit](tests/test_run_A2_unit_20261204_231953.log).
+- [Local E.1 compatibility](tests/test_run_compatibility_20261204_231953.log).
+- [Expected missing-helper failure](tests/test_red_evidence_guard_20261205.log).
+- [Local link, anchor and whitespace checks](tests/local_links_20261204_232109.log):
+  74 local paths, 20 Markdown anchors and `git diff --check` passed.
+
+No live OCI API, apply, activation, guest command or deletion ran. The local
+CLI schema-generation command was rejected by the execution tool before
+execution; no schema evidence was obtained. No gate retries were exhausted.
+Unchanged pending criteria are all IT-1 live checks and IT-2 live regression.
+
+## Current authorized execution — 2026-12-05
+
+The current Product Owner request authorizes in-scope live test deployments;
+the earlier authorization-pending snapshots are historical. The protected
+fixture confirms an E.2-inclusive USD 1 estimate, 1 OCPU and 8 GB per VM.
+No fixture, credentials or raw tenancy responses are retained in Git.
+
+Fresh A1 passed `bash tests/smoke/test_e2.sh`. Fresh A2 passed the native
+storage Terraform test, both Python E.2 suites and synthetic lifecycle.
+The exact commands and return codes are retained in the logs below.
+Read-only preflight completed successfully against the protected fixture;
+the guarded A3 live attempt is in progress. PBI-031 remains unit_tested
+until live criteria are verified. B1/B2/B3 and P9 remain pending.
+
+### Artifacts — current authorized execution
+
+- [Fresh A1 smoke](tests/test_run_A1_smoke_20261204_235107.log).
+- [Fresh A2 unit](tests/test_run_A2_unit_20261204_235107.log).
+
+- [Sanitized authorized A3 plan/scope receipt](tests/authorized_A3_receipt_20261204_235217.json).
+- [A3 live progress log](tests/test_run_A3_integration_20261204_235217.log): running, no gate result yet.
+- [Current local path/whitespace audit](tests/local_paths_20261204_235453.log): 109 paths exist; whitespace passed. Anchors and viewer commands are not qualified by this check.
+
+The active A3 attempt has passed guarded provisioning, private placement,
+active inherited-zone inspection and actual source Run Command smoke. The
+recipe lacks the conditional public-subnet-denial policy, recorded as absent.
+Marker write, fresh replica sync, activation, standby marker and teardown are
+not yet qualified. Do not start another run while this attempt owns the child.
+
+## Marker privilege correction and current cleanup — 2026-12-05
+
+The first A3 attempt failed at marker-write: actual Run Command returned
+FAILED, exit code 1, sudo password/terminal required. Its earlier queued
+observations are historical. The runner entered failure cleanup at 23:59:12Z;
+Terraform is deleting the source replicated group before source termination.
+No activation or standby guest was created. Complete baseline equality and
+process exit remain to be verified before retry. The small scoped diagnostic
+command, submitted while source infrastructure still existed, was also queued
+at last observation. Plugin health reported RUNNING; that alone did not prove
+a successful marker. Root cause of sudo failure is observed; delivery latency
+has no proven cause and is not classified as flaky.
+
+[BUG-01](sprint_E.2_bugs.md) records the folded-in repair. Design was refined
+and YOLO self-approved before the existing UT-5 marker assertion was extended.
+It failed on sudo before implementation. The runner now writes/syncs and reads
+as the native command user, without sudo or a sudoers change. Fresh A1 and A2
+passed after the repair. Live retry is still mandatory. B1/B2/B3 remain pending
+after A3. This is one observed A3 failure, with no exhausted retries.
+
+### Artifacts — privilege correction
+
+- [Observed A3 failure and cleanup progress](tests/test_run_A3_integration_20261204_235217.log).
+- [Expected failing privilege assertion](tests/test_red_marker_privileges_20261205.log).
+- [Corrected A1 smoke](tests/test_run_A1_smoke_20261205_000109.log).
+- [Corrected A2 unit](tests/test_run_A2_unit_20261205_000109.log).
+
+## Cleanup reconciliation — 2026-12-05
+
+The first A3 supervising process exited 1. Its failure cleanup also failed:
+409 Conflict, volume group replication must be disabled before delete.
+[BUG-02](sprint_E.2_bugs.md) records exact native/provider evidence and the
+bounded owned-state recovery. Native replication-disable with the original
+sole member was accepted; a cleanup-only invocation now owns the same child
+lock and reuses the saved Terraform state, plan guards and inventory checks.
+No competing deployment or broader deletion is authorized or attempted.
+A clean final inventory is not yet asserted. New A3 must wait for cleanup
+and a tested correction to the repeatable teardown path.
+
+The 14-slide [handover draft](sprint_E.2_increment_demo.pptx) is now saved with
+[package/import and visual-review evidence](tests/handover_presentation_validation_20261205.json).
+All slides were rendered and inspected. Slide 12 explains the marker failure
+and tested correction; the newly observed cleanup failure still needs its own
+slide and corresponding walkthrough update before P9 can pass. Native
+PowerPoint inspection, successful rehearsal and live review remain pending.
+
+Resumed cleanup subsequently removed the source group (one-second destroy
+following native replication-disable) and the source VM. Regional networking
+teardown and final baseline inventory verification remain in progress under
+session 17140. Monitor that same cleanup before implementing/testing the
+repeatable replication-disable prerequisite and launching corrected A3.
+No external decision or new deployment approval is currently needed.
+
+- [Latest 132-path and whitespace audit](tests/local_paths_20261205_000650.log): passed; anchors/native GUI inspection excluded.
+
+## Native teardown correction and clean retry — 2026-12-05
+
+The first run's recovery cleanup exited 0 and reached cleanup-verified at
+00:12:01Z, with exact empty initial/final inventories. This completes resource
+reconciliation, not its failed A3 acceptance. No residual resource is claimed
+removed merely because Terraform state was empty: both AD/API and search
+inventory equality was observed after replica termination.
+
+The native provider flag `volume_group_replicas_deletion` supplies the source
+prerequisite through Terraform UpdateVolumeGroup. Cleanup retains the source
+group, validates and applies only its exact in-place disable plan, then uses
+normal guarded destroy. The original source ownership and member list must
+remain unchanged. Other resources must be no-op in this intermediate plan.
+Default/null flags preserve ordinary setup and the deferred recovery switch.
+UT-1 now has two native plan cases. UT-4 has four tests, including accepted
+owned-state disable and rejected foreign identities, members, tags, scope,
+replacement actions, preservation and other-resource updates. The new guard
+case failed before implementation. Existing synthetic cleanup with no source
+state still passes. No mock result proves the native update succeeded live.
+
+One fresh A1 run failed on test-file formatting, corrected by native recursive
+Terraform formatting before retry. A1/A2 then passed. A final refinement keeps
+cleanup flags null in ordinary configurations; fresh A1/A2 passed again at
+001149, followed by E.1 development compatibility. Formal B1/B2/B3 remain due
+after A3. This does not reduce or partition full regression.
+
+The second authorized A3 attempt started at 00:13:03Z, from the verified empty
+baseline. Its source hashes and private run directory are recorded in the
+protected current-attempt pointer. The public gate log records actual stages;
+no successful recovery or teardown result is asserted while it is running.
+The current PowerPoint has 15 slides, including both material first-attempt
+failures. Changed slides and the ending were rendered and visually inspected.
+Live rehearsal, review and native PowerPoint inspection remain pending.
+
+### Artifacts — native teardown correction
+
+- [Expected failing disable-plan guard](tests/test_red_replication_disable_20261205.log).
+- [A1 formatting failure](tests/test_run_A1_smoke_20261205_000943.log).
+- [Intermediate passing A1](tests/test_run_A1_smoke_20261205_001038.log).
+- [Intermediate passing A2](tests/test_run_A2_unit_20261205_001038.log).
+- [Intermediate E.1 compatibility](tests/test_run_compatibility_20261205_001038.log).
+- [Current passing A1](tests/test_run_A1_smoke_20261205_001149.log).
+- [Current passing A2](tests/test_run_A2_unit_20261205_001149.log).
+- [Current E.1 compatibility](tests/test_run_compatibility_20261205_001149.log).
+- [Second live A3 attempt](tests/test_run_A3_integration_20261205_001303.log).
+- [Current 15-slide validation](tests/handover_presentation_validation_20261205.json).
+
+- [Current local path/whitespace audit](tests/local_paths_20261205_001625.log): 150 paths exist; whitespace passed. Anchors/native UI excluded.
+
+## Marker verified and native disable-plan audit — 2026-12-05
+
+Attempt 2's marker write returned SUCCEEDED, exit code 0, at the observed
+completion timestamp 00:20:07.192034Z. It used the corrected unprivileged
+script with sync. The runner is waiting for a matching AVAILABLE replica
+with time-last-synced strictly later than this timestamp; the earlier sync
+is deliberately rejected. No activation or recovered marker is claimed yet.
+[Oracle replication guidance](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumereplication.htm)
+describes asynchronous replication and variable recovery-point age; it does
+not guarantee this exercise's synchronization deadline. The configured
+30-minute polling bound remains unchanged.
+
+A read-only refresh=false plan against a private copy of actual source state
+was accepted by the disable-plan guard. It changes only preserve_volume_replica
+and volume_group_replicas_deletion on the exact owned group; all eight other
+managed addresses are no-op. No cloud mutation or live-state modification ran
+for this audit. Its first private copy was reset by backend initialization;
+recopying after initialization produced the valid state-based plan. No plan
+from that failed preparation was applied. This checks native plan shape and
+boundary only, not the eventual native update or teardown outcome.
+
+A bounded local regression watcher, tool session 72050, waits for attempt 2
+to exit 0. Before B1/B2 it requires marker verification, exact recovered bytes,
+cleanup-verified, equal inventories and unchanged source hashes. It then runs
+the accepted full smoke/unit selections with timestamped logs and stops on a
+failure. It performs no deployment and never starts B3. Its protected status
+pointer is recorded in the current runner checkpoint; no B1/B2 pass is asserted
+while the watcher waits. The manager still owns board/status changes.
+
+Native PowerPoint review was attempted through Computer Use, but automatic
+approval rejected opening the application. The tool reported only that it
+was not approved, with no further reason. No workaround or native UI inspection
+is claimed. Existing package/import/render inspection remains valid; native
+PowerPoint inspection stays pending. No UI screenshot or session archive was
+required or produced.
+
+### Artifacts — current wait and audit
+
+- [Marker completion and replica snapshot](tests/A3_attempt2_marker_and_sync_20261205.json).
+- [Accepted native read-only disable plan](tests/native_disable_plan_readonly_20261205.json).
+
+## Native activation verified, installed CLI launch repaired — 2026-12-05
+
+Attempt 2's replica time-last-synced reached 00:20:21Z, strictly newer than
+marker completion 00:20:07.192034Z. Native activation started at 00:23:22Z and
+returned AVAILABLE with verified replica lineage and one boot member. At
+00:24:27Z the runner reached standby launch, but installed CLI 3.63.0 rejected
+--create-vnic-details before a request. No standby VM or recovered marker is
+claimed. Automatic clone cleanup and the guarded native Terraform group
+replication-disable update completed; final source teardown/inventory is pending.
+This A3 attempt failed, regardless of partial criteria proved.
+
+[BUG-03](sprint_E.2_bugs.md) repairs the same private launch through --subnet-id
+and --assign-public-ip false. Existing UT-5 now parses actual captured arguments
+through installed CLI help without cloud access. It failed before implementation
+and passed after correction. The repair occurred after the live launch failure;
+it does not retroactively qualify that running attempt. Fresh A1/A2 are running
+in session 3263. Full regression watcher 72050 must stop after the failed A3;
+its status/exit must be checked before restarting any later qualification.
+
+- [Activation/sync and failure receipt](tests/A3_attempt2_activation_receipt_20261205.json).
+- [Expected native CLI parser failure](tests/test_red_native_launch_options_20261205.log).
+- [Corrected native parser and synthetic lifecycle](tests/native_launch_options_green_20261205.log).
+
+Fresh qualification after the launch correction completed successfully:
+[A1 smoke](tests/test_run_A1_smoke_20261205_002646.log) and
+[A2 unit](tests/test_run_A2_unit_20261205_002646.log). Session 3263 exited 0.
+The live attempt remains failed and its cleanup still needs final verification.
+
+## Third live attempt after verified cleanup — 2026-12-05
+
+Attempt 2 exited 2 after its CLI parsing failure, with automatic cleanup
+verified at 00:28:15Z and exactly empty starting/ending inventories. Native
+clone removal, guarded Terraform replication-disable and normal destroy all
+completed without manual reconciliation. BUG-02 is fixed on that live evidence;
+the A3 gate remains failed because no standby guest was launched.
+Watcher session 72050 exited 1 with stopped_after_A3_failure and ran no B gates.
+
+Attempt 3 started at 00:31:12Z after that verified cleanup. It uses the launch
+correction qualified by passing A1/A2 at 002646. Tool session 3651 supervises
+the actual runner, saves its evolving stage log and final exit, and retains
+per-attempt private metadata with source/test hashes. It has passed preflight,
+private source provisioning and source guest smoke; marker completion and all
+remaining acceptance checks must be verified from actual outputs.
+
+The local full-regression watcher was restarted for exactly attempt 3 in tool
+session 54694. It performs no deployment and starts B1/B2 only after successful
+A3, exact recovered bytes, cleanup/inventory equality and matching source hashes.
+B3 remains manager-controlled and has not run. No additional approval follows
+from the old agent-authored three-attempt estimate: the current Product Owner
+request covers the same in-scope test/retry procedures under canonical limits.
+
+The handover pair now has 16 slides. Native launch failure/repair is slide 14;
+acceptance and closing are slides 15–16. Rendered and inspected changed 12,
+14, 15 and 16; other inspected slides have identical render bytes. Package,
+font, layout and exact Artifact Tool import checks passed. Native PowerPoint
+access remains denied as previously recorded. No live handover is claimed.
+
+- [Third live A3 stage/exit log](tests/test_run_A3_integration_20261205_003112.log).
+- [Attempt 2 proved criteria and verified automatic cleanup](tests/A3_attempt2_activation_receipt_20261205.json).
+- [Current presentation verification](tests/handover_presentation_validation_20261205.json).
+
+- [Current local path/whitespace audit](tests/local_paths_20261205_003714.log): 165 paths exist; whitespace passed. Anchor/native UI verification excluded.
+
+## Private standby boot verified — third attempt
+
+Attempt 3 reached a newer sync (00:38:39Z versus marker completion
+00:37:35.239107Z), activated the group and launched the corrected private
+standby. Native instance state is RUNNING, its private VNIC is in the approved
+standby subnet with zero public addresses, and its sole attached boot volume
+is the activated member. Two observed source samples are RUNNING. The standby
+Run Command is still ACCEPTED at the last inspection, so exact marker and
+final source sample/cleanup remain pending. A3 has not passed.
+
+A bounded B3 E.1 watcher in session 61964 waits for successful attempt 3 and
+passed B1/B2, then checks source hashes/cleanup before running the accepted
+E.1 integration selector with its own teardown. It never starts E.2's B3 or
+claims the full integration gate complete. Its protected status pointer is
+recorded in the runner checkpoint. All queued gates remain unqualified until
+actual execution and outcomes are inspected.
+
+Using the retained current-day price basis and the same one-hour/100-GB bounds,
+four E.2 attempts including full regression plus one E.1 regression estimate
+about USD 0.48 in total. The rounded USD 1 planning estimate still covers that
+basis; no actual billing total is asserted. An activated boot member observed
+in attempt 2 was 47 GB at ten performance units per GB, within the storage
+assumption. Recalculate for material runtime/resource changes.
+
+The prepared PowerPoint is static-render/package checked. A text request is
+pending for native PowerPoint access or operator inspection because automatic
+Computer Use approval refused application access. The local PowerPoint workflow
+requires that native shared-layout check. No approval or review result is
+inferred while the request is unanswered; cloud work continues independently.
+
+- [Third attempt's verified private boot and pending marker](tests/A3_attempt3_receipt_20261205.json).
+- [Updated planning-cost calculation and observed size](tests/cost_scope_update_20261205.json).
+
+## Standby plugin diagnosis on attempt 3
+
+Native GetInstanceAgentPlugin returned source RUNNING and standby INVALID.
+The latter reports connection refused on its local Unix plugin socket. This
+is narrower evidence than a generic network hypothesis; root cause remains
+unproven. The desired Run Command state is ENABLED. The queued marker read
+is not accepted as successful. The sanitized [diagnostic receipt](tests/A3_attempt3_agent_diagnostic_20261205.json)
+retains the observed message. Raw native responses remain in the protected
+run directory. An instance-update CLI help command was rejected by the
+environment; no configuration mutation followed that rejection.
+
+Native serial-console capture and retrieval exited 0, with raw content kept
+private; exact-owned history deletion also exited 0. Captured boot text ends
+at dracut pre-mount and does not establish full guest readiness.
+[Oracle troubleshooting](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/manage-plugins-troubleshooting.htm)
+describes installation, runtime and connectivity causes; those alternatives
+are not established facts for this VM.
+
+The actual standby-only native DISABLED update was subsequently rejected
+before execution too. Existing scope authorization was used; this is an
+execution-environment denial, not a new RUP approval requirement. No
+configuration changed, and no alternate execution path bypassed the denial.
+The scoped access question is pending. A3 and its bounded automatic teardown
+continue independently; B1/B2 and E.1 B3 remain gated behind A3 success.

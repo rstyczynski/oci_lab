@@ -81,6 +81,7 @@ inventory() {
         jq -e '."opc-next-page" == null' "$directory/search-$region_to_search.json" >/dev/null ||
             die "resource search inventory requires another page"
     done
+    if declare -F e2_inventory >/dev/null; then e2_inventory "$directory"; fi
     for file in "$directory/"*.json; do list_ids "$file"; done |
         jq -s 'add | unique' > "$run_dir/$output.json"
 }

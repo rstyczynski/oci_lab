@@ -1,0 +1,23 @@
+{
+  "observed_utc": "2026-12-05T00:53:51.111491+00:00",
+  "attempt": 3,
+  "source_plugin_status": "RUNNING",
+  "standby_plugin_status": "INVALID",
+  "standby_plugin_message": "rpc error: code = Unavailable desc = connection error: desc = \"transport: error while dialing: dial unix /var/lib/oracle-cloud-agent/tmp/plugin2483837957: connect: connection refused\"",
+  "standby_plugin_last_updated": "2026-12-05T00:45:24.427000+00:00",
+  "marker_read_verified": false,
+  "cause": "unproven; local plugin socket refuses connection",
+  "native_update_help": "environment rejected command; no instance configuration changed",
+  "next_diagnostic": "owned transient native serial-console capture; raw evidence protected",
+  "console_capture_exit": 0,
+  "console_retrieval_exit": 0,
+  "owned_console_history_delete_exit": 0,
+  "console_observation": "Retrieved excerpt ends in dracut pre-mount; no explicit offset/length was requested, so a boot stall there is not established",
+  "launch_configuration": "Source and standby PARAVIRTUALIZED, UEFI_64, same boot/network modes",
+  "native_plugin_reset": "Exact-owned standby DISABLED update rejected before execution by environment; no configuration changed",
+  "native_plugin_reset_access": "Requested asynchronously; no operator response yet",
+  "latest_observed_utc": "2026-12-05T07:22:26.783273+00:00",
+  "current_native_update_help": "Rejected again on current resume before execution; rejected by user, no additional reason",
+  "current_run_status": "failed; exact empty cleanup verified; old standby removed",
+  "recovery_limit": "Do not reuse saved mutation inputs for the cleaned-up standby"
+}

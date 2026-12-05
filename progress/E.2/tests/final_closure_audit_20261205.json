@@ -1,0 +1,10 @@
+{
+  "frozen_source_hashes": 20,
+  "traceability_links": 10,
+  "Bash_blocks_syntax_checked": 11,
+  "public_text_files_identity_scanned": 132,
+  "OCI_identity_patterns": 0,
+  "presentation_hash_matches_native_inspection": true,
+  "diff_check": "passed",
+  "observed_utc": "2026-12-05T09:21:02.748323+00:00"
+}

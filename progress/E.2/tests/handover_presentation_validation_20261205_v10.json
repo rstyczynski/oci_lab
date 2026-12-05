@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-12-05T08:36:34.115313+00:00",
+  "deck_sha256": "16e8dc6bf1aa356325b2ccbcf6482c41de893898eaf0b4f3b3d75b3cd7abb89a",
+  "slide_count": 19,
+  "draft": true,
+  "package_layout_font_import_passed": true,
+  "saved_notes_checked_all_slides": true,
+  "unchanged_renders_reused": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+  ],
+  "changed_slides_visually_inspected_full_size": [
+    11,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "native_PowerPoint_inspection": true,
+  "native_open_slide_count": 19,
+  "native_changed_slides_inspected": [
+    17,
+    18,
+    19
+  ],
+  "native_closed_without_save": true,
+  "shared_layout_mutation_proof_reused_from": "native_presentation_inspection_20261205.json",
+  "reuse_basis": "All 12 master/layout XML parts identical after normalizing generated creation and relationship identifiers; shared positions, fonts and inheritance unchanged. Prior native two-slide geometry mutation remains applicable.",
+  "limits": "A3/B1/B2 passed. E1 B3 running, E2 B3 pending. Actual live product handover and final outcome reconciliation pending. No PO reaction inferred.",
+  "build_repair": "Initial finalizer rejected an unnecessary declared slide count (expected 20, actual 19). Removed the unsupported user-count declaration; no user fixed count exists. Rebuilt and all checks passed."
+}

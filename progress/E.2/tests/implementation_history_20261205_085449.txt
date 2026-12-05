@@ -1,0 +1,165 @@
+Historical implementation narrative. Relative links retain original context progress/E.2/. Current implementation record supersedes stale gate/access snapshots.
+
+# Sprint E.2 implementation
+
+## PBI-031
+
+Status: unit_tested
+
+The [design](sprint_E.2_design.md) owns the accepted technical scope;
+[test results](sprint_E.2_tests.md) own observed outcomes. The
+[operating guide](user_manual.md) describes the bounded live deployment request.
+The current checkout pins method 2.6.1 at project commit 12eba28; product and test
+source hashes are unchanged across that external method-adoption commit.
+
+## Current live qualification
+
+Attempt 3 verified the corrected native private launch, newer replica sync
+and activation lineage, then timed out reading the guest marker. Attempt 4 subsequently returned the exact marker without plugin mutation,
+with three source RUNNING samples. Its launcher interruption during cleanup
+was reconciled to an exact empty baseline; original process exit is unobserved.
+Attempt 5 subsequently passed the whole-command A3 gate with exit 0 and exact
+cleanup at 08:29:21 UTC. Full B1 smoke and B2 unit regression passed; E.1 B3
+passed original exit 0 with exact cleanup; E.2 B3/live walkthrough is in progress. Automatic cleanup, including guarded native
+Terraform replication-disable and destroy, matched the exact empty baseline.
+The [current test outcome](sprint_E.2_tests.md#current-outcome--2026-12-05)
+and [BUG-04](sprint_E.2_bugs.md#bug-04-standby-guest-run-command-plugin-unavailable)
+own evidence and the remaining agent diagnosis. No implementation changed
+during this evidence reconciliation. Full regression, handover and closure
+remain pending; no completion commit is permitted by P8.
+
+## Delivered local prototype
+
+The opt-in enable_volume_replication flag enables the source boot-volume group
+and standby replica independently of FSDR. Outputs expose their identities.
+The existing enable_recovery switch retains its semantics; defaults retain E.1.
+Native Terraform mock coverage checks cross-AD planning without FSDR or its bucket.
+
+The [E.2 runner](../../tests/integration/run-e2.sh) sources E.1's preflight,
+Terraform lifecycle, private-network checks, Run Command and failure trap.
+Four optional hooks add E.2 preparation, group/replica inventory, recovery
+verification and native clone cleanup. Direct E.1 invocation retains its
+resource allowlist. E.2's extended saved-plan guard checks the single additional
+volume group and delegates unchanged checks to E.1. It rejects foreign scope,
+run tags, actions, source boot references, destination ADs and all FSDR addresses.
+The destroy guard requires exact state identity and ownership.
+
+The [evidence validator](../../tests/integration/e2_guard.py) retains timezone
+and subsecond precision when comparing marker completion and replica sync.
+It checks requested replica/source/AD identity and activation lineage with a
+single boot member in the correct group, compartment and AD. These checks are
+now wired into the runner. Native Compute attachment evidence ties the standby
+to the activated boot volume; VNIC checks require the private standby subnet
+and zero public addresses. Exact Run Command output must match the unique
+source marker. Source RUNNING observations surround activation/read; they do
+not prove continuous availability between observations.
+
+Native cleanup discovers run-tagged/named objects when a create response was
+lost, rejects ambiguous ownership, preserves baseline identities, terminates
+the temporary guest, deletes the activated group and explicitly deletes its
+identified cloned boot volume. Terraform owns declared source teardown. The
+final inventory includes groups/replicas in both ADs and must match baseline.
+Incomplete native identity/lineage or provisioning can block cleanup; retain
+private evidence for reconciliation. This prototype does not implement an
+automatic old-run recovery command or a competing cloud lifecycle engine.
+
+## Verification
+
+Fresh smoke passed. Unit verification passed one Terraform storage case, two
+native-evidence tests, three saved-plan tests and the synthetic Bash lifecycle.
+The latter checks recovery/cleanup, JSON launch payloads, marker mismatch,
+stale replica rejection and refusal of implicit execution. E.1 development
+compatibility checks passed five Terraform cases, four Python tests and the
+Bash inventory, Run Command and inherited-zone checks after the shared hooks.
+UT-4 retained an expected preimplementation failure. No preimplementation red
+observation is claimed for UT-5; its cases were specified before runner work
+and executed after the glue was implemented.
+
+Read-only preflight and Terraform planning passed against saved settings from
+an E.1 run with verified cleanup. The child was empty, the inherited zone was
+active and the guarded plan contained exactly nine creates, including one
+cross-AD source volume group and no FSDR. Raw settings/plan remain protected
+outside Git; the sanitized receipt retains the plan hash and resource addresses.
+No apply, activation, guest command, deletion or remote write ran in this resume.
+
+## Remaining qualification
+
+The operator authorization request is concrete in the operating guide. A3 must
+still prove newer-than-marker live sync, native activation, private standby
+boot, exact recovered marker, source observations and complete teardown.
+Then run formal full B1/B2/B3 and prepare/rehearse the P9 presentation pair and
+live handover. The board records unit_tested only; PLAN.md remains Progress.
+No completion commit is permitted until P8/P9 and acceptance are satisfied.
+
+## YOLO decisions
+
+Reuse E.1 lifecycle with narrow hooks instead of duplicating provisioning.
+Require an explicit action and confirmed E.2-inclusive estimate before execute.
+Keep all live acceptance criteria unchanged; offline success is not recovery proof.
+
+## Current authorized execution — 2026-12-05
+
+The Product Owner explicitly requested E.2 execution in its recorded YOLO
+mode and authorized in-scope test/regression procedures, including scoped test
+deployments. This supersedes earlier runner requests for a separate deployment
+confirmation. Mode remains YOLO; E.2 is the sole Progress sprint and PBI-031
+is its only assignment. This execution originally used method 2.5.2 at
+dbe0ae9040a07659406334971287ef073b282e59. External project commit 12eba28
+then adopted 2.6.1 at 54556d07243e0d6a71c5bd598e47136d7b8e14a0; current
+rules were reapplied with unchanged product/test source hashes.
+
+The protected fixture confirms the E.2-inclusive estimate (USD 1), one OCPU,
+8 GB per E5 Flex VM and the previously reviewed disposable child/AD pair.
+Fresh A1 and A2 passed; read-only preflight completed with zero exit status.
+The authorized A3 attempt uses the existing guarded runner, native APIs,
+private evidence and run-owned cleanup. Earlier authorization-pending text
+in retained snapshots is historical. No remote publication is authorized.
+See the [current test record](sprint_E.2_tests.md#current-authorized-execution--2026-12-05)
+for the observed outcome and continuation requirements.
+
+## Live marker repair — 2026-12-05
+
+The first live marker command exposed an unnecessary sudo prerequisite. See
+[BUG-01](sprint_E.2_bugs.md) and the [current test record](sprint_E.2_tests.md#marker-privilege-correction-and-current-cleanup--2026-12-05).
+The correction keeps marker writes, sync and reads within the Run Command
+user and preserves restrictive permissions and exact-byte checks. The existing
+synthetic lifecycle now rejects sudo in either marker operation. It first failed
+and then passed, with fresh smoke and E.2 unit qualification. No source Terraform,
+resource scope or recovery acceptance changed. Live retry awaits completion of
+the previous attempt's cleanup. Prototype status remains unit_tested.
+
+## Native Terraform replication disable — 2026-12-05
+
+[BUG-02](sprint_E.2_bugs.md) now has a repeatable correction under the accepted
+[design refinement](sprint_E.2_design.md#native-terraform-teardown-prerequisite--2026-12-05).
+The cleanup-only variable retains the source group and uses the pinned provider's
+native deletion flag with preserve false. Normal configurations leave these
+optional flags null. After clone cleanup, the runner inspects native Terraform
+state, saves and guards a source-group-only in-place update, applies that saved
+plan, then performs guarded destroy. Missing source state needs no update.
+The guard rejects changed identity, membership, scope and unrelated fields or
+resources; E.1 provider/input checks still apply. No custom source cloud lifecycle
+or provider upgrade was introduced.
+
+Fresh A1/A2 and development compatibility passed after a retained expected-red
+guard test and a corrected formatting failure. The first run's manual recovery
+cleanup is verified empty; the second A3 is running from that clean baseline.
+Both bug repairs still need live qualification. Prototype status remains
+unit_tested. [Current results](sprint_E.2_tests.md#native-teardown-correction-and-clean-retry--2026-12-05)
+own exact selectors, logs and limits.
+
+## Installed CLI correction and automatic cleanup proof — 2026-12-05
+
+The second run proved source marker write, newer sync and native activation
+lineage. Installed OCI CLI 3.63.0 rejected its nested VNIC launch option before
+sending a request. BUG-03 now uses native --subnet-id and --assign-public-ip
+false. UT-5 parses its real captured argument list through installed CLI help
+without cloud access, retaining existing JSON checks. It first failed on the
+unsupported option, then passed; fresh A1/A2 passed at 002646. No source or
+networking scope changed. Source/test hashes are frozen for attempt 3.
+
+Automatic second-run cleanup reached empty baseline equality at 00:28:15Z,
+proving the native Terraform group-disable correction and actual clone cleanup.
+The third attempt is running from that clean baseline. [Current results](sprint_E.2_tests.md#third-live-attempt-after-verified-cleanup--2026-12-05)
+separate that proof from pending standby boot, recovered marker, final successful
+A3, full regression and handover. Prototype status remains unit_tested.

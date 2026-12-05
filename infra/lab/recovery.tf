@@ -1,4 +1,4 @@
-# Deferred recovery prototype. E.1 plans keep enable_recovery false.
+# E.2 storage replication is independent of the deferred E.3 FSDR prototype.
 data "oci_core_vnic_attachments" "primary" {
   count          = var.enable_recovery ? 1 : 0
   compartment_id = var.lab.compartment_id
@@ -6,7 +6,7 @@ data "oci_core_vnic_attachments" "primary" {
 }
 
 resource "oci_core_volume_group" "boot" {
-  count               = var.enable_recovery ? 1 : 0
+  count               = (var.enable_volume_replication || var.enable_recovery) ? 1 : 0
   compartment_id      = var.lab.compartment_id
   availability_domain = var.lab.primary_ad
   display_name        = format("%s-boot", var.lab.run_id)
@@ -15,9 +15,14 @@ resource "oci_core_volume_group" "boot" {
     type       = "volumeIds"
     volume_ids = [oci_core_instance.primary.boot_volume_id]
   }
-  volume_group_replicas {
-    availability_domain = var.lab.standby_ad
-    display_name        = format("%s-replica", var.lab.run_id)
+  volume_group_replicas_deletion = var.disable_volume_group_replication ? true : null
+  preserve_volume_replica        = var.disable_volume_group_replication ? false : null
+  dynamic "volume_group_replicas" {
+    for_each = var.disable_volume_group_replication ? [] : [1]
+    content {
+      availability_domain = var.lab.standby_ad
+      display_name        = format("%s-replica", var.lab.run_id)
+    }
   }
 }
 

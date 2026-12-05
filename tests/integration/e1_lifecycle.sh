@@ -60,6 +60,7 @@ verify_landing_zone() {
 cleanup() {
     local state_path="$run_dir/terraform.tfstate" id index expiry
     set_stage cleanup
+    if declare -F e2_cleanup >/dev/null; then e2_cleanup; fi
     if [[ -s "$state_path" ]]; then
         state_ids > "$run_dir/state-ids.json"
         if [[ -s "$run_dir/probe.id" ]]; then
@@ -121,6 +122,7 @@ run_once() (
     printf 'E.1 evidence: %s\n' "$run_dir"
     cp "$settings_file" "$run_dir/settings.json"
     preflight
+    if declare -F e2_prepare >/dev/null; then e2_prepare; fi
     if [[ "$requested_preflight" == true ]]; then
         set_stage preflight-verified
         exit 0
@@ -136,6 +138,7 @@ run_once() (
     terraform_at apply -no-color -lock-timeout=30s "$run_dir/setup.tfplan" > "$run_dir/setup.log"
     terraform_at output -json > "$run_dir/outputs.json"
     verify_landing_zone
+    if declare -F e2_verify >/dev/null; then e2_verify; fi
     cleanup_started=true
     cleanup
 )

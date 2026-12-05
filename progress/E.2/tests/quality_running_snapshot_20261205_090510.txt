@@ -1,0 +1,86 @@
+Historical running-state snapshot. Original relative-link context progress/E.2/. Final gate outcome supersedes pending snapshots.
+
+E.2 remains the sole Progress sprint in YOLO mode. Test and Regression are
+smoke, unit and integration, with full regression scope. PBI-031 remains
+unit_tested until the required gates establish the next status. Current
+method pin is 2.6.1 at `54556d07243e0d6a71c5bd598e47136d7b8e14a0`, adopted
+by project commit `12eba28`; earlier implementation evidence used 2.5.2.
+The product/test source hashes are unchanged across adoption and the current
+manager, quality and local policy rules have been reapplied.
+
+A1 smoke and A2 unit passed on the unchanged source at 00:26:46 UTC. A2
+passed two E.2 native Terraform cases, two evidence-guard tests, four saved-plan
+tests and the synthetic Bash lifecycle. Earlier E.1 compatibility checks also
+passed, but do not replace formal regression.
+
+Attempt 5 has passed the actual source write, strictly newer native replica
+sync, activation lineage, private standby and exact boot attachment, exact
+recovered marker and three source RUNNING samples. Marker verification was
+recorded at 08:21:30 UTC without a plugin reset. Native clone cleanup and
+Terraform replication-disable/destroy followed. The original A3 process exited
+0 at 08:29:21 UTC. Exact initial/final inventories were both [], Terraform
+retained zero resources, and all frozen source hashes matched. A3 passed.
+The [live A3 log](tests/test_run_A3_integration_20261205_080855.log)
+and [independent receipt](tests/A3_attempt5_receipt_20261205.json) own its
+observed state.
+
+The [detached supervisor](tests/qualified_pipeline_20261205.json) permits
+full B1/B2 only after A3 exit 0 plus exact bytes, final inventory and source
+hash checks. Only after B1/B2 pass may it run the E.1 B3 selection. Any failure
+stops downstream work. The manager still owns E.2 B3 and live handover. This
+Full B1 smoke and B2 unit regression then passed, with each selected command
+exiting 0. E.1 B3 passed with original exit 0 at 08:44:29 UTC after exact guest output
+and cleanup. Its final [] inventory equals baseline and Terraform resources
+are zero. E.2 B3 and the developer-led live walkthrough started at 08:45:34 UTC and
+are in progress. This record does not claim complete regression, handover, a completion
+commit or closure.
+
+## E.1 regression runtime observation
+
+At 08:38:29 UTC, E.1 guest smoke remained ACCEPTED while a separate native
+read-only plugin query returned INVALID with a local Unix socket connection
+refusal. The [sanitized observation](tests/B3_E1_agent_observation_20261205.json)
+retains the response and scope. No VM/agent mutation was attempted. The runner
+continues its configured bounded wait and owns cleanup; this is not yet a
+completed gate failure or a pass. It does not erase the successful A3 evidence.
+The final E.2 B3 selection must wait for E.1 cleanup. [Native console capture](tests/B3_E1_console_diagnostic_20261205.json) and
+explicit offset-0/length-1000000 retrieval succeeded at 08:39:23 UTC, returning
+41,901 bytes privately. The capture reaches login and cloud-init final stage;
+it does not indicate an early boot stall. Its exact temporary history was
+deleted. No successful guest command or root cause is inferred from console
+progress. The previous incorrect diagnostic CLI prefix exited 2 before a
+service request; the corrected native instance-agent query exited 0.
+
+At 08:43:00 UTC, the original E.1 guest command changed to SUCCEEDED without
+VM/agent intervention. The earlier INVALID snapshot describes an intermittent
+readiness symptom; no reset fixed it. The original runner recorded smoke-verified at 08:42:16 UTC and entered cleanup
+at 08:42:17 UTC. Native teardown and final baseline equality remain required
+before the selection is called passed. The detached original runner remains authoritative. Its final exit 0 and
+exact cleanup are independently verified in the [E.1 regression receipt](tests/B3_E1_receipt_20261205.json).
+
+## Current live walkthrough
+
+[Fresh read-only preflight](tests/handover_preflight_20261205.json) passed at
+08:45:16 UTC after E.1 exact cleanup. The actual final E.2 B3 exercise started
+at 08:45:34 UTC. The [live gate log](tests/test_run_B3_integration_E2_20261205_084534.log)
+records native stages and the [presenter observation ledger](tests/live_handover_observations_20261205.json)
+records contemporaneous manual inspection in this chat. The saved plan has
+nine managed creates and no FSDR. Actual private source placement and ACTIVE
+inherited zone passed; exact source guest smoke verified at 08:48:39 UTC and
+marker write completed at 08:52:19.418711 UTC. An initial AVAILABLE replica
+snapshot was stale (08:47:56 UTC), so the guard correctly waited. Later native
+sync 08:53:10 UTC was strictly newer with exact source/destination identity;
+the source was RUNNING before activation at 08:55:34 UTC. Native activation
+returned AVAILABLE and the temporary private VM reached RUNNING. At 08:56:59
+UTC the developer independently verified exact replica lineage, sole boot member,
+exact attached activated boot volume, expected standby AD/private primary VNIC
+and zero public IPv4/IPv6. Recovered-marker Run Command returned SUCCEEDED and exact expected bytes:
+37 bytes, independently compared and displayed in this chat. All three source
+samples were RUNNING, and e2-marker-verified was recorded at 08:57:42 UTC.
+Native cleanup began then; guarded Terraform replication-disable was entered
+at 08:59:03 UTC and source destroy completed. At 09:02:17 UTC Terraform
+retained zero objects; final inventory still listed one volume-group replica
+identity after DNS entries cleared. Exact final cleanup, original exit and
+handover completion remain unverified.
+The Product Owner has an open invitation for inspection/questions/repeats;
+no response or satisfaction is invented.

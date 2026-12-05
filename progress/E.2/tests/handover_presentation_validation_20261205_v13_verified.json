@@ -1,0 +1,46 @@
+{
+  "observed_utc": "2026-12-05T09:15:08.313388+00:00",
+  "deck_sha256": "702e9a46afd8db23e274a0099e6a11eb70cf65eb112147e1023c2a8b2805f94a",
+  "slide_count": 19,
+  "draft_pending_native_final_check": false,
+  "package_layout_font_import_passed": true,
+  "saved_notes_checked_all_slides": true,
+  "unchanged_renders_reused": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    19
+  ],
+  "changed_slides_visually_inspected_full_size": [
+    1,
+    11,
+    15,
+    17,
+    18
+  ],
+  "native_PowerPoint_inspection_of_current_export": true,
+  "prior_native_inspection": "handover_presentation_validation_20261205_v11.json",
+  "native_shared_layout_mutation_proof": "native_presentation_inspection_20261205.json",
+  "reuse_scope": "All 12 master/layout XML parts match after generated ID normalization; this supports unchanged shared geometry/inheritance, not a fresh native open of current export.",
+  "current_native_attempts": "PowerPoint and Finder getApp failed cgWindowNotFound; VS Code surface timed out and reset kernel; native launch API unavailable; no connected PowerPoint document-control session.",
+  "operator_action": null,
+  "limits": "All quality gates and actual live review passed. Shared-layout mutation proof reused only for identical master/layout structure; current export itself opened and inspected. No PO reaction invented.",
+  "native_opened_canonical_export": true,
+  "native_slides_inspected": [
+    2,
+    4,
+    18
+  ],
+  "native_closed_without_save": true,
+  "resolved_native_window_error": "Native access resumed; exact canonical export opened. A first combined screenshot/close returned noWindowsAvailable; re-opened and separately captured slide 18, then explicitly closed."
+}

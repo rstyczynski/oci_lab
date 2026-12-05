@@ -1,0 +1,4 @@
+Command: bash tests/integration/run-e2.sh --fixture <protected fixture> --preflight
+Read-only preflight exit: 0
+2026-12-05T08:44:44Z preflight
+2026-12-05T08:45:16Z preflight-verified

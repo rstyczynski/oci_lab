@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-12-05T08:10:40.939255+00:00",
+  "application": "Microsoft PowerPoint",
+  "canonical_sha256_unchanged": "461043b3f0ba74a4174ddf138e345f6b2209e71028e8020f8802a939b353da00",
+  "native_open_succeeded": true,
+  "slides_inspected": [
+    2,
+    4
+  ],
+  "same_native_layout_verified": true,
+  "shared_change": "Title placeholder geometry changed on disposable native copy; corresponding title displacement observed on both slides in native UI",
+  "shared_change_propagated": true,
+  "test_copy_closed": true,
+  "initial_font_change_limit": "Initial font input did not change saved title size; no failed propagation claim is made from that attempt",
+  "package_confirmation": {
+    "canonical": [
+      {
+        "slide": 2,
+        "layout": "ppt/slideLayouts/slideLayout7.xml",
+        "title_geometry": "<ns0:xfrm xmlns:ns0=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><ns0:off x=\"723900\" y=\"666750\" /><ns0:ext cx=\"10763250\" cy=\"609600\" /></ns0:xfrm>"
+      },
+      {
+        "slide": 4,
+        "layout": "ppt/slideLayouts/slideLayout7.xml",
+        "title_geometry": "<ns0:xfrm xmlns:ns0=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><ns0:off x=\"723900\" y=\"666750\" /><ns0:ext cx=\"10763250\" cy=\"609600\" /></ns0:xfrm>"
+      }
+    ],
+    "disposable": [
+      {
+        "slide": 2,
+        "layout": "ppt/slideLayouts/slideLayout7.xml",
+        "title_geometry": "<ns0:xfrm xmlns:ns0=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><ns0:off x=\"-1057418\" y=\"666750\" /><ns0:ext cx=\"14325886\" cy=\"609600\" /></ns0:xfrm>"
+      },
+      {
+        "slide": 4,
+        "layout": "ppt/slideLayouts/slideLayout7.xml",
+        "title_geometry": "<ns0:xfrm xmlns:ns0=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><ns0:off x=\"-1057418\" y=\"666750\" /><ns0:ext cx=\"14325886\" cy=\"609600\" /></ns0:xfrm>"
+      }
+    ]
+  },
+  "limits": "This is native presentation inspection, not product rehearsal, live increment handover or PO feedback."
+}

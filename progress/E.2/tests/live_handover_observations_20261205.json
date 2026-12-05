@@ -1,0 +1,150 @@
+{
+  "status": "complete",
+  "mode": "YOLO",
+  "developer_led_in_this_chat": true,
+  "preflight": "handover_preflight_20261205.json",
+  "technical_rehearsal": "A3_attempt5_receipt_20261205.json",
+  "human_checks_skipped_in_technical_rehearsal": true,
+  "observations": [
+    {
+      "observed_utc": "2026-12-05T08:45:46.378872+00:00",
+      "stage": "start",
+      "action": "Explained PBI-031 goal, native technology responsibilities, approved private scope, expected intermediate results and sampled-availability limit. Launched actual final E2 B3 exercise after fresh preflight and E1 exact cleanup.",
+      "starting_inventory_count": 0,
+      "Product_Owner_opportunity": "Asked asynchronously for inspection/questions/repeat requests while actual operations continue.",
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:46:56.967865+00:00",
+      "stage": "guarded-native-plan",
+      "action": "Inspected actual saved native Terraform JSON and explained native ownership and absence of FSDR. Terraform setup started at 08:46:07 UTC.",
+      "managed_create_count": 9,
+      "all_managed_actions_create": true,
+      "FSDR_resources_present": false,
+      "starting_inventory_count": 0,
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:48:20.391378+00:00",
+      "stage": "private-source-ready",
+      "source_RUNNING": true,
+      "source_expected_AD": true,
+      "source_owned_run_tag": true,
+      "sole_primary_VNIC": true,
+      "expected_private_subnet": true,
+      "no_public_IPv4_or_IPv6": true,
+      "inherited_Security_Zone_ACTIVE": true,
+      "guest_smoke_state": "ACCEPTED",
+      "conditional_public_subnet_denial_probe": "absent in active recipe; skipped, not passed",
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:49:23.759710+00:00",
+      "stage": "source-guest-smoke-verified",
+      "actual_native_execution_state": "SUCCEEDED",
+      "exact_output_bytes_match": true,
+      "output_byte_count": 33,
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:52:53.282248+00:00",
+      "stage": "source-marker-completed-replica-freshness-wait",
+      "source_marker_write_execution": "SUCCEEDED",
+      "source_marker_completed_at": "2026-12-05T08:52:19.418711+00:00",
+      "native_replica_state": "AVAILABLE",
+      "native_replica_last_synced": "2026-12-05T08:47:56+00:00",
+      "strictly_newer_sync": false,
+      "interpretation": "AVAILABLE alone is insufficient; runner waits for sync strictly newer than completed source write.",
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:56:03.897461+00:00",
+      "stage": "fresh-replica-and-native-activation-start",
+      "source_marker_completed_at": "2026-12-05T08:52:19.418711+00:00",
+      "native_replica_last_synced": "2026-12-05T08:53:10+00:00",
+      "strictly_newer_sync": true,
+      "exact_replica_source_and_destination_verified": true,
+      "source_before_activation_RUNNING": true,
+      "native_activation_started_utc": "2026-12-05T08:55:34Z",
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:56:59.954365+00:00",
+      "stage": "native-activation-private-boot-verified",
+      "native_activation_state": "AVAILABLE",
+      "exact_replica_lineage_and_sole_boot_member": true,
+      "standby_RUNNING_in_expected_AD": true,
+      "exact_activated_boot_attachment": true,
+      "sole_primary_VNIC_in_expected_private_subnet": true,
+      "no_public_IPv4_or_IPv6": true,
+      "recovered_guest_marker": "not yet verified",
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:59:09.916210+00:00",
+      "stage": "exact-recovered-marker-and-source-samples",
+      "native_recovered_command_state": "SUCCEEDED",
+      "exact_marker_bytes_match": true,
+      "marker_byte_count": 37,
+      "marker_sha256": "0028fc9b3498efb158ff610b3be5289e43e5233982ccb95f0b7bd08bb0eb0e8a",
+      "source_samples": [
+        "RUNNING",
+        "RUNNING",
+        "RUNNING"
+      ],
+      "marker_verified_stage_utc": "2026-12-05T08:57:42Z",
+      "native_cleanup_started": true,
+      "cleanup_verified": false,
+      "original_gate_exit": "not yet observed",
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T08:59:41.932216+00:00",
+      "stage": "failure-and-limit-discussion",
+      "actual_source_shape": "VM.Standard.E5.Flex",
+      "actual_source_OCPUs": 1.0,
+      "actual_source_memory_GB": 8.0,
+      "actual_standby_shape": "VM.Standard.E5.Flex",
+      "actual_standby_OCPUs": 1.0,
+      "actual_standby_memory_GB": 8.0,
+      "actual_activated_boot_GB": 47,
+      "VM_agent_reset_used": false,
+      "discussion": "Explained sudo repair, native replication-disable prerequisite, supported native VNIC flags and intermittent agent symptom with unproved root cause. Actual native recovery passed; no FSDR, uninterrupted availability or production recovery SLO is claimed. Final exact cleanup and original exit remain pending.",
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T09:02:40.920865+00:00",
+      "stage": "cleanup-inventory-convergence",
+      "original_gate_status": "running",
+      "original_process_exit": null,
+      "Terraform_resource_objects": 0,
+      "initial_inventory_count": 0,
+      "latest_inventory_count": 1,
+      "latest_inventory_resource_types": [
+        "volumegroupreplica"
+      ],
+      "source_hashes_unchanged": true,
+      "strict_inventory_guard_bypassed": false,
+      "cleanup_verified": false,
+      "Product_Owner_feedback": null
+    },
+    {
+      "observed_utc": "2026-12-05T09:06:14.441387+00:00",
+      "stage": "exact-cleanup-and-original-exit-verified",
+      "original_exit": 0,
+      "cleanup_verified_utc": "2026-12-05T09:04:59Z",
+      "initial_inventory_count": 0,
+      "final_inventory_count": 0,
+      "Terraform_resource_objects": 0,
+      "source_hashes_unchanged": true,
+      "strict_inventory_guard_bypassed": false,
+      "Product_Owner_feedback": null
+    }
+  ],
+  "live_handover_complete": true,
+  "live_steps_complete": true,
+  "material_QA_complete": true,
+  "completed_utc": "2026-12-05T09:15:08.314350+00:00",
+  "Product_Owner_feedback": null,
+  "internal_quality_acceptance": "YOLO self-approved after actual live steps, static/material checks and native current-export inspection; no explicit PO acceptance or satisfaction is invented."
+}

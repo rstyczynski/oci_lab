@@ -61,6 +61,12 @@ preflight and the smoke run. E.2 validates native volume group recovery,
 E.3 validates FSDR crash failover, and E.4 covers failback and planned
 transitions. [Elaboration plan](PLAN.md#elaboration-validation-plan).
 
+E.2 is closed after all quality gates and live handover passed. Its [operating guide](progress/E.2/user_manual.md)
+and [test results](progress/E.2/sprint_E.2_tests.md) describe the guarded native
+recovery runner, passing local checks and validated read-only deployment plan.
+Live replication, recovery and teardown are undergoing authorized qualification;
+see the current E.2 test record for observed results.
+
 ## Scenarios to learn and validate
 
 1. **Recovery drill.** Start a temporary copy of the Linux VM in the standby
@@ -134,6 +140,19 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 [See the Product Backlog for the approved delivery order.](BACKLOG.md#product-delivery-priorities)
 
 ## Recent updates
+
+### Sprint E.2 — Native cross-AD volume group recovery
+
+PBI-031 and Sprint E.2 are Done in recorded YOLO mode. Native activation,
+private standby boot, exact recovered marker, source RUNNING samples and exact
+cleanup passed, followed by the full smoke/unit/integration regression suite.
+The [closure summary](progress/E.2/sprint_E.2_documentation.md) links acceptance,
+[test evidence](progress/E.2/sprint_E.2_tests.md),
+[operating guide](progress/E.2/user_manual.md) and completed
+[live walkthrough](progress/E.2/sprint_E.2_increment_demo.md).
+The [handover](progress/E.2/sprint_E.2_handover.md) records actual observations,
+known limits and final native presentation checks. FSDR crash failover remains
+planned E.3 scope; no new sprint is activated by this closure.
 
 ### Sprint E.1 — Disposable private landing zone
 

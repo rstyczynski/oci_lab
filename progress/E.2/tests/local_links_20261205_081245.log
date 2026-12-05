@@ -1,0 +1,6 @@
+Observed UTC: 2026-12-05T08:12:45.939541+00:00
+Markdown files: 14
+Local paths: 203; Markdown anchors: 45; unresolved: 0
+git diff --check exit: 0
+Frozen tested implementation/test source hashes unchanged: True
+No cloud or test gate executed by this audit.

@@ -13,7 +13,7 @@
 | Sprint I.1 | Done | PBI-009 | Done |
 | Sprint I.1 | Done | PBI-010 | Done |
 | Sprint E.1 | Done | PBI-030 | Done |
-| Sprint E.2 | Planned | PBI-031 | Planned |
+| Sprint E.2 | Done | PBI-031 | Done |
 | Sprint E.3 | Planned | PBI-011 | Planned |
 | Sprint E.3 | Planned | PBI-012 | Planned |
 | Sprint E.3 | Planned | PBI-013 | Planned |

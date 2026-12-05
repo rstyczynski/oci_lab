@@ -1,0 +1,5 @@
+Inspected current E.2 and shared maintained Markdown: 14 files
+Local paths: 186; missing: 0
+Markdown anchors: 42; unresolved: 1
+git diff --check exit: 0
+progress/E.2/sprint_E.2_documentation_audit.md: user_manual.md#deployment-boundary-for-product-owner-authorization

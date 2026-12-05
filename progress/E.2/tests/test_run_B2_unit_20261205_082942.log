@@ -1,0 +1,53 @@
+$ terraform -chdir=infra/lab test -no-color
+tests/replication.tftest.hcl... in progress
+  run "storage_only_cross_ad_plan"... pass
+  run "storage_cleanup_keeps_group_and_disables_replication"... pass
+tests/replication.tftest.hcl... tearing down
+tests/replication.tftest.hcl... pass
+tests/unit.tftest.hcl... in progress
+  run "private_cross_ad_plan"... pass
+  run "reject_same_ad"... pass
+  run "reject_public_workload"... pass
+  run "reject_missing_compute_exposure_policy"... pass
+  run "preserve_existing_zone"... pass
+tests/unit.tftest.hcl... tearing down
+tests/unit.tftest.hcl... pass
+
+Success! 7 passed, 0 failed.
+Exit code: 0
+$ python3 -B tests/unit/test_e1_guard.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+Exit code: 0
+$ python3 -B tests/unit/test_e2_guard.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+Exit code: 0
+$ python3 -B tests/unit/test_e2_plan.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+Exit code: 0
+$ bash tests/unit/test_e1_lifecycle.sh
+E.1 residual inventory and catalog checks passed.
+E.1 Run Command target and exact output checks passed.
+E.1 existing Security Zone discovery checks passed.
+Exit code: 0
+$ bash tests/unit/test_e2_lifecycle.sh
+2026-12-05T08:29:45Z e2-marker-write
+2026-12-05T08:29:45Z e2-replica-sync
+2026-12-05T08:29:45Z e2-activate
+2026-12-05T08:29:45Z e2-standby-boot
+2026-12-05T08:29:46Z e2-marker-verified
+2026-12-05T08:29:46Z e2-native-cleanup
+PASS synthetic activation, source observations, marker and explicit cleanup
+PASS exact-marker mismatch, stale replica and implicit-execution refusal
+Exit code: 0

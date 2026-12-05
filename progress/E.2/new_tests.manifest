@@ -1,0 +1,6 @@
+smoke:test_e2.sh
+unit:infra/lab/tests/replication.tftest.hcl
+unit:test_e2_guard.py
+unit:test_e2_plan.py
+unit:test_e2_lifecycle.sh
+integration:run-e2.sh

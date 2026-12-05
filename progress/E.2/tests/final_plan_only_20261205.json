@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "observed_utc": "2026-12-05T09:06:38.870301+00:00",
+  "log": "progress/E.2/tests/final_plan_only_20261205_090547.log",
+  "scope": "Fresh direct documented plan-only command after final B3 exact cleanup; no apply",
+  "managed_creates": 9,
+  "FSDR_resources_present": false,
+  "stages": [
+    "2026-12-05T09:05:48Z preflight",
+    "2026-12-05T09:06:18Z e2-plan-only",
+    "2026-12-05T09:06:38Z e2-plan-verified",
+    "2026-12-05T09:06:38Z preflight-verified"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/",
+  "source_last_updated": "2026-12-03T13:46:57.303Z",
+  "retrieved_local_date": "2026-12-05",
+  "currency": "USD",
+  "model": "PAY_AS_YOU_GO",
+  "rates": {
+    "B97384_ocpu_hour": 0.03,
+    "B97385_memory_gb_hour": 0.002,
+    "B91961_storage_gb_month": 0.0255,
+    "B91962_vpu_gb_month": 0.0017
+  },
+  "assumptions": {
+    "e2_attempts": 3,
+    "e1_attempts": 1,
+    "resource_hours_per_attempt": 1,
+    "gb_per_volume_upper_planning_assumption": 100,
+    "ocpus_per_vm": 1,
+    "memory_gb_per_vm": 8,
+    "monthly_hours_divisor": 730,
+    "source_and_activated_vpu_per_gb": 10,
+    "replica_vpu_per_gb": 0
+  },
+  "calculated_total_usd_approx": 0.37323287671232874,
+  "rounded_planning_estimate_usd": 1,
+  "deployment_authorized": false,
+  "limitations": "Not an enforced billing cap. Check volume size, runtime, taxes, contract pricing and residual resources."
+}

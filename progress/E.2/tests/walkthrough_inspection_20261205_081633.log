@@ -1,0 +1,25 @@
+Verification of the documented read-only inspection using actual attempt-4 evidence.
+Command: cat <documented selector and protected evidence paths>
+Exit code: 0
+2026-12-05T07:46:35.937329+00:00
+
+Command: jq <documented selector and protected evidence paths>
+Exit code: 0
+{
+  "state": "AVAILABLE",
+  "last_synced": "2026-12-05T07:48:28+00:00"
+}
+
+Command: jq <documented selector and protected evidence paths>
+Exit code: 0
+[
+  "RUNNING",
+  "RUNNING",
+  "RUNNING"
+]
+
+Command: cmp <documented selector and protected evidence paths>
+Exit code: 0
+
+Command: cmp <documented selector and protected evidence paths>
+Exit code: 0

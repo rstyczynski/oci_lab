@@ -1,0 +1,41 @@
+{
+  "observed_utc": "2026-12-05T00:20:25.648693+00:00",
+  "kind": "read-only refresh=false plan against copied live state",
+  "no_cloud_mutation": true,
+  "guard": "accepted",
+  "error": null,
+  "actions": {
+    "oci_core_instance.primary": [
+      "no-op"
+    ],
+    "oci_core_route_table.private": [
+      "no-op"
+    ],
+    "oci_core_security_list.agent": [
+      "no-op"
+    ],
+    "oci_core_service_gateway.lab": [
+      "no-op"
+    ],
+    "oci_core_subnet.primary": [
+      "no-op"
+    ],
+    "oci_core_subnet.standby": [
+      "no-op"
+    ],
+    "oci_core_vcn.lab": [
+      "no-op"
+    ],
+    "oci_core_volume_group.boot[0]": [
+      "update"
+    ],
+    "oci_identity_policy.agent": [
+      "no-op"
+    ]
+  },
+  "changed_group_fields": [
+    "preserve_volume_replica",
+    "volume_group_replicas_deletion"
+  ],
+  "unknown_group_fields": []
+}

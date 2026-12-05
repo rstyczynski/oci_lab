@@ -1,0 +1,67 @@
+Historical pre-acceptance snapshot; original relative-link context progress/E.2/. Superseded by current accepted record.
+
+# Sprint E.2 documentation summary
+
+## Status and validation
+
+Phase 5 content reconciliation is complete; final documentation/handover
+acceptance and closure remain pending the current exported deck's native check.
+All required quality gates passed on unchanged source. PLAN remains Progress,
+board implemented/tested; no completion commit or remote push is claimed.
+The [handover](sprint_E.2_handover.md#remaining-native-presentation-check) owns
+the exact operator dependency. [P8 audit](sprint_E.2_documentation_audit.md)
+retains checks and the remaining acceptance gate.
+
+[Setup/analysis](sprint_E.2_setup.md), [accepted design/test specification](sprint_E.2_design.md),
+[implementation](sprint_E.2_implementation.md), [tests](sprint_E.2_tests.md),
+[manual](user_manual.md), [walkthrough](sprint_E.2_increment_demo.md), presentation
+and handover were reconciled against actual code and retained native evidence.
+[README](../../README.md), [architecture](../../docs/architecture.md) and
+[test profile](../../docs/test-profile.md) connect the current results. The accepted
+[SRS](../../docs/srs.md)
+SRS constrains private placement, native ownership, diagnosability and accounting;
+this prototype does not deliver all recovery use cases or production SLOs.
+
+## Acceptance and evidence
+
+PBI-031 is fully tested: source marker completion precedes native replica sync;
+activation has the exact lineage and sole boot member; the temporary private VM
+attaches that volume; exact 37-byte marker output matches; three source samples
+are RUNNING; teardown restores [] baseline with zero Terraform objects. The
+[final receipt](tests/B3_E2_receipt_20261205.json) and live ledger retain proof.
+A1/A2/A3/B1/B2/B3 all passed, including both live regression selections. B2 covers
+seven Terraform cases, four E.1 guard cases, two E.2 evidence cases, four saved-plan
+cases and both Bash lifecycle suites. Fresh preflight and direct plan-only
+commands passed; no new deployment was made for documentation checking.
+
+## Traceability and quality
+
+progress/backlog/PBI-031 links the actual setup (combined analysis), design,
+implementation, tests, summary, audit, manual, walkthrough, deck and handover.
+Every symbolic link must resolve; final validation records the observed check.
+Narrative documents use paragraphs under Product Owner preferences. Commands
+retain Git-root discovery, explicit fixture staging, explained script behavior,
+expected outputs and failure/cleanup guidance. Native API/state/identities and
+console output remain private. All final slide renders/notes/package/import
+checks pass; current native export check remains unverified.
+
+## YOLO Mode Decisions
+
+Retain failed/interrupted outcomes rather than invent an original exit; fresh
+attempt 5 and final regression exercise 6 independently passed. Reuse earlier
+native evidence only for identical shared layout structure, explicitly excluding
+a claim that the current final export was opened. Follow local P8 with one
+coherent completion commit after all mandatory checks; no phase-only commit.
+No acceptance criterion or material quality requirement is waived.
+
+## Known limits and remaining action
+
+Native agent availability varied without a proven root cause or isolated fix.
+Source state sampling is not continuous-availability proof. The conditional
+public-subnet-denial probe is absent from the inherited recipe and skipped.
+FSDR crash failover remains planned E.3 work. Cost is a retained planning estimate,
+not measured billing. No Product Owner satisfaction is invented.
+
+Restore interactive native desktop/PowerPoint access, verify the current export,
+finish P8 acceptance, record canonical Done closure and the coherent local
+completion commit. There is no remaining cloud/test/deployment approval needed.

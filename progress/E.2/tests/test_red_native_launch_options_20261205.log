@@ -1,0 +1,9 @@
+2026-12-05T00:26:20Z e2-marker-write
+2026-12-05T00:26:20Z e2-replica-sync
+2026-12-05T00:26:20Z e2-activate
+2026-12-05T00:26:21Z e2-standby-boot
+Usage: oci compute instance launch [OPTIONS]
+
+Error: No such option: --create-vnic-details Did you mean --source-details?
+
+For OCI CLI commands and parameters suggestion, auto completion and other useful features, try the Interactive mode by typing `oci -i`.

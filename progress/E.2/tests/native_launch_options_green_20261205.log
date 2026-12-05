@@ -1,0 +1,8 @@
+2026-12-05T00:26:27Z e2-marker-write
+2026-12-05T00:26:27Z e2-replica-sync
+2026-12-05T00:26:27Z e2-activate
+2026-12-05T00:26:27Z e2-standby-boot
+2026-12-05T00:26:28Z e2-marker-verified
+2026-12-05T00:26:28Z e2-native-cleanup
+PASS synthetic activation, source observations, marker and explicit cleanup
+PASS exact-marker mismatch, stale replica and implicit-execution refusal

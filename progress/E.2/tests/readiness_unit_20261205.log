@@ -1,0 +1,8 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+E.1 residual inventory and catalog checks passed.
+E.1 Run Command target and exact output checks passed.
+E.1 existing Security Zone discovery checks passed.

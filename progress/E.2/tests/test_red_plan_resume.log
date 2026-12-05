@@ -1,0 +1,96 @@
+EEEEEEEEE
+======================================================================
+ERROR: test_destroy_requires_exact_state_and_tag (__main__.StoragePlanTests.test_destroy_requires_exact_state_and_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 64, in test_destroy_requires_exact_state_and_tag
+    with patch('e2_guard.e1_guard.check_plan'):
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1494, in __enter__
+    self.target = self.getter()
+                  ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pkgutil.py", line 473, in resolve_name
+    result = getattr(result, p)
+AttributeError: module 'e2_guard' has no attribute 'e1_guard'
+
+======================================================================
+ERROR: test_rejects_foreign_storage_scope_source_and_actions (__main__.StoragePlanTests.test_rejects_foreign_storage_scope_source_and_actions) (field='compartment_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 46, in test_rejects_foreign_storage_scope_source_and_actions
+    e2_guard.check_plan(plan, self.expected, 'create', None)
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e2_guard' has no attribute 'check_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_storage_scope_source_and_actions (__main__.StoragePlanTests.test_rejects_foreign_storage_scope_source_and_actions) (field='availability_domain')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 46, in test_rejects_foreign_storage_scope_source_and_actions
+    e2_guard.check_plan(plan, self.expected, 'create', None)
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e2_guard' has no attribute 'check_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_storage_scope_source_and_actions (__main__.StoragePlanTests.test_rejects_foreign_storage_scope_source_and_actions) (field='freeform_tags')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 46, in test_rejects_foreign_storage_scope_source_and_actions
+    e2_guard.check_plan(plan, self.expected, 'create', None)
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e2_guard' has no attribute 'check_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_storage_scope_source_and_actions (__main__.StoragePlanTests.test_rejects_foreign_storage_scope_source_and_actions) (field='volume_group_replicas')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 46, in test_rejects_foreign_storage_scope_source_and_actions
+    e2_guard.check_plan(plan, self.expected, 'create', None)
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e2_guard' has no attribute 'check_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_storage_scope_source_and_actions (__main__.StoragePlanTests.test_rejects_foreign_storage_scope_source_and_actions) (mutate='action')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 57, in test_rejects_foreign_storage_scope_source_and_actions
+    e2_guard.check_plan(plan, self.expected, 'create', None)
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e2_guard' has no attribute 'check_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_storage_scope_source_and_actions (__main__.StoragePlanTests.test_rejects_foreign_storage_scope_source_and_actions) (mutate='source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 57, in test_rejects_foreign_storage_scope_source_and_actions
+    e2_guard.check_plan(plan, self.expected, 'create', None)
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e2_guard' has no attribute 'check_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_storage_scope_source_and_actions (__main__.StoragePlanTests.test_rejects_foreign_storage_scope_source_and_actions) (mutate='fsdr')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 57, in test_rejects_foreign_storage_scope_source_and_actions
+    e2_guard.check_plan(plan, self.expected, 'create', None)
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e2_guard' has no attribute 'check_plan'
+
+======================================================================
+ERROR: test_storage_addition_delegates_unchanged_boundary (__main__.StoragePlanTests.test_storage_addition_delegates_unchanged_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e2_plan.py", line 33, in test_storage_addition_delegates_unchanged_boundary
+    with patch('e2_guard.e1_guard.check_plan') as check:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1494, in __enter__
+    self.target = self.getter()
+                  ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pkgutil.py", line 473, in resolve_name
+    result = getattr(result, p)
+AttributeError: module 'e2_guard' has no attribute 'e1_guard'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+FAILED (errors=9)

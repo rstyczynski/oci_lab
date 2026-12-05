@@ -1,0 +1,11 @@
+Command: bash tests/integration/run-e1.sh --fixture <protected fixture> --runs 1
+B3 E.1 exit code: 0
+B3 E.2 selection remains pending
+2026-12-05T08:29:48Z preflight
+2026-12-05T08:30:15Z terraform-setup
+2026-12-05T08:31:16Z security-zone
+2026-12-05T08:31:23Z subnet-denial-policy-absent
+2026-12-05T08:31:23Z smoke-vm
+2026-12-05T08:42:16Z smoke-verified
+2026-12-05T08:42:17Z cleanup
+2026-12-05T08:44:27Z cleanup-verified

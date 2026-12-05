@@ -1,0 +1,25 @@
+{
+  "selection": "B3 E1",
+  "VM_mutation_attempted": false,
+  "raw_console_shared": false,
+  "observed_utc": "2026-12-05T08:39:23.288215+00:00",
+  "owned_instance_checked": true,
+  "native_capture_state": "SUCCEEDED",
+  "offset": 0,
+  "requested_length": 1000000,
+  "returned_bytes": 41901,
+  "owned_console_history_deleted": true,
+  "observed_console_reached_login_prompt": true,
+  "observed_cloud_init_final_stage": true,
+  "guest_Run_Command_unverified": true,
+  "interpretation": "Native console records normal userspace/login progression. This evidence does not indicate an early boot stall; plugin socket refusal remains unproved in cause. Console text is retained privately.",
+  "scoped_console_pattern_checks": {
+    "agent_service_start_observed": false,
+    "agent_updater_start_observed": true,
+    "console_kernel_panic_observed": false,
+    "emergency_mode_observed": false,
+    "cloud_init_finished_observed": true,
+    "login_prompt_observed": true
+  },
+  "pattern_check_limit": "Presence/absence in captured serial text does not prove service health or complete system logs."
+}

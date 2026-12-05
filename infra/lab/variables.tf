@@ -62,3 +62,15 @@ variable "create_security_zone" {
   type        = bool
   default     = true
 }
+
+variable "enable_volume_replication" {
+  description = "Enable cross-AD boot volume group replication without FSDR for E.2."
+  type        = bool
+  default     = false
+}
+
+variable "disable_volume_group_replication" {
+  description = "Cleanup-only native group replication disable before Terraform destroy."
+  type        = bool
+  default     = false
+}

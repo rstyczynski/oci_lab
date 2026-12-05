@@ -1,0 +1,9 @@
+{
+  "attempt": 4,
+  "status": "diagnostic_stopped",
+  "mutation_attempted": false,
+  "original_plugin_config_restored": false,
+  "observed_utc": "2026-12-05T07:52:06.215141+00:00",
+  "source_running_before_reset": true,
+  "error": "diagnostic-plugin-before failed; inspect private evidence"
+}

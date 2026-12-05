@@ -1,0 +1,32 @@
+$ terraform -chdir=infra/lab test -filter=tests/replication.tftest.hcl -no-color
+tests/replication.tftest.hcl... in progress
+  run "storage_only_cross_ad_plan"... pass
+tests/replication.tftest.hcl... tearing down
+tests/replication.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+Exit: 0
+$ python3 -B tests/unit/test_e2_guard.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+Exit: 0
+$ python3 -B tests/unit/test_e2_plan.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+Exit: 0
+$ bash tests/unit/test_e2_lifecycle.sh
+2026-12-04T23:36:07Z e2-marker-write
+2026-12-04T23:36:07Z e2-replica-sync
+2026-12-04T23:36:07Z e2-activate
+2026-12-04T23:36:07Z e2-standby-boot
+2026-12-04T23:36:07Z e2-marker-verified
+2026-12-04T23:36:07Z e2-native-cleanup
+PASS synthetic activation, source observations, marker and explicit cleanup
+PASS exact-marker mismatch, stale replica and implicit-execution refusal
+Exit: 0

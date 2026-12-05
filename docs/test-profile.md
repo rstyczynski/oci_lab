@@ -8,6 +8,18 @@ The [accepted E.1 test specification](../progress/E.1/sprint_E.1_design.md#test-
 defines the cases, assertions and evidence for the sprint gates. The
 [E.1 test record](../progress/E.1/sprint_E.1_tests.md) owns actual results.
 
+E.2 extends local unit coverage with native Terraform filter
+`tests/replication.tftest.hcl`. The [E.2 design](../progress/E.2/sprint_E.2_design.md)
+owns its test specification and the [E.2 test record](../progress/E.2/sprint_E.2_tests.md)
+owns observed qualification and regression results.
+E.2 also specifies `python3 -B tests/unit/test_e2_guard.py` for offline
+replica freshness and activation-lineage evidence validation. The helper is
+connected to the E.2 runner; offline tests cannot qualify live integration.
+Additional saved-plan and synthetic lifecycle checks select
+`python3 -B tests/unit/test_e2_plan.py` and `bash tests/unit/test_e2_lifecycle.sh`.
+E.2 smoke selects `bash tests/smoke/test_e2.sh`. The
+[E.2 operating guide](../progress/E.2/user_manual.md) explains these commands.
+
 ## Toolchain and prerequisites
 
 Use Terraform 1.16.1, the Oracle OCI provider 9.15.0, OCI CLI 3.63.0,
@@ -76,6 +88,29 @@ owns the gate's acceptance evidence.
 
 ## Regression and review
 
+E.2 integration selects `bash tests/integration/run-e2.sh --fixture "$E2_FIXTURE" --execute`
+after explicit deployment authorization. The operating guide stages the protected
+fixture; it must confirm an E.2-inclusive cost estimate. `--preflight` queries OCI;
+`--plan-only` also validates a saved Terraform plan without applying it.
+Full regression includes both Terraform test files, both Python guard suites,
+the E.2 saved-plan suite, both Bash lifecycle suites, E.1 and E.2 smoke, and both
+live runners. Synthetic lifecycle tests cannot qualify integration. The
+[E.2 test record](../progress/E.2/sprint_E.2_tests.md) owns the exact selectors,
+timestamped qualification logs, completed checks and verification limits.
+
 Use the build, smoke and unit commands above for affected changes.
 Run the live smoke path when changes can affect policy, placement, guest access or cleanup. The sprint test record distinguishes local
 validation from live evidence and tracks integration and regression.
+
+The current E.2 native test file also covers the cleanup-only Terraform
+replication-disable flag. Its saved-plan tests reject any unrelated mutation
+before that intermediate apply. The [current E.2 result](../progress/E.2/sprint_E.2_tests.md#current-outcome--2026-12-05)
+distinguishes passing local qualification, verified automatic teardown and
+the failed recovered-marker read on attempt 3. Attempt 4 returned the exact
+marker, but launcher interruption required cleanup reconciliation. The detached
+whole-command attempt 5 passed with original exit 0 and exact cleanup.
+Full B1 smoke and B2 unit regression then passed. E.1 B3 passed with exact guest
+smoke and final baseline equality after Terraform teardown;
+E.2 B3 and the actual live steps passed, including original exit 0 and exact cleanup at 09:04:59 UTC. Final native export QA passed. Earlier plugin INVALID observations did not require a
+reset: the original guest command subsequently succeeded. Full integration
+regression is required before sprint completion.

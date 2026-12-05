@@ -1,0 +1,23 @@
+{
+  "observed_utc": "2026-12-05T08:08:34.329966+00:00",
+  "price_basis": "price_basis_20261205.json",
+  "price_basis_sha256": "17c9b7a4eef243a04953aecb57d611891537f379ecc9a8491239c7c53ab70e5e",
+  "fresh_price_query": false,
+  "currency": "USD",
+  "assumptions": {
+    "maximum_hours_per_attempt": 1,
+    "ocpus_per_VM": 1,
+    "memory_GB_per_VM": 8,
+    "maximum_GB_per_boot_volume": 100,
+    "E2_attempts_including_full_regression": 6,
+    "E1_regression_attempts": 1
+  },
+  "per_E2_attempt_estimate": 0.10713698630136986,
+  "per_E1_attempt_estimate": 0.05182191780821918,
+  "planned_total_estimate": 0.6946438356164384,
+  "rounded_planning_estimate": 1,
+  "observed_activated_boot_GB": 47,
+  "observed_vpus_per_GB": 10,
+  "limit": "Uses retained current-day public rates, not actual billing. Includes two VMs for the full hour even in failed attempts that never launched standby. Recalculate for material runtime/resource changes.",
+  "current_scope_note": "Five E2 qualification attempts (fourth interrupted after marker success) plus one clean E2 regression and one E1 regression; same per-run resources and <=1h planning assumptions, not a hard PO cap."
+}

@@ -1,0 +1,96 @@
+{
+  "date_utc": "2026-12-04T23:54:20.273332+00:00",
+  "method_revision": "dbe0ae9040a07659406334971287ef073b282e59",
+  "fixture_e2_estimate_confirmed": true,
+  "estimated_run_cost": 1,
+  "cost_currency": "USD",
+  "image_size_mb": 47719,
+  "initial_inventory_count": 0,
+  "plan_sha256": "4fcb7f24728b12a963716f920ff39726465b199a966e192c9721e9bb6218ffb1",
+  "resource_actions": {
+    "oci_core_instance.primary": [
+      "create"
+    ],
+    "oci_core_route_table.private": [
+      "create"
+    ],
+    "oci_core_security_list.agent": [
+      "create"
+    ],
+    "oci_core_service_gateway.lab": [
+      "create"
+    ],
+    "oci_core_subnet.primary": [
+      "create"
+    ],
+    "oci_core_subnet.standby": [
+      "create"
+    ],
+    "oci_core_vcn.lab": [
+      "create"
+    ],
+    "oci_core_volume_group.boot[0]": [
+      "create"
+    ],
+    "oci_identity_policy.agent": [
+      "create"
+    ]
+  },
+  "scope": "existing disposable child; Frankfurt cross-AD; private VMs; no FSDR",
+  "status": "A3 failed; owned-state recovery cleanup verified",
+  "checkout_head": "f0cd57110859802625c14c6e1a8a6d176bc91be6",
+  "tested_source_sha256": {
+    "infra/lab/outputs.tf": "1491f6a7290d2447de7af323127b3c497b834bef5e7a22dae16c38861cb6213c",
+    "infra/lab/main.tf": "b2ede7ccc14b4c1b41a776e3f5c0748ca808be05c1a61eff874a9d06485242bf",
+    "infra/lab/versions.tf": "9c6afa0dd5cd9b385108a27b475346a23fefae3cfb36fc08af45000f6739167d",
+    "infra/lab/variables.tf": "89f233713b810c217e8dfa8d45b65934b142c30e4a110b8867d69fa08f96a2b6",
+    "infra/lab/recovery.tf": "f8ccc9ad5fb2240387d2ce4f8f3a1ad577f9972c8a0897bb0eae7b7ab65522ed",
+    "infra/lab/.terraform.lock.hcl": "8bcc5a41f313ee604f05fb2eb07bb5141077c7515a3298755fd344b8c0391c23",
+    "tests/integration/e2_guard.py": "f644b777766e38e48e991bb7d4eb17bb8fb346bd2d929335553d9e70977a70aa",
+    "tests/integration/e1_guard.py": "327726d496bceccb7e79137ba0584845c715a639c562473af6e80af1af981e6b",
+    "tests/integration/e1_lifecycle.sh": "fa47408a4ddceb027d6ab8120ec5197317f6398d60ec4639b77ea505d1940c57",
+    "tests/integration/run-e1.sh": "ebce0e38c99979a0b0bfc2c71fb6281f8f284d5784902cce3fe81e8ab6aa94ff",
+    "tests/integration/run-e2.sh": "2916fbbac8616cafd6aefe9d1331b77a491edd6834938dd54ae736e25d6e8bc2"
+  },
+  "last_observed_utc": "2026-12-05T00:15:34.084540+00:00",
+  "stages": [
+    "2026-12-04T23:52:17Z preflight",
+    "2026-12-04T23:52:52Z terraform-setup",
+    "2026-12-04T23:54:50Z security-zone",
+    "2026-12-04T23:54:57Z subnet-denial-policy-absent",
+    "2026-12-04T23:54:57Z smoke-vm",
+    "2026-12-04T23:55:21Z smoke-verified",
+    "2026-12-04T23:55:21Z e2-marker-write",
+    "2026-12-04T23:59:12Z cleanup",
+    "2026-12-04T23:59:12Z e2-native-cleanup",
+    "2026-12-05T00:05:45Z cleanup",
+    "2026-12-05T00:05:45Z e2-native-cleanup"
+  ],
+  "observed_outcomes": {
+    "guarded_source_plan": true,
+    "private_source_landing_zone": true,
+    "source_run_command_smoke": true,
+    "replica_freshness": null,
+    "activation": null,
+    "standby_boot_and_exact_marker": null,
+    "cleanup": null
+  },
+  "failure": {
+    "stage": "e2-marker-write",
+    "command_state": "FAILED",
+    "exit_code": 1,
+    "cause": "sudo password required"
+  },
+  "process_exit": 1,
+  "cleanup_reconciliation": {
+    "observed_409_replication_conflict": true,
+    "empty_member_update_rejected_400": true,
+    "full_member_replication_disable_accepted": true,
+    "group_destroyed": true,
+    "source_instance_destroyed": true,
+    "final_inventory_equal": true,
+    "final_inventory_count": 0,
+    "cleanup_exit": 0,
+    "cleanup_verified_utc": "2026-12-05T00:12:01Z"
+  }
+}

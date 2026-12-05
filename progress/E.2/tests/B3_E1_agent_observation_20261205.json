@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-12-05T08:38:29.204094+00:00",
+  "selection": "B3 E1",
+  "stage": "smoke-vm",
+  "native_plugin_state": "INVALID",
+  "native_message": "rpc error: code = Unavailable desc = connection error: desc = \"transport: error while dialing: dial unix /var/lib/oracle-cloud-agent/tmp/plugin421083153: connect: connection refused\"",
+  "mutation_attempted": false,
+  "runner_still_owns_timeout_and_cleanup": true
+}

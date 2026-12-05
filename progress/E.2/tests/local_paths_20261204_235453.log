@@ -1,0 +1,5 @@
+Local Markdown path references checked: 109
+Missing local paths: 0
+
+git diff --check exit: 0
+Anchors and GUI/viewer commands not qualified by this check.

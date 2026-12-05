@@ -1,0 +1,18 @@
+Command: bash tests/integration/run-e2.sh --fixture <protected fixture> --execute
+B3 E.2 exit code: 0
+Source hashes unchanged: True
+2026-12-05T08:45:35Z preflight
+2026-12-05T08:46:07Z terraform-setup
+2026-12-05T08:47:57Z security-zone
+2026-12-05T08:48:05Z subnet-denial-policy-absent
+2026-12-05T08:48:05Z smoke-vm
+2026-12-05T08:48:39Z smoke-verified
+2026-12-05T08:48:39Z e2-marker-write
+2026-12-05T08:52:19Z e2-replica-sync
+2026-12-05T08:55:34Z e2-activate
+2026-12-05T08:56:10Z e2-standby-boot
+2026-12-05T08:57:42Z e2-marker-verified
+2026-12-05T08:57:42Z cleanup
+2026-12-05T08:57:42Z e2-native-cleanup
+2026-12-05T08:59:03Z e2-disable-replication
+2026-12-05T09:04:59Z cleanup-verified

@@ -1,0 +1,17 @@
+UTC: 20261204_231953
+Provider: existing locked OCI 9.15.0 cache; no live OCI calls.
+$ terraform -chdir=infra/lab fmt -check -recursive
+Exit: 0
+$ terraform -chdir=infra/lab validate -no-color
+Success! The configuration is valid.
+
+Exit: 0
+$ bash -n tests/integration/run-e1.sh
+Exit: 0
+$ bash -n tests/integration/e1_lifecycle.sh
+Exit: 0
+$ bash tests/integration/run-e1.sh --help
+Usage: bash tests/integration/run-e1.sh --fixture /absolute/settings.json [--runs 1|2] [--preflight]
+Exit: 0
+$ python3 -B -c from pathlib import Path; compile(Path("tests/integration/e2_guard.py").read_text(), "e2_guard.py", "exec")
+Exit: 0

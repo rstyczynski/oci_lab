@@ -1,0 +1,38 @@
+{
+  "observed_utc": "2026-12-05T09:11:03.083822+00:00",
+  "deck_sha256": "702e9a46afd8db23e274a0099e6a11eb70cf65eb112147e1023c2a8b2805f94a",
+  "slide_count": 19,
+  "draft_pending_native_final_check": true,
+  "package_layout_font_import_passed": true,
+  "saved_notes_checked_all_slides": true,
+  "unchanged_renders_reused": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    19
+  ],
+  "changed_slides_visually_inspected_full_size": [
+    1,
+    11,
+    15,
+    17,
+    18
+  ],
+  "native_PowerPoint_inspection_of_current_export": false,
+  "prior_native_inspection": "handover_presentation_validation_20261205_v11.json",
+  "native_shared_layout_mutation_proof": "native_presentation_inspection_20261205.json",
+  "reuse_scope": "All 12 master/layout XML parts match after generated ID normalization; this supports unchanged shared geometry/inheritance, not a fresh native open of current export.",
+  "current_native_attempts": "PowerPoint and Finder getApp failed cgWindowNotFound; VS Code surface timed out and reset kernel; native launch API unavailable; no connected PowerPoint document-control session.",
+  "operator_action": "Restore unlocked interactive native desktop/PowerPoint control, then inspect current export.",
+  "limits": "All cloud gates and actual live steps passed. Current export native check, final P8 acceptance, completion commit and closure pending."
+}

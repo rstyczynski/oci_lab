@@ -1,0 +1,520 @@
+Historical checkpoint snapshots. Relative links retain original context progress/E.2/. Current checkpoint supersedes stale running/access requests.
+
+# Current continuation — A3/B1/B2 passed; E.1 B3 running / method 2.6.1
+
+Latest native poll checkpoint: 2026-12-05T08:43:00.693006+00:00. E.1 B3 remains running; guest smoke SUCCEEDED.
+Detached supervisor and original runner remain authoritative; no E.2 B3 launch yet.
+
+Verified at 08:33 UTC: original A3 attempt 5 exited 0 at 08:29:21 UTC,
+with exact [] initial/final inventories, zero Terraform resources and unchanged
+source hashes. Its independent receipt is final. Full B1 smoke and B2 unit
+regression passed; their logs are linked from sprint_E.2_tests.md. Supervisor
+PID 76889 is running the E.1 B3 selection, started at 08:29:48 UTC, currently
+at smoke-vm. Do not start a competing E.2 run. Read its private status pointer
+/private/tmp/oci-lab-e2-B3-E1.json and verify final cleanup before E.2 B3.
+There is no current operator-access or deployment-approval blocker.
+
+Verified at 08:37 UTC: current presentation is now the validated 19-slide draft,
+SHA-256 16e8dc6bf1aa356325b2ccbcf6482c41de893898eaf0b4f3b3d75b3cd7abb89a.
+It includes verified attempt-5 recovery and the interrupted-run reconciliation.
+All renders/notes/package/import checked, changed ending opened and inspected
+in native PowerPoint; application closed without save. Prior two-slide native
+shared-layout mutation proof reused only after all 12 master/layout XML parts
+matched ignoring generated IDs. Receipts and Markdown slide map reconciled.
+The earlier 17-slide paragraphs below are historical. E.1 B3 still running at
+smoke-vm (guest command ACCEPTED); do not duplicate cloud work. Prepared only,
+not launched: /private/tmp/oci-e2-b3-live.py, syntax checked. It requires E.1
+exit 0, exact [] cleanup, empty Terraform state and unchanged source hashes
+before starting the final E.2 B3 exercise. Start it detached with all streams
+redirected when the manager can conduct the actual live inspection. It does
+not itself establish handover. No operator action is currently required.
+
+At 08:38:29 UTC E.1 native Run Command plugin query returned INVALID with local
+Unix socket connection refusal; guest smoke remains ACCEPTED. No VM/agent
+mutation attempted. The regression runner is polling with its configured
+1800-second guest timeout and still owns automatic cleanup. Do not start E.2
+B3 until original E.1 outcome and exact cleanup are verified. Separate native
+console history diagnostic /private/tmp/oci-e2-e1-console-diagnostic.py captures
+and retrieves offset 0/length 1000000 privately, then deletes only its owned
+history in finally. Its public receipt is tests/B3_E1_console_diagnostic_20261205.json.
+No alternate access technology or plugin reset has been introduced.
+
+Console diagnostic completed at 08:39:23 UTC: 41,901 bytes retrieved with explicit
+range, native console reaches login/cloud-init final stage. Exact owned history
+deleted; no VM/agent mutation. This does not indicate an early boot stall and
+does not prove guest command availability. Source-plugin socket refusal remains
+unproved in cause. Native original E.1 runner still owns its 1800-second bounded
+wait and cleanup. Public diagnostic receipt links actual native outcomes.
+
+Resume decision: if E.1 eventually exits 0, independently verify exact []
+inventory equality and zero Terraform resources, then start the prepared E.2
+B3 wrapper detached while conducting the live review. If E.1 exits nonzero,
+retain that original gate result, verify cleanup before any retry, and apply
+canonical test_failure_classification.md to an unchanged-code rerun. No fresh
+PO approval is created by a native timeout. Reassess retained cost math if an
+additional exercise is needed; no hard attempt cap was established. Never
+waive the uncompleted E.1 selection or infer its pass from the successful A3.
+
+Latest verified stage: E.1 smoke-verified at 08:42:16 UTC, cleanup entered
+08:42:17 UTC. Guest recovered without intervention despite earlier INVALID
+plugin snapshot. Exact native cleanup and original process exit still pending.
+Prepared final E.2 wrapper remains unlaunched. No operator action is needed.
+
+Current project HEAD is 12eba28 (external method-adoption commit); adopted
+submodule pin is 54556d07243e0d6a71c5bd598e47136d7b8e14a0, version 2.6.1.
+The current manager/test/adoption rules were reread. E.2 remains sole
+Progress/YOLO sprint and PBI-031 unit_tested. No source/test code changed.
+Earlier pin/time/access snapshots below remain historical.
+
+Attempt 4 returned the exact recovered marker at 07:53:02Z with native newer
+sync/lineage, private standby and three source RUNNING samples verified.
+No native plugin mutation occurred. Observer 3910 stopped at early plugin get
+400 InvalidParameter, plugin not present, before capture/reset. The launcher
+then interrupted the original runner during Terraform source teardown; its
+last metadata heartbeat is 07:56:04Z and original exit is unobserved, not 0.
+After a native process inventory established no live runner/Terraform, the
+empty stale child lock was removed. Guarded cleanup-only resume completed at
+08:07:57Z with exact [] inventories and zero Terraform resources. The final
+attempt-4 receipt verifies each recovery criterion without inventing a whole
+command exit. Its original status is interrupted; no deferred criterion is
+silently called passed. No native reset is needed on that cleaned-up target.
+
+To obtain an uninterrupted formal A3 exit, detached supervisor PID 76889
+runs /private/tmp/oci-e2-qualified-pipeline.py. Protected status pointer:
+/private/tmp/oci-lab-e2-qualified-pipeline.json; public receipt:
+tests/qualified_pipeline_20261205.json. It started a fresh attempt 5 via the
+existing native runner; current-attempt pointer is authoritative. The parent
+is detached from the chat process with all streams redirected, so a launcher
+interruption should not terminate this supervisor. Do not duplicate its work.
+
+The pipeline runs A3 attempt 5, then only on exit 0 runs exact full B1/B2
+selectors using the unchanged source/marker/cleanup guards. Only after B1/B2
+pass does it run one E.1 B3 selection with its own teardown. Any failure stops
+downstream execution. It never runs E.2 B3 or marks the sprint complete. Read
+actual private/public pointers and native evidence before assigning statuses.
+Its operator log is /private/tmp/oci-e2-qualified-pipeline-launcher.log; it
+contains protected raw responses. No old watcher session is active.
+
+Six total E2 exercises including final clean regression plus one E1 estimate
+USD 0.695 under retained same-day assumptions, still rounded USD 1 planning,
+not billing or a hard attempt cap. Scope/resources/network/cleanup unchanged.
+After E.1 regression cleans up, the manager must conduct remaining E.2 B3 and
+actual developer-led P9 inspection of current live native operations. Give
+opportunity for PO inspection/questions, record actual feedback only, and do
+not retrospectively label unattended logs as handover. Complete final material
+reconciliation, P8, local increment commit and canonical closure afterward.
+
+Native PowerPoint access is now working. Canonical 17-slide draft was opened
+and a disposable native Save As copy was used for two-slide shared-layout
+inspection. A shared title geometry change visibly propagated to slides 2 and
+4; saved XML confirms same layout and changed shared transform. Test copy was
+saved privately and closed. Canonical SHA-256 remains 461043b3f0ba74a4174ddf138e345f6b2209e71028e8020f8802a939b353da00.
+tests/native_presentation_inspection_20261205.json records actual results.
+The first font input did not change saved title font size; this was not a
+failed inheritance proof. Geometry change furnished the valid native check.
+Current draft still needs successful result/regression updates before final
+handover. No PowerPoint-access operator action is now required; no session
+history archiving rule applies. A CUA call blocked internally for five minutes
+and reset its binding; later native inspection resumed and succeeded. No
+Computer Use activity or manual takeover remains pending.
+
+Latest inspection: supervisor PID 76889 is alive with parent PID 1 (read-only
+escalated process check after sandbox denied the default check). Attempt 5
+source smoke passed at 08:12:07Z and marker write is queued. The supervisor
+and current-attempt pointer are live, not stale session records. Current
+static audit tests/local_links_20261205_081245.log passed 203 local paths,
+45 anchors, whitespace and unchanged tested-source hashes. No other cloud
+run, plugin-reset observer or manual takeover is active. Native PowerPoint
+copy was closed and canonical SHA remains unchanged. Observe the same pipeline
+next; do not request new deployment or phase approval for its covered actions.
+
+Latest verified attempt-5 progress: marker completion 08:15:46.682852Z,
+replica sync 08:16:23Z strictly newer, AVAILABLE native activation with sole
+boot lineage, RUNNING private standby and exact attached activated boot member.
+Exact guest marker and all three source RUNNING samples verified at 08:21:30Z,
+without any plugin mutation. Current A3 is still running cleanup (native cleanup
+08:21:30Z; guarded replication-disable 08:22:47Z); no cleanup/exit pass is yet
+assigned. tests/A3_attempt5_receipt_20261205.json retains the independent checks.
+No B1/B2/B3 phase is declared passed without its recorded exit and evidence.
+The detached supervisor continues and owns the covered downstream selections.
+
+Walkthrough read-only inspection commands were actually verified against run 4
+(tests/walkthrough_inspection_20261205_081633.log), including timestamps, all
+three source states and exact marker/baseline comparisons. Final presentation
+updates must add the verified successful outcome/regression data and the material
+launcher-interruption/reconciliation case; preserve the four existing failure
+slides. Current canonical 17-slide deck remains explicitly draft, with native
+PowerPoint shared-layout inspection proved for its unchanged SHA-256. No new
+operator approval is needed for the next useful step: observe the same pipeline.
+
+---
+
+# Current continuation — attempt 4 / 2026-12-05 07:36 UTC
+
+Native instance-update help succeeded with explicit environment escalation,
+exit 0. The bounded diagnostic observer was subsequently admitted through the
+same permission mechanism. This supersedes earlier claims that an operator
+must generally enable OCI instance-update execution before useful work can
+continue; actual reset outcome is still unobserved. Existing PO sprint scope
+covers this retry. No phase or deployment confirmation is newly required.
+
+A3 attempt 4 runs in session 15346, observer session 3910. The protected
+current-attempt pointer is authoritative; active pointer records both sessions.
+Public gate log: tests/test_run_A3_integration_20261205_073552.log. Observer
+receipt: tests/A3_attempt4_diagnostic_20261205.json; protected status pointer
+/private/tmp/oci-lab-e2-attempt4-diagnostic.json. Read actual status first.
+No B1/B2/B3 watcher is active. Do not start a competing cloud run or reuse
+old attempt-3 mutation inputs. Attempt 3 remains failed and fully cleaned.
+
+The observer waits at most 40 minutes for this exact active attempt's recovered
+marker request. It captures native console bytes offset 0/requested length
+1000000, deletes its exact-created console history, and resets only a verified
+owned RUNNING standby if the same native INVALID/socket-refused condition is
+observed. Original desired config is restored in finally while the target
+remains active/owned. Bounded status polls record whether STOPPED and RUNNING
+were observed. The observer gives initial plugin health up to five minutes to settle before
+selecting a reset; its prior still-waiting process was stopped before any
+cloud action (exit 143), and only the revised worker is active. Source must
+be RUNNING before action. Raw responses remain in
+the protected run directory. Any assisted success must be labeled; fresh clean
+full regression and the required P9 handover are still necessary.
+
+tests/native_diagnostic_scope_20261205.json retains the admitted observer
+scope, bounds and private worker SHA-256 without cloud identities.
+
+No product/test source changed: prior passed A1/A2 qualify the unchanged source
+hashes, while this native diagnostic refines evidence only. Same resources,
+private networking and teardown are retained. Five E2 exercises including
+clean regression plus one E1 estimate USD 0.588 under retained same-day
+conservative assumptions, still rounded USD 1 planning, not billing or a cap.
+Native PowerPoint review remains outstanding; no new application-access
+response exists. No session-history archiving rule applies.
+
+Latest inspection before the manager boundary: source infrastructure and
+private/Security Zone checks passed. Source plugin RUNNING was observed with
+no message at 07:39:27Z; source smoke is still ACCEPTED at 07:42:44Z. The
+observer remains waiting_for_owned_standby, mutation_attempted false. Sessions
+15346 and 3910 remain authoritative and bounded; do not duplicate them. The
+current static check tests/local_links_20261205_074202.log passed 198 paths,
+45 anchors and whitespace. No new regression gate or operator action is needed
+for the next useful step: observe these already admitted jobs. Native
+PowerPoint inspection remains a later outstanding handover requirement.
+
+---
+
+# Current resume outcome — 2026-12-05 07:20 UTC
+
+This section supersedes all earlier running-state snapshots below. The
+method remains pinned to 2.5.2, E.2 is Progress/YOLO, PBI-031 unit_tested.
+No managed-artifact status mutation or new cloud exercise occurred.
+
+A3 attempt 3 finished at 01:19:39Z, exit 1, recovered-marker timeout. Its
+automatic cleanup reached cleanup-verified at 01:19:34Z, with initial.json
+and final.json exactly equal to []. Protected current pointer selects this
+finished run, not an active test. Source hashes are retained. The final public
+receipt and gate log are updated. Sessions 54694 and 61964 stopped after
+upstream failure and ran no regression gate. Do not treat either as pending
+automation or restart them without a newly passing A3. No live run is active.
+
+Current native instance-update help was again rejected before execution
+("rejected by user", no extra reason). The earlier exact standby-only mutation
+was also denied. No alternative path bypassed the rejection. Ordinary repair
+and scoped tests remain PO-authorized, but execution permission is unavailable.
+Do not reuse /private/tmp/oci-e2-attempt3-plugin-*.json: the old target has been
+removed. When access is enabled, verify exact baseline and current ownership,
+then diagnose/reset a newly owned standby under a bounded authorized run.
+Do not launch an unchanged fourth exercise merely to reproduce the timeout.
+
+The protected console capture was retrieved without explicit offset/length.
+Its ending at dracut pre-mount is a partial-evidence limit, not proof of a boot
+stall. Raw text remains private; temporary console history was deleted.
+Next diagnostics must retrieve the full available native snapshot or identify
+its range. Root agent failure cause remains unproved; do not add a speculative
+bootstrap reset or alternate access technology to bypass the denied update.
+
+PowerPoint access/manual-check question is still unanswered. The 17-slide
+deck now has a dedicated BUG-04 failure slide and updated map; native
+application inspection and final live handover remain pending. The Markdown walkthrough/guide/test record now state
+this. Full regression, successful rehearsal/live P9 review, final P8, completed
+increment commit and closure remain required. No session archive rule applies.
+
+Current static audit tests/local_links_20261205_072547.log passed all local
+paths/anchors, whitespace and unchanged tested-source hashes. Package validation
+is sanitized; raw private build receipts remain outside Git. The 17-slide draft
+is copied to the canonical path and all renders are retained under tests.
+
+---
+
+# E.2 authorized runner checkpoint
+
+## Contract and verified work
+
+Read AGENTS.md first, installed rup-strikes-back and applicable artifact/phase
+adapters, pinned manager/role/test rules, plan, backlog, board, local policy and
+Product Owner preferences. E.2 is the only Progress sprint, remains YOLO and
+assigns PBI-031. Test and Regression remain smoke, unit, integration at full
+scope. Root HEAD is f0cd57110859802625c14c6e1a8a6d176bc91be6; method remains
+2.5.2 at dbe0ae9040a07659406334971287ef073b282e59. No method work was performed.
+
+The current request supplies deployment authorization for the already reviewed
+scope. Historical demands for another confirmation are superseded. Protected
+fixture: E.2-inclusive USD 1 estimate, 1 OCPU/8 GB E5 Flex VMs. Source image
+metadata is AVAILABLE and 47,719 MB. Existing changes were preserved.
+
+Fresh A1 and A2 passed. Read-only preflight passed. The guarded A3 attempt
+started at 2026-12-04T23:52:17Z. Source infrastructure was created, private
+landing-zone/active inherited-zone checks passed, and actual source Run Command
+smoke succeeded. The conditional public-subnet-denial policy is absent in the
+inherited recipe, so no policy-specific denial is claimed. Marker write was
+the last observed running stage. [Test results](sprint_E.2_tests.md#current-authorized-execution--2026-12-05)
+link command logs, source hashes and sanitized receipts.
+
+## Resume the existing live attempt first
+
+Manager execution reaches its ten-minute YOLO timebox while native A3 is
+running. Do not start a competing runner, remove its lock or destroy its
+resources from another process. The authorized active runner retains normal
+cleanup and its failure-cleanup trap. This checkpoint does not cancel it or
+claim a completed gate. Tool process session 49536 holds its supervising
+command. The protected local pointer `/private/tmp/oci-lab-e2-active.json`
+records the actual run directory, private operator log and fixture pointer.
+Inspect that existing run or poll the session; verify its exit and cleanup
+before any new attempt. Preserve all private evidence on failure, fix in-scope
+recoverable problems and reconcile that same run before rebuilding.
+
+No new access, selection, mode or deployment confirmation is required for the
+reviewed scope. The next useful action is autonomous observation of A3.
+If the runner has finished, retain a sanitized completed gate receipt and
+verify exact marker, replica freshness, lineage/private boot, source samples
+and equal inventories individually. Never infer success from process absence.
+
+## Remaining required outcomes
+
+PBI-031 remains unit_tested and the board remains under_construction; PLAN.md
+remains Progress. Unverified: marker completion and newer replica sync, native
+activation, private standby boot and exact recovered marker, source samples,
+complete cleanup, formal B1/B2/B3 full regression, P9 PowerPoint/rehearsal/live
+handover and final P8 reconciliation. The walkthrough/handover drafts identify
+the journey and limits; no Product Owner reaction or acceptance is invented.
+No test failure retry exhaustion or flaky deferral is asserted.
+
+No completed increment exists, so P8 prohibits a completion commit. No commit,
+remote write, UI evidence or session archive is claimed. No applicable policy
+requires UI capture or a chat archive for this CLI execution. Once gates and
+handover are satisfied, complete documentation/traceability, audit, commit
+locally and use the canonical sprint-close procedure.
+
+## Continuation checkpoint — marker repair and cleanup reconciliation
+
+This section supersedes the earlier running-marker snapshot. Original A3
+session 49536 exited 1: marker-write failed on sudo, then teardown failed on
+409 replication enabled. Marker I/O now avoids sudo, with a retained red
+assertion and fresh A1/A2 passes at 20261205_000109. Do not mark the repair
+live-qualified. BUG-01 and BUG-02 in the [bug record](sprint_E.2_bugs.md) own
+failures and corrections.
+
+Native recovery verified exact run ownership and disabled group replication
+while preserving its sole member. The original process is finished. A
+cleanup-only invocation reacquired the same child lock and now runs in tool
+session 17140. The protected active pointer records its log and run directory.
+Observe that session and its log first, then verify baseline equality. No
+operator approval is needed for this already authorized old-run cleanup.
+Do not launch a new exercise until the cleanup finishes and BUG-02's
+repeatable native teardown correction has design, tests and implementation.
+
+The PowerPoint/Markdown pair now exists as a draft. All 14 slides were rendered
+and inspected, with one wrapping title corrected. Structural, font and exact
+Artifact Tool import checks passed. The newly observed cleanup failure must
+be added as a dedicated slide before P9 acceptance. Rehearsal/live review,
+A3 retry, full regression, P8, completion commit and closure remain due.
+E.2 stays Progress/YOLO, PBI-031 unit_tested. No method change, remote write,
+UI claim or session archive was made. Current policy requires no chat archive.
+
+Resumed cleanup subsequently removed the source group (one-second destroy
+following native replication-disable) and the source VM. Regional networking
+teardown and final baseline inventory verification remain in progress under
+session 17140. Monitor that same cleanup before implementing/testing the
+repeatable replication-disable prerequisite and launching corrected A3.
+No external decision or new deployment approval is currently needed.
+
+## Second authorized A3 — current continuation
+
+First-run reconciliation is complete: resumed cleanup session 17140 exited 0,
+cleanup-verified at 00:12:01Z, initial/final inventories exactly empty. The
+original A3 remains failed. BUG-02 now has a native Terraform correction:
+cleanup-only flag, retained source group, scoped saved in-place disable plan,
+then guarded destroy. Preserve member IDs and native ownership. Fresh A1/A2
+and E.1 compatibility passed at 001149 after an expected-red guard test and a
+corrected formatting failure. No separate deployment approval is missing.
+
+A3 attempt 2 started at 00:13:03Z in tool session 38673. The protected pointer
+`/private/tmp/oci-lab-e2-current-attempt.json` records its actual private run
+path, log, exit status and frozen source hashes. The active pointer now also
+selects this attempt. Poll that session/read its current evidence first. The
+public log is tests/test_run_A3_integration_20261205_001303.log. It has reached
+actual private provisioning and source guest smoke submission. Its supervisor
+updates the public stage log and captures its eventual exit. No success is
+inferred while it runs, and no competing run may start.
+
+On completion, independently verify newer sync, activation lineage, private
+standby attachment, exact marker, source samples and complete inventory cleanup.
+If the disable-plan guard refuses native computed fields, inspect the saved
+plan before any correction; never bypass it. Fix recoverable in-scope failures
+and reconcile the same run. After A3 passes, run full B1/B2 then B3 (E.1 and E.2).
+The reviewed allowance covers three E.2 attempts total; two have now started.
+Use the remaining E.2 regression attempt for developer-led live handover where
+practical, rather than silently adding deployments. The 15-slide pair now
+contains both failures, with checked renders and matching walkthrough map.
+Update its current results from verified evidence before rehearsal/review.
+No external/operator action is currently needed. Remaining gates, P9, final
+P8, local completion commit and closure still prevent Done.
+
+At the current manager timebox, attempt 2 has verified source guest smoke
+at 00:16:13Z; corrected marker write is submitted and still ACCEPTED at the
+last observation. No newer sync, activation, standby marker or final cleanup
+is claimed. Keep session 38673 running with its cleanup trap. Source and tests
+remain unchanged since its recorded hashes. Read the current-attempt pointer
+and actual outputs before advancing; no Product Owner/operator action is due.
+
+## Current attempt 2 failure and launch repair
+
+Attempt 2 verified source marker write, sync strictly newer than the marker,
+and native activation/sole boot-member lineage. The installed CLI then rejected
+--create-vnic-details before any standby launch. Cleanup in session 38673
+removed native clones and successfully applied the guarded Terraform source
+replication-disable update; source destroy/final inventory are still pending.
+Poll this same session first. Original version hashes and proved partial
+criteria are in tests/A3_attempt2_activation_receipt_20261205.json.
+
+BUG-03 now uses native --subnet-id and --assign-public-ip false. The actual
+argument list is parsed by installed CLI help inside existing UT-5. Expected
+red and passing correction are retained. Fresh A1/A2 run in session 3263;
+read their outcome/logs before another live attempt. Local regression watcher
+72050 must stop on the failed A3 and has no deployment authority. Check its
+protected pointer /private/tmp/oci-lab-e2-regression-local.json before reuse.
+Its B1/B2 gates have not qualified anything yet.
+
+Correct the earlier three-attempt allowance interpretation: that number came
+from the agent's planning estimate/request, not a Product Owner-imposed hard
+attempt cap. The current explicit authorization covers the in-scope test and
+recoverable-retry procedures at the same sandbox/shape scope, under canonical
+retry limits. Do not invent another deployment approval from the earlier
+runner request. Reassess genuinely changed resource/cost scope separately.
+
+The 15-slide draft must add BUG-03 and update actual results before P9 can pass.
+Computer Use automatic approval rejected opening Microsoft PowerPoint, with
+no reason beyond application access not approved; no bypass was attempted.
+Artifact package/import/render checks remain valid, native app inspection is
+pending. Current policy requires no session archive. E.2 stays Progress/YOLO,
+PBI-031 unit_tested. Remaining A3, full regression, P9, final P8, local completion
+commit and closure remain open. Next useful work needs no operator action:
+verify cleanup and local gates, then launch the repaired in-scope A3 retry.
+
+Session 3263 subsequently exited 0: fresh A1/A2 passed at 002646 after BUG-03.
+No code changed after those checks. The manager reaches its ten-minute bound;
+keep failed attempt 2's cleanup active, verify its final inventory, then continue
+with the corrected launch. No new deployment approval is due for that scope.
+
+## Current attempt 3 and local-regression watcher
+
+Attempt 2 exited 2; automatic cleanup finished at 00:28:15Z with exact empty
+inventories and no manual intervention. Its native Terraform replication-disable
+and native clone cleanup worked. BUG-02 is fixed. Watcher 72050 stopped after
+A3 failure without running B1/B2. The latest passing local gates are 002646.
+
+Attempt 3 started at 00:31:12Z, tool session 3651. Its public log is
+tests/test_run_A3_integration_20261205_003112.log. The protected current-attempt
+pointer and active pointer select it, and /private/tmp/oci-lab-e2-attempt-3.json
+retains metadata/source hashes; attempt 2 metadata is preserved separately.
+Observe this same run first and never launch a competing exercise. It has
+passed real source smoke; all later stages require actual evidence inspection.
+
+The full local-regression watcher for exactly attempt 3 runs in session 54694.
+Its protected status is /private/tmp/oci-lab-e2-regression-local.json. After
+A3 exit 0 it verifies recovered bytes, cleanup/inventories and frozen hashes,
+then runs full B1/B2 with timestamped logs, stopping on failure. It never deploys
+or starts B3. Inspect its actual result before assigning any gate status.
+B3 still requires both E.1 and E.2 live selections after B1/B2. Use actual
+operator-facing progress to conduct the later required developer-led handover;
+do not call unattended logs a completed live review.
+
+The 16-slide draft now includes all three material failures and repairs, with
+matched walkthrough, all final renders retained, changed slides inspected and
+package/import/font/layout checks passed. Native PowerPoint app inspection
+remains denied, with no bypass or invented review; no session archive is required.
+No code changed after 002646. Remaining successful A3, full regression, P9,
+final P8, local completion commit and closure prevent Done. Current authorization
+covers the same in-scope retries; do not infer a Product Owner hard attempt cap
+or new confirmation from the earlier agent's three-run estimate.
+
+At this manager's ten-minute boundary, source smoke on attempt 3 passed at
+00:33:45Z and corrected marker write remains queued at last inspection.
+Continue sessions 3651 and 54694 from their protected metadata, without another
+deployment. Freshness/activation/guest/marker/cleanup need actual current-run
+proof. No operator action is needed for that next cloud step. Native PowerPoint
+application review remains denied; do not retry the refused access or claim it
+occurred. Static render/package inspection is the actual presentation evidence.
+
+Latest stage inspection supersedes the queued-marker sentence above: attempt 3
+reached e2-replica-sync at 00:37:35Z, so marker write succeeded. Newer sync and
+the remaining recovery/cleanup criteria still require verification.
+
+## Current private standby and queued full regression
+
+Attempt 3 in session 3651 now has a strictly newer sync, AVAILABLE activation,
+RUNNING private standby and verified activated boot attachment. At last read,
+standby Run Command was ACCEPTED; exact marker, final source sample and cleanup
+are still unverified. Read actual current outputs before marking any criterion
+passed. tests/A3_attempt3_receipt_20261205.json records the inspected partial
+proof and source hashes. No source code changed and A3 remains running.
+
+Session 54694 still owns the gated B1/B2 watcher. Session 61964 owns a further
+bounded watcher for B3's E.1 selection, waiting for successful A3 and passed
+B1/B2 with unchanged hashes and cleanup. Its protected status pointer is
+/private/tmp/oci-lab-e2-B3-E1.json. It runs only the approved E.1 --runs 1 command
+and teardown, never E.2 B3. Inspect all three job statuses/logs before starting
+anything else; do not launch E.2 regression while E.1 owns the child.
+The current attempt-3 pointer and regression pointers remain authoritative.
+
+After A3 passes, verify native evidence independently and read the queued local
+regression outcomes. Once E.1 B3 finishes cleanly, the manager must perform the
+remaining E.2 B3 and required live developer-led handover, update results in the
+16-slide pair, then perform final P8, traceability, local commit and closure.
+Do not treat asynchronous queued jobs or process exit alone as completion.
+
+The PowerPoint access/manual-check question is now pending through the text
+input tool. It addresses a real Computer Use application approval rejection
+and the native shared-layout check required by the Presentations skill/local
+PowerPoint workflow. No affirmative response or review result exists yet;
+do not assume one or repeat the refused app action without new authority.
+Cloud continuation needs no operator action. No session archive is required.
+Updated four-E2 plus one-E1 planning math is USD 0.48 under retained assumptions,
+with an observed activated boot size of 47 GB. No hard attempt cap is invented.
+
+## Native agent diagnostic and actual environment rejection
+
+The current attempt remains 3 / session 3651, current pointer unchanged.
+Native plugin get on source returns RUNNING. Standby returns INVALID with
+local Unix socket connection refused, last updated 00:45:24Z. Raw detailed
+responses are primary/standby-plugin-detail.json and *-latest.json in the
+protected run directory. Both launch modes/options are PARAVIRTUALIZED with
+UEFI_64. Native serial-console capture/retrieval succeeded, but captured text
+ends in dracut pre-mount; actual guest boot and marker are unproved. Exact-owned
+console history deletion exited 0; receipt standby-console-delete.json is
+private and public sanitized agent diagnostic receipt links actual results.
+
+A standby-only native plugin disable/enable diagnostic was prepared with
+exact run tag/name/state/original-config checks. Both the update help command
+and the actual DISABLED update were rejected before execution by the
+environment ("rejected by user"), with no further reason. No mutation occurred.
+Do not bypass this rejection through another execution path. A separate
+asynchronous access question is pending in this chat for that scoped update;
+no response exists. Inputs /private/tmp/oci-e2-attempt3-plugin-disabled.json
+and -enabled.json are protected; if authority arrives, refresh ownership and
+state before use, because automatic teardown may already have run.
+
+The running A3 and cleanup remain independent; inspect their bounded outcome
+and exact inventory equality before another exercise. B1/B2 watcher 54694 and
+E1 B3 watcher 61964 still require upstream success and must not be duplicated.
+The previously pending PowerPoint access/manual-check question is unanswered.
+BUG-04 records the new failure without claiming a proven cause or repair.

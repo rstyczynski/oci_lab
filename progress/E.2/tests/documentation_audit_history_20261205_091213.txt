@@ -1,0 +1,486 @@
+Historical audit narrative; original relative-link context progress/E.2/. Current audit supersedes pending cloud snapshots.
+
+# Sprint E.2 documentation audit
+
+## Quality-gate advance — 09:05 UTC
+
+Independent final B3 verification passed after original exit 0. Cleanup verified
+09:04:59 UTC, exact [] baseline equality, zero Terraform objects and unchanged
+source hashes. All required A1/A2/A3/B1/B2/B3 selections passed without criterion
+waivers; both B3 live runners passed. The current native source/boot/marker and
+cleanup checks are linked from the test record and live ledger. Implementation,
+test profile, SRS constraints and accepted design were reviewed against actual
+native behavior. Quality status advances to implemented/tested under the canonical
+manager; PLAN remains Progress/YOLO. Phase 5 may now reconcile final materials.
+
+This is the quality transition, not final P8 completion or documentation
+acceptance. Final presentation/Markdown consistency, native changed-slide check,
+fresh direct plan-only example, Phase 5 traceability/summary and final scope/link/
+identity/diff audit remain due before the one coherent completion commit and
+canonical close. No phase-only commit or remote push is performed.
+
+## Current audit checkpoint — 08:48 UTC
+
+A3 attempt 5 passed with original exit 0, exact [] baseline equality, zero
+Terraform resources and unchanged source hashes. B1 smoke and B2 full unit
+regression passed. E.1 B3 passed original exit 0 with exact cleanup; E.2 B3/live walkthrough
+started at 08:45:34 UTC and is in progress. Test record,
+README, architecture, implementation, manual and handover were reconciled to
+those observed outcomes. The handover record identifies attempt 5 as an
+unattended technical rehearsal and explicitly identifies skipped human checks.
+No live handover or PO feedback is invented. P8 remains incomplete. Fresh handover preflight passed, actual native plan
+and private source placement were inspected in this chat, and a live observation
+ledger records actual steps without inventing Product Owner feedback.
+
+The current 19-slide draft adds the interrupted-run reconciliation and verified
+native recovery, while retaining unfinished gates. Package, layout, font and
+Artifact Tool import checks passed. Saved native notes were inspected on all
+19 slides; changed slides 11 and 15–19 were visually inspected individually.
+The other 13 slide PNGs are byte-identical to earlier inspected renders.
+Native PowerPoint opened the new export, showed 19 slides, and the result,
+remaining-work and closing slides were inspected before closing without save.
+The prior native shared-layout mutation proof remains applicable: all 12
+master/layout XML parts match after normalizing generated creation/relationship
+identifiers. The receipt records the reuse boundary. No slide content claims
+complete regression or handover. The initial unnecessary count declaration was
+rejected by the new finalizer; it was removed because no fixed user count was
+requested, then the rebuilt deck passed. All factual slide claims trace to the
+current test record. Final outcome updates remain due after B3/live review.
+
+[Local path check](tests/local_paths_20261205_083508.log) inspected 168 maintained
+paths with zero missing. [Anchor/path check](tests/local_links_20261205_083740.log) subsequently passed
+183 paths and 50 anchors with zero missing. The [identity scan](tests/identity_scan_20261205_083829.log)
+found no OCI identity patterns in 87 public text/JSON/log files or PPTX XML.
+These are scoped checks, not a comprehensive secret scan. Final full P8
+reconciliation remains due after B3 and live handover. git diff --check passed. Unrelated existing E.1 artifacts,
+.DS_Store, .codex-cli and RUPStrikesBack.patch changes are preserved and excluded
+from this increment's intended staging. No phase-only commit was created.
+
+Historical E.1 diagnostic evidence is separate from completed A3: native plugin
+INVALID/local socket refusal, pending guest smoke ACCEPTED, console reaches
+login/cloud-init final. Read-only plugin query and native console capture/read/
+delete are recorded in sanitized receipts; raw console remains private. No
+VM/agent reset altered the regression measurement. The configured wait and
+original runner cleanup remained authoritative. E.1 subsequently completed exact
+guest smoke and baseline equality with exit 0 without mutation. The current
+presentation slide 18 was reconciled to this result, all 18 other render PNGs
+were byte-identical to the inspected prior revision, notes/package/import passed,
+and the changed slide was opened and inspected in PowerPoint before closing
+without save. Final E.2/live handover outcomes and full P8 remain pending.
+
+The implementation narrative was consolidated against actual source and current
+verified outcomes; original text is archived and all legacy linked anchors are
+preserved. Incorrect old one-case/three-case counters now reflect two native E.2
+Terraform cases and four saved-plan cases; B2 has seven Terraform cases total.
+Code ownership, guards, exact teardown and native CLI inputs are linked to actual
+files. No new product behavior or gate-source change was introduced. The latest
+[link/anchor check](tests/local_links_20261205_085449.log) passed 203 paths and 48
+anchors, including retained historical aliases. The final wrap-up draft and final
+B3 independent receipt verifier are prepared privately only; Phase 5 has not
+started and no completion is claimed. Native live freshness/activation/private
+boot inspections are recorded separately from pending guest recovery/cleanup.
+
+### Historical audit snapshots
+
+The observations below retain their original chronology. Current gate and
+access decisions above supersede earlier pending/rejected snapshots; no current
+operator approval blocker is inferred from them.
+
+## Walkthrough inspection commands
+
+The walkthrough now gives the actual read-only timestamp, three-source-state
+and exact-byte/baseline comparisons used during the live review. Each command
+was executed against attempt 4's retained native responses and exited 0;
+[inspection verification](tests/walkthrough_inspection_20261205_081633.log)
+retains visible results without raw identities. This is a documentation check,
+not a new integration or regression pass. The guide now accurately records
+native PowerPoint inspection as verified while final outcome updates and the
+live product handover remain pending. BUG-01 is fixed on observed unprivileged
+source write and exact recovered read; BUG-04 still records the intermittent
+agent symptom without asserting a proven root cause or reset repair.
+
+## Verified recovery and detached qualification
+
+Native freshness, activation, private boot attachment, exact marker and all
+three source RUNNING observations passed on attempt 4 without a plugin reset.
+The original process was interrupted during source teardown; guarded cleanup
+reconciliation verified exact empty inventory and zero state resources. No
+original exit code is invented. Detached attempt 5 now owns formal A3; the
+supervisor permits B1/B2 then E.1 B3 only after upstream success. Current
+README, architecture, test profile, implementation, manual, test/handover
+records and checkpoint distinguish the verified journey from incomplete
+whole-command qualification and full regression. Status remains unchanged.
+
+External project commit 12eba28 adopted method 2.6.1. Current pinned manager,
+adoption and quality rules were inspected; no method edit or scope change
+was made by this execution. Native PowerPoint inspection is now observed:
+two slides share the same content layout and a changed title geometry on a
+disposable native copy propagated to both. Saved XML corroborates the change;
+canonical SHA-256 remains unchanged. This resolves the prior app-access limit,
+but successful live handover and final result-material updates remain required.
+No code or gate-source hashes changed; no new tests are called regression.
+
+## Native diagnostic continuation
+
+The default-execution rejection was recoverable through the environment's
+explicit escalation mechanism: native instance-update help exited 0, and the
+bounded observer was admitted. Earlier access-blocked snapshots remain
+historical. The current [diagnostic design](sprint_E.2_design.md#bounded-native-guest-agent-diagnosis--2026-12-05)
+preserves native ownership, exact acceptance and source hashes. Actual cloud
+reset outcome is not yet verified. No alternate access technology or speculative
+product bootstrap was introduced. A3 attempt 4 runs with failure cleanup; no
+regression job is prematurely queued. Test/handover/checkpoint records now
+identify current sessions and evidence. P8/P9 and closure remain incomplete.
+
+## Current reconciliation — completed attempt 3
+
+This audit supersedes earlier running-state and authorization-pending snapshots
+below. It is an incomplete P8 audit, not a completion or closure record.
+
+Checked PLAN and board against the pinned method and assigned PBI-031: E.2
+remains the sole Progress/YOLO sprint, under_construction/unit_tested. Neither
+artifact changed in this resume. SRS acceptance and scope are unchanged.
+The actual native source/standby records and completed A3 stage log establish
+newer sync, activation lineage, private standby and exact boot attachment.
+The recovered marker timed out; final source-after-read proof is missing.
+Initial/final inventories are exactly equal to [], and automatic cleanup
+completed at 01:19:34Z. Both queued regression watchers stopped without gates.
+
+Reconciled the test-record introduction and acceptance mapping, implementation,
+BUG-03 verified launch repair, BUG-04 unresolved guest-agent failure, manual,
+walkthrough, handover and checkpoint against those observations. README,
+architecture and test profile link the current outcome. Historical raw logs
+and prior snapshots are preserved. No production/test source changed and no
+redundant smoke/unit rerun is presented as regression.
+
+The native instance-update help command was rejected again in this invocation,
+confirming that the earlier actual scoped-update denial remains unresolved.
+No alternate route bypassed it and no unchanged fourth deployment was started.
+The old target is cleaned up; its prepared mutation inputs are invalid for
+future execution. Corrected the console inference: the retrieved excerpt has
+no explicit byte-range proof and cannot locate a guest boot stall.
+
+Updated the canonical presentation pair to 17 slides, including a dedicated
+guest-agent timeout slide. Exact export package/import/layout/font checks pass;
+notes were inspected from saved XML. Slides 1–10 retain identical previously
+inspected render bytes; changed slides 11–17 were visually reinspected.
+The [presentation receipt](tests/handover_presentation_validation_20261205.json)
+and [exact package receipt](tests/handover_package_validation_20261205.json)
+retain results. Native PowerPoint inspection is still denied/unperformed; no
+native shared-layout review, successful rehearsal or live handover is claimed.
+
+Remaining gates are successful A3, full B1/B2/B3, native presentation review,
+rehearsal/live P9, final P8, completed-increment local commit and canonical
+closure. P8 therefore still forbids a completion or phase-only commit. No
+remote write occurred and no session-history archiving rule applies.
+
+
+Current static verification: [audit log](tests/local_links_20261205_072547.log)
+checks 191 local paths and 43 Markdown anchors, including explicit HTML ids,
+with zero missing/unresolved targets. Whitespace passes and all 20 frozen
+implementation/test source hashes still match attempt 3. An earlier checker
+omitted explicit HTML ids and reported one false positive; the document already
+had that anchor. No product implementation correction was needed.
+
+## Historical runner resume — method 2.5.2
+
+Current checkout HEAD f0cd571 already records the method upgrade. Verified
+method pin dbe0ae9040a07659406334971287ef073b282e59 without changing the submodule.
+The new shared rule requires upstream versioned fixes for shared-method bugs;
+this resume performs only project-local E.2 implementation. AGENTS.md and the
+installed manager/design/construction/quality adapters were reread. The prior
+canonical procedures remain unchanged across the pinned method update.
+
+PLAN.md still assigns only PBI-031 to the sole active E.2 sprint, in YOLO mode,
+with all three test and regression levels. No activation, scope, mode or
+publication change occurred. After passing current smoke/new unit and local
+E.1 compatibility checks, the four-column board records PBI-031 as unit_tested
+and the sprint as under_construction. The current implementation record uses
+the same status. Older sections below describe earlier invocations and must
+not be read as the present runner state.
+
+Reviewed SRS NFR-01/04/06/07/08 against private topology, exact inventory
+accountability, cost estimation, native responsibilities and technical sources.
+No requirement changed. Architecture now links the actual native runner and
+current result limits. The test profile selects all new checks and both live
+integration paths. Setup identifies the initial and current method pins.
+Design specifies runner ownership, refusal of implicit execution, saved-plan
+boundary, cleanup and new UT-4/UT-5 cases before runner work. The native-API
+glue remains a prototype pending live evidence. UT-4 retained a preimplementation
+failure; UT-5 has no retained preimplementation red observation, which is
+explicitly disclosed in the implementation record.
+
+Implementation, test record, README and operating guide now describe the
+implemented runner, passing local checks and successful read-only plan without
+claiming recovery. The guide explains each encapsulated invocation, stages the
+protected fixture interactively and distinguishes observed plan stages from
+unrun execution expectations. The retained E.1 settings were found from a
+completed run and reused only for a new read-only preflight/plan. The proposed
+deployment does not rely on an old plan or inherit E.1 deployment approval.
+
+The live preflight found empty inventory and an inherited active zone; a
+sanitized receipt records exactly nine creates and the protected raw plan hash.
+Current public USD pricing was retrieved from Oracle, and the guide gives the
+source rates, resource/runtime assumptions, calculation and estimate
+limitations. Its deployment request covers up to three E.2 attempts and one E.1
+regression with run-owned cleanup. Explicit operator approval was requested
+through the current chat; no approval is inferred while that request is pending.
+
+Local smoke, new unit and development compatibility passed. See the
+[current test artifacts](sprint_E.2_tests.md#artifacts--current-runner-resume).
+Formal A3 and B1/B2/B3, P9 materials/rehearsal/live handover, completion commit
+and closure remain pending. P8 therefore does not permit a PBI completion
+commit yet. Existing user changes remain uncommitted and unrelated metadata
+and launcher files are untouched. No current project rule requires a session
+history archive, and no UI was used or UI outcome claimed.
+
+Current navigation/whitespace audit passed 97 local paths, 27 Markdown anchors
+and `git diff --check` in the
+[retained log](tests/local_links_20261204_234236.log). A legacy manual anchor is
+preserved so earlier E.2 records still navigate to the current deployment scope.
+
+The recorded old blocker “unfinished runner” is resolved locally. The present
+external dependency is explicit authorization for the additional disposable
+deployment, including cost assumptions. On approval, stage a new protected
+fixture from the verified saved settings, confirm image/volume size before
+apply, and run A3; stop to recalculate if assumptions change. Finish formal
+regression and P9, reconcile P8, then commit and apply the sprint-close procedure.
+
+## Checked scope and evidence
+
+At the Product Owner's direction, removed the assistant-proposed monetary
+allowance from current operating guidance and the price receipt. Retained
+cost estimates are planning information and do not establish a spending cap.
+
+Historical audit from the preceding partial implementation.
+
+AGENTS.md, local policy and Product Owner preferences were read. PLAN.md has only
+E.2 active with YOLO mode and all three test/regression levels. BACKLOG.md assigns
+PBI-031's unchanged live acceptance criteria. PROGRESS_BOARD.md now records E.2
+and PBI-031 under_construction; PLAN.md remains Progress. Existing user changes
+and staged files were preserved.
+
+The SRS and architecture establish private cross-AD recovery and native technology
+ownership; no requirement or scope change was made. Architecture and test profile
+link to the E.2 design/results. README links to current partial operating guidance.
+Setup, design, implementation and test records consistently distinguish mock-plan
+proof from pending live acceptance. The manifest explicitly marks its integration
+selection pending; it is not a complete qualification manifest.
+
+## Outstanding gates
+
+Full P8 completion audit is blocked by unfinished integration implementation,
+missing live E.2 results and formal regression, and pending P9 walkthrough/PPTX,
+rehearsal and live handover. No completion commit or closure is permitted under
+local P8/P9. No remote write was attempted. Work is retained uncommitted for resume.
+No live UI was operated, and no policy requires a session archive for this local
+CLI preparation. No UI evidence or archive is claimed. Private identifiers,
+credentials, fixtures and raw tenancy evidence were not copied into these records.
+
+## Resume
+
+Finish the guarded integration entry point, obtain the bounded deployment
+permission described in the manual, run integration and regression, then complete
+handover and closure. The run did not exhaust test retries or mark the sprint failed.
+
+Local Markdown path checks passed for 64 references; anchors were not
+automatically checked. `git diff --check` passed. No source publication, cloud
+mutation or user approval is recorded.
+
+## YOLO resume audit — 2026-12-05
+
+Read root instructions, plan, backlog, board, local patch, preferences, installed
+phase adapters and pinned canonical procedures. The current invocation's YOLO
+mode is explicit and E.2 alone remains active. Prior managed history and
+Product Owner approvals are preserved. No method work or pin update occurred.
+
+Checked SRS scope and architecture's native responsibilities against the new
+offline validator. It validates evidence only and does not replace native OCI
+operations. Checked the test profile, setup, design/test specification,
+implementation, test record, README and board against current partial behavior.
+Corrected the stale claim that readiness smoke ended during provider install;
+the actual log records success. Added UT-3 selectors to both manifests and
+documented their narrow coverage. README's partial E.2 description and the
+under_construction board row remain accurate. No other sprint artifacts changed.
+
+Fresh A1, A2 and development compatibility results are linked from the
+[test record](sprint_E.2_tests.md#artifacts--resume). All retained logs identify
+commands and return codes. The expected missing-helper test failure is retained.
+No live schema evidence is claimed after the execution tool rejected that
+request. Full P8 approval remains blocked by unfinished runner and live gates;
+P9 walkthrough, PPTX, rehearsal, demonstration and closure remain outstanding.
+The manager's bounded YOLO run ends with resumable, uncommitted local work.
+PBI-031 is incomplete, so P8 still prohibits a completion commit. No remote
+write, deployment, session archive or UI capture was performed.
+
+Final local validation checked 74 paths, 20 Markdown anchors and whitespace;
+all passed in the [retained audit log](tests/local_links_20261204_232109.log).
+These are navigation and formatting checks, not a complete P8 or P9 acceptance.
+
+## Exact continuation requirements
+
+Construction remains the next stage. Implement the guarded native E.2 runner
+and connect UT-3 before attempting A3. Extend its saved-plan scope explicitly
+for storage-only resources, preserve the existing E.1 boundary, and retain
+activation/member identities for interrupted-run cleanup and full inventory
+comparison. Do not retry the rejected schema command without authorization.
+
+For live execution, the operator must identify the approved protected fixture,
+provide a current E.2 cost estimate including replica and activated storage
+and overlapping VMs, and explicitly authorize the disposable deployment and
+cleanup described in the [manual](user_manual.md#deployment-boundary-for-product-owner-authorization).
+The runner request expressly reserves deployment authorization; YOLO does
+not supply it. Then run IT-1, full regression at all three recorded levels,
+prepare and rehearse the P9 presentation pair, perform the live handover,
+complete P8/P9, commit locally and apply the sprint closure procedure.
+No numerical cost or resource identity is invented in this checkpoint.
+
+## Current authorized execution — 2026-12-05
+
+The Product Owner explicitly requested E.2 execution in its recorded YOLO
+mode and authorized in-scope test/regression procedures, including scoped test
+deployments. This supersedes earlier runner requests for a separate deployment
+confirmation. Mode remains YOLO; E.2 is the sole Progress sprint and PBI-031
+is its only assignment. Method pin remains 2.5.2 at
+dbe0ae9040a07659406334971287ef073b282e59; no method work is undertaken.
+
+The protected fixture confirms the E.2-inclusive estimate (USD 1), one OCPU,
+8 GB per E5 Flex VM and the previously reviewed disposable child/AD pair.
+Fresh A1 and A2 passed; read-only preflight completed with zero exit status.
+The authorized A3 attempt uses the existing guarded runner, native APIs,
+private evidence and run-owned cleanup. Earlier authorization-pending text
+in retained snapshots is historical. No remote publication is authorized.
+See the [current test record](sprint_E.2_tests.md#current-authorized-execution--2026-12-05)
+for the observed outcome and continuation requirements.
+
+Fresh local qualification passed and the current live test has reached source
+Run Command; see the linked current test record. A3 is still running, so no
+integration pass, clean inventory, completed PBI or closure is asserted.
+The current walkthrough and handover record are explicitly drafts. PowerPoint,
+rehearsal and live review remain pending. Local path/whitespace checks passed;
+viewer commands and new anchors remain unqualified. P8 completion audit and
+local completion commit remain blocked by missing acceptance evidence.
+The manager timebox does not justify killing a native operation or leaving
+cleanup unowned: the authorized runner retains its failure trap and normal
+teardown. Resume by observing that same attempt before any new cloud run.
+
+## Marker repair and handover draft audit — 2026-12-05
+
+Current history and retained source/API evidence establish a failed live marker
+write and failed automatic teardown. Recorded both failures in BUG-01/02 and
+current tests/checkpoint. Accepted design now specifies marker I/O without
+administrator permission. UT-5 failed first on sudo and fresh A1/A2 passed after
+removal. Requirements, privacy, exact bytes and newer sync remain unchanged.
+Architecture still assigns source lifecycle to Terraform; the repeatable
+replication-disable prerequisite needs a native Terraform design/test correction
+before another A3. Owned-state cleanup used OCI's native update without changing
+technology, then resumed guarded Terraform teardown on the same saved state.
+No external confirmation is missing for the approved scope.
+
+The 14-slide PPTX draft borrows E.1's plain engineering cover and Arial/teal
+layouts. Rendered and visually inspected every slide, corrected the wrapping
+title, and reinspected changed slide 12 and ending 14. Exact import, package,
+font and geometry checks passed. The walkthrough now maps stages to slides.
+Source notes are present on content slides; navigation dividers have no notes.
+Native PowerPoint inspection, successful live rehearsal, developer-led review
+and the new cleanup failure slide remain pending. The deck is not accepted
+handover material yet. No Product Owner reaction or acceptance is invented.
+
+PLAN/board remain Progress/under_construction and unit_tested. No completion
+commit, remote write, archive or UI claim is permitted by these partial results.
+The current checkpoint identifies the active cleanup process and exact next
+work. Earlier snapshots are historical and do not supply a current gate pass.
+
+## Native teardown correction and verified first-run cleanup — 2026-12-05
+
+The first run's recovery cleanup exited 0 with exact empty baseline equality
+at 00:12:01Z. Preserve its A3 failure. The accepted design now specifies a
+native Terraform update before source destroy, with the pinned provider's
+replica-deletion flag, false preservation in cleanup only and null ordinary
+flags. Source identity, compartment, AD, membership and unrelated fields must
+remain unchanged. The saved update guard permits only that group's in-place
+mutation and retains E.1 provider/input checks. No alternative lifecycle
+technology, method upgrade or approval boundary was introduced.
+
+Extended existing native Terraform and saved-plan suites before implementation;
+the new guard case first failed. Corrected one smoke formatting failure. The
+latest A1/A2 passed at 001149 and E.1 development compatibility passed. Full
+B1/B2/B3 remain pending after A3; no development check is presented as formal
+regression. SRS acceptance is unchanged. Architecture/test profile now describe
+native teardown ownership; implementation, manual, walkthrough, test record,
+bug record and current checkpoint distinguish local proof from live qualification.
+PLAN/board remain Progress/under_construction and unit_tested. No source/test
+change occurred after the second A3 started; its private pointer retains hashes.
+
+The current presentation has 15 slides. Unchanged slides 1–12 have identical
+render bytes to the inspected revision. Rendered and inspected new slide 13,
+renumbered acceptance 14 and closing 15. Exact import, package, font and layout
+checks passed; current evidence includes both failures and their consequences.
+The Markdown map and operating guide now match. Native PowerPoint inspection,
+rehearsal/live review, successful recovery/automatic cleanup, full regression,
+final P8 reconciliation, completion commit and closure are still due. No
+Product Owner acceptance is inferred and no session archive/UI claim is made.
+
+## Read-only native-plan and marker evidence — 2026-12-05
+
+Actual source marker write succeeded at 00:20:07.192034Z on attempt 2. Replica
+freshness, activation, standby marker and complete teardown remain pending.
+Recorded a sanitized snapshot and native refresh=false plan receipt. The plan
+was built from copied actual state after isolated backend initialization,
+keeps eight resources no-op, and changes only the two approved source-group
+flags. The guard accepts it. This is stronger plan-shape evidence than the
+synthetic unit fixture but does not prove native update/teardown execution.
+No code or selected acceptance criterion changed, and source hashes remain
+frozen. A bounded watcher may run B1/B2 only after successful A3 evidence and
+matching hashes; B3 and final statuses remain manager-owned.
+
+Native PowerPoint application review was refused by automatic Computer Use
+approval. Retained actual tool outcome and no stated reason beyond not approved;
+no bypass or native UI claim followed. The existing final-slide renders,
+package/import and notes checks remain the actual inspected evidence. Native
+PowerPoint review and P9 live handover are still pending. No session-history
+archive is required by current policy.
+
+## Third-attempt and failure-material reconciliation — 2026-12-05
+
+Attempt 2 exited 2 with automatic cleanup verified at 00:28:15Z and exactly
+empty inventories. Its activation/lineage evidence remains useful partial
+acceptance proof; do not call its A3 passed. BUG-02 is fixed on observed native
+Terraform update/destroy and complete automatic cleanup. BUG-03's actual CLI
+parser failed first, then passed with fresh A1/A2 at 002646. No source/test code
+changed after those gates. Current attempt 3 and its source hashes are retained
+outside Git; the public log records stages and eventual exit. The new bounded
+full B1/B2 watcher is gated on successful attempt 3, exact bytes, final inventory
+and matching hashes; no B gates are asserted while it waits. B3 remains due.
+
+The 16-slide draft now gives each material failed approach a dedicated slide,
+including native launch parsing and measured correction. Changed 12/14/15/16
+and closing were visually inspected, unchanged renders compared byte-for-byte,
+and package/import/font/layout/notes checks passed. The walkthrough map and
+manual now match, with a direct CLI reference plus installed-version evidence.
+Corrected the old agent-authored three-run planning estimate: it is not a Product
+Owner-imposed hard retry cap. Current authorization covers the same scoped test
+and recoverable-retry procedures under canonical limits.
+
+Native PowerPoint inspection remains blocked by the earlier application approval
+rejection. No bypass or native UI review is claimed; session-history archiving
+is not required. Current path/whitespace audit passed. PBI-031 remains unit_tested,
+PLAN Progress/YOLO and board under_construction, with successful A3, full
+regression, P9, final P8, local completion commit and closure still pending.
+
+## Third-attempt private boot and regression preparation
+
+Recorded inspected native newer-sync, activation lineage, private RUNNING
+standby and exact boot attachment in the third-attempt receipt. Marker read
+and cleanup are pending. Queued local and E.1-regression watchers have explicit
+success/hash/cleanup prerequisites and no full-gate pass is inferred from them.
+The E.2 B3 selection remains manager-controlled. Updated the planning estimate
+using retained same-day rates and actual 47-GB boot evidence, with USD 0.48 for
+four E.2 attempts and one E.1 under unchanged conservative assumptions.
+
+Native PowerPoint application check is a concrete outstanding skill requirement:
+a request for app access or manual native inspection is pending after the
+actual automatic approval rejection. No response, UI review or user satisfaction
+is invented. Static render/package proof remains valid. Successful A3, full
+regression, P9, final P8, completion commit and closure remain open. No source
+change or session archive occurred in this continuation.

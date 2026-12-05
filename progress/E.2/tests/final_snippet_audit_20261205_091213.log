@@ -1,0 +1,4 @@
+Bash fenced blocks syntax checked: 11
+Prohibited executable exit commands: 0
+Native execute/preflight/plan-only examples: actual retained run logs, unchanged source.
+VS Code command available at /usr/local/bin/code; optional viewer launching was not part of product acceptance.

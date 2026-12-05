@@ -1,0 +1,31 @@
+{
+  "observed_utc": "2026-12-05T00:27:24.556698+00:00",
+  "attempt": 2,
+  "gate_outcome": "failed at installed CLI launch; automatic cleanup verified",
+  "marker_completed_at": "2026-12-05T00:20:07.192034+00:00",
+  "replica_last_synced": "2026-12-05T00:20:21+00:00",
+  "strictly_newer_sync": true,
+  "native_activation_state": "AVAILABLE",
+  "single_boot_member_lineage_verified": true,
+  "standby_launch_submitted": false,
+  "launch_error": "OCI CLI 3.63.0 has no --create-vnic-details option",
+  "native_replication_disable_applied": true,
+  "cleanup_complete": true,
+  "gate_source_sha256": {
+    "infra/lab/outputs.tf": "565d71f136d9a3e95a3fb96206c0a5ba9719694407efa898930917816c957bc1",
+    "infra/lab/main.tf": "b2ede7ccc14b4c1b41a776e3f5c0748ca808be05c1a61eff874a9d06485242bf",
+    "infra/lab/versions.tf": "9c6afa0dd5cd9b385108a27b475346a23fefae3cfb36fc08af45000f6739167d",
+    "infra/lab/variables.tf": "7ce89a9b071b8009861fab45a9b58f9d9cec0d7289114fa05dca96c127958e88",
+    "infra/lab/recovery.tf": "49ee689a37391e941e9e829fcb070beb789731cd33de835a4a7e750a56b6a505",
+    "infra/lab/.terraform.lock.hcl": "8bcc5a41f313ee604f05fb2eb07bb5141077c7515a3298755fd344b8c0391c23",
+    "tests/integration/e2_guard.py": "77bf219dbf19225c1d3ff3c8777899342d52fe4de737aa7cb8f0871a67781b89",
+    "tests/integration/e1_guard.py": "327726d496bceccb7e79137ba0584845c715a639c562473af6e80af1af981e6b",
+    "tests/integration/e1_lifecycle.sh": "fa47408a4ddceb027d6ab8120ec5197317f6398d60ec4639b77ea505d1940c57",
+    "tests/integration/run-e1.sh": "ebce0e38c99979a0b0bfc2c71fb6281f8f284d5784902cce3fe81e8ab6aa94ff",
+    "tests/integration/run-e2.sh": "25b1ef3597a43ca8f89ca1452aecbd98416244e8227166872c532261e076bce3"
+  },
+  "process_exit": 2,
+  "cleanup_verified_utc": "2026-12-05T00:28:15Z",
+  "final_inventory_count": 0,
+  "final_inventory_equal": true
+}

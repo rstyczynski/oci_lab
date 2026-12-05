@@ -1,0 +1,44 @@
+{
+  "invocation": "bash tests/integration/run-e2.sh --fixture <protected completed E.1 run settings> --plan-only",
+  "exit_code": 0,
+  "method_revision": "dbe0ae9040a07659406334971287ef073b282e59",
+  "plan_sha256": "b13c3668a30c3ccbcfc6decf7687e14a281bbd46aad4390a0619fe5f316994c0",
+  "initial_inventory_count": 0,
+  "inherited_security_zone": true,
+  "resource_actions": {
+    "oci_core_instance.primary": [
+      "create"
+    ],
+    "oci_core_route_table.private": [
+      "create"
+    ],
+    "oci_core_security_list.agent": [
+      "create"
+    ],
+    "oci_core_service_gateway.lab": [
+      "create"
+    ],
+    "oci_core_subnet.primary": [
+      "create"
+    ],
+    "oci_core_subnet.standby": [
+      "create"
+    ],
+    "oci_core_vcn.lab": [
+      "create"
+    ],
+    "oci_core_volume_group.boot[0]": [
+      "create"
+    ],
+    "oci_identity_policy.agent": [
+      "create"
+    ]
+  },
+  "no_apply": true,
+  "stages": [
+    "preflight",
+    "e2-plan-only",
+    "e2-plan-verified",
+    "preflight-verified"
+  ]
+}

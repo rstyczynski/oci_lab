@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-05T07:38:54.925755+00:00",
+  "native_readonly_command": "oci compute instance update --help",
+  "execution_mechanism": "explicit environment escalation",
+  "native_help_exit_code": 0,
+  "observer_admitted": true,
+  "observer_scope": "one active attempt 4, exact verified temporary standby, native console capture/delete and conditional Run Command disable/restore",
+  "observer_sha256": "1f0bae8dfc21cad2124e03e6c3143aab4357f9a49924fa86bd76e97433126c0e",
+  "wait_limits_seconds": {
+    "standby": 2400,
+    "initial_plugin_health": 300,
+    "console_snapshot": 120,
+    "plugin_stop": 240,
+    "plugin_running": 600
+  },
+  "old_waiting_observer_exit": 143,
+  "old_observer_cloud_mutation_attempted": false,
+  "old_observer_replacement_reason": "allow initial plugin health to settle before selecting a reset",
+  "product_source_changed": false,
+  "actual_native_reset_result": "see live diagnostic receipt; not inferred from admission"
+}

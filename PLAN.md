@@ -97,8 +97,8 @@ Backlog Items:
 
 ## Sprint E.2 - Validate cross-AD volume group replication and activation
 
-Status: Planned
-Mode: managed
+Status: Done
+Mode: YOLO
 Test: smoke, unit, integration
 Regression: smoke, unit, integration
 
