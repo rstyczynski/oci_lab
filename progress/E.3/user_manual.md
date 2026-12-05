@@ -1,8 +1,9 @@
 # E.3 operating guide
 
-Status: Integrated prototype implemented; live crash qualification is blocked by
-the effective inherited Security Zone policy. The canceled run was torn down with
-exact baseline equality. See the [policy decision](sprint_E.3_openquestions.md).
+Status: Integrated prototype implemented; fresh native crash qualification is
+running after the Product Owner removed Security Zone enforcement from acceptance.
+The earlier canceled run had exact teardown. See the
+[scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
 The [design](sprint_E.3_design.md) owns scope and tests; the
 [test record](sprint_E.3_tests.md) owns actual outcomes and limits.
 The [project test profile](../../docs/test-profile.md) owns toolchain prerequisites.
@@ -46,7 +47,8 @@ bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --plan-only
 ## Explanation of local qualification
 
 The smoke script initializes and validates the pinned Terraform configuration,
-checks new script syntax/help and confirms --execute is rejected. The Python
+checks new script syntax/help and confirms --execute without a protected fixture
+is rejected. The Python
 suite feeds synthetic plans to the FSDR guard and changes one boundary at a time;
 E.1/E.2 delegation is mocked in these tests and remains covered by the native
 plan readiness check. The native Terraform wrapper uses a mocked OCI provider;
@@ -55,8 +57,13 @@ The project has no tests/run.sh, so use these exact native selectors.
 
 ```bash
 bash tests/smoke/test_e3.sh
-python3 -B tests/unit/test_e3_plan.py
+bash tests/smoke/test_e3_execution.sh
 bash tests/unit/test_recovery.sh
+python3 -B tests/unit/test_e3_plan.py
+bash tests/unit/test_e3_execution.sh
+python3 -B tests/unit/test_e3_cleanup.py
+bash tests/unit/test_e3_flow.sh
+bash tests/unit/test_e3_archive.sh
 ```
 
 ## Cost basis for the pending live exercise
@@ -146,17 +153,17 @@ outside Git; do not launch another run while it holds the child lock.
 The [draft handover walkthrough](sprint_E.3_increment_demo.md) organizes the user
 journey; its live results, matching deck and P9 review remain pending.
 
-## Effective policy prerequisite and verified stop
+## Security Zone scope decision
 
-E.3 checks the inherited ACTIVE recipe before Terraform initialization/provisioning.
-It must include deny_public_subnets so the later native public-subnet probe can
-verify actual enforcement. This is E.3's UC-01/NFR-01 requirement; E.1's conditional
-probe exception does not waive it. The current inherited recipe contains only a
-weak-SSL load-balancer control. --preflight, --plan-only and --execute therefore
-reject it before apply. An administrator must provide a compliant effective policy
-for the lab child, or the PO/administrator must authorize a scoped alternative.
-The runner does not mutate shared policy. After the policy is corrected, rerun
-preflight and two fresh complete attempts; do not reuse the canceled run as a
-successful attempt. Its cleanup was verified at 21:12:31 UTC with no residual OCI
-identities. The current source also normalizes native Object Storage list formats
-and retains every object with size verification before disassociation.
+The [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removes Security Zone enforcement from E.3 acceptance. The runner skips the
+blocking effective-recipe guard and public-subnet denial probe. It still checks
+private subnets, zero public guest endpoints, primary ownership, exact smoke
+output, native recovery and full teardown. Shared tenancy policy is unchanged.
+Read-only scope discovery retains the inherited zone's baseline identities.
+
+The canceled run was cleaned up at 21:12:31 UTC with no residual OCI identities;
+it does not count as a successful attempt. Resume with two fresh sequential
+complete attempts using the previously approved protected fixture and estimate.
+The current source normalizes native Object Storage list formats and retains
+every log object with size verification before disassociation.

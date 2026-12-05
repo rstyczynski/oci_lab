@@ -54,12 +54,13 @@ The involved services vary by exercise.
 
 ### UC-01. Prepare the lab
 
-After A-02 grants access, A-01 configures the sandbox Security Zone and
-confirms that it is active and rejects a public network configuration.
+After A-02 grants access, A-01 verifies the authorized sandbox and private
+network configuration. Security Zone enforcement is excluded from the E.3
+crash-recovery exercise by the Product Owner decision below.
 The engineer provisions the private lab, identifies the primary VM and
 standby AD, checks replication readiness, and runs prechecks for the
 selected FSDR plan. Success leaves a known starting state and a plan
-ready to run. If access, enforcement, replication or a precheck fails,
+ready to run. If access, private placement, replication or a precheck fails,
 the engineer identifies what needs correction before starting the exercise.
 FR-01 and FR-02 apply.
 
@@ -202,7 +203,7 @@ guest check while Oracle Cloud Agent is unavailable.
 ## Functional requirements
 
 **FR-01 — Guided sandbox setup (UC-01).** Provide the configuration and
-instructions to prepare the Security Zone, provision the private lab,
+instructions to prepare the authorized sandbox, provision the private lab,
 and determine whether the selected recovery plan is ready.
 
 **FR-02 — Inspect plan execution (UC-01 to UC-04, UC-06 to UC-11,
@@ -266,10 +267,12 @@ and applicable data-transfer costs.
 
 **NFR-01 — Isolation and access (UC-01, UC-05, UC-12 and UC-13).**
 Lab workloads and test endpoints use private addresses inside the
-authorized sandbox. Verify that the Security Zone rejects a public
-configuration and inspect both original and recovered resources for
-public endpoints. Use synthetic data and keep credentials out of
-retained evidence.
+authorized sandbox. Inspect both original and recovered resources for
+public endpoints. For E.3, the Product Owner removed Security Zone rejection
+from acceptance on 2026-12-05; preserve inherited tenancy policy and verify
+private subnet/VNIC settings directly. See the
+[scope decision](../progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
+Use synthetic data and keep credentials out of retained evidence.
 
 **NFR-02 — Independent operation (UC-01, UC-02 and UC-05).** A
 representative engineer who knows OCI and Linux and is new to FSDR can
@@ -320,7 +323,7 @@ own the order of the product outcomes derived from these use cases.
 The first release is UC-01, UC-02 and UC-05 in one region across two
 ADs. Acceptance requires a representative engineer to launch the
 automated exercise once access is granted. Two unattended runs must
-demonstrate private provisioning, Security Zone enforcement, plan
+demonstrate private provisioning, plan
 readiness, forced primary VM loss, standby boot, guest command execution
 and marker recovery, with verified teardown after each run. Document any
 demonstrated technology limit and obtain Product Owner agreement on

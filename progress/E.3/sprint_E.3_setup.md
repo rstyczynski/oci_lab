@@ -58,3 +58,14 @@ Concurrent external method adoption made 2.7.0 visible during the final audit;
 its default NORMAL/no-limit profile and unchanged explicit coverage were reviewed.
 Method files are preserved outside this E.3 increment. The stopping reason is the
 external effective-policy decision, not a phase/deployment approval or timebox.
+
+## Resume after scope decision — 2026-12-05
+
+The [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removes Security Zone enforcement from E.3 acceptance. Continue in YOLO mode,
+effective Speed NORMAL, Time limit none, smoke/unit/integration and no regression.
+The E.3 runner removes the blocking recipe hook and overrides landing-zone
+verification with private subnet/VNIC, owned primary and exact guest smoke checks.
+Inherited policy, shared E.1/E.2 code, plan/cleanup guards and two-run recovery
+acceptance are preserved. UT-5 covers the changed hook; historical UT-7 is no
+longer selected for current acceptance. No remote push is authorized.

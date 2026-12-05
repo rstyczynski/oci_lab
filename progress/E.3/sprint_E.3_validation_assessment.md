@@ -1,7 +1,7 @@
 # E.3 validation assessment
 
-Status: Live qualification blocked on effective Security Zone policy; no
-initial-release acceptance asserted.
+Status: Security Zone prerequisite removed by Product Owner decision; fresh live
+qualification pending, with no initial-release acceptance asserted.
 The [SRS](../../docs/srs.md) owns requirements, the [architecture](../../docs/architecture.md)
 owns technology responsibilities, the [design](sprint_E.3_design.md) owns the
 experiment, and the [test record](sprint_E.3_tests.md) owns observed results.
@@ -47,7 +47,8 @@ No claim about a new engineer's independent walkthrough (PBI-029) is made.
 
 ## PBI-013 — evidence-linked requirements interpretation
 
-The accepted requirements are unchanged. The SRS sandbox assumption is updated
+The Product Owner removed Security Zone enforcement from E.3 acceptance;
+private placement and recovery requirements remain. The SRS sandbox assumption is updated
 from wholly unverified to the scope established by E.1/E.2, while FSDR remains
 explicitly unverified pending E.3. Logs and receipts must distinguish native plan
 success, guest command success, exact data recovery and cleanup. Readiness is
@@ -78,10 +79,29 @@ Lifecycle Architecture and any Construction decision; E.3 does not advance that
 milestone. Update this assessment from the actual native outcomes before marking
 any assigned root PBI complete.
 
-## Observed acceptance gap
+## Historical acceptance gap
 
 The live effective recipe contains only a weak-SSL load-balancer control. E.1's
 conditional public-subnet probe did not qualify the unconditional E.3 requirement.
 The [decision record](sprint_E.3_openquestions.md) defines the administrator/PO
 policy action. E.3 needs a pre-apply effective-recipe guard and fresh native denial
 proof before it can qualify crash recovery. The inherited recipe was preserved.
+
+## Current interpretation after Product Owner decision
+
+The [2026-12-05 scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+supersedes the preceding acceptance-gap prerequisite. No enforcement proof is
+claimed. E.3 continues with direct private-network checks and unchanged recovery,
+guest-marker and cleanup criteria. Shared policy is preserved.
+
+## PBI-013 review — scope refinement accepted
+
+The recorded Product Owner decision removes enforcement proof only for E.3,
+retaining private subnet/VNIC checks, exact guest marker recovery and cleanup.
+Reviewed UC-01, FR-01, NFR-01, first-release acceptance, PBI-017 and E.3's plan
+entry together: their current wording is consistent and traces to the observed
+inherited-policy mismatch and explicit scope decision. The public-only denial
+probe and blocking hook are absent from E.3; E.1/E.2 behavior remains unchanged.
+The product vision still promises a private disposable recovery lab rather than
+production assurance. This completes the PBI-013 requirements refinement review;
+remaining native recovery risks belong to PBI-011/012/014/017 and are not waived.

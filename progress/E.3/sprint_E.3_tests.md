@@ -2,6 +2,14 @@
 
 ## Current outcome
 
+Current scope was revised by the [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05):
+Security Zone enforcement is excluded and no administrator policy change is
+required. The first attempt and policy-rejection results below are historical.
+Fresh ordered A1 smoke and A2 unit gates passed. A3 native qualification is
+running; both complete crash-recovery outcomes remain unverified.
+
+### Historical checkpoint before the scope revision
+
 Sprint qualification is incomplete. The integrated runner passed local A1/A2.
 The first native attempt provisioned the guarded topology, then was stopped before
 crash because its inherited Security Zone cannot enforce required public-network
@@ -164,3 +172,46 @@ this existing sprint's explicit smoke/unit/integration tests and Regression: non
 No mode, scope, coverage, method source, adapters or method adoption files were
 changed by this E.3 work. Method adoption changes are excluded from its commit.
 The external policy blocker and verified outcomes are independent of that update.
+
+## Scope-revised qualification — 2026-12-05
+
+The Product Owner removed Security Zone enforcement from acceptance. UT-5's
+[red hook check](tests/red_private_scope_20261205.log) failed in the old inherited
+Security Zone landing hook; the new E.3-specific hook passed the current flow
+suite, including wrong-smoke and public-subnet rejection. This supersedes UT-7
+as an E.3 acceptance selector; its earlier results remain historical.
+
+Fresh ordered [A1 smoke](test_run_A1_smoke_20261205_212148.log) and
+[A2 unit](test_run_A2_unit_20261205_212148.log) both returned original exit 0.
+The [local receipt](tests/private_scope_local_receipt_20261205.json) lists every
+selected command. A2 includes native topology mocks, saved-plan and cleanup
+Python suites, execution, private-smoke/crash-flow and log archive shell suites.
+Regression remains none. The approved protected fixture and USD 1 planning
+estimate are reused for two fresh sequential native attempts; raw logs and state
+remain outside Git at the locator `/private/tmp/oci-lab-e3-resume.path`.
+The second attempt starts only after the first runner returns original exit 0,
+including exact baseline-equivalent teardown. Current native outcome is pending;
+no crash/recovery or completed sprint is inferred from launch.
+
+## Current resume — scope review and active native attempt
+
+The recorded Product Owner scope decision resolves the historical Security Zone
+blocker. Rechecked the current plan/backlog/SRS, installed adapters and visible
+2.7.0 method. Effective settings remain YOLO NORMAL, no time limit, Test smoke/
+unit/integration and Regression none. No extra activation/deployment confirmation
+is needed. No session-history archive is required by current policy.
+
+The retained scope-revised A1/A2 logs at 21:21:48 UTC both have original exit 0;
+the [receipt](tests/private_scope_local_receipt_20261205.json) names exact selectors.
+The detached sequence at `/private/tmp/oci-lab-e3-resume.path` is already active;
+this invocation resumed observation rather than starting a duplicate. Its source
+hashes match the current code. First-attempt private source smoke passed at
+21:29:05 UTC after the API initially reported ACCEPTED and the plugin reported
+RUNNING. The source returned exact expected bytes without reset. Marker write
+is in progress. This is diagnostic timing, not an isolated cause or recovery pass.
+
+PBI-013's [requirements review](sprint_E.3_validation_assessment.md#pbi-013-review--scope-refinement-accepted)
+passed against the explicit decision and accepted private-lab vision. Its applicable
+checks are consistency, link/anchor validation and the retained local source tests;
+A3 qualifies the separate recovery outcomes and remains pending. No root-PBI or
+sprint completion beyond this requirements refinement is inferred.

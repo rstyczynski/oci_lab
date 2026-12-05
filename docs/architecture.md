@@ -44,7 +44,10 @@ zone before the lab resources with a custom recipe that denies public
 subnets, public VM exposure, public load balancers and public database
 access. Configure the recipe and zone
 through the Cloud Guard reporting region. Keep workload and test endpoints
-private. A disposable service gateway and HTTPS egress to the regional
+private. E.3 reuses the inherited zone for baseline discovery only; its
+[accepted scope revision](../progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removes enforcement validation and the denial probe. A disposable service gateway
+and HTTPS egress to the regional
 Oracle Services Network let the Oracle Cloud Agent reach OCI services.
 The operator submits OCI Compute Run Command requests through the OCI
 API. The lab subnets allow zero ingress and use a child-scoped agent
@@ -153,9 +156,11 @@ before native FSDR disassociation and uses a guarded targeted Terraform update
 to disable original replication without restoring moved DR members. Native live
 results must qualify this path before the E.3 baseline can be stabilized.
 
-E.3's live provisioning succeeded, but its effective inherited recipe exposed a
-[policy acceptance gap](../progress/E.3/sprint_E.3_openquestions.md). The new guard
-requires public-subnet denial before provisioning; the canceled attempt verified
-cleanup but did not exercise crash recovery. The [native receipt](../progress/E.3/tests/live_qualification_receipt_20261205.json)
-records exact teardown. Shared policy remains untouched; the baseline is not yet
-stabilized for crash recovery.
+E.3's first live provisioning succeeded, then stopped on a Security Zone
+[acceptance gap](../progress/E.3/sprint_E.3_openquestions.md). The Product Owner
+subsequently removed enforcement proof from E.3 acceptance on 2026-12-05.
+The current E.3 runner skips the effective-recipe guard and public-subnet probe,
+while verifying private subnets, zero public guest endpoints, guest ownership and
+exact smoke output. Shared policy remains untouched. The canceled attempt's
+[native receipt](../progress/E.3/tests/live_qualification_receipt_20261205.json)
+records exact teardown; fresh crash-recovery qualification is still required.

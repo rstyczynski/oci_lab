@@ -104,7 +104,7 @@ Status: Proposed
 
 Give an engineer new to FSDR a repeatable, automated exercise for recovering one Linux VM in another availability domain in the same OCI region. The engineer can launch the exercise after access is granted and review recovery and cleanup evidence for each run. [UC-01](docs/srs.md#uc-01-prepare-the-lab), [UC-02](docs/srs.md#uc-02-recover-from-a-primary-vm-crash) and [UC-05](docs/srs.md#uc-05-tear-down-and-repeat).
 
-Test: Demonstrate Security Zone enforcement, plan readiness, forced primary power-off, standby boot, successful guest command execution, and marker recovery in two unattended runs separated by a clean rebuild, with verified teardown after each run.
+Test: Demonstrate private provisioning, plan readiness, forced primary power-off, standby boot, successful guest command execution, and marker recovery in two unattended runs separated by a clean rebuild, with verified teardown after each run.
 
 ### PBI-018. Fail back after crash failover
 

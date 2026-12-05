@@ -18,6 +18,8 @@ installed 9.15.0 schema, since latest web documentation alone is insufficient.
 
 ## PBI-011 decomposition
 
+<a id="pbi-011-1"></a>
+
 ### PBI-011.1 — Qualify declarative FSDR topology
 
 Parent: PBI-011. Bound the existing opt-in recovery configuration to the approved
@@ -26,6 +28,8 @@ boot group and private log bucket. Acceptance: pinned-provider validation and
 mocked native assertions cover these boundaries and default-off isolation.
 Dependencies: accepted E.1/E.2 infrastructure. Mock evidence qualifies configuration
 only, not live service acceptance. Retain the prototype with default recovery off.
+
+<a id="pbi-011-2"></a>
 
 ### PBI-011.2 — Execute native failover with guarded teardown
 
@@ -84,6 +88,8 @@ SRS refinement; PBI-014 to the architecture assessment. Review checks remain due
 The manifest lists implemented local selectors only; it is incomplete for final
 sprint qualification until native integration is implemented and registered.
 
+<a id="pbi-011-3"></a>
+
 ## Resume refinement — saved-plan readiness
 
 Accepted autonomously on 2026-12-05. Add PBI-011.3, a bounded prerequisite
@@ -124,6 +130,8 @@ Use shell function overrides for cloud calls and fixture outputs; no OCI mutatio
 is allowed in these tests. The native CLI help verifies --plan-id and accepted
 operation names. The [execution API reference](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/disaster-recovery/dr-plan-execution/create-failover.html)
 describes submission; this helper does not replace FSDR's recovery sequencing.
+
+<a id="pbi-011-4"></a>
 
 ### PBI-011.4 — Qualify native execution submission guards
 
@@ -196,6 +204,8 @@ this sprint's unconditional public-network denial proof. It does not impose
 later database/load-balancer exercise gates. A recipe containing that control
 alone passes this scoped check; the observed weak-SSL-only recipe fails.
 
+<a id="pbi-011-5"></a>
+
 ### PBI-011.5 — Enforce the effective Security Zone prerequisite
 
 Parent: PBI-011. Bounded outcome: fail E.3 before provisioning when the effective
@@ -205,3 +215,25 @@ negative checks, fresh smoke/unit qualification and a read-only native preflight
 rejection of the observed insufficient recipe with no Terraform apply. Integrating
 this check shares the new runner/module source with still-incomplete PBI-011.2;
 its completion does not qualify crash recovery. The inherited policy is preserved.
+
+## Security Zone scope revision — 2026-12-05
+
+The Product Owner explicitly removed Security Zone enforcement as a prerequisite
+and acceptance criterion; see the [decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
+This supersedes BUG-2's effective-recipe requirement and UT-7 for current E.3
+qualification. PBI-011.5 retains its historical tested outcome, but its blocking
+hook is removed. E.3 preserves inherited policy and existing scope discovery,
+and replaces the landing-zone verification hook with private subnet/VNIC checks
+and the exact primary guest smoke command. It never submits a public-subnet
+probe. Terraform's private plan guards and scoped cleanup remain mandatory.
+No policy is changed or disabled in OCI. Existing shared landing-zone code and
+E.1/E.2 acceptance remain unchanged.
+
+UT-5 extends the existing synthetic flow suite to run E.3's actual landing-zone
+hook: successful private smoke with cloud-policy access rejected, wrong smoke
+bytes fail, and failed private-subnet verification prevents guest execution.
+Retain its expected red result before implementation. Remove superseded UT-7
+from the current E.3 manifest; keep its pure validator and historical evidence.
+Run ordered A1 smoke, A2 unit (all remaining current manifest selectors), then A3
+two fresh sequential native attempts with original exits and exact inventories.
+Regression remains none. This revision does not waive crash, recovery or cleanup.

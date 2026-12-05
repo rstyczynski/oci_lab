@@ -21,19 +21,27 @@ e2_inventory() {
     done
     cloud_list disaster-recovery dr-protection-group list --compartment-id "$child" --all > "$directory/dr-groups.json"
 }
-e3_require_effective_recipe() {
-    if [[ "$create_security_zone" == false ]]; then
-        set_stage e3-effective-security-zone
-        guard_region cloud-guard security-recipe get --security-recipe-id "$existing_recipe_id" \
-            > "$run_dir/e3-effective-recipe.json"
-        printf '%s\n' "$policy_ids" > "$run_dir/e3-required-policies.json"
-        python3 -B "$repo/tests/integration/e3_policy.py" "$run_dir/e3-effective-recipe.json" \
-            "$run_dir/e3-required-policies.json" ||
-            die 'effective inherited Security Zone does not enforce the accepted private controls; administrator/PO policy action is required'
-    fi
+# E.3 acceptance excludes Security Zone enforcement by PO decision 2026-12-05.
+# Retain private placement, owned guest identity and exact smoke verification.
+verify_landing_zone() {
+    local expected="$run_id-smoke"
+    primary_id=$(output_id primary_id)
+    vcn=$(output_id vcn_id)
+    primary_subnet=$(output_id primary_subnet_id)
+    standby_subnet=$(output_id standby_subnet_id)
+    set_stage e3-private-network
+    require_private_network primary "$primary_subnet"
+    require_private_network standby "$standby_subnet"
+    check_vnic "$primary_id" "$primary_subnet" "$primary_ad" primary >/dev/null
+    jq -e --arg run "$run_id" '.data."freeform-tags"."oci-lab-e1-run" == $run' \
+        "$run_dir/primary-instance.json" >/dev/null || die 'unexpected primary VM ownership'
+    set_stage smoke-vm
+    run_guest_command "$primary_id" smoke "printf '%s' '$expected'"
+    printf '%s' "$expected" > "$run_dir/smoke-expected"
+    cmp "$run_dir/smoke-expected" "$run_dir/smoke-output" || die 'unexpected guest smoke result'
+    set_stage smoke-verified
 }
 e2_prepare() {
-    e3_require_effective_recipe
     jq '.enable_recovery = true | .enable_volume_replication = true' "$run_dir/terraform.tfvars.json" > "$run_dir/e3.tfvars.json"
     mv "$run_dir/e3.tfvars.json" "$run_dir/terraform.tfvars.json"
     if [[ "$e3_action" == execute ]]; then

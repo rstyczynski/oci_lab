@@ -4,6 +4,30 @@ repo=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
 source "$repo/tests/integration/run-e3.sh"
 run_dir=$(mktemp -d "${TMPDIR:-/tmp}/oci-lab-e3-flow.XXXXXXXX")
 trap 'rm -rf -- "$run_dir"' EXIT
+# Exercise the actual E.3 landing-zone hook without any Security Zone API/probe.
+(
+    run_id=e1-synthetic primary_ad=AD-1 standby_ad=AD-2 child=child
+    output_id() { printf '%s' "$1"; }
+    mode=success
+    set_stage() { printf '%s\n' "$1" >> "$run_dir/private-trace"; }
+    guard_region() { die 'unexpected Security Zone API'; }
+    policy_probe() { die 'unexpected public-subnet probe'; }
+    require_private_network() { [[ "$mode" != public-subnet ]] || die 'public subnet'; }
+    check_vnic() { printf '{"data":{"freeform-tags":{"oci-lab-e1-run":"e1-synthetic"}}}' > "$run_dir/primary-instance.json"; }
+    run_guest_command() {
+        printf guest >> "$run_dir/private-trace"
+        if [[ "$mode" == wrong-smoke ]]; then printf wrong > "$run_dir/smoke-output"
+        else printf '%s' "$run_id-smoke" > "$run_dir/smoke-output"; fi
+    }
+    verify_landing_zone
+    for mode in wrong-smoke public-subnet; do
+        : > "$run_dir/private-trace"
+        if (verify_landing_zone) > "$run_dir/private-$mode.log" 2>&1; then
+            printf 'FAIL: accepted %s\n' "$mode" >&2; exit 1
+        fi
+        if [[ "$mode" == public-subnet ]]; then ! grep -q guest "$run_dir/private-trace"; fi
+    done
+)
 run_id=e1-synthetic primary_id=source primary_subnet=private1 standby_subnet=private2
 primary_ad=AD-1 standby_ad=AD-2 child=child guest_timeout=2
 mode=success

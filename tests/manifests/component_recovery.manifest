@@ -7,4 +7,3 @@ unit:test_e3_cleanup.py
 unit:test_e3_flow.sh
 unit:test_e3_archive.sh
 integration:run-e3.sh
-unit:test_e3_policy.py

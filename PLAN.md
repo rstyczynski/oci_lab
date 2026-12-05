@@ -124,6 +124,10 @@ Use the validated landing zone and volume group replication to exercise
 FSDR crash failover. Verify prechecks, forced primary loss, FSDR
 execution, private standby boot and marker recovery in two unattended
 attempts with verified teardown after each.
+On 2026-12-05 the Product Owner removed Security Zone enforcement from
+E.3 acceptance. Continue with private networking and ownership/cleanup checks;
+the inherited tenancy policy remains untouched. See the
+[scope decision](progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
 
 Backlog Items:
 

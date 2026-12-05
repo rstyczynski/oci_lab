@@ -24,7 +24,9 @@ for lab resources during cleanup. The scope includes resources created
 during recovery. The OCI tenancy, identity administration, and shared
 services are external dependencies. Production workloads remain outside
 the sandbox. Lab workloads and test endpoints use private IP addresses.
-An OCI Security Zone enforces private networking in the sandbox compartment.
+Private subnet and guest endpoint checks enforce the lab configuration.
+Security Zone enforcement is excluded from E.3 acceptance by the
+[Product Owner decision](progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
 
 ### Tenancy administrator prerequisites
 
@@ -64,8 +66,8 @@ transitions. [Elaboration plan](PLAN.md#elaboration-validation-plan).
 E.2 is closed after all quality gates and live handover passed. Its [operating guide](progress/E.2/user_manual.md)
 and [test results](progress/E.2/sprint_E.2_tests.md) describe the guarded native
 recovery runner, passing local checks and validated read-only deployment plan.
-Live replication, recovery and teardown are undergoing authorized qualification;
-see the current E.2 test record for observed results.
+The [E.2 closure](progress/E.2/sprint_E.2_documentation.md) records its verified
+native replication/recovery, full regression and teardown outcomes.
 
 ## Scenarios to learn and validate
 
@@ -149,8 +151,9 @@ The [test record](progress/E.3/sprint_E.3_tests.md) records current coverage;
 Read-only native FSDR plan qualification now passes; the [operating guide](progress/E.3/user_manual.md) explains it.
 The integrated prototype passed local tests and native provisioning, then stopped
 before crash on an insufficient inherited Security Zone recipe. Exact cleanup
-passed. The [policy decision](progress/E.3/sprint_E.3_openquestions.md) is required
-before two complete native attempts, final review and handover. The
+passed. The [Product Owner decision](progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removes that enforcement prerequisite. Two complete native attempts, final review
+and handover remain pending. The
 [draft walkthrough](progress/E.3/sprint_E.3_increment_demo.md) organizes the pending review.
 
 ### Sprint E.2 — Native cross-AD volume group recovery

@@ -122,3 +122,64 @@ profile is YOLO NORMAL, Time limit none, with explicit Test smoke/unit/integrati
 and Regression none preserved. This E.3 commit excludes all method/update files
 and does not authorize or complete that separate method adoption. Native evidence
 identifies its actual source hashes and original 2.6.1 execution context.
+
+## Scope revision audit — 2026-12-05
+
+The Product Owner explicitly removed Security Zone enforcement and directed E.3
+to continue. Reviewed the SRS UC-01/FR-01/NFR-01 and release acceptance, PBI-017,
+E.3 plan entry, architecture, test profile, setup, design/test specification,
+implementation, test record, README, operating guide, draft walkthrough and
+progress board against that decision. Updated the maintained requirements and
+current instructions; preserved the earlier native receipts and historical
+policy mismatch. The open-question record is append-only, with the resolution
+linked from maintained documents. Earlier “policy action required” passages
+represent the superseded checkpoint, not a current permission request.
+
+The E.3-only hook skips enforcement and denial probing while retaining private
+subnet/VNIC checks, primary ownership and exact guest smoke bytes. Shared E.1/E.2
+code, Terraform ownership/cleanup guards and shared tenancy policy are unchanged.
+The current manifest removes superseded UT-7; UT-5 now covers the actual E.3
+private landing hook with negative subnet and smoke cases. A1 and A2 passed in
+order with original exit 0; commands and logs are in the
+[local receipt](tests/private_scope_local_receipt_20261205.json). The expected
+[old-hook red result](tests/red_private_scope_20261205.log) and passing current
+flow suite document the behavior change. Checked 199 local links/anchors in
+changed Markdown and git diff --check; both passed at this checkpoint.
+
+The board correctly retains all assigned root PBIs incomplete, including
+PBI-011.2's two-native-attempt criterion. PBI-011.5 retains historical tested
+status; its effective-policy hook is superseded by explicit scope change.
+Live A3 is running with protected inputs and raw evidence outside Git, retaining
+original exits and frozen source hashes. Its outcome, final review and P9
+handover remain dependencies of PBI-011.2 and sprint completion. No completion
+commit, closed sprint or Product Owner handover acceptance is claimed here.
+Unrelated method/adoption and quickstart edits remain outside this increment.
+
+## PBI-013 completion audit — revised acceptance
+
+Reviewed the recorded PO decision against vision, UC-01, FR-01, NFR-01, release
+acceptance, PBI-017, plan and current private-only E.3 hook. The refinement is
+traceable to the first experiment's effective-policy mismatch, preserves the
+private-lab vision and does not change crash/guest/marker/teardown acceptance.
+Removed stale current-blocker wording from the decision record and kept the
+original observations explicitly historical. The current scope-revised design,
+implementation, test profile, operating guide, draft walkthrough, assessment,
+README and board agree on that boundary. Corrected README's stale E.2 qualification
+sentence against its existing accepted closure; no E.2 evidence was changed.
+
+PBI-013 is tested by this requirements-consistency review. Shared private-only
+runner hook/tests and their retained A1/A2 receipts are included with the first
+completed increment depending on the scope refinement under P8. PBI-011.2/A3 and
+other assigned root outcomes remain open. The active native sequence uses matching
+source hashes, and no product source was changed during it. A private 19-slide
+handover draft has been rendered and visually inspected; it has no final native
+results and is not delivered/accepted or counted as P9. Deck/package work remains
+independent of this document increment. All sprint children now link to accepted
+design definitions from their four-column board rows under current P6. Whitespace,
+local file links and new anchors are checked before commit. No method-update or
+unrelated artifacts are staged and no push is authorized.
+
+PBI-013 pre-commit verification passed: 202 local file-link targets and all explicit
+child design anchors resolved, native qualification source hashes still matched,
+and git diff --check was clean. Reused the retained 21:21:48 UTC A1/A2 local
+receipt only for the unchanged scope-revised source; no new native result is claimed.

@@ -153,3 +153,10 @@ fixture confirms the E.3-inclusive estimate; current sprint invocation authorize
 scoped tests. See the [current operating guide](../progress/E.3/user_manual.md#explanation-of-integrated-native-execution-and-teardown).
 The runner now supports execution; prior readiness-only descriptions identify the
 previous revision. Actual integration status remains in the current test record.
+
+E.3's [2026-12-05 scope decision](../progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removes Security Zone enforcement from its acceptance. The current E.3 manifest
+omits the superseded effective-recipe unit selector, and the synthetic flow
+suite checks the actual private landing-zone hook, wrong smoke output and failed
+private-subnet checks. The native runner skips the denial probe while retaining
+private guest and exact teardown criteria. This does not revise E.1/E.2 history.

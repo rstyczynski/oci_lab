@@ -43,7 +43,7 @@ builds and guards its own plan. This supports PBI-011/UC-01, not guest recovery.
 
 The guide's integrated-operation explanation describes the hidden native commands
 and evidence checks before this invocation. --execute applies only the exact guarded
-plan, checks Security Zone/private guest behavior, writes and flushes the marker,
+plan, checks private subnet/guest behavior, writes and flushes the marker,
 requires newer replica metadata, passes native precheck, verifies and stops the
 owned primary, then submits native FSDR Failover. FSDR owns activation and recovery
 steps. The runner independently checks recovered group membership, private AD/subnet,
@@ -119,3 +119,9 @@ the Product Owner. Invite inspection/questions and record actual feedback in
 sprint_E.3_handover.md. Neither these draft instructions nor passing tests complete
 P9. Complete the documentor audit and canonical closure only after all required
 outcomes and handover checks have been verified.
+
+## Scope correction — 2026-12-05
+
+The [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removes Security Zone enforcement proof. Preserve inherited policy and demonstrate
+private networking directly; no public-subnet denial probe is part of E.3.
