@@ -105,3 +105,41 @@ this reads OCI and saves/validates a native plan without apply. It is not A3.
 Until guarded FSDR execution/teardown exists, `--execute` must fail closed.
 The [CLI group-list reference](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/disaster-recovery/dr-protection-group/list.html)
 owns the native inventory operation. Verify installed CLI options through help.
+
+## Native execution guard refinement
+
+Accepted in YOLO mode on 2026-12-05 for PBI-011.2. Before any mutation,
+re-read the native plan and require its exact ID, standby protection group,
+FAILOVER type and ACTIVE state. Submit precheck/failover without a CLI work-request
+wait, retain the execution ID immediately, then poll that exact native execution.
+Require plan/group/ID correlation on every poll; terminal failure/attention/cancel
+must fail, and timeout remains bounded by the fixture guest_timeout. The wrapper
+must remain read-only until crash, moved-resource verification and full teardown
+are connected and qualified.
+
+UT-3 targets tests/unit/test_e3_execution.sh with synthetic native responses:
+precheck/failover success, failed execution, mismatched execution plan/group,
+unexpected submit action, mismatched pre-submit plan and polling timeout.
+Use shell function overrides for cloud calls and fixture outputs; no OCI mutation
+is allowed in these tests. The native CLI help verifies --plan-id and accepted
+operation names. The [execution API reference](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/disaster-recovery/dr-plan-execution/create-failover.html)
+describes submission; this helper does not replace FSDR's recovery sequencing.
+
+### PBI-011.4 — Qualify native execution submission guards
+
+Parent: PBI-011. Bounded outcome: identity-checked native precheck/failover
+submission and polling helper, kept disconnected from the mutation entry point.
+Dependencies: PBI-011.3's exact plan identities. Acceptance: UT-3's success and
+negative cases pass; current installed CLI help confirms action and option names;
+source review verifies the read-only runner cannot call the helper. PBI-011.2
+integrates this qualified helper with forced crash, guest checks, archived logs
+and complete teardown. This child does not qualify native execution or A3.
+
+For PBI-011.4, SM-3 selects `bash tests/smoke/test_e3_execution.sh` for the
+new Bash helper and read-only entry-point syntax/help/rejection checks. Reuse
+02a2834's native configuration qualification only for unchanged Terraform;
+verify no infra/lab diff before this child's commit. The redundant native smoke
+rerun was interrupted during provider download without reaching validation; it
+is not counted as a pass. Ordered child qualification is SM-3 then UT-3; the full
+sprint manifest remains the union and A3 remains required. This is a focused
+child check, not a new regression gate or a claim that the sprint gates passed.

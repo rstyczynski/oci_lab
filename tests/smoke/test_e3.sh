@@ -3,6 +3,8 @@ set -euo pipefail
 repo=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
 bash "$repo/tests/smoke/test_e1.sh"
 bash -n "$repo/tests/integration/run-e3.sh"
+bash -n "$repo/tests/integration/e3_execution.sh"
+bash -n "$repo/tests/unit/test_e3_execution.sh"
 bash "$repo/tests/integration/run-e3.sh" --help
 if bash "$repo/tests/integration/run-e3.sh" --execute; then
     printf '%s\n' 'FAIL: incomplete mutation path was enabled' >&2

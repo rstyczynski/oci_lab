@@ -2,3 +2,5 @@
 smoke:test_e3.sh
 unit:test_recovery.sh
 unit:test_e3_plan.py
+unit:test_e3_execution.sh
+smoke:test_e3_execution.sh

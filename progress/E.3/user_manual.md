@@ -89,3 +89,17 @@ closed because native recovery-resource reconciliation, log preservation and
 FSDR-aware destroy checks are not implemented. Existing E.2 activation cannot
 stand in for FSDR. Two unattended crashes, guest marker recovery, equal teardown
 inventories and the P9 presentation/walkthrough/live handover are still due.
+
+## Explanation of execution-helper qualification
+
+The submission helper is internal and disconnected from the executable action.
+Its Bash test replaces cloud calls with synthetic native responses and verifies
+success, identity mismatches, unsupported actions, API failures and bounded timeout.
+It does not prove service permission or live recovery. To run this local check:
+
+```bash
+bash tests/unit/test_e3_execution.sh
+```
+
+The native crash runner and P9 presentation/walkthrough remain pending; this guide
+is a readiness reference, not a completed handover.

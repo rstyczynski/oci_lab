@@ -1,0 +1,3 @@
+Usage: bash tests/integration/run-e3.sh --fixture /absolute/settings.json --preflight|--plan-only
+E.1 startup: native FSDR execution and teardown are not yet implemented
+PASS: new execution helper syntax and read-only entry point

@@ -45,4 +45,5 @@ e3_main() {
     # Always force shared run_once onto its read-only branch.
     main "${args[@]}" --preflight
 }
+source "$(dirname "${BASH_SOURCE[0]}")/e3_execution.sh"
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then e3_main "$@"; fi

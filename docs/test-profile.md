@@ -137,3 +137,7 @@ syntax/action checks, plus `python3 -B tests/unit/test_e3_plan.py` for FSDR save
 boundaries. The [E.3 guide](../progress/E.3/user_manual.md) explains the protected
 read-only `run-e3.sh --plan-only` path. Its live scope/plan qualification does not
 count as A3; --execute is rejected until native execution and teardown exist.
+
+E.3's `bash tests/unit/test_e3_execution.sh` selects synthetic native submission,
+correlation, terminal-state, API-error and timeout checks for its disconnected
+execution helper. It does not submit an OCI request or qualify A3.

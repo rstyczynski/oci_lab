@@ -42,3 +42,28 @@ branch, inventories FSDR groups and rejects --execute/--runs. Native plan readin
 passed without provisioning. See [operating guide](user_manual.md) for exact
 commands, protected evidence handling and the updated FSDR-inclusive cost basis.
 The manifest remains intentionally incomplete for final A3 qualification.
+
+## PBI-011.4 — native execution submission guards
+
+The new e3_execution.sh helper only defines e3_execute_plan; the read-only runner
+sources it but cannot invoke it. It validates plan identity/type/group/readiness,
+submits only native precheck/failover, retains the returned ID, then correlates
+ID/plan/group on every native GET. API errors, terminal failure, unknown states
+and timeout stop explicitly, including when a Bash caller disables errexit.
+The installed CLI help confirms action and option names. Synthetic shell tests
+cover two success paths and nine rejection paths; no cloud execution occurred.
+
+## Next implementation boundary
+
+Connect marker write/strictly newer sync, native precheck, verified owned primary
+STOP and STOPPED observation, native failover, moved-VM membership/private guest
+verification and exact marker. Before enabling apply, implement complete teardown:
+retain native execution/step results and Object Storage logs, snapshot both group's
+members, reconcile recovery-created VM/group/boot identities without touching
+baseline resources, disassociate the owned peer pair, disable source replication,
+guard Terraform destroy, and require final inventory equality. The pinned provider's
+[Delete implementation](https://github.com/oracle/terraform-provider-oci/blob/v9.15.0/internal/service/disaster_recovery/disaster_recovery_dr_protection_group_resource.go)
+issues DeleteDrProtectionGroup directly; its native disassociate_trigger exists
+on update. Review role/member drift after FSDR before designing any intermediate
+Terraform apply, so cleanup never restores stale members. This is design research,
+not a qualified cleanup path. No external blocker or new permission is established.
