@@ -19,10 +19,13 @@ Use this skill for every mutation of `PLAN.md` or a sprint's lifecycle status.
 4. Validate numbering under the adopted convention (P0.phase), required
    fields, valid transitions, and that every assigned PBI exists in
    `BACKLOG.md` and is not in another active sprint.
-5. When the procedure requires a progress-board update, use the direct
+5. When configuring a YOLO sprint, show the selected speed, time limit and
+   coverage to the user. Write Speed explicitly when creating the sprint
+   or changing its mode to YOLO.
+6. When the procedure requires a progress-board update, use the direct
    sprint assignment or the authorized P6 parent assignment and design
    record. Preserve the four-column board.
-6. On close, locate evidence under P0.3. Apply P9's handover requirement or
+7. On close, locate evidence under P0.3. Apply P9's handover requirement or
    its explicit sprint-description waiver and use the applicable quality
    evidence under P1.
 
