@@ -83,3 +83,25 @@ PBI-012 maps to the risk assessment after these results; PBI-013 to evidence-lin
 SRS refinement; PBI-014 to the architecture assessment. Review checks remain due.
 The manifest lists implemented local selectors only; it is incomplete for final
 sprint qualification until native integration is implemented and registered.
+
+## Resume refinement — saved-plan readiness
+
+Accepted autonomously on 2026-12-05. Add PBI-011.3, a bounded prerequisite
+of the still-designed PBI-011.2: qualify the FSDR saved create plan and
+read-only service inventory. Parent: PBI-011. Dependencies: PBI-011.1.
+Acceptance: reject foreign resources/actions/placement/mappings, retain the
+E.1/E.2 scope checks through delegation, pass offline mutation tests, and
+execute read-only plan qualification on the approved sandbox fixture.
+This added child does not change PBI-011.2's two-run acceptance criteria.
+
+UT-2 selects `python3 -B tests/unit/test_e3_plan.py`: synthetic saved-plan
+cases cover the exact FSDR additions, same-region pairing, ownership, private
+logs, moving-instance AD/subnet/VNIC mappings, wrong provider, unexpected
+resources/actions and delegation of unchanged E.1/E.2 checks. SM-2 selects
+`bash tests/smoke/test_e3.sh`: existing native configuration smoke plus new
+Python/Bash syntax and action parsing. Readiness selects
+`bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --plan-only`;
+this reads OCI and saves/validates a native plan without apply. It is not A3.
+Until guarded FSDR execution/teardown exists, `--execute` must fail closed.
+The [CLI group-list reference](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/disaster-recovery/dr-protection-group/list.html)
+owns the native inventory operation. Verify installed CLI options through help.

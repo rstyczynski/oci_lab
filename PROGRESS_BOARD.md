@@ -17,6 +17,7 @@
 | Sprint E.3 | under_construction | PBI-011 | under_construction |
 | Sprint E.3 | under_construction | PBI-011.1 | tested |
 | Sprint E.3 | under_construction | PBI-011.2 | designed |
+| Sprint E.3 | under_construction | PBI-011.3 | tested |
 | Sprint E.3 | under_construction | PBI-012 | analysed |
 | Sprint E.3 | under_construction | PBI-013 | analysed |
 | Sprint E.3 | under_construction | PBI-014 | analysed |

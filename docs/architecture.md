@@ -140,3 +140,8 @@ coverage from pending live FSDR acceptance. Explicitly map movable compute to
 the standby AD as well as its private subnet. Same-region peer support is
 documented, but live permissions, plan readiness, failover and recovery-created
 resource cleanup remain unverified. E.3 does not establish Lifecycle Architecture.
+
+The [E.3 operating guide](../progress/E.3/user_manual.md) documents read-only
+FSDR inventory and saved-plan checks. E.3's separate guard retains E.1/E.2's
+mutation boundaries by checking only the explicit FSDR additions before delegating
+the unchanged resources. The live execution/teardown interface remains disabled.

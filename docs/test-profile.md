@@ -131,3 +131,9 @@ the default-off case uses plan. This checks topology, not service acceptance.
 Native A3 runner and its two complete crash-recovery attempts remain pending.
 `Regression: none` skips all Phase B checks. The [E.3 results](../progress/E.3/sprint_E.3_tests.md)
 record actual outcomes and limits. The partial manifest cannot qualify the sprint.
+
+E.3 adds `bash tests/smoke/test_e3.sh` for native validation and read-only runner
+syntax/action checks, plus `python3 -B tests/unit/test_e3_plan.py` for FSDR saved-plan
+boundaries. The [E.3 guide](../progress/E.3/user_manual.md) explains the protected
+read-only `run-e3.sh --plan-only` path. Its live scope/plan qualification does not
+count as A3; --execute is rejected until native execution and teardown exist.

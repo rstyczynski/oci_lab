@@ -31,3 +31,14 @@ P9 manual, walkthrough/deck, rehearsal and live handover remain due. No automati
 completion or Product Owner reaction is inferred. No cloud resource was created
 by this invocation's mock and smoke checks; no cleanup of existing cloud resources
 was attempted. All work remains local; no remote push.
+
+## PBI-011.3 — saved-plan readiness
+
+Implemented separate e3_guard.py and read-only run-e3.sh. The guard checks four
+FSDR additions, exact native references, scope/tags, private logs, peer region,
+compute destination and plan type, then delegates the remaining storage/workload
+plan to unchanged E.2/E.1 validators. The runner always forces the shared read-only
+branch, inventories FSDR groups and rejects --execute/--runs. Native plan readiness
+passed without provisioning. See [operating guide](user_manual.md) for exact
+commands, protected evidence handling and the updated FSDR-inclusive cost basis.
+The manifest remains intentionally incomplete for final A3 qualification.

@@ -33,3 +33,18 @@ actual headings. No slides or live commands are presented as verified examples.
 PBI-011.1 is tested; PBI-011.2 remains designed, with integration skeleton/runner
 still pending. All assigned root PBIs remain incomplete. This audit permits only
 the bounded configuration-child commit; sprint acceptance remains pending.
+
+## PBI-011.3 audit — 2026-12-05
+
+cdfd335 is the prior child's completion commit. Current design adds the bounded
+saved-plan child without changing its parent's or PBI-011.2's acceptance. Reviewed
+new Python guard delegation against native saved-plan configuration and exact
+resource actions, runner's mandatory read-only branch and synthetic negative cases.
+The native receipt contains no OCIDs, credentials or private fixture values.
+A1/A2 passed in order with original exits 0; read-only native plan qualification
+also exited 0. Test profile, architecture and new operating guide distinguish
+readiness from pending crash execution and describe actual interfaces. SRS remains
+unchanged because no new live recovery result justifies a requirement change.
+README/board remain honest about incomplete parent/sprint. P9 and final
+acceptance remain due. The price receipt supports the guide's updated estimate;
+existing E.2 rates are cited with date and reused only for cost planning.

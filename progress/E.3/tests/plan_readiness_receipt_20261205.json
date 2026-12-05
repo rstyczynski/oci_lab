@@ -1,0 +1,73 @@
+{
+  "date_utc": "2026-12-05",
+  "action": "read-only plan qualification",
+  "original_exit": 0,
+  "resource_actions": {
+    "oci_core_instance.primary": [
+      "create"
+    ],
+    "oci_core_route_table.private": [
+      "create"
+    ],
+    "oci_core_security_list.agent": [
+      "create"
+    ],
+    "oci_core_service_gateway.lab": [
+      "create"
+    ],
+    "oci_core_subnet.primary": [
+      "create"
+    ],
+    "oci_core_subnet.standby": [
+      "create"
+    ],
+    "oci_core_vcn.lab": [
+      "create"
+    ],
+    "oci_core_volume_group.boot[0]": [
+      "create"
+    ],
+    "oci_disaster_recovery_dr_plan.failover[0]": [
+      "create"
+    ],
+    "oci_disaster_recovery_dr_protection_group.primary[0]": [
+      "create"
+    ],
+    "oci_disaster_recovery_dr_protection_group.standby[0]": [
+      "create"
+    ],
+    "oci_identity_policy.agent": [
+      "create"
+    ],
+    "oci_objectstorage_bucket.logs[0]": [
+      "create"
+    ]
+  },
+  "initial_inventory_count": 0,
+  "inherited_zone_active": true,
+  "enable_recovery": true,
+  "enable_volume_replication": true,
+  "plan_sha256": "013419edf6ac0aa4e6bbd3feef146eba9b77ba2e26efca21c65980fd88616b69",
+  "stages": [
+    "2026-12-05T20:51:02Z preflight",
+    "2026-12-05T20:51:38Z e3-plan-only",
+    "2026-12-05T20:53:18Z e3-plan-verified",
+    "2026-12-05T20:53:18Z preflight-verified"
+  ],
+  "native_evidence": "Protected directory retained outside checkout; locator is /private/tmp/oci-lab-e3-readiness.path",
+  "scope": {
+    "region": "eu-frankfurt-1",
+    "shape": "VM.Standard.E5.Flex",
+    "ocpus": 1,
+    "memory_in_gbs": 8
+  },
+  "cloud_mutations": false,
+  "does_not_prove": [
+    "FSDR create permission",
+    "service-principal permissions",
+    "prechecks",
+    "failover",
+    "guest recovery",
+    "cleanup"
+  ]
+}

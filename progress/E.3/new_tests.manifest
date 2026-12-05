@@ -1,3 +1,4 @@
-# E.3 local selection; native A3 registration pending, not sprint-complete.
-smoke:test_e1.sh
+# E.3 current local gates; A3 mutation runner remains pending.
+smoke:test_e3.sh
 unit:test_recovery.sh
+unit:test_e3_plan.py

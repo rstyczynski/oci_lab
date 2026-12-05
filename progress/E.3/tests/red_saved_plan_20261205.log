@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_plan.py", line 8, in <module>
+    import e3_guard
+ModuleNotFoundError: No module named 'e3_guard'
