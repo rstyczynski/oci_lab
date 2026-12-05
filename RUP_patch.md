@@ -91,6 +91,18 @@ The Codex RUP Strikes Back manager's complete contracting, analysis/design, cons
 
 Sprint 0 and Inception iterations use the same collaboration discipline, but produce vision, requirements, plans, risk evidence, and reviews rather than forcing implementation. An Elaboration iteration may construct a prototype and run technical tests when that is needed to retire risk, but it need not produce a production feature. In non-code-bearing iterations, construction and automated-test gates may be not applicable; the plan and sprint evidence must state the reason and define the appropriate review or experiment instead.
 
+For every Elaboration sprint, including `E.n` and `ES.n`, RUP Strikes Back
+must write `Regression: none` when creating the sprint in `PLAN.md`. This
+overrides the canonical sprint creation prompt and regression default in both
+managed and YOLO modes. If the field is missing from an existing Elaboration
+sprint, the manager must resolve it to `none`.
+
+The Product Owner may opt in for a specific sprint by setting its
+`Regression:` field to the desired levels or explicitly directing the agent to
+record those levels. With `Regression: none`, skip all Phase B regression
+gates. Run the sprint's applicable new-work tests under `Test:` and collect its
+required architecture validation evidence.
+
 This is not a waterfall handoff. Every iteration consciously considers the relevant RUP disciplines, at a depth proportional to its purpose, risk, and lifecycle phase. The RUP Strikes Back workflow inside an iteration does not itself advance the product from one project-level RUP phase to the next.
 
 ## P1.1. Use progressive plan refinement as a first-class outcome

@@ -88,6 +88,11 @@ owns the gate's acceptance evidence.
 
 ## Regression and review
 
+Elaboration sprints skip Phase B regression by default. Run regression for an
+Elaboration sprint when the Product Owner opts in and its entry in
+[`PLAN.md`](../PLAN.md) specifies the levels. See
+[P1 of the local RUP patch](../RUP_patch.md#p1-apply-the-rup-strikes-back-cycle-proportionately).
+
 E.2 integration selects `bash tests/integration/run-e2.sh --fixture "$E2_FIXTURE" --execute`
 after explicit deployment authorization. The operating guide stages the protected
 fixture; it must confirm an E.2-inclusive cost estimate. `--preflight` queries OCI;
@@ -112,5 +117,4 @@ whole-command attempt 5 passed with original exit 0 and exact cleanup.
 Full B1 smoke and B2 unit regression then passed. E.1 B3 passed with exact guest
 smoke and final baseline equality after Terraform teardown;
 E.2 B3 and the actual live steps passed, including original exit 0 and exact cleanup at 09:04:59 UTC. Final native export QA passed. Earlier plugin INVALID observations did not require a
-reset: the original guest command subsequently succeeded. Full integration
-regression is required before sprint completion.
+reset: the original guest command subsequently succeeded.

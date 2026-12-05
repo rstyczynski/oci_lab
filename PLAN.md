@@ -63,9 +63,10 @@ follow in their existing dependency order. E.8 reviews the accumulated
 evidence for Lifecycle Architecture and a proposed Construction plan.
 Construction assignments remain open until the Product Owner decides.
 
-The planned sprints use managed mode. Test and regression levels are
-provisional until the [test profile](docs/test-profile.md) and each
-iteration's test design define the applicable checks. Review the
+The planned sprints use managed mode. The [test profile](docs/test-profile.md)
+and each sprint's test design define the applicable checks. Regression is off
+by default under [P1 of the local RUP patch](RUP_patch.md#p1-apply-the-rup-strikes-back-cycle-proportionately).
+The Product Owner can opt in for a specific sprint. Review the
 [Inception planning decision](progress/I.1/sprint_I.1_setup.md#iteration-plan)
 for the scope and rationale.
 
@@ -117,7 +118,7 @@ Backlog Items:
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
-Regression: smoke, unit, integration
+Regression: none
 
 Use the validated landing zone and volume group replication to exercise
 FSDR crash failover. Verify prechecks, forced primary loss, FSDR
@@ -137,7 +138,7 @@ Backlog Items:
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
-Regression: smoke, unit, integration
+Regression: none
 
 Use the E.3 evidence to validate failback after a crash. Then verify
 recovery drill isolation and cleanup, planned switchover, and return
@@ -155,7 +156,7 @@ Backlog Items:
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
-Regression: smoke, unit, integration
+Regression: none
 
 Validate an attached data block volume and a File Storage export in
 separate failover exercises. Record the mount and data checks for each
@@ -171,7 +172,7 @@ Backlog Items:
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
-Regression: smoke, unit, integration
+Regression: none
 
 Confirm feasibility and cost for both database systems. Validate database
 recovery independently, then use the E.5 evidence and the database result
@@ -187,7 +188,7 @@ Backlog Items:
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
-Regression: smoke, unit, integration
+Regression: none
 
 From an authorized private client, verify that the application name
 reaches the active workload after supported transitions. Confirm the
@@ -204,7 +205,7 @@ Backlog Items:
 Status: Planned
 Mode: managed
 Test: smoke, unit, integration
-Regression: smoke, unit, integration
+Regression: none
 
 Validate recovery and cleanup across regions after estimating applicable
 transfer charges. Review the evidence and remaining risks across E.1–E.8
