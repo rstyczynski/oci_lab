@@ -141,6 +141,13 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
+### Sprint E.3 — FSDR qualification in progress
+
+E.3 is active in YOLO mode. The [design](progress/E.3/sprint_E.3_design.md)
+separates topology qualification from guarded native failover execution.
+The [test record](progress/E.3/sprint_E.3_tests.md) records current coverage;
+FSDR live recovery, two clean attempts and handover remain pending.
+
 ### Sprint E.2 — Native cross-AD volume group recovery
 
 PBI-031 and Sprint E.2 are Done in recorded YOLO mode. Native activation,

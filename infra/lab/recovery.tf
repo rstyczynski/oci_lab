@@ -55,9 +55,10 @@ resource "oci_disaster_recovery_dr_protection_group" "primary" {
     member_id   = oci_core_volume_group.boot[0].id
   }
   members {
-    member_type                = "COMPUTE_INSTANCE_MOVABLE"
-    member_id                  = oci_core_instance.primary.id
-    destination_compartment_id = var.lab.compartment_id
+    member_type                     = "COMPUTE_INSTANCE_MOVABLE"
+    destination_availability_domain = var.lab.standby_ad
+    member_id                       = oci_core_instance.primary.id
+    destination_compartment_id      = var.lab.compartment_id
     vnic_mappings {
       source_vnic_id        = one(data.oci_core_vnic_attachments.primary[0].vnic_attachments).vnic_id
       destination_subnet_id = oci_core_subnet.standby.id

@@ -1,0 +1,38 @@
+# Sprint E.3 setup
+
+## Contract
+
+The Product Owner explicitly requested activation and execution on 2026-12-05.
+E.3 was Planned, with no other Progress sprint. Applied canonical sprint start;
+[PLAN.md](../../PLAN.md) now records Progress. Mode remains YOLO, Test remains
+smoke, unit, integration, and Regression remains none. The pre-existing plan
+edit selected YOLO and is preserved. Unrelated untracked files are untouched.
+The pinned method is 2.6.1 at 54556d07243e0d6a71c5bd598e47136d7b8e14a0.
+Read the installed manager/phase adapters, canonical manager and roles,
+shared Codex rules, local patch, preferences, backlog, plan and board.
+Use the full Elaboration prototype profile. Roles run serially; no delegation.
+Local P8 defers completion commits until a bounded increment passes its audit.
+No remote push or method change is authorized. Exact token accounting unavailable.
+
+## Analysis
+
+[PBI-011](../../BACKLOG.md#pbi-011-build-an-executable-architectural-prototype)
+requires executable recovery paths. PBI-012 requires risk evidence or explicit
+remaining work; PBI-013 requires evidence-linked requirements refinement;
+PBI-014 requires an architecture addressing initial-release risks; PBI-017
+requires two unattended crash recoveries with clean rebuild and teardown.
+The [E.2 closure](../E.2/sprint_E.2_documentation.md) supplies historical storage
+recovery evidence at the method pin above; it does not qualify FSDR.
+The [architecture](../../docs/architecture.md) and [SRS](../../docs/srs.md)
+define the boundary: one private Linux guest, two ADs, one disposable child.
+Existing recovery.tf is unqualified scaffolding. E.1/E.2 runners only support
+landing-zone/storage scopes and must not be used to apply FSDR resources.
+
+## YOLO decisions
+
+Use native Terraform for declared resources and FSDR for recovery sequencing;
+retain shell only for submission, evidence and ownership checks. Refine PBI-011
+in the [design](sprint_E.3_design.md) before construction under local P6.
+Honor the canonical ten-minute invocation timebox and preserve partial work
+rather than declaring unverified acceptance. In-scope deployments are authorized;
+no extra selection, activation or phase confirmation is required.

@@ -1,0 +1,3 @@
+# E.3 local selection; native A3 registration pending, not sprint-complete.
+smoke:test_e1.sh
+unit:test_recovery.sh

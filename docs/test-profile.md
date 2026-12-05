@@ -118,3 +118,16 @@ Full B1 smoke and B2 unit regression then passed. E.1 B3 passed with exact guest
 smoke and final baseline equality after Terraform teardown;
 E.2 B3 and the actual live steps passed, including original exit 0 and exact cleanup at 09:04:59 UTC. Final native export QA passed. Earlier plugin INVALID observations did not require a
 reset: the original guest command subsequently succeeded.
+
+## E.3 qualification
+
+The [E.3 design](../progress/E.3/sprint_E.3_design.md#test-specification)
+owns the scoped test specification. A1 reuses `bash tests/smoke/test_e1.sh`
+for pinned-provider initialization, formatting and validation. A2 selects
+`bash tests/unit/test_recovery.sh`, which initializes an isolated temporary
+provider directory and runs native `tests/recovery.tftest.hcl` with mocked OCI.
+Mock apply resolves computed resource references without creating cloud resources;
+the default-off case uses plan. This checks topology, not service acceptance.
+Native A3 runner and its two complete crash-recovery attempts remain pending.
+`Regression: none` skips all Phase B checks. The [E.3 results](../progress/E.3/sprint_E.3_tests.md)
+record actual outcomes and limits. The partial manifest cannot qualify the sprint.

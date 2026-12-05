@@ -115,8 +115,8 @@ Backlog Items:
 
 ## Sprint E.3 - Validate FSDR crash failover
 
-Status: Planned
-Mode: managed
+Status: Progress
+Mode: YOLO
 Test: smoke, unit, integration
 Regression: none
 

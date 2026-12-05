@@ -1,0 +1,2 @@
+smoke:test_e1.sh
+unit:test_recovery.sh

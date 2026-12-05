@@ -1,0 +1,19 @@
+{
+  "method_pin": "54556d07243e0d6a71c5bd598e47136d7b8e14a0",
+  "A1": {
+    "command": "bash tests/smoke/test_e1.sh",
+    "exit_code": 0
+  },
+  "A2": {
+    "command": "bash tests/unit/test_recovery.sh",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "ordered_after_A1": true
+  },
+  "A3": "not implemented; not run",
+  "regression": "none",
+  "cloud_deployments": 0,
+  "handover": "pending",
+  "sprint_closure": false
+}

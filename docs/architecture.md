@@ -130,3 +130,13 @@ Its interrupted cleanup was reconciled. Attempt 5 passed original whole-command
 A3 and exact cleanup; B1/B2 regression passed. Full integration regression
 passed; final native presentation QA passed; see the closure summary.
 The first failed run required bounded native recovery.
+
+## E.3 qualification in progress
+
+The [E.3 design](../progress/E.3/sprint_E.3_design.md) refines PBI-011 into
+configuration qualification and guarded native execution. Its
+[test record](../progress/E.3/sprint_E.3_tests.md) distinguishes mock provider
+coverage from pending live FSDR acceptance. Explicitly map movable compute to
+the standby AD as well as its private subnet. Same-region peer support is
+documented, but live permissions, plan readiness, failover and recovery-created
+resource cleanup remain unverified. E.3 does not establish Lifecycle Architecture.
