@@ -1,7 +1,8 @@
 # E.3 operating guide
 
-Status: Read-only readiness implemented. Native crash execution and teardown
-remain under construction; this is not a complete crash-failover lab.
+Status: Integrated prototype implemented; live crash qualification is blocked by
+the effective inherited Security Zone policy. The canceled run was torn down with
+exact baseline equality. See the [policy decision](sprint_E.3_openquestions.md).
 The [design](sprint_E.3_design.md) owns scope and tests; the
 [test record](sprint_E.3_tests.md) owns actual outcomes and limits.
 The [project test profile](../../docs/test-profile.md) owns toolchain prerequisites.
@@ -26,7 +27,7 @@ network, bucket and policy resources. The child must match its empty/inherited
 Security Zone baseline. --preflight stops after native read-only checks.
 --plan-only also sets the recovery and replication opt-ins in a private copy,
 initializes the pinned provider, saves a Terraform create plan, and validates
-that exact saved plan. It never invokes apply. The guard checks the four FSDR
+that exact saved plan. Neither readiness action invokes apply. The guard checks the four FSDR
 additions and delegates the unchanged workload/storage boundary to E.1/E.2.
 The shared stage/evidence prefix remains e1 for compatibility; the readiness
 success stage is e3-plan-verified followed by preflight-verified.
@@ -84,15 +85,14 @@ The FSDR rate and price-retrieval date are retained; no actual E.3 bill is claim
 Readiness creates no infrastructure to tear down. Its child lock is released
 on normal exit. On failure retain the protected directory and inspect the failing
 stage and logs; do not remove another active run's lock. A lost lock or unexpected
-baseline requires investigation before another run. --execute and --runs fail
-closed because native recovery-resource reconciliation, log preservation and
-FSDR-aware destroy checks are not implemented. Existing E.2 activation cannot
+baseline requires investigation before another run. --runs is rejected: each --execute invocation owns one attempt. Native crash
+execution now requires a fixture confirming e3_estimate_confirmed: true. Existing E.2 activation cannot
 stand in for FSDR. Two unattended crashes, guest marker recovery, equal teardown
 inventories and the P9 presentation/walkthrough/live handover are still due.
 
 ## Explanation of execution-helper qualification
 
-The submission helper is internal and disconnected from the executable action.
+The submission helper is internal and now connected to the integrated --execute action.
 Its Bash test replaces cloud calls with synthetic native responses and verifies
 success, identity mismatches, unsupported actions, API failures and bounded timeout.
 It does not prove service permission or live recovery. To run this local check:
@@ -101,5 +101,62 @@ It does not prove service permission or live recovery. To run this local check:
 bash tests/unit/test_e3_execution.sh
 ```
 
-The native crash runner and P9 presentation/walkthrough remain pending; this guide
+Native crash qualification and P9 presentation/walkthrough remain pending; this guide
 is a readiness reference, not a completed handover.
+
+## Explanation of integrated native execution and teardown
+
+The --execute action uses the same protected scope discovery, child lock and
+saved-plan create guard. It writes and syncs a unique marker through Run Command,
+requires a strictly newer replica sync, runs the native FSDR precheck, verifies
+the owned primary identity, issues Compute STOP and confirms STOPPED. It executes
+the native Failover plan, identifies the recovered guest through protection-group
+membership and verifies private AD/subnet, guest command and exact marker bytes.
+This helper submits native FSDR operations; it does not implement recovery steps.
+
+Cleanup retains both groups' membership and native execution results, refuses
+active executions, downloads log objects and checks byte counts before native
+FSDR disassociation. It removes only nonbaseline recovered members with verified
+scope and replica lineage. It removes archived log objects, disables original
+replication through a targeted guarded Terraform update, and lets the shared
+Terraform destroy/final-inventory check remove declared resources. Ambiguous
+resources or missing lineage stop cleanup and preserve evidence for reconciliation.
+The current native results, including any failure, are in the test record.
+
+Use the same Bash session and approved protected fixture. Its rounded estimate
+must include compute, storage, FSDR and logs, with e3_estimate_confirmed: true.
+The current invocation authorizes these scoped live tests and cleanup. Two
+sequential invocations exercise independent rebuilds; the first command must
+succeed and show cleanup-verified before the second starts. The automated
+qualification driver enforces this rule and retains each original exit status.
+These are the actual test commands; live results remain pending until observed.
+
+```bash
+bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute
+bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute
+```
+
+An optional TF_PLUGIN_CACHE_DIR may point to a native provider cache already
+populated with the pinned provider. Terraform still uses the read-only lock file
+and validates packages natively. This avoids redundant downloads without sharing
+Terraform state or removing per-attempt isolation. Leave it unset to use native
+provider installation. The sequential test process retains state and raw outputs
+outside Git; do not launch another run while it holds the child lock.
+
+The [draft handover walkthrough](sprint_E.3_increment_demo.md) organizes the user
+journey; its live results, matching deck and P9 review remain pending.
+
+## Effective policy prerequisite and verified stop
+
+E.3 checks the inherited ACTIVE recipe before Terraform initialization/provisioning.
+It must include deny_public_subnets so the later native public-subnet probe can
+verify actual enforcement. This is E.3's UC-01/NFR-01 requirement; E.1's conditional
+probe exception does not waive it. The current inherited recipe contains only a
+weak-SSL load-balancer control. --preflight, --plan-only and --execute therefore
+reject it before apply. An administrator must provide a compliant effective policy
+for the lab child, or the PO/administrator must authorize a scoped alternative.
+The runner does not mutate shared policy. After the policy is corrected, rerun
+preflight and two fresh complete attempts; do not reuse the canceled run as a
+successful attempt. Its cleanup was verified at 21:12:31 UTC with no residual OCI
+identities. The current source also normalizes native Object Storage list formats
+and retains every object with size verification before disassociation.

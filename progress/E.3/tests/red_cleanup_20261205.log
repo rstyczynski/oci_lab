@@ -1,0 +1,68 @@
+EEEEEEE
+======================================================================
+ERROR: test_disable_replication_cannot_mutate_fsdr (__main__.CleanupTests.test_disable_replication_cannot_mutate_fsdr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_cleanup.py", line 32, in test_disable_replication_cannot_mutate_fsdr
+    with self.assertRaises(ValueError): e3_guard.check_cleanup_plan(self.plan,self.expected,'disable-replication',self.state)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e3_guard' has no attribute 'check_cleanup_plan'
+
+======================================================================
+ERROR: test_exact_owned_destroy_delegates_base_resources (__main__.CleanupTests.test_exact_owned_destroy_delegates_base_resources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_cleanup.py", line 19, in test_exact_owned_destroy_delegates_base_resources
+    e3_guard.check_cleanup_plan(self.plan,self.expected,'destroy',self.state)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e3_guard' has no attribute 'check_cleanup_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_identity_tag_scope_action_or_plan_group (__main__.CleanupTests.test_rejects_foreign_identity_tag_scope_action_or_plan_group) (field='id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_cleanup.py", line 28, in test_rejects_foreign_identity_tag_scope_action_or_plan_group
+    e3_guard.check_cleanup_plan(plan,self.expected,'destroy',self.state)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e3_guard' has no attribute 'check_cleanup_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_identity_tag_scope_action_or_plan_group (__main__.CleanupTests.test_rejects_foreign_identity_tag_scope_action_or_plan_group) (field='compartment_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_cleanup.py", line 28, in test_rejects_foreign_identity_tag_scope_action_or_plan_group
+    e3_guard.check_cleanup_plan(plan,self.expected,'destroy',self.state)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e3_guard' has no attribute 'check_cleanup_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_identity_tag_scope_action_or_plan_group (__main__.CleanupTests.test_rejects_foreign_identity_tag_scope_action_or_plan_group) (field='freeform_tags')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_cleanup.py", line 28, in test_rejects_foreign_identity_tag_scope_action_or_plan_group
+    e3_guard.check_cleanup_plan(plan,self.expected,'destroy',self.state)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e3_guard' has no attribute 'check_cleanup_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_identity_tag_scope_action_or_plan_group (__main__.CleanupTests.test_rejects_foreign_identity_tag_scope_action_or_plan_group) (field='dr_protection_group_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_cleanup.py", line 28, in test_rejects_foreign_identity_tag_scope_action_or_plan_group
+    e3_guard.check_cleanup_plan(plan,self.expected,'destroy',self.state)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e3_guard' has no attribute 'check_cleanup_plan'
+
+======================================================================
+ERROR: test_rejects_foreign_identity_tag_scope_action_or_plan_group (__main__.CleanupTests.test_rejects_foreign_identity_tag_scope_action_or_plan_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rstyczynski/Documents/ChatGPT/oci_lab/tests/unit/test_e3_cleanup.py", line 30, in test_rejects_foreign_identity_tag_scope_action_or_plan_group
+    with self.assertRaises(ValueError): e3_guard.check_cleanup_plan(plan,self.expected,'destroy',self.state)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'e3_guard' has no attribute 'check_cleanup_plan'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (errors=7)

@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
-# Reuse read-only scope discovery and locking; never enter a mutation path.
+# Reuse isolated E.1 scope discovery, locking and declared-resource lifecycle.
 source "$(dirname "${BASH_SOURCE[0]}")/run-e1.sh"
 usage() {
-    printf '%s\n' 'Usage: bash tests/integration/run-e3.sh --fixture /absolute/settings.json --preflight|--plan-only'
+    printf '%s\n' 'Usage: bash tests/integration/run-e3.sh --fixture /absolute/settings.json --preflight|--plan-only|--execute'
 }
 guard() { python3 -B "$repo/tests/integration/e3_guard.py" "$@"; }
+# Optional native plugin cache avoids redownloading the same locked provider.
+terraform_at() {
+    local cache_env=()
+    if [[ -n "${TF_PLUGIN_CACHE_DIR:-}" ]]; then cache_env+=("TF_PLUGIN_CACHE_DIR=$TF_PLUGIN_CACHE_DIR"); fi
+    env -i HOME="$HOME" PATH="$PATH" TF_DATA_DIR="$run_dir/tf-data" \
+        "${cache_env[@]}" TF_IN_AUTOMATION=1 TF_INPUT=0 terraform -chdir="$repo/infra/lab" "$@"
+}
 e2_inventory() {
     local directory=$1 ad index=0
     for ad in "$primary_ad" "$standby_ad"; do
@@ -14,9 +21,25 @@ e2_inventory() {
     done
     cloud_list disaster-recovery dr-protection-group list --compartment-id "$child" --all > "$directory/dr-groups.json"
 }
+e3_require_effective_recipe() {
+    if [[ "$create_security_zone" == false ]]; then
+        set_stage e3-effective-security-zone
+        guard_region cloud-guard security-recipe get --security-recipe-id "$existing_recipe_id" \
+            > "$run_dir/e3-effective-recipe.json"
+        printf '%s\n' "$policy_ids" > "$run_dir/e3-required-policies.json"
+        python3 -B "$repo/tests/integration/e3_policy.py" "$run_dir/e3-effective-recipe.json" \
+            "$run_dir/e3-required-policies.json" ||
+            die 'effective inherited Security Zone does not enforce the accepted private controls; administrator/PO policy action is required'
+    fi
+}
 e2_prepare() {
+    e3_require_effective_recipe
     jq '.enable_recovery = true | .enable_volume_replication = true' "$run_dir/terraform.tfvars.json" > "$run_dir/e3.tfvars.json"
     mv "$run_dir/e3.tfvars.json" "$run_dir/terraform.tfvars.json"
+    if [[ "$e3_action" == execute ]]; then
+        jq -e '.e3_estimate_confirmed == true' "$run_dir/settings.json" >/dev/null ||
+            die 'fixture must confirm the E.3 compute/storage/FSDR/log estimate'
+    fi
     if [[ "$e3_action" == plan-only ]]; then
         set_stage e3-plan-only
         terraform_at init -no-color -input=false -lockfile=readonly \
@@ -33,17 +56,18 @@ e3_main() {
     e3_action=
     for item in "$@"; do
         case "$item" in
-            --plan-only|--preflight)
+            --plan-only|--preflight|--execute)
                 [[ -z "$e3_action" ]] || die 'choose exactly one E.3 readiness action'
                 e3_action=${item#--} ;;
-            --execute|--runs) die 'native FSDR execution and teardown are not yet implemented' ;;
+            --runs) die 'E.3 performs one attempt per explicit invocation' ;;
             -h|--help) usage; return ;;
             *) args+=("$item") ;;
         esac
     done
-    [[ -n "$e3_action" ]] || die 'choose --preflight or --plan-only'
-    # Always force shared run_once onto its read-only branch.
-    main "${args[@]}" --preflight
+    [[ -n "$e3_action" ]] || die 'choose --preflight, --plan-only or an authorized --execute'
+    if [[ "$e3_action" != execute ]]; then args+=(--preflight); fi
+    main "${args[@]}"
 }
 source "$(dirname "${BASH_SOURCE[0]}")/e3_execution.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/e3_recovery.sh"
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then e3_main "$@"; fi

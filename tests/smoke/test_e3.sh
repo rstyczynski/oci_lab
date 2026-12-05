@@ -7,7 +7,7 @@ bash -n "$repo/tests/integration/e3_execution.sh"
 bash -n "$repo/tests/unit/test_e3_execution.sh"
 bash "$repo/tests/integration/run-e3.sh" --help
 if bash "$repo/tests/integration/run-e3.sh" --execute; then
-    printf '%s\n' 'FAIL: incomplete mutation path was enabled' >&2
+    printf '%s\n' 'FAIL: mutation without a protected fixture was enabled' >&2
     exit 1
 fi
 python3 -B - "$repo" <<'PY'

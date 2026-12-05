@@ -339,9 +339,11 @@ evidence of a verification blocker.
 
 **Sandbox feasibility.** The tenancy must provide a subscribed multi-AD
 region, a dedicated compartment, Cloud Guard and scoped permissions,
-capacity in each AD, and private access to OCI services for Oracle Cloud Agent. The exact tenancy, AD
-pair, permissions and capacity remain to be verified. An unmet
-prerequisite blocks exercise readiness.
+capacity in each AD, and private access to OCI services for Oracle Cloud Agent. E.1 and E.2 verified the reviewed private sandbox, AD pair, guest access and
+storage-recovery scope. E.3 still must verify FSDR service permissions, prechecks,
+recovery and teardown. The [E.3 assessment](../progress/E.3/sprint_E.3_validation_assessment.md)
+separates established evidence from those remaining checks. An unmet prerequisite
+blocks exercise readiness.
 
 **Recovery validity.** Plan success can coexist with an unreachable
 guest, an unsuitable recovery point or a missing dependency. Verify

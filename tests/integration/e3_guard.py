@@ -84,16 +84,46 @@ def check_plan(plan, expected):
     e2_guard.check_plan(delegated, delegated_expected, 'create', None)
 
 
+def check_cleanup_plan(plan, expected, mode, state):
+    require(mode in ('destroy','disable-replication'), 'unsupported cleanup mode')
+    lab = expected['lab']
+    require(plan['variables']['enable_recovery']['value'] is True
+            and expected['enable_recovery'] is True, 'cleanup must retain FSDR inputs')
+    for resource in plan['resource_changes']:
+        if resource['mode']!='managed' or resource['address'] not in RECOVERY:
+            continue
+        address=resource['address']; change=resource['change']
+        require(change['actions'] in ([['delete'],['no-op']] if mode=='destroy' else [['no-op']]),
+                'unreviewed FSDR cleanup mutation')
+        if change['actions']==['no-op']: continue
+        value=change['before']
+        require(value['id']==state.get(address)
+                and value['freeform_tags'].get('oci-lab-e1-run')==lab['run_id'],
+                'unverified FSDR cleanup identity or tag')
+        if address==PLAN:
+            require(value['dr_protection_group_id']==state.get(STANDBY),
+                    'unverified plan protection group')
+        else:
+            require(value['compartment_id']==lab['compartment_id'], 'unverified cleanup compartment')
+    delegated=copy.deepcopy(plan); settings=copy.deepcopy(expected)
+    delegated['resource_changes']=[r for r in delegated['resource_changes'] if r['address'] not in RECOVERY]
+    delegated['variables']['enable_recovery']['value']=False
+    settings['enable_recovery']=False
+    e2_guard.check_plan(delegated,settings,mode,state)
+
+
 def main(command, *args):
     if command=='fixture': print(json.dumps(fixture(*args)))
     elif command=='plan':
         mode, plan, expected, state = args
-        require(mode=='create','E.3 mutation/teardown guard is not yet implemented')
-        check_plan(read(plan),read(expected))
-    else: raise ValueError('unsupported E.3 readiness operation')
+        if mode=='create': check_plan(read(plan),read(expected))
+        else: check_cleanup_plan(read(plan),read(expected),mode,read(state))
+    elif command in ('replica','activation'): return e2_guard.main(command,*args)
+    elif command=='recovered': return e2_guard.e1_guard.main(command,*args)
+    else: raise ValueError('unsupported E.3 operation')
 
 if __name__=='__main__':
-    try: main(*sys.argv[1:])
+    try: sys.exit(main(*sys.argv[1:]))
     except (ValueError, KeyError, TypeError, OSError, StopIteration, IndexError) as error:
         print(f'E.3 readiness check failed: {error}',file=sys.stderr)
         sys.exit(1)

@@ -1,0 +1,23 @@
+{
+  "A1_exit": 0,
+  "A2_exit": 0,
+  "python_tests_passed": 9,
+  "terraform_mock_runs_passed": 2,
+  "synthetic_shell_suites_passed": 3,
+  "read_only_live_policy_check_exit": 1,
+  "expected_prerequisite_rejection": true,
+  "native_recovery_attempts_passed": 0,
+  "native_canceled_attempt_cleanup_verified": true,
+  "PBI_011_5": "tested",
+  "root_pbis": "incomplete",
+  "handover": "pending",
+  "sprint_closure_recorded": false,
+  "current_source_hashes": {
+    "tests/integration/e3_policy.py": "71bd1160f4b26f40d33b1f9477096bd061e45e990bd29ff606985d1e00b3df40",
+    "tests/integration/e3_guard.py": "dfdbc7ccfae91e996341ebff3b9485742be2d23a3989d28231f04400e9cfc1a2",
+    "tests/integration/e3_recovery.sh": "2c33cc25d4bf61f1c14f94f3e4eb6ef8d8504da35e980a1141ba449cf0ae367d",
+    "tests/integration/e3_execution.sh": "97b36f9aadc19a77de0b22fd2bab0b7dea7910ecb48faff67e5327f894760f34",
+    "tests/integration/run-e3.sh": "f26ecea2aa2a7a23084d6f08638a75105dc48128f03d6af71e517ed0db14dabe"
+  },
+  "local_link_targets_checked": 148
+}

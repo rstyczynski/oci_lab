@@ -147,7 +147,11 @@ E.3 is active in YOLO mode. The [design](progress/E.3/sprint_E.3_design.md)
 separates topology qualification from guarded native failover execution.
 The [test record](progress/E.3/sprint_E.3_tests.md) records current coverage;
 Read-only native FSDR plan qualification now passes; the [operating guide](progress/E.3/user_manual.md) explains it.
-FSDR live recovery, two clean attempts and handover remain pending.
+The integrated prototype passed local tests and native provisioning, then stopped
+before crash on an insufficient inherited Security Zone recipe. Exact cleanup
+passed. The [policy decision](progress/E.3/sprint_E.3_openquestions.md) is required
+before two complete native attempts, final review and handover. The
+[draft walkthrough](progress/E.3/sprint_E.3_increment_demo.md) organizes the pending review.
 
 ### Sprint E.2 — Native cross-AD volume group recovery
 

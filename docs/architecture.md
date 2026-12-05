@@ -144,4 +144,18 @@ resource cleanup remain unverified. E.3 does not establish Lifecycle Architectur
 The [E.3 operating guide](../progress/E.3/user_manual.md) documents read-only
 FSDR inventory and saved-plan checks. E.3's separate guard retains E.1/E.2's
 mutation boundaries by checking only the explicit FSDR additions before delegating
-the unchanged resources. The live execution/teardown interface remains disabled.
+the unchanged resources. The live execution/teardown prototype is now under qualification; its two-run
+acceptance remains pending.
+
+The [E.3 validation assessment](../progress/E.3/sprint_E.3_validation_assessment.md)
+tracks current risks and native ownership. Its integrated prototype archives logs
+before native FSDR disassociation and uses a guarded targeted Terraform update
+to disable original replication without restoring moved DR members. Native live
+results must qualify this path before the E.3 baseline can be stabilized.
+
+E.3's live provisioning succeeded, but its effective inherited recipe exposed a
+[policy acceptance gap](../progress/E.3/sprint_E.3_openquestions.md). The new guard
+requires public-subnet denial before provisioning; the canceled attempt verified
+cleanup but did not exercise crash recovery. The [native receipt](../progress/E.3/tests/live_qualification_receipt_20261205.json)
+records exact teardown. Shared policy remains untouched; the baseline is not yet
+stabilized for crash recovery.

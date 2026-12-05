@@ -1,0 +1,22 @@
+Initializing provider plugins...
+- Reusing previous version of oracle/oci from the dependency lock file
+- Using oracle/oci v9.15.0 from the shared cache directory
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+Usage: bash tests/integration/run-e1.sh --fixture /absolute/settings.json [--runs 1|2] [--preflight]
+Usage: bash tests/integration/run-e3.sh --fixture /absolute/settings.json --preflight|--plan-only|--execute
+E.1 startup: provide an approved absolute fixture path
+E.3 Python syntax passed.
+Usage: bash tests/integration/run-e3.sh --fixture /absolute/settings.json --preflight|--plan-only|--execute
+E.1 startup: provide an approved absolute fixture path
+PASS: new execution helper syntax and read-only entry point

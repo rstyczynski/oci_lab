@@ -143,3 +143,65 @@ rerun was interrupted during provider download without reaching validation; it
 is not counted as a pass. Ordered child qualification is SM-3 then UT-3; the full
 sprint manifest remains the union and A3 remains required. This is a focused
 child check, not a new regression gate or a claim that the sprint gates passed.
+
+## Integrated crash and teardown design — resume
+
+Accepted autonomously in YOLO mode on 2026-12-05 for PBI-011.2. Native FSDR
+continues to own recovery sequencing. Reuse E.1's isolated run lifecycle and
+its hook points, retaining E.3's exact create-plan guard. Extend the guard with
+destroy-only validation of owned FSDR resources and delegation of declared
+workload/storage destruction to the existing validators. Disable source group
+replication through a targeted native Terraform plan that permits only that
+owned group's in-place update and no changes to dependencies; this avoids
+restoring FSDR-moved protection-group members through an ordinary apply.
+
+Before destroy, snapshot owned protection-group membership and execution results,
+refuse cleanup during active executions, archive every native log object with a
+size check, and only then use native FSDR disassociation. This is a runtime FSDR
+operation; Terraform still owns creation/deletion of declared groups and bucket.
+Terminate only the nonbaseline recovered VM identified by owned group membership.
+Identify its recovered group/boot through native membership and original replica
+lineage; delete those native recovery resources after exact scope checks.
+Unknown, ambiguous or incomplete lineage must block deletion and retain evidence.
+The final inventory must equal the initial baseline, including both ADs and FSDR.
+
+UT-4 selects tests/unit/test_e3_cleanup.py: destroy must reject wrong state identity,
+foreign tags/compartment/peer group, replacement and unknown resources; targeted
+replication-disable delegates only after stripping reviewed FSDR records. UT-5
+selects tests/unit/test_e3_flow.sh with synthetic cloud calls: crash flow order,
+strict marker comparison, precheck failure prevents primary STOP, STOPPED identity
+check, recovered VM identity and cleanup archive/disassociation ordering. IT-1/IT-2
+use run-e3.sh --execute, one attempt per invocation; both exact exits and clean
+inventories remain mandatory. No recovery criterion is weakened by YOLO mode.
+
+UT-6 selects tests/unit/test_e3_archive.sh: execute the real archive/disassociate
+functions with synthetic native API responses. Verify every log is downloaded
+and size-checked before any disassociation; reject an active native execution,
+foreign group tags, incomplete log bytes and a newly appeared unarchived object.
+
+## Fold-in BUG-2 — effective zone precondition
+
+Accepted in YOLO mode after native inspection: E.3 must validate the effective
+inherited recipe before provisioning. E.1's conditional probe exception does not
+apply to E.3's UC-01/NFR-01. UT-7 selects tests/unit/test_e3_policy.py: the required
+four distinct policy IDs must be covered by an ACTIVE recipe; reject the observed
+weak-SSL-only recipe, partial coverage, inactive recipes and missing policy IDs.
+The current native cleanup source stays frozen. Implement the pure policy check
+independently, then connect it to e3_prepare after old-run reconciliation. A new
+custom zone already validates its exact four controls through Terraform's guard.
+
+The effective-recipe guard requires the four policy identities already resolved
+by the shared preflight, but requires active coverage of deny_public_subnets for
+this sprint's unconditional public-network denial proof. It does not impose
+later database/load-balancer exercise gates. A recipe containing that control
+alone passes this scoped check; the observed weak-SSL-only recipe fails.
+
+### PBI-011.5 — Enforce the effective Security Zone prerequisite
+
+Parent: PBI-011. Bounded outcome: fail E.3 before provisioning when the effective
+inherited recipe cannot enforce UC-01/NFR-01 public-network rejection. Dependencies:
+PBI-011.3's scope discovery and the observed BUG-2. Acceptance: UT-7 positive and
+negative checks, fresh smoke/unit qualification and a read-only native preflight
+rejection of the observed insufficient recipe with no Terraform apply. Integrating
+this check shares the new runner/module source with still-incomplete PBI-011.2;
+its completion does not qualify crash recovery. The inherited policy is preserved.

@@ -1,0 +1,1 @@
+PASS: crash sequence, failed precheck/STOP/marker checks and cleanup-hook ordering

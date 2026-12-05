@@ -128,7 +128,8 @@ for pinned-provider initialization, formatting and validation. A2 selects
 provider directory and runs native `tests/recovery.tftest.hcl` with mocked OCI.
 Mock apply resolves computed resource references without creating cloud resources;
 the default-off case uses plan. This checks topology, not service acceptance.
-Native A3 runner and its two complete crash-recovery attempts remain pending.
+The native A3 runner is implemented; its two complete crash-recovery attempts
+are under qualification.
 `Regression: none` skips all Phase B checks. The [E.3 results](../progress/E.3/sprint_E.3_tests.md)
 record actual outcomes and limits. The partial manifest cannot qualify the sprint.
 
@@ -136,8 +137,19 @@ E.3 adds `bash tests/smoke/test_e3.sh` for native validation and read-only runne
 syntax/action checks, plus `python3 -B tests/unit/test_e3_plan.py` for FSDR saved-plan
 boundaries. The [E.3 guide](../progress/E.3/user_manual.md) explains the protected
 read-only `run-e3.sh --plan-only` path. Its live scope/plan qualification does not
-count as A3; --execute is rejected until native execution and teardown exist.
+count as A3; --execute now requires the protected fixture and E.3-inclusive estimate; its
+integration result remains pending.
 
 E.3's `bash tests/unit/test_e3_execution.sh` selects synthetic native submission,
-correlation, terminal-state, API-error and timeout checks for its disconnected
+correlation, terminal-state, API-error and timeout checks for its native
 execution helper. It does not submit an OCI request or qualify A3.
+
+E.3 integrated qualification adds `python3 -B tests/unit/test_e3_cleanup.py`,
+`bash tests/unit/test_e3_flow.sh` and `bash tests/unit/test_e3_archive.sh` for native
+cleanup-plan identity, crash ordering and archive/disassociation boundaries.
+A3 selects two sequential `bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute`
+attempts with original exit 0 and verified teardown after each. The protected
+fixture confirms the E.3-inclusive estimate; current sprint invocation authorizes
+scoped tests. See the [current operating guide](../progress/E.3/user_manual.md#explanation-of-integrated-native-execution-and-teardown).
+The runner now supports execution; prior readiness-only descriptions identify the
+previous revision. Actual integration status remains in the current test record.

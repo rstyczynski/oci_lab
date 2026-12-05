@@ -1,0 +1,80 @@
+{
+  "observed_utc": "2026-12-05T21:12:31Z",
+  "status": "canceled before crash; cleanup verified",
+  "reason": "effective inherited recipe contains only weak SSL load-balancer control; required public-network rejection absent",
+  "normal_attempt_exit_files_observed": {},
+  "cancellation_signal": 15,
+  "original_exit_zero_claimed": false,
+  "completed_successful_attempts": 0,
+  "second_attempt_started": false,
+  "native_create_actions": {
+    "oci_core_instance.primary": [
+      "create"
+    ],
+    "oci_core_route_table.private": [
+      "create"
+    ],
+    "oci_core_security_list.agent": [
+      "create"
+    ],
+    "oci_core_service_gateway.lab": [
+      "create"
+    ],
+    "oci_core_subnet.primary": [
+      "create"
+    ],
+    "oci_core_subnet.standby": [
+      "create"
+    ],
+    "oci_core_vcn.lab": [
+      "create"
+    ],
+    "oci_core_volume_group.boot[0]": [
+      "create"
+    ],
+    "oci_disaster_recovery_dr_plan.failover[0]": [
+      "create"
+    ],
+    "oci_disaster_recovery_dr_protection_group.primary[0]": [
+      "create"
+    ],
+    "oci_disaster_recovery_dr_protection_group.standby[0]": [
+      "create"
+    ],
+    "oci_identity_policy.agent": [
+      "create"
+    ],
+    "oci_objectstorage_bucket.logs[0]": [
+      "create"
+    ]
+  },
+  "stages": [
+    "2026-12-05T21:03:29Z preflight",
+    "2026-12-05T21:04:03Z terraform-setup",
+    "2026-12-05T21:06:18Z security-zone",
+    "2026-12-05T21:06:24Z subnet-denial-policy-absent",
+    "2026-12-05T21:06:24Z smoke-vm",
+    "2026-12-05T21:07:24Z cleanup",
+    "2026-12-05T21:07:24Z e3-native-cleanup",
+    "2026-12-05T21:07:30Z e3-disassociate",
+    "2026-12-05T21:12:31Z cleanup-verified"
+  ],
+  "initial_inventory_count": 0,
+  "final_inventory_count": 0,
+  "exact_baseline_equality": true,
+  "terraform_destroy_report": "0 added, 0 changed, 12 destroyed; native disassociation removed the plan",
+  "archive_object_count": 0,
+  "owned_cleanup_lock_released": true,
+  "protected_resume_locator": "/private/tmp/oci-lab-e3-qualification.path",
+  "tested_live_source_hashes": {
+    "tests/integration/e3_guard.py": "dfdbc7ccfae91e996341ebff3b9485742be2d23a3989d28231f04400e9cfc1a2",
+    "tests/integration/e3_recovery.sh": "e3bca271d330913daca2a3428f70a29927a5011d8478c1cffb67a699f302cf78",
+    "tests/integration/e3_execution.sh": "97b36f9aadc19a77de0b22fd2bab0b7dea7910ecb48faff67e5327f894760f34",
+    "tests/integration/run-e3.sh": "d0f0854a4b64ec5109577524efc7a3ad7869cd88d71afe8c102269c8e54ddecd",
+    "infra/lab/recovery.tf": "9f6d37078dd74ccfca7a8ac6bc757182e00a5eebafd779733f94f87c69024ddf"
+  },
+  "current_code_contains_subsequent_policy_and_object_envelope_fixes": true,
+  "primary_STOP_or_failover_observed": false,
+  "handover": "pending",
+  "closure": false
+}

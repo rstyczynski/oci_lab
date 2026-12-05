@@ -1,0 +1,3 @@
+E.3 Security Zone prerequisite failed: effective Security Zone recipe lacks required controls: deny_db_instance_public_access, deny_public_exposure_of_security_zone_instances, deny_public_load_balancer, deny_public_subnets
+Observed check exit: 1
+Expected rejection: True

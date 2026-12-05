@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-12-05T21:13:20Z",
+  "action": "plan-only",
+  "original_exit": 1,
+  "expected_prerequisite_rejection": true,
+  "missing_control": "deny_public_subnets",
+  "active_effective_controls": [
+    "deny load_balancer_with_weak_SSL_communication"
+  ],
+  "stages": [
+    "2026-12-05T21:12:49Z preflight",
+    "2026-12-05T21:13:20Z e3-effective-security-zone"
+  ],
+  "initial_inventory_count": 0,
+  "terraform_init_ran": false,
+  "terraform_apply_ran": false,
+  "terraform_state_created": false,
+  "shared_policy_mutated": false,
+  "qualifies_live_crash_recovery": false
+}

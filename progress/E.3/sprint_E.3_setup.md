@@ -46,3 +46,15 @@ Commit cdfd335 is the verified PBI-011.1 completion marker. Resume authorization
 covers the same sandbox and in-scope live tests; no new activation or deployment
 permission is needed. No session-history archiving requirement was found in the
 applicable policy. Existing unrelated untracked files remain untouched.
+
+## Native attempt and current continuation boundary
+
+The integrated authorized native attempt provisioned successfully but was stopped
+before crash on actual insufficient inherited Security Zone policy. Its resources
+were fully reconciled, with exact baseline equality at 21:12:31 UTC. The pre-apply
+policy fix now rejects that configuration without provisioning. See the
+[decision](sprint_E.3_openquestions.md) and [current tests](sprint_E.3_tests.md).
+Concurrent external method adoption made 2.7.0 visible during the final audit;
+its default NORMAL/no-limit profile and unchanged explicit coverage were reviewed.
+Method files are preserved outside this E.3 increment. The stopping reason is the
+external effective-policy decision, not a phase/deployment approval or timebox.

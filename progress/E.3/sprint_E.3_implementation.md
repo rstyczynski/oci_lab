@@ -20,8 +20,8 @@ any apply. Root backlog definitions and future sprint entries are unchanged.
 
 ## Outstanding execution
 
-PBI-011.2 is not implemented. Add tested native execution submission/result guards,
-FSDR-inclusive inventory and safe teardown after moved resources/role changes.
+PBI-011.2 now has integrated execution and teardown code; live qualification is pending.
+The earlier boundary and submission-only descriptions below are retained design history.
 Then recheck protected fixture/access and estimate including FSDR member-hours
 and logs. Run two complete attempts; capture original command exits, exact guest
 markers, prechecks, STOPPED primary, execution details/logs, timestamps and equal
@@ -67,3 +67,19 @@ issues DeleteDrProtectionGroup directly; its native disassociate_trigger exists
 on update. Review role/member drift after FSDR before designing any intermediate
 Terraform apply, so cleanup never restores stale members. This is design research,
 not a qualified cleanup path. No external blocker or new permission is established.
+
+## Integrated PBI-011.2 implementation — 2026-12-05
+
+run-e3.sh now permits --execute only with a protected fixture and FSDR-inclusive
+estimate confirmation, and connects e3_recovery.sh to E.1's existing hooks.
+The new module performs marker/freshness, native precheck, forced STOP/STOPPED,
+FSDR execution, private recovered guest and exact marker checks. Cleanup archives
+native execution/log evidence before disassociation, verifies recovered member
+identity/lineage, deletes native recovery resources and archived objects, disables
+source replication through a guarded targeted Terraform update and returns to
+shared Terraform destroy plus exact final inventory. E.3 cleanup-plan validation
+retains E.1/E.2's base guards; their original runner scope is unchanged.
+Fresh A1 and A2 passed. The detached authorized two-attempt qualification sequence
+has started; its original exits and protected native evidence are retained. The
+second attempt runs only after original exit 0 from the first. No completion,
+actual recovery, or teardown result is asserted until those receipts are verified.

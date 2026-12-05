@@ -2,11 +2,13 @@
 
 ## Current outcome
 
-Sprint qualification is incomplete. Native topology mock checks and smoke
-validation passed for PBI-011.1. A3 has not run: the guarded native
-FSDR execution/cleanup runner is not implemented. Zero of the two required live
-attempts have run. Regression gates are skipped as recorded (Regression: none).
-Neither mock success nor the prior E.2 storage result establishes FSDR recovery.
+Sprint qualification is incomplete. The integrated runner passed local A1/A2.
+The first native attempt provisioned the guarded topology, then was stopped before
+crash because its inherited Security Zone cannot enforce required public-network
+rejection. Cleanup verified exact initial/final OCI inventory equality at
+21:12:31 UTC; the cleanup lock is released. No second attempt or recovery passed.
+The new pre-apply guard rejects this recipe without provisioning. See the
+[policy decision](sprint_E.3_openquestions.md). Regression remains none.
 
 ## Artifacts
 
@@ -85,3 +87,80 @@ P9 handover/closure. No operator permission or external access blocker has been
 established. Current work is bounded by the pinned manager's YOLO invocation
 limit; retain state and continue implementation on resume. No session archive
 is required by the current project rules. No sprint closure is recorded.
+
+## Integrated native qualification started — 2026-12-05
+
+Fresh [A1](test_run_A1_smoke_20261205_210240.log) completed with original exit 0:
+native pinned-provider initialization, formatting/validation and runner checks.
+Fresh ordered [A2](test_run_A2_unit_20261205_210250.log) completed with original exit 0:
+four plan Python tests, three cleanup Python tests, native execution/flow/archive
+shell checks and two native Terraform mock cases. The new
+[cleanup red run](tests/red_cleanup_20261205.log) failed before the cleanup guard
+existed; the [flow development check](tests/green_flow_development_20261205.log)
+passed after integration and is not represented as a failing red run.
+
+The current invocation authorizes the same scoped live deployment/cleanup.
+A new private fixture reuses the approved settings and confirms the E.3-inclusive
+USD 1 estimate. A detached native sequence started at 21:03:29 UTC. It preserves
+original per-attempt and whole-pipeline exit files and immutable source hashes;
+attempt 2 starts only after original exit 0 from attempt 1. The native create
+plan was freshly guarded at 13 creates. Source VM, private network, log bucket,
+scoped agent policy and standby DR group provisioning were observed. Qualification
+has no completed run yet. The [live receipt](tests/live_qualification_receipt_20261205.json)
+identifies observed state and the protected resume locators without copying OCIDs,
+credentials or native state into Git. Do not start a parallel test in that child.
+
+The integrated implementation and [validation assessment](sprint_E.3_validation_assessment.md)
+remain uncommitted pending PBI-011.2 completion and P8 audit. Its accepted criterion
+still requires two complete attempts; do not mark it or any root PBI complete
+from provisioning success or a launcher exit. Source files are frozen during the
+native sequence; reconcile any failed/active run before editing the live source.
+
+## Effective Security Zone blocker
+
+Native inspection found that the inherited ACTIVE recipe contains only
+`deny load_balancer_with_weak_SSL_communication`. Its absence of deny_public_subnets
+is accepted in E.1's narrower scope, but does not satisfy E.3's UC-01/NFR-01/PBI-017.
+The qualification process group received TERM at 21:07:24 UTC before native
+precheck or primary STOP; its failure cleanup started immediately. Attempt 2 did
+not start. Original normal-exit files are not synthesized for this externally
+terminated sequence; the cancellation and actual cleanup evidence are retained.
+Do not treat the launcher's exit or native provisioning as sprint acceptance.
+Shared inherited-policy changes require the concrete decision in the linked record.
+
+## Reconciled outcome and prerequisite fix
+
+The [native receipt](tests/live_qualification_receipt_20261205.json) records the
+observed cancellation, zero successful full attempts, no second attempt, no primary
+STOP/Failover, exact final baseline equality and released lock. Terraform destroyed
+12 declared resources after native disassociation removed the plan. The transient
+replica residual cleared before cleanup-verified at 21:12:31 UTC. No normal original
+exit-zero receipt is invented for the externally terminated process group.
+
+The [read-only preflight receipt](tests/effective_policy_preflight_receipt_20261205.json)
+records original exit 1 at the new effective-recipe stage, as expected: missing
+deny_public_subnets, no Terraform init/apply/state, and no policy mutation. The
+[observed recipe rejection](tests/observed_policy_rejection_20261205.log),
+[policy red skeleton](tests/red_effective_policy_20261205.log) and
+[development positive/negative check](tests/green_effective_policy_20261205.log)
+retain the guard evidence. Fresh [preliminary A1](test_run_A1_smoke_20261205_211310.log)
+and [A2](test_run_A2_unit_20261205_211310.log) passed. Final post-normalization
+[A1](test_run_A1_smoke_20261205_211430.log) and
+[A2](test_run_A2_unit_20261205_211430.log) both completed with original exit 0. Nine Python tests, two native Terraform
+mock cases and all three synthetic shell suites passed. A3 remains blocked by actual effective policy, not waived or passed.
+
+PBI-011.5 delivers the pre-apply prerequisite check. Shared integrated code is
+included with that first dependent increment under P8; PBI-011.2 and all root PBIs
+remain incomplete. Full FSDR precheck/crash/recovery/guest/marker evidence, two clean
+attempts, final requirements/architecture review and P9 handover/closure remain due.
+
+## Current method context
+
+Execution started at method 2.6.1, 54556d07243e0d6a71c5bd598e47136d7b8e14a0.
+A concurrent external update made method 2.7.0 visible at
+34bcb07491218282e8c10ea0037832a0d086743d near this audit. Reviewed its changed
+manager/sprint rules; absent Speed/Time limit now resolve to NORMAL/none, retaining
+this existing sprint's explicit smoke/unit/integration tests and Regression: none.
+No mode, scope, coverage, method source, adapters or method adoption files were
+changed by this E.3 work. Method adoption changes are excluded from its commit.
+The external policy blocker and verified outcomes are independent of that update.

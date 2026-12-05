@@ -63,3 +63,62 @@ readiness proves no live execution outcome. The manual's new invocation was
 executed against synthetic cloud overrides. P9 and final documentation acceptance
 remain pending. Local file targets, wrapper syntax and diff whitespace are checked
 before this child's commit. No raw private evidence or unrelated files staged.
+
+## Integrated PBI-011.2 audit in progress
+
+The integrated source has fresh A1/A2 exit 0 and live A3 in progress. This audit
+is not complete and does not permit a PBI-011.2 completion commit yet. Reviewed
+new recovery hooks against native ownership, exact create/destroy plans, archive
+before disassociation, recovered member lineage and final inventory equality.
+Reviewed new flow/archive negative cases and cleanup-plan tests; synthetic checks
+cannot establish native behavior. Current operating guide/test profile/README,
+SRS sandbox assumption, architecture and validation assessment now distinguish
+implemented code, historical readiness-only behavior and pending live results.
+All root PBIs and P9 remain open. No session-history archiving rule was found.
+The protected launcher uses the known pinned native plugin cache and per-run state;
+source hashes freeze the exact code under test. Retain active run and lock until
+the native process completes and inspect both original exits before any closure.
+
+## Observed policy blocker and cancellation handling
+
+At 21:07:24 UTC, native qualification was stopped before primary loss because
+its effective inherited recipe does not enforce UC-01/NFR-01. The cancellation
+was operator-independent and uses existing authority to stop/reconcile the owned
+test. A cleanup lock was re-established after the terminated outer shell released
+its normal lock, preserving exclusivity while native teardown continues. The
+manager speed timebox was reached during authorized native cleanup; monitoring
+continues only to reconcile owned resources rather than offloading an unverified
+resource state to the Product Owner. Original normal-exit files are not invented.
+The policy fix is a fold-in defect, with a specific administrator/PO policy action
+recorded separately. P9 and closure remain blocked. No shared recipe was changed.
+
+## PBI-011.5 completion audit
+
+The canceled native attempt is fully reconciled: native disassociation/replication
+disable/destroy completed, final inventory matched the baseline at 21:12:31 UTC,
+and the owned cleanup lock was released. No full recovery or original success
+exit was invented. The new effective-recipe guard rejects the actual insufficient
+policy read-only before Terraform init/apply. Final A1 and A2 original exits were
+0 after the Object Storage normalization fix; nine Python tests, two native mock
+cases and all three synthetic shell suites passed. Native CLI --fields help
+supports explicit name/size metadata. New archive tests cover native empty/list
+and wrapped envelopes; actual execution-log archiving is still an A3 limit.
+
+Reconciled setup/design/implementation/results, SRS sandbox assumption, candidate
+architecture, test profile, README, operating guide, draft walkthrough, decision
+record and board. PBI-011.5 is complete; PBI-011.2/all root PBIs remain incomplete.
+Shared integrated runner/cleanup code and its tests are included with the first
+completed increment depending on that wrapper/module under P8, without claiming
+native crash recovery or handover. The matching deck, rehearsal/live handover,
+final root-PBI review and closure remain pending; draft labels expose those gaps.
+Local file targets and relevant new section anchors were checked, script syntax
+passed through A1 and diff whitespace is clean. No sensitive fixture/state or
+unrelated artifacts are staged. No remote push is authorized.
+
+A concurrent external method update changed the visible submodule to 2.7.0 at
+34bcb07491218282e8c10ea0037832a0d086743d and edited adapters/adoption guidance.
+Reviewed the changed canonical manager/sprint/general rules. Current effective
+profile is YOLO NORMAL, Time limit none, with explicit Test smoke/unit/integration
+and Regression none preserved. This E.3 commit excludes all method/update files
+and does not authorize or complete that separate method adoption. Native evidence
+identifies its actual source hashes and original 2.6.1 execution context.

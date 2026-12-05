@@ -1,6 +1,11 @@
-# E.3 current local gates; A3 mutation runner remains pending.
+# E.3 current qualification selectors; A3 requires two sequential attempts.
 smoke:test_e3.sh
 unit:test_recovery.sh
 unit:test_e3_plan.py
 unit:test_e3_execution.sh
 smoke:test_e3_execution.sh
+unit:test_e3_cleanup.py
+unit:test_e3_flow.sh
+unit:test_e3_archive.sh
+integration:run-e3.sh
+unit:test_e3_policy.py
