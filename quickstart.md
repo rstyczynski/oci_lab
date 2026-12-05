@@ -18,7 +18,7 @@ For a first-time setup, open `oci_lab` in Codex and paste the following prompt. 
 The root [local method policy](RUP_patch.md) and [Product Owner preferences](USER_PREFERENCES.md) govern work in this project. For upstream proposals, use [rup-register-patch](.agents/skills/rup-register-patch/SKILL.md). The [handover procedure](RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover) governs sprint reviews.
 
 ```text
-Initialise RUPStrikesBack following this procedure: https://github.com/rstyczynski/RUPStrikesBack/blob/2.5.1/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://github.com/rstyczynski/RUPStrikesBack/blob/2.6.1/bootstrap/BOOTSTRAP_PROMPT.md
 
 Preserve the existing public origin.
 Push the bootstrap commit to main and set main to track origin/main.
@@ -36,7 +36,7 @@ git config -f .gitmodules --get submodule.RUPStrikesBack.branch
 git submodule status
 ```
 
-Expect `PUBLIC`, `main` as the default branch, a clean working tree with `main` tracking `origin/main`, and an initialized submodule tracking `release/2.5.1`.
+Expect `PUBLIC`, `main` as the default branch, a clean working tree with `main` tracking `origin/main`, and an initialized submodule tracking `release/2.6.1`.
 
 ## 4. Start the product vision in managed mode
 
