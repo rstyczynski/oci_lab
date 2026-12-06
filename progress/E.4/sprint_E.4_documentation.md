@@ -77,3 +77,17 @@ EOF cause remains unisolated; the observed recovery is qualified. Independent
 reproduction and Product Owner feedback were not supplied and are not invented.
 Documentor autonomously accepts documentation under YOLO and returns the verified
 increment to the manager for recorded closure.
+
+## Timing-report follow-up
+
+The Product Owner requested timing clarification after closure. The
+[test timing tables](sprint_E.4_tests.md#timing-evidence-for-this-run),
+[P2.1 timing conclusions](sprint_E.4_validation_assessment.md#timing-conclusions)
+and [handover summary](sprint_E.4_handover.md#timing-summary) distinguish native
+service duration, guest verification, restored protection and the full runner.
+The [timing evidence](tests/timing_evidence_20261206.json) retains exact boundaries
+and source hashes. The canonical deck keeps its 59-slide layout, with timing
+changes only on slides 52, 55 and 57, and a separate
+[timing revision qualification](tests/timing_presentation_qualification_20261206.json).
+Original closure evidence, deck hash/native-open provenance and the Done result
+remain preserved; no native run, test behavior, requirement or later scope changed.

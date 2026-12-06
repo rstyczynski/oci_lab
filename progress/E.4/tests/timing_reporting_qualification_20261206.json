@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-12-06T12:40:35.320638+00:00",
+  "scope": "Timing-report follow-up only; original Sprint E.4 closure and native/test provenance unchanged",
+  "timing_source_hash_checks": "PASS",
+  "timing_arithmetic": "PASS",
+  "verified_six_native_seconds": [
+    164,
+    465,
+    247,
+    331,
+    427,
+    455
+  ],
+  "verified_key_wall_seconds_rounded": [
+    466,
+    575,
+    909,
+    9032
+  ],
+  "native_file_hashes_checked": 42,
+  "runner_source_hashes_checked": 7,
+  "local_links_and_syntax": {
+    "files": 17,
+    "local_links": 298,
+    "bash_snippets": 33,
+    "errors": []
+  },
+  "sensitive_data_and_whitespace": "PASS",
+  "public_text_and_package_parts_scanned": 313,
+  "traceability_links": "48/48 resolving",
+  "working_diff_check": "PASS",
+  "staged_diff_check": "PASS",
+  "native_test_code_unchanged": true,
+  "original_closure_and_presentation_receipts_unchanged": true,
+  "current_presentation_sha256": "2798c465370061e0b0a8f0c95dfd69042d45ba4a4d449c68e66ce8f1e4e06d1b",
+  "current_presentation_qualification": "timing_presentation_qualification_20261206.json",
+  "unavailable_instrumentation": [
+    "No isolated host stamp for final-return exact guest assertion or instant replica first became AVAILABLE",
+    "Unstamped operator and runner repair gaps cannot be decomposed into service time"
+  ],
+  "errors": []
+}

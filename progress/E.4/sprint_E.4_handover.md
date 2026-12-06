@@ -39,22 +39,58 @@ VM/group/boot sets. Native cleanup and the reviewed ten-delete Terraform plan
 left exact full initial/final inventories empty, empty managed state, unchanged
 inherited zone and released lock. No cloud cleanup remains.
 
+## Timing summary
+
+The [timing tables](sprint_E.4_tests.md#timing-evidence-for-this-run) and
+[P2.1 Conclusions](sprint_E.4_validation_assessment.md#timing-conclusions) now
+separate service, workload-verification, protection and runner boundaries, using
+the [timing receipt](tests/timing_evidence_20261206.json). OCI's
+`execution-duration-in-sec` values are Failover 164 s, crash-return Switchover
+465 s, Start Drill 247 s, Stop Drill 331 s, outward Switchover 427 s and
+planned-return Switchover 455 s. Separate prechecks and guest-agent verification
+are outside those native service values.
+
+Measured UTC wall intervals are source STOP initiation 10:08:11 to exact marker
+10:15:57, 466 s; outward execution creation 11:12:38.186 to verified private
+destination/roles/marker 11:22:13, 574.814 s (about 575 s); planned-return execution
+creation 11:49:49.066 to original guest/roles and restored protection verified
+12:04:58, 908.934 s (about 909 s / 15m 9s). `time-created` is the retained
+submission proxy. The final guest command result had completed at 11:58:42.706,
+before the failed normal precheck found the reverse replica PROVISIONING.
+Native Retry rejected the standalone failed precheck; once AVAILABLE, fresh
+Switchover/Failover prechecks passed in 49/40 native seconds. The 453.850 s after
+native return end includes guest observation and protection repair/checks.
+There is no isolated host guest-assertion or replica-first-AVAILABLE timestamp.
+
+Runner stages 1–27 span 09:50:21–12:20:53, 2h 30m 32s, including setup/observer
+errors, repairs, prechecks, freshness waits, archive and teardown. Four hours
+was the full integration exercise budget. The first two post-destroy inventories
+had not converged; the third matched the empty baseline. Retained stage-27 code
+writes the 12:20:53 cleanup confirmation only after equality, empty state,
+unchanged zone and lock release; stage completion has the same timestamp.
+No later cleanup time is invented. Later A3 qualification and reporting QA are
+outside this runner duration. These are one repaired lab's observations, not
+production application outage or recovery objectives.
+
 ## Presentation and document quality
 
 All 59 final slide renders were visually inspected for readability, clipping,
 overlap, diagrams, command text and ending; all 59 speaker notes, package,
 geometry, fonts and first-party reimport passed. Thirty-two native command slides
-passed Bash syntax checks. The final canonical file also opened in Microsoft
-PowerPoint as 59 slides without a repair prompt; its cover and notes were
+passed Bash syntax checks. The original closure-version canonical file also
+opened in Microsoft PowerPoint as 59 slides without a repair prompt; its cover and notes were
 visually inspected and the file closed without saving. SHA256 is recorded in
-the [presentation receipt](tests/presentation_qualification_20261206.json).
+the [original presentation receipt](tests/presentation_qualification_20261206.json).
+The timing follow-up preserves that receipt and original deck hash; the
+[current timing revision receipt](tests/timing_presentation_qualification_20261206.json)
+records its separate hash, changed-slide review and reused native-layout proof.
 
 The native shared-layout edit proof was performed on draft v2 on 2026-12-06:
 a disposable saved copy's inherited layout title moved and native slides 2/4
 were inspected. Final content preserves all 28 master/layout/theme parts after
 normalizing generated relationship IDs to exact targets. This scopes the reused
-edit proof honestly; the final file had a fresh native open, not another native
-layout mutation. Raw renders remain protected; CUA images were inspected during
+edit proof honestly; the closure-version file had a fresh native open, without
+another native layout mutation. Raw renders remain protected; CUA images were inspected during
 the session, with sanitized hashes/receipts retained. No session-history archive
 was required by applicable policy.
 
@@ -71,7 +107,7 @@ Codex performed developer, Documentor and manager responsibilities serially.
 Under the explicitly selected YOLO/NORMAL profile, the Documentor accepts the
 handover materials and documentation, and the manager accepts the four verified
 outcomes for closure. There is no material unresolved quality exception or
-required E.4 operator action. No Product Owner questions, reaction, satisfaction,
-live attendance or independent-engineer reproduction were provided or inferred.
+required E.4 operator action. At original closure, no Product Owner questions,
+reaction, satisfaction, live attendance or independent-engineer reproduction were provided or inferred.
 This autonomous internal decision is not a claim of those external endorsements.
 Later experiments and Lifecycle Architecture acceptance remain future work.

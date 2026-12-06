@@ -97,3 +97,55 @@ New text has no trailing whitespace. `git diff --check` and staged
 [final audit receipt](tests/documentation_qualification_20261206.json) records
 counts, hashes and results. The pinned method remains
 34bcb07491218282e8c10ea0037832a0d086743d; no method or historical sprint file changed.
+
+## Timing-report follow-up audit — 2026-12-06
+
+The Product Owner requested concise evidence-backed timing reporting after the
+original closure commit `0c8eac9977472e027c14f7fdf393e0a36c773abe`. This increment
+changes only this run's reporting artifacts. PLAN, board, acceptance, method pin,
+test code and original qualification receipts remain unchanged. The explicit
+request for timing tables takes precedence over the general narrative preference.
+No native deployment or repeat integration experiment was performed.
+
+Reconciled the [test timing tables](sprint_E.4_tests.md#timing-evidence-for-this-run),
+[P2.1 Conclusions](sprint_E.4_validation_assessment.md#timing-conclusions),
+[P9 summary](sprint_E.4_handover.md#timing-summary) and slides 52/55/57 against
+all seventeen terminal execution receipts, verification stamps and retained
+[runner progress](tests/timing_runner_progress_20261206.log). The
+[timing receipt](tests/timing_evidence_20261206.json) preserves whitelisted
+native time-created/time-started/time-ended and execution-duration-in-sec,
+exact wall arithmetic and original-source SHA256 hashes. Six native durations
+164/465/247/331/427/455 s were reused and rechecked. STOP-to-marker is 466 s,
+outward-to-destination 574.814 s and planned-return-to-guest/protection 908.934 s.
+Native creation is identified as the submission proxy, with the exact UTC
+start/end for each measured wall interval. Prechecks, replica metadata/polling,
+guest-agent execution, setup/observer repair and cleanup have separate boundaries.
+No unavailable pure replica or operator latency is inferred.
+
+The 12:20:53 stage-27 cleanup stamp follows the third inventory's exact baseline
+equality, empty state, unchanged zone and lock release. First/second comparisons
+were nonconverged. No later timestamp is invented. Four hours is correctly the
+full integration exercise planning budget; actual stage-1-to-27 runner elapsed
+is 9032 s and excludes later A3 evidence qualification/reporting QA. Workload
+recovery and restored protection remain distinct, including the PROVISIONING
+failure, rejected Retry and successful fresh 49/40 s protection prechecks.
+Unknown standalone guest-host/first-AVAILABLE/per-inventory timestamps and
+isolated repair time remain explicit architecture conclusions.
+
+The [new deck qualification](tests/timing_presentation_qualification_20261206.json)
+records current SHA256 and original closure SHA separately. Existing layout,
+59-slide count, geometry/fonts and prior notes content are preserved. All 59
+slides rendered, changed slides 52/55/57 were individually inspected, and the
+other 56 renders are pixel-identical to the original imported canonical deck.
+All 28 normalized master/layout/theme parts match the existing native edit proof.
+Package/geometry/font/notes and first-party reimport checks passed. An initial
+subtitle punctuation finding was corrected and the changed slide rerendered.
+No fresh native PowerPoint open is claimed for this revision; original native
+open provenance remains immutable in its original receipt.
+
+Links/anchors, fenced Bash syntax, source arithmetic, private-data boundaries,
+relative traceability and working/staged whitespace are checked again before
+the local timing-report commit. The [follow-up audit receipt](tests/timing_reporting_qualification_20261206.json)
+records the exact results. The six issues and sprint completion outcome remain
+unchanged. No requested reporting artifact is left unverified; missing timing
+instrumentation is a disclosed evidence limit, not a new measured value.

@@ -1,0 +1,416 @@
+{
+  "scope": "Timing-only follow-up on closed Sprint E.4 run; no new native run, no closure/status change",
+  "source_run_commit": "0c8eac9977472e027c14f7fdf393e0a36c773abe",
+  "native_measure_definition": "OCI execution-duration-in-sec retained verbatim; do not derive it from time-started. time-created/time-ended are separately retained native context. time-created is the submission proxy, not a client send timestamp.",
+  "native_executions": {
+    "precheck": {
+      "source": "precheck.json",
+      "time-created": "2026-12-06T10:07:21.949000+00:00",
+      "time-started": "2026-12-06T10:07:24.746000+00:00",
+      "time-ended": "2026-12-06T10:07:59.392000+00:00",
+      "execution-duration-in-sec": 37,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "failover": {
+      "source": "failover.json",
+      "time-created": "2026-12-06T10:08:19.763000+00:00",
+      "time-started": "2026-12-06T10:08:28.512000+00:00",
+      "time-ended": "2026-12-06T10:11:03.954000+00:00",
+      "execution-duration-in-sec": 164,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "return-precheck": {
+      "source": "return-precheck.json",
+      "time-created": "2026-12-06T10:28:25.025000+00:00",
+      "time-started": "2026-12-06T10:28:33.774000+00:00",
+      "time-ended": "2026-12-06T10:29:16.720000+00:00",
+      "execution-duration-in-sec": 51,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "return": {
+      "source": "return-execution.json",
+      "time-created": "2026-12-06T10:30:29.105000+00:00",
+      "time-started": "2026-12-06T10:30:44.305000+00:00",
+      "time-ended": "2026-12-06T10:38:14.972000+00:00",
+      "execution-duration-in-sec": 465,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "postreturn-precheck": {
+      "source": "postreturn-precheck.json",
+      "time-created": "2026-12-06T10:44:04.429000+00:00",
+      "time-started": "2026-12-06T10:44:07.997000+00:00",
+      "time-ended": "2026-12-06T10:44:54.832000+00:00",
+      "execution-duration-in-sec": 50,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "postreturn-failover-precheck": {
+      "source": "postreturn-failover-precheck.json",
+      "time-created": "2026-12-06T10:47:41.254000+00:00",
+      "time-started": "2026-12-06T10:47:45.785000+00:00",
+      "time-ended": "2026-12-06T10:48:19.640000+00:00",
+      "execution-duration-in-sec": 38,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "start-drill-precheck": {
+      "source": "start-drill-precheck.json",
+      "time-created": "2026-12-06T10:52:16.788000+00:00",
+      "time-started": "2026-12-06T10:52:21.451000+00:00",
+      "time-ended": "2026-12-06T10:53:06.272000+00:00",
+      "execution-duration-in-sec": 49,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "start-drill": {
+      "source": "start-drill-execution.json",
+      "time-created": "2026-12-06T10:53:23.614000+00:00",
+      "time-started": "2026-12-06T10:53:40.076000+00:00",
+      "time-ended": "2026-12-06T10:57:30.709000+00:00",
+      "execution-duration-in-sec": 247,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "stop-drill-precheck": {
+      "source": "stop-drill-precheck.json",
+      "time-created": "2026-12-06T11:03:41.286000+00:00",
+      "time-started": "2026-12-06T11:03:47.867000+00:00",
+      "time-ended": "2026-12-06T11:04:35.432000+00:00",
+      "execution-duration-in-sec": 54,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "stop-drill": {
+      "source": "stop-drill-execution.json",
+      "time-created": "2026-12-06T11:04:47.737000+00:00",
+      "time-started": "2026-12-06T11:04:59.345000+00:00",
+      "time-ended": "2026-12-06T11:10:18.965000+00:00",
+      "execution-duration-in-sec": 331,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "postdrill-precheck": {
+      "source": "postdrill-precheck.json",
+      "time-created": "2026-12-06T11:10:44.688000+00:00",
+      "time-started": "2026-12-06T11:10:49.027000+00:00",
+      "time-ended": "2026-12-06T11:11:32.800000+00:00",
+      "execution-duration-in-sec": 48,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "outward": {
+      "source": "outward-execution.json",
+      "time-created": "2026-12-06T11:12:38.186000+00:00",
+      "time-started": "2026-12-06T11:12:45.079000+00:00",
+      "time-ended": "2026-12-06T11:19:45.900000+00:00",
+      "execution-duration-in-sec": 427,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "final-return-precheck": {
+      "source": "final-return-precheck.json",
+      "time-created": "2026-12-06T11:48:57.157000+00:00",
+      "time-started": "2026-12-06T11:48:59.592000+00:00",
+      "time-ended": "2026-12-06T11:49:44.654000+00:00",
+      "execution-duration-in-sec": 47,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "final-return": {
+      "source": "final-return-execution.json",
+      "time-created": "2026-12-06T11:49:49.066000+00:00",
+      "time-started": "2026-12-06T11:49:53.141000+00:00",
+      "time-ended": "2026-12-06T11:57:24.150000+00:00",
+      "execution-duration-in-sec": 455,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "failed-final-protection-precheck": {
+      "source": "failed-final-protection-precheck.json",
+      "time-created": "2026-12-06T11:58:50.976000+00:00",
+      "time-started": "2026-12-06T11:58:55.257000+00:00",
+      "time-ended": "2026-12-06T11:59:41.054000+00:00",
+      "execution-duration-in-sec": 50,
+      "lifecycle-state": "FAILED"
+    },
+    "final-protection-precheck": {
+      "source": "final-protection-precheck.json",
+      "time-created": "2026-12-06T12:03:15.020000+00:00",
+      "time-started": "2026-12-06T12:03:18.040000+00:00",
+      "time-ended": "2026-12-06T12:04:04.302000+00:00",
+      "execution-duration-in-sec": 49,
+      "lifecycle-state": "SUCCEEDED"
+    },
+    "final-failover-precheck": {
+      "source": "final-failover-precheck.json",
+      "time-created": "2026-12-06T12:04:09.368000+00:00",
+      "time-started": "2026-12-06T12:04:16.528000+00:00",
+      "time-ended": "2026-12-06T12:04:50.084000+00:00",
+      "execution-duration-in-sec": 40,
+      "lifecycle-state": "SUCCEEDED"
+    }
+  },
+  "verification_stamps": {
+    "stop-started-at": "2026-12-06T10:08:11Z",
+    "recovery-verified-at": "2026-12-06T10:15:57Z",
+    "crash-return-verified-at": "2026-12-06T10:48:30Z",
+    "planned-outward-verified-at": "2026-12-06T11:22:13Z",
+    "planned-return-verified-at": "2026-12-06T12:04:58Z",
+    "cleanup-verified-at": "2026-12-06T12:20:53Z",
+    "marker-completed-at": "2026-12-06T09:57:38.095195+00:00",
+    "return-write-completed-at": "2026-12-06T10:23:47.082407+00:00",
+    "final-write-completed-at": "2026-12-06T11:25:11.161089+00:00",
+    "drill-verified-at": "2026-12-06T11:11:34Z"
+  },
+  "wall_intervals": {
+    "crash_stop_to_exact_marker": {
+      "start_utc": "2026-12-06T10:08:11Z",
+      "end_utc": "2026-12-06T10:15:57Z",
+      "elapsed_seconds": 466.0,
+      "rounded_seconds": 466,
+      "start_source": "stop-started-at",
+      "end_source": "recovery-verified-at",
+      "scope": "Host initiation of source STOP through exact recovered marker assertion, includes native Failover and guest/poll waits"
+    },
+    "outward_submission_to_verified_destination": {
+      "start_utc": "2026-12-06T11:12:38.186000+00:00",
+      "end_utc": "2026-12-06T11:22:13Z",
+      "elapsed_seconds": 574.814,
+      "rounded_seconds": 575,
+      "start_source": "outward-execution.json:time-created",
+      "end_source": "planned-outward-verified-at",
+      "scope": "Native execution time-created as submission proxy through host roles/private destination/exact marker verification"
+    },
+    "planned_return_submission_to_guest_and_protection": {
+      "start_utc": "2026-12-06T11:49:49.066000+00:00",
+      "end_utc": "2026-12-06T12:04:58Z",
+      "elapsed_seconds": 908.934,
+      "rounded_seconds": 909,
+      "start_source": "final-return-execution.json:time-created",
+      "end_source": "planned-return-verified-at",
+      "scope": "Native execution time-created as submission proxy through host combined original guest/roles/replica and both normal precheck verification"
+    },
+    "crash_return_submission_to_protection_verified": {
+      "start_utc": "2026-12-06T10:30:29.105000+00:00",
+      "end_utc": "2026-12-06T10:48:30Z",
+      "elapsed_seconds": 1080.895,
+      "rounded_seconds": 1081,
+      "start_source": "return-execution.json:time-created",
+      "end_source": "crash-return-verified-at",
+      "scope": "Includes manual observer/Verify recovery and both protection checks, not pure service latency"
+    },
+    "runner_stages_1_to_27": {
+      "start_utc": "2026-12-06T09:50:21Z",
+      "end_utc": "2026-12-06T12:20:53Z",
+      "elapsed_seconds": 9032.0,
+      "rounded_seconds": 9032,
+      "start_source": "progress.log:stage-01 started",
+      "end_source": "progress.log:stage-27 completed",
+      "scope": "Full integration lab runner stages with waits, errors, resumed observers, archival and converged teardown, excludes later A3 evidence qualification and presentation work"
+    },
+    "setup_through_reconciled_apply": {
+      "start_utc": "2026-12-06T09:50:21Z",
+      "end_utc": "2026-12-06T09:55:36Z",
+      "elapsed_seconds": 315.0,
+      "rounded_seconds": 315,
+      "start_source": "progress.log:stage-01 started",
+      "end_source": "progress.log:stage-05-resume completed",
+      "scope": "Includes transport EOF, absence reconciliation and scoped retry, not clean provisioning latency"
+    },
+    "source_replica_observation_stage_8": {
+      "start_utc": "2026-12-06T09:57:38Z",
+      "end_utc": "2026-12-06T10:07:19Z",
+      "elapsed_seconds": 581.0,
+      "rounded_seconds": 581,
+      "start_source": "progress.log:stage-08-resume started",
+      "end_source": "progress.log:stage-08-resume completed",
+      "scope": "Host stage elapsed for strict replica freshness, native sync timestamp differs from observation time"
+    },
+    "reverse_preparation_stages_14_15": {
+      "start_utc": "2026-12-06T10:16:22Z",
+      "end_utc": "2026-12-06T10:29:30Z",
+      "elapsed_seconds": 788.0,
+      "rounded_seconds": 788,
+      "start_source": "progress.log:stage-14 started",
+      "end_source": "progress.log:stage-15 completed",
+      "scope": "Old-resource reconciliation, reverse replication, write/guest polling, replica freshness, return plan and its precheck"
+    },
+    "drill_start_stage_with_repairs": {
+      "start_utc": "2026-12-06T10:49:46Z",
+      "end_utc": "2026-12-06T11:02:19Z",
+      "elapsed_seconds": 753.0,
+      "rounded_seconds": 753,
+      "start_source": "progress.log:stage-18 started",
+      "end_source": "progress.log:stage-18-observer-resume completed",
+      "scope": "Plan-order rejection and observer reload plus native start/precheck and both guest verifications"
+    },
+    "stop_drill_to_readiness": {
+      "start_utc": "2026-12-06T11:04:47.737000+00:00",
+      "end_utc": "2026-12-06T11:11:34Z",
+      "elapsed_seconds": 406.263,
+      "rounded_seconds": 406,
+      "start_source": "stop-drill-execution.json:time-created",
+      "end_source": "drill-verified-at",
+      "scope": "Native Stop Drill through inventory equality and normal protection precheck"
+    },
+    "final_precheck_failure_to_replacement": {
+      "start_utc": "2026-12-06T11:58:50.976000+00:00",
+      "end_utc": "2026-12-06T12:03:15.020000+00:00",
+      "elapsed_seconds": 264.044,
+      "rounded_seconds": 264,
+      "start_source": "failed-final-protection-precheck.json:time-created",
+      "end_source": "final-protection-precheck.json:time-created",
+      "scope": "Includes failed 50-second check, diagnosis, readiness observation, rejected Retry and resume overhead, not isolated replica provisioning latency"
+    },
+    "final_return_native_end_to_combined_verification": {
+      "start_utc": "2026-12-06T11:57:24.150000+00:00",
+      "end_utc": "2026-12-06T12:04:58Z",
+      "elapsed_seconds": 453.85,
+      "rounded_seconds": 454,
+      "start_source": "final-return-execution.json:time-ended",
+      "end_source": "planned-return-verified-at",
+      "scope": "Includes group settlement, guest read, failed check/repair and fresh 49/40-second prechecks"
+    },
+    "archive_stage_23": {
+      "start_utc": "2026-12-06T12:05:14Z",
+      "end_utc": "2026-12-06T12:07:51Z",
+      "elapsed_seconds": 157.0,
+      "rounded_seconds": 157,
+      "start_source": "progress.log:stage-23 started",
+      "end_source": "progress.log:stage-23 completed",
+      "scope": "Snapshot and download/check all 122 native log objects"
+    },
+    "cleanup_stages_25_27": {
+      "start_utc": "2026-12-06T12:08:31Z",
+      "end_utc": "2026-12-06T12:20:53Z",
+      "elapsed_seconds": 742.0,
+      "rounded_seconds": 742,
+      "start_source": "progress.log:stage-25 started",
+      "end_source": "cleanup-verified-at",
+      "scope": "Disassociate, exact native VM/storage cleanup, reviewed saved destroy plan/apply, repeated full inventory, zone check and lock release"
+    }
+  },
+  "guest_command_service_intervals": {
+    "crash_return": {
+      "source": "returned-read-execution.json",
+      "time-created": "2026-12-06T10:41:15.986000+00:00",
+      "time-updated": "2026-12-06T10:43:17.446000+00:00",
+      "service_result_seconds": 121.46,
+      "state": "SUCCEEDED",
+      "exit_code": 0,
+      "boundary_limit": "Successful guest command native timestamps, not a separately stamped host exact-byte assertion"
+    },
+    "outward": {
+      "source": "outward-read-execution.json",
+      "time-created": "2026-12-06T11:20:34.020000+00:00",
+      "time-updated": "2026-12-06T11:22:06.183000+00:00",
+      "service_result_seconds": 92.163,
+      "state": "SUCCEEDED",
+      "exit_code": 0,
+      "boundary_limit": "Successful guest command native timestamps, not a separately stamped host exact-byte assertion"
+    },
+    "planned_return": {
+      "source": "final-return-read-execution.json",
+      "time-created": "2026-12-06T11:58:01.322000+00:00",
+      "time-updated": "2026-12-06T11:58:42.706000+00:00",
+      "service_result_seconds": 41.384,
+      "state": "SUCCEEDED",
+      "exit_code": 0,
+      "boundary_limit": "Successful guest command native timestamps, not a separately stamped host exact-byte assertion"
+    }
+  },
+  "replica_metadata": {
+    "initial": {
+      "source": "replica.json",
+      "state": "AVAILABLE",
+      "qualifying_last_sync": "2026-12-06T10:02:32+00:00",
+      "write_completed_at": "2026-12-06T09:57:38.095195+00:00",
+      "sync_minus_write_seconds": 293.904805,
+      "boundary_limit": "Source sync metadata relative to completed write, not wall-clock polling duration or exact transition-to-AVAILABLE time"
+    },
+    "crash_return": {
+      "source": "reverse-replica.json",
+      "state": "AVAILABLE",
+      "qualifying_last_sync": "2026-12-06T10:25:21+00:00",
+      "write_completed_at": "2026-12-06T10:23:47.082407+00:00",
+      "sync_minus_write_seconds": 93.917593,
+      "boundary_limit": "Source sync metadata relative to completed write, not wall-clock polling duration or exact transition-to-AVAILABLE time"
+    },
+    "planned_return": {
+      "source": "final-reverse-replica.json",
+      "state": "AVAILABLE",
+      "qualifying_last_sync": "2026-12-06T11:27:57+00:00",
+      "write_completed_at": "2026-12-06T11:25:11.161089+00:00",
+      "sync_minus_write_seconds": 165.838911,
+      "boundary_limit": "Source sync metadata relative to completed write, not wall-clock polling duration or exact transition-to-AVAILABLE time"
+    },
+    "restored_protection": {
+      "source": "final-protection-replica.json",
+      "state": "AVAILABLE",
+      "qualifying_last_sync": "2026-12-06T11:55:42+00:00",
+      "write_completed_at": "2026-12-06T11:25:11.161089+00:00",
+      "sync_minus_write_seconds": 1830.838911,
+      "boundary_limit": "Source sync metadata relative to completed write, not wall-clock polling duration or exact transition-to-AVAILABLE time"
+    }
+  },
+  "cleanup_convergence": {
+    "initial_inventory_count": 0,
+    "first_post_destroy_count": 2,
+    "second_post_destroy_count": 2,
+    "third_post_destroy_count": 0,
+    "final_matches_initial": true,
+    "confirmation_stamp_utc": "2026-12-06T12:20:53Z",
+    "stamp_scope": "Written by stage 27 after successful final-3 comparison/copy, empty managed state, unchanged zone comparison and lock release. Stage 27 completed in the same recorded second. No later timestamp is needed or claimed.",
+    "per_attempt_time_limit": "No separately recorded UTC sample times in the inventory files"
+  },
+  "file_sha256": {
+    "precheck.json": "4eb413af1779737764447452964a371710d94fd963a1005f694c2982a218df1c",
+    "failover.json": "71e7426a2d143993254e16624fde271b5a91b6d393d4635296ca0b8fc73c99a3",
+    "return-precheck.json": "d7543fb4daccb241811e34d009202cee0949fd370af860973f1ccd7a18781b94",
+    "return-execution.json": "779831ed5daa96d08c4914f772b9ff325edc782aa92b8396875d88aaf6cc75ce",
+    "postreturn-precheck.json": "fdf64d9c29f662a1dcea21cb20914af5e468b48cc12124d7350c858042c0ffc7",
+    "postreturn-failover-precheck.json": "3189fc1f7c917998e41d3e38ac0e4b0851aeaa83073e2fb2fce85049ec52880c",
+    "start-drill-precheck.json": "9d4def67026ec9379ebe8e320dcf15f88dd53786085c1b0b81a23fb92fd60759",
+    "start-drill-execution.json": "f44f2c4a8f5dbaba67d0cb576f9985e8f33063d5fc5cdf4ecd6d790f82279e29",
+    "stop-drill-precheck.json": "865ec6b39ba5dc95af5a36167fb3d6b2f566dcaf10254684b30cd81372a95012",
+    "stop-drill-execution.json": "82bc72850c7594436c9a11623bee8db9c360a3e60a4a4e477bc66bf4681c048f",
+    "postdrill-precheck.json": "5b8a60a7d82c02b528b34694431a56f6b13d8faae6a7ace2b1153e08ffe7fdcc",
+    "outward-execution.json": "24409bf0a5ae8e8e2298b748e7f52d4f40a79978511db02314ae5c7d56dc4e23",
+    "final-return-precheck.json": "10cf12aa0566b91950d83288c61a31f7f3a74f2b27373b2fd4b03ac78fcaaa1d",
+    "final-return-execution.json": "562e81f7178f79fc8579e276ea62ad6876822d671fd3986789af0be3fa940ac8",
+    "failed-final-protection-precheck.json": "ec3f5037e3bae9570f2822dac46dc1f70fbe5b9a42f5763db1a8bb4efc7cabe1",
+    "final-protection-precheck.json": "1d5dbaece93366b618c8c4987da8809c094d861dbcd4a8a8abdb4135057c88c6",
+    "final-failover-precheck.json": "fd2217f0ed6f76b843bccd27dc1471407d828c9c546d101a937e8f098ec1ded9",
+    "stop-started-at": "1a4a0b6f629d5cd495a2083c742db52fe8328884010957ee69fbdffc64dfba82",
+    "recovery-verified-at": "9a0e85fbb520f19f0f3c76aa61c8e393966e6f61e9f9c050e7519d8b720d7e94",
+    "crash-return-verified-at": "b848b61115b312e40cd33e7e6a1f8cc1badcfee5d1c00d7760ce5f42ca793bb2",
+    "planned-outward-verified-at": "6c290a8908e6df3d93848d19e7e23a71ba0f156ae59a45ff2d471ef5f9944e7e",
+    "planned-return-verified-at": "046d6f471e4eda5fc23defee5b11eaa10bb97485a0597a2b9d8715e3d7f79e3e",
+    "cleanup-verified-at": "d43204bff1fe7fef42b827164ed781cd6a1c5b8720b0157a17e6d490e1d868a4",
+    "marker-completed-at": "7965a4925b3b54acfecdb037d1104c556733d87fa7c9e6a6a34ff2162f777b88",
+    "return-write-completed-at": "d12fffac310996ae76f42e447413a30111692df911e45a70a792db777f2b6f04",
+    "final-write-completed-at": "410c33f4d4d06fa013dc910ca3a339a9c9def7eeef9c016ad48bf546263c9623",
+    "drill-verified-at": "cd4a3af87dc7b9a1d52606a6d4867097efdd05f376729d3630e7faaf58ff1f2b",
+    "returned-read-execution.json": "0a84071d1f4c3d29291ac5857315a248c37cc2111562025fa665d9b56819a04e",
+    "outward-read-execution.json": "2a27532013f6b0dde65c838dfb0c5b3e41c134b2f77739742ccfcd8f3a9bc16d",
+    "final-return-read-execution.json": "a7af2304fca6a7daf81de7d01423d2d6f7b63233339bf3149e8617ec77ec12eb",
+    "replica.json": "2003f283c15a04e03a5a50abe5cf778b1d732b9336c9383d7f0e26349d7c4885",
+    "reverse-replica.json": "9252b89cd22119a61f429becbc59154eb1451907874e9ed1399a57382a46801b",
+    "final-reverse-replica.json": "daa4864bdc0700e18ffeec07af618e21ad5b726e942ec28899a60637aea4eb50",
+    "final-protection-replica.json": "412a575c75705464709b8cbb58b5464cf3b6da03628e93119821ad987d720224",
+    "final-1.json": "54d4e789fc132c347e85a0016000f14e384a13860f67d38b8df4e5778350c9f0",
+    "final-2.json": "54d4e789fc132c347e85a0016000f14e384a13860f67d38b8df4e5778350c9f0",
+    "final-3.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "final.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "final-state.json": "66082969f6dd7b41eb2ad3dc839b912e7ba334082d0b9cc187d5117bb9c5ecea",
+    "zone-before.json": "bcd146f553dbf80f0df806ed854e280fd7c87170275b0d40f697baadd1610cda",
+    "zone-after.json": "bcd146f553dbf80f0df806ed854e280fd7c87170275b0d40f697baadd1610cda"
+  },
+  "runner_source_sha256": {
+    "progress.log": "2ad932440f9aa1da46a4d8c2fb6eda0abe24d820b9f4a6891670e5903036c517",
+    "block-21.log": "263c8b16751e571d7003873f333a21b54c09c25ed23b166129146a2fb8dae707",
+    "block-22.log": "f5a1a4e5f32d67f8aa7c5358dad6ea7c1aa22244bd77ee6092c651adf249d97b",
+    "block-22-resume.log": "1ca6d941ab0c2772b48b960807d678c74dc1dedca34ded24d13809080a796a84",
+    "block-22-fresh-precheck.log": "0fa74737d04c0fcaea2523596891e16e1b39ffb4d14ce3e97fb559eeed2a42a0",
+    "block-27.log": "0835d66a2320ad96ad0601bb02f84615b8086a949f4654d7d338362069b4c6d9",
+    "block-27.sh": "658e73a101a6174ae121a6ab51ea2a86a129c503acaef690b2cbcd7c99b60ebd"
+  },
+  "limits": [
+    "Single repaired private boot-volume marker run, not production application recovery objective",
+    "No isolated host stamp for final-return exact guest assertion or instant replica first became AVAILABLE",
+    "Unstamped operator and runner repair gaps cannot be decomposed into service time",
+    "9032 seconds is runner stage duration, excludes later evidence qualification, documentation and slide QA",
+    "Four hours was the full integration exercise planning budget, not native execution latency"
+  ]
+}

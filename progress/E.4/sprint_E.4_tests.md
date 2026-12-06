@@ -97,6 +97,123 @@ managed state is empty, inherited zone identity/state is unchanged and the lock
 is released. Delayed TERMINATING replicas were observed until absent. Historical
 DELETED search records use the original inventory predicate; no criteria changed.
 
+## Timing evidence for this run
+
+Timing-only follow-up to the closed run. The [timing receipt](tests/timing_evidence_20261206.json)
+retains source hashes, native timestamps, verification stamps and exact arithmetic;
+the [runner progress log](tests/timing_runner_progress_20261206.log) retains the
+stage boundaries. Times below are UTC on 2026-12-06. Whole-second wall figures
+are rounded from the recorded timestamps. The Product Owner explicitly requested
+these concise timing tables as an exception to the usual narrative format.
+
+### Native service durations
+
+These are OCI's `execution-duration-in-sec`, preserved verbatim from each
+terminal native execution receipt. They exclude separate precheck executions
+and external guest/replica verification. The adjacent creation/end timestamps
+identify the native execution boundaries; the duration field is not recalculated
+from `time-started`, which is a different native timestamp.
+
+| Operation / retained receipt | `time-created` UTC | `time-ended` UTC | OCI duration, s |
+| --- | --- | --- | ---: |
+| Failover / `failover.json` | 10:08:19.763 | 10:11:03.954 | 164 |
+| Crash-return Switchover / `return-execution.json` | 10:30:29.105 | 10:38:14.972 | 465 |
+| Start Drill / `start-drill-execution.json` | 10:53:23.614 | 10:57:30.709 | 247 |
+| Stop Drill / `stop-drill-execution.json` | 11:04:47.737 | 11:10:18.965 | 331 |
+| Outward Switchover / `outward-execution.json` | 11:12:38.186 | 11:19:45.900 | 427 |
+| Planned-return Switchover / `final-return-execution.json` | 11:49:49.066 | 11:57:24.150 | 455 |
+
+### Measured wall-clock intervals
+
+Native `time-created` is the available submission proxy, not a separately
+instrumented client-send timestamp. Host verification stamps follow actual
+assertions, rather than merely the native waiter reporting success.
+
+| Interval | Explicit start UTC | Explicit end UTC | Wall time |
+| --- | --- | --- | ---: |
+| Crash source STOP initiation to exact recovered marker | `stop-started-at` 10:08:11 | `recovery-verified-at` 10:15:57 | 466 s / 7m 46s |
+| Crash return to guest, roles and restored protection | `return-execution.json:time-created` 10:30:29.105 | `crash-return-verified-at` 10:48:30 | 1080.895 s ≈ 18m 1s |
+| Planned outward to roles/private destination/exact marker verified | `outward-execution.json:time-created` 11:12:38.186 | `planned-outward-verified-at` 11:22:13 | 574.814 s ≈ 9m 35s |
+| Planned return to original guest/roles and restored DR protection | `final-return-execution.json:time-created` 11:49:49.066 | `planned-return-verified-at` 12:04:58 | 908.934 s ≈ 15m 9s |
+| Full integration runner stages 1–27 | `progress.log` stage 1 started 09:50:21 | stage 27 completed 12:20:53 | 9032 s / 2h 30m 32s |
+
+The 909-second return boundary includes both application-marker verification
+and restored DR protection. The guest Run Command service result was already
+SUCCEEDED at 11:58:42.706, before the first normal Switchover precheck was
+created at 11:58:50.976. There is no separate retained host exact-byte assertion
+stamp between those events. Do not label 909 seconds as application outage.
+The 466-second crash boundary measures a marker through the guest agent, not a
+production application endpoint or traffic recovery objective.
+
+### What explains the elapsed time
+
+Prechecks are separate OCI executions: initial Failover 37 s; crash-return
+Switchover 51 s; post-crash-return Switchover/Failover 50/38 s; Start Drill 49 s;
+Stop Drill 54 s; post-drill protection 48 s; planned-return precheck 47 s.
+After planned return, the first normal Switchover precheck FAILED in 50 s
+(11:58:50.976–11:59:41.054). Its step log reported the current reverse replica
+PROVISIONING. Native Retry returned HTTP 405 at 12:02:14.094982 because a failed
+standalone precheck requires a new execution. After actual AVAILABLE readiness,
+the fresh Switchover precheck ran 12:03:15.020–12:04:04.302 (OCI 49 s), then the
+normal Failover precheck 12:04:09.368–12:04:50.084 (OCI 40 s). The combined
+verification stamp is 12:04:58. The 264.044 s from failed-precheck creation to
+fresh-precheck creation includes failure, diagnosis, readiness observation,
+rejected Retry and runner resumption; it is not isolated replica provisioning
+time. Native return end to combined verification is 453.850 s, about 7m 34s.
+
+Replica freshness is another boundary. Stage 8's host observation window was
+09:57:38–10:07:19 (581 s), while the qualifying native sync was 10:02:32,
+293.905 s after the completed source write. Before crash return, the completed
+write at 10:23:47.082407 preceded qualifying sync 10:25:21 by 93.918 s.
+Before planned return, write 11:25:11.161089 preceded sync 11:27:57 by 165.839 s;
+the older 11:17:56 and 11:22:45 syncs were correctly rejected. These last-sync
+metadata deltas are not measured polling waits or times to first AVAILABLE.
+The restored-protection snapshot eventually reports AVAILABLE with last sync
+11:55:42 even though the earlier precheck observed PROVISIONING: last-sync time
+alone does not establish when the replica became usable.
+
+Guest service results use Run Command `time-created` to terminal `time-updated`:
+crash-return read 10:41:15.986–10:43:17.446 (121.460 s), outward read
+11:20:34.020–11:22:06.183 (92.163 s), planned-return read
+11:58:01.322–11:58:42.706 (41.384 s). They measure command/agent execution,
+not separate host verification or application boot time. The native receipt
+and exact-byte checks establish the result; these timestamps only bound its
+service execution.
+
+Setup through reconciled apply was 09:50:21–09:55:36 (315 s), including the EOF,
+absence checks and reviewed retry. Reverse preparation stages 14–15 took
+10:16:22–10:29:30 (788 s), including cleanup, reverse replication, write,
+freshness, plan and precheck. Crash return's longer verified interval includes
+the observer settlement failure/resume and native Verify repair, with no second
+workload transition. Drill start stage 18 took 10:49:46–11:02:19 (753 s), including
+the Stop Drill plan-order rejection and observer reload as well as native start
+and both guest checks. Stop Drill creation to readiness stamp took 406.263 s
+(11:04:47.737–11:11:34), including normal precheck and resource comparison.
+
+Planned-return preparation also includes an ACTIVE-plan Refresh rejection at
+11:30:04.902994, followed by runner resumption at 11:48:53; that gap is outside
+the 909-second return interval and must not be attributed to the 455-second
+service execution or to replica sync. Unstamped repair/operator work cannot be
+partitioned more finely from this log.
+
+Archival stage 23 was 12:05:14–12:07:51 (157 s). Cleanup stages 25–27 were
+12:08:31–12:20:53 (742 s), including native resource deletion, saved-plan review,
+Terraform destroy and eventual inventory convergence. The first two post-destroy
+inventories each still contained two resources. `final-3.json` is empty and
+identical to `before.json` and `final.json`. The retained stage-27 source writes
+`cleanup-verified-at` only after that comparison, empty state, unchanged zone
+and lock release, at 12:20:53; the progress log completes stage 27 in the same
+second. No later exact-baseline timestamp is needed or claimed, and no separate
+UTC timestamps exist for each inventory attempt.
+
+The four-hour E.4 figure was the full integration exercise planning budget.
+The measured 2h 30m 32s covers the lab runner, including errors, repairs, waits,
+archival and converged teardown. It excludes later A3 read-only qualification
+(at 12:22:28), documentation and presentation QA. Intervals above overlap and
+must not be added as independent components. The architecture
+[Conclusions](sprint_E.4_validation_assessment.md#conclusions) separate workload
+recovery, restored protection and whole-exercise time, and retain unknowns.
+
 ## Repairs and verification limits
 
 [BUG-1–6](sprint_E.4_bugs.md) record the interrupted create, group settlement race,
@@ -165,3 +282,11 @@ historical checkpoints, not substitute completion evidence.
 [red_transition_evidence_20261206.log](tests/red_transition_evidence_20261206.log).
 
 [documentation_qualification_20261206.json](tests/documentation_qualification_20261206.json).
+
+[Timing receipt](tests/timing_evidence_20261206.json).
+
+[Runner timing log](tests/timing_runner_progress_20261206.log).
+
+[Timing presentation qualification](tests/timing_presentation_qualification_20261206.json).
+
+[Timing reporting audit](tests/timing_reporting_qualification_20261206.json).
