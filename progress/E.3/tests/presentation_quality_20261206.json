@@ -1,8 +1,8 @@
 {
-  "observed_utc": "2026-12-06T00:40:42.107424+00:00",
-  "status": "review passed; closure-status refresh pending",
+  "observed_utc": "2026-12-06T01:02:40.155923+00:00",
+  "status": "PASS",
   "canonical_target": "sprint_E.3_increment_demo.pptx",
-  "validated_sha256": "138ef6c1b37ccd535db9a1785ef4c1eb798b630f4cf82c78097f6e6dfece8e37",
+  "validated_sha256": "9a43bdfd87942f45975c16e4613c0a8df5932ede5b631fca23ce493578f88464",
   "slide_count": 33,
   "package_integrity": "PASS",
   "package_findings": 0,
@@ -32,24 +32,22 @@
     "normalization": "Remove generated creationId id attributes and resolve relationship IDs to their native Targets; preserve all geometry, styles, text, properties and targets."
   },
   "visual_review": {
-    "observed_utc": "2026-12-06T00:37:45.348707+00:00",
-    "deck_sha256": "138ef6c1b37ccd535db9a1785ef4c1eb798b630f4cf82c78097f6e6dfece8e37",
     "slide_count": 33,
-    "fresh_individually_inspected": [
-      2,
-      7,
-      29,
-      30,
+    "fresh_status_and_ending_checks": [
       31,
-      32,
       33
     ],
-    "reused_pixel_identical": [
+    "changed_render_pages": [
+      31
+    ],
+    "reused_pixel_identical_pages": [
       1,
+      2,
       3,
       4,
       5,
       6,
+      7,
       8,
       9,
       10,
@@ -70,10 +68,13 @@
       25,
       26,
       27,
-      28
+      28,
+      29,
+      30,
+      32,
+      33
     ],
-    "reused_visual_record_sha256": "8bb77e249d8865e5b3bf275fd58184d3c9aece99e91c0367256d175767e13b69",
-    "findings": [],
+    "prior_33_slide_review_sha256": "20c8ab4739241e47c58c80189017fd494d41f6578a8c8812585dceabd1b7356f",
     "png_sha256": {
       "1": "4de248065090616f27c4219a35791ce8d314e754be56c375756f59896e767f4d",
       "2": "dbc8a57357abd07cf9c40222f01a6ccb225a623fc3fec39533ba5567e3c184b2",
@@ -105,13 +106,17 @@
       "28": "576e3d4eafdd469dd70024d63eb22bf00fca23392b525b7f195525d4aeb51968",
       "29": "447b7843af3ac13bbb87ef34057c71cae749d11b7ad8441b26dd340ea11c0823",
       "30": "a83e0e6a5d4908220e1fde06fd11ad1a3d7373d492710e1bd33ef1da81070229",
-      "31": "6f321cb29caa2abd263edfedc0c784c75c5a7abf2549573ae18392d9eafe2a61",
+      "31": "fd2377d0459ae4d24781bcf13fa46869963aa99ff8a6542c03bb6b6b0d7ea06a",
       "32": "d5df3f60635af81f7f3ed136573c39b0a6c8640e4a17023cbdd9b70f842b3115",
       "33": "5f71a280537db0a0960ab4e9f21047bad174e400fcfe4d3bfef7c2e0ddaca0c1"
-    }
+    },
+    "findings": []
   },
   "fresh_exact_final_PowerPoint_open": false,
   "native_access_limit": "Later CUA PowerPoint/Finder selection returned cgWindowNotFound. Fresh final opening was an additional planned check, not an explicit repeat requirement. The required native two-slide shared-layout mutation proof is reused only for equivalent layout parts; final renders/package/import are checked fresh.",
   "operator_action_required_for_reused_proof": false,
-  "private_build_intermediates_published": false
+  "private_build_intermediates_published": false,
+  "canonical_sha256": "9a43bdfd87942f45975c16e4613c0a8df5932ede5b631fca23ce493578f88464",
+  "closure_status_refresh_verified": true,
+  "native_slide_command_blocks_syntax_checked": 14
 }

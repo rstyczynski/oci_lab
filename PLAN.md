@@ -115,7 +115,7 @@ Backlog Items:
 
 ## Sprint E.3 - Validate FSDR crash failover
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: smoke, unit, integration
 Regression: none
@@ -128,6 +128,10 @@ On 2026-12-05 the Product Owner removed Security Zone enforcement from
 E.3 acceptance. Continue with private networking and ownership/cleanup checks;
 the inherited tenancy policy remains untouched. See the
 [scope decision](progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
+
+Closed on 2026-12-06 after passing smoke/unit, two unattended native recoveries
+with exact teardown, and the corrected direct native handover. See the
+[completion record](progress/E.3/sprint_E.3_documentation.md#closure-and-root-item-acceptance--2026-12-06).
 
 Backlog Items:
 

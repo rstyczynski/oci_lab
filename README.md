@@ -145,6 +145,8 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ### Sprint E.3 — Native FSDR crash path validated
 
+Closed on 2026-12-06 in YOLO mode; all assigned items are Done.
+
 The opt-in prototype passed smoke/unit gates and
 [two unattended native recoveries](progress/E.3/tests/unattended_qualification_20261206.json)
 with original exits 0/0, exact private guest markers and empty state/baselines

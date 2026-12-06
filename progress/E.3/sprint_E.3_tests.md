@@ -22,7 +22,7 @@ logs totaling 101,958 bytes were archived and size checked. The supervisor
 completed at 00:04:32 UTC on December 6; its host idle-sleep assertion ended
 with it. No cloud workflow intervention occurred. Regression is none. Direct
 native P9 handover completed after the documented local timestamp correction;
-final documentation audit/commits and manager closure follow.
+final documentation/closure are recorded in the completion summary.
 Earlier observer receipts/logs are historical snapshots.
 
 ### Historical checkpoint before the scope revision
@@ -79,7 +79,7 @@ current criterion, hash and quality evidence.
 All assigned technical acceptance reviews and the corrected direct native P9
 handover pass. PBI-011.2/PBI-017 have both full unattended native receipts;
 PBI-012/014 have evidence/risk and baseline reviews; PBI-013's scope-linked
-refinement is accepted. P8 completion commits and manager closure follow.
+refinement is accepted. P8 completion and manager closure are recorded in the documentation summary.
 No initial-release representative-engineer or Lifecycle Architecture acceptance
 is inferred from these prototype results.
 

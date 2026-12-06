@@ -751,21 +751,20 @@ actual feedback and verification limits.
 
 ### Assigned outcomes and exact execution statuses
 
-This is the verified pre-closure checkpoint; the [progress board](../../PROGRESS_BOARD.md)
-owns execution status. [PBI-011](../../BACKLOG.md#pbi-011-build-an-executable-architectural-prototype) is tested: its executable
+This is the recorded closure state; the [progress board](../../PROGRESS_BOARD.md)
+owns execution status. [PBI-011](../../BACKLOG.md#pbi-011-build-an-executable-architectural-prototype) is Done: its executable
 prototype completed both repaired-source qualification attempts.
-[PBI-012](../../BACKLOG.md#pbi-012-validate-critical-technical-assumptions-and-use-cases) is tested by the final assumption/use-case review.
-[PBI-013](../../BACKLOG.md#pbi-013-refine-use-cases-and-supplementary-requirements) is tested for the accepted requirements refinement.
-[PBI-014](../../BACKLOG.md#pbi-014-stabilize-the-architecture-baseline) is tested by the evidence-linked baseline review.
-[PBI-017](../../BACKLOG.md#pbi-017-rehearse-cross-ad-crash-failover-in-a-private-lab) is tested by its two complete unattended recoveries.
+[PBI-012](../../BACKLOG.md#pbi-012-validate-critical-technical-assumptions-and-use-cases) is Done by the final assumption/use-case review.
+[PBI-013](../../BACKLOG.md#pbi-013-refine-use-cases-and-supplementary-requirements) is Done for the accepted requirements refinement.
+[PBI-014](../../BACKLOG.md#pbi-014-stabilize-the-architecture-baseline) is Done by the evidence-linked baseline review.
+[PBI-017](../../BACKLOG.md#pbi-017-rehearse-cross-ad-crash-failover-in-a-private-lab) is Done by its two complete unattended recoveries.
 
 The sprint-scoped children are defined in the accepted design:
-[PBI-011.1](sprint_E.3_design.md#pbi-011-1), explicit native topology, tested;
-[PBI-011.2](sprint_E.3_design.md#pbi-011-2), crash/marker/cleanup, tested;
-[PBI-011.3](sprint_E.3_design.md#pbi-011-3), saved-plan guards, tested;
-[PBI-011.4](sprint_E.3_design.md#pbi-011-4), native submission/poll guards, tested;
-[PBI-011.5](sprint_E.3_design.md#pbi-011-5), effective-policy guard, historically
-tested with its E.3 blocking hook subsequently superseded by explicit PO scope.
+[PBI-011.1](sprint_E.3_design.md#pbi-011-1), explicit native topology, Done;
+[PBI-011.2](sprint_E.3_design.md#pbi-011-2), crash/marker/cleanup, Done;
+[PBI-011.3](sprint_E.3_design.md#pbi-011-3), saved-plan guards, Done;
+[PBI-011.4](sprint_E.3_design.md#pbi-011-4), native submission/poll guards, Done;
+[PBI-011.5](sprint_E.3_design.md#pbi-011-5), effective-policy guard, Done for its historical bounded outcome, with its E.3 blocking hook subsequently superseded by explicit PO scope.
 
 ### Registered work after E.3
 

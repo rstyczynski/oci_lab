@@ -4,7 +4,8 @@ Status: implemented prototype with verified repaired-source A1/A2/A3. See the ac
 [design](sprint_E.3_design.md), current [tests](sprint_E.3_tests.md) and
 [assessment](sprint_E.3_validation_assessment.md). The complete repaired-source
 unattended pair has original exits 0/0 with exact recovery/cleanup and clean
-rebuild. P9 and technical root-PBI reviews pass; P8 completion commits and closure follow. The chronology below
+rebuild. P9 and technical root-PBI reviews pass; completion and closure are recorded in
+the documentation summary. The chronology below
 retains earlier implementation boundaries; its historical pending/blocked
 statements do not supersede this checkpoint or the current test record.
 

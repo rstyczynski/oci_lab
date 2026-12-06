@@ -1,8 +1,8 @@
 # Sprint E.3 documentation summary
 
 Status: documentation and corrected native handover accepted autonomously in
-YOLO mode. Required quality evidence is verified; P8 completion commits and manager
-closure are separate. The [test record](sprint_E.3_tests.md) owns gate outcomes,
+YOLO mode. Required quality evidence, P8 completion evidence and manager closure are
+recorded below. The [test record](sprint_E.3_tests.md) owns gate outcomes,
 the [assessment](sprint_E.3_validation_assessment.md) owns technical review and
 remaining risks, and the [handover](sprint_E.3_handover.md) owns demonstration
 and material-quality decisions.
@@ -112,3 +112,36 @@ PBI-029 and E.4–E.8 are later work, not unfinished E.3 acceptance. The first
 completion commit records PBI-011.2 with shared evidence under P8; the next audit
 names it before root-PBI closure. No push is authorized. The final closure update
 and commit are reported with the completed sprint state.
+
+## Closure and root-item acceptance — 2026-12-06
+
+Sprint E.3 is Done in PLAN and the board; all five assigned root PBIs and five
+sprint-scoped prototype children are Done. Mode remains YOLO, with effective
+NORMAL/no time limit, Test smoke/unit/integration and Regression none. No next
+sprint was activated. The corrected PBI-011.2 completion marker is 8817dde;
+the unpublished initial commit was corrected after the staged whitespace finding,
+focused UT-8 passed and both staged/working-tree checks passed. Earlier bounded
+markers include cdfd335, 02a2834, 2c33122, c42f4ae and 86a5bf8. This revision is
+the final root-acceptance/closure record; its local commit is reported in chat.
+
+PBI-011's review confirms the executable prototype covers its intended native
+UC-01/02/05 paths. PBI-012's review confirms significant assumptions/use cases
+have evidence or explicit remaining work. PBI-013's evidence-linked refinement
+remains consistent with the accepted vision and explicit scope decision.
+PBI-014's reviewed baseline addresses the initial-release architecture and
+significant risks without claiming Lifecycle Architecture. PBI-017 has two
+complete unattended original zero exits separated by clean rebuild and exact
+teardown. The corrected direct native journey and reviewed presentation/manual
+satisfy P9. These decisions accept the assigned prototype/review outcomes; no
+first-release representative-engineer or production acceptance is invented.
+
+All six manager stages completed: settings/setup, accepted design/test
+specification, construction, applicable quality gates, documentation/handover
+and this completion report. No required gate or criterion remains outstanding.
+The [change inventory](tests/completion_change_inventory_20261206.txt) lists the
+scoped modified/created paths, including the 60 traceability links. Current
+[documentation](tests/documentation_quality_20261206.json) and
+[presentation](tests/presentation_quality_20261206.json) receipts retain checks
+and hashes; native-opening limits and reused proof remain explicit in handover.
+No external action is required to complete E.3. PBI-029 and E.4–E.8 remain in their
+recorded future/proposed states; no remote push or method-source change occurred.

@@ -263,3 +263,49 @@ failed check. Removed the whitespace without changing test behavior, added an
 explicit staged check to the audit, and require both checks before correcting
 the unpublished completion commit. The focused UT-8 result is retained; no
 product source changed or A3 recovery result was invalidated.
+
+## Root acceptance and closure audit — 2026-12-06
+
+8817dde is the corrected durable PBI-011.2 completion marker. Rechecked each
+assigned root's original acceptance signal against the retained implementation,
+functional tests and review: PBI-011 executable architectural paths, PBI-012
+assumption/use-case evidence or explicit remaining work, PBI-013 consistent
+requirements refinement, PBI-014 baseline/significant risks and PBI-017 two complete
+unattended native runs. All pass. The direct corrected native handover and
+Documentor quality decision pass; no managed-mode Product Owner acceptance or
+satisfaction is invented in this explicitly authorized YOLO run.
+
+Reconciled the root SRS, architecture, test profile, setup, accepted design/test
+specification, implementation, functional tests, README, manual, walkthrough,
+presentation, assessment, handover, plan and board. Earlier snapshots remain
+historical. Current PLAN E.3 and all ten E.3 board rows are Done; Mode/Test/
+Regression are unchanged and later sprints remain Planned. The five root items
+and five children have their own bounded criteria and retained evidence. PBI-029,
+release followability and Lifecycle Architecture remain outside this closure.
+
+The final 33-slide closure package passed native package/layout/notes/font/import
+checks. Only slide 31's status text changed from the reviewed copy; it and the
+ending were inspected again. Every other PNG was byte-identical to reviewed
+material. All 15 master/layout parts remain equivalent to the real native-tested
+export; no fresh exact-final native opening is claimed. Fourteen native slide
+command blocks pass Bash syntax checks. The canonical file exactly matches its
+final validation hash. Direct walkthrough command blocks are unchanged from the
+completed corrected native journey, and product hashes remain those qualified
+by A3. No additional inference, cloud deployment or regression rerun is needed
+for this status/documentation-only root completion increment.
+
+The final audit checks local targets/anchors, 25 Bash snippets, four embedded
+Python bodies, 60 traceability links, all retained JSON and both staged/working-tree
+whitespace. Privacy scanning includes the final PPTX XML and scoped shared files.
+Required cloud resources/locks and idle-sleep assertions are gone; original
+failed outcomes and the manual correction remain explicit. No required E.3
+criterion, operator action or approval is outstanding. The final local commit
+seals root acceptance and closure; it does not authorize a remote push. External
+RUP_patch.md edits and unrelated files remain preserved outside this increment.
+
+Final root verification passed: 386 local targets/anchors, 25 Bash snippets,
+four embedded Python bodies, 60 traceability links and all shared JSON receipts.
+The full 56-file scoped shared text/PPTX privacy scan found no raw resource IDs,
+private keys or host-private paths. Final canonical presentation SHA-256 is
+9a43bdfd87942f45975c16e4613c0a8df5932ede5b631fca23ce493578f88464.
+Both working-tree and staged whitespace checks must remain zero before commit.

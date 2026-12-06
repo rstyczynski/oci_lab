@@ -2,13 +2,13 @@
 
 ## Current continuation contract — 2026-12-06
 
-E.3 remains the sole active sprint, Progress/YOLO, effective NORMAL/no time limit,
+E.3 completed and is Done/YOLO, effective NORMAL/no time limit,
 Test smoke/unit/integration and Regression none. The current method pin is 2.7.0
 at 34bcb07491218282e8c10ea0037832a0d086743d, adopted separately in commit 8d4b27f.
 The [scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
 removed Security Zone enforcement only; private recovery and exact cleanup remain.
-Both repaired-source unattended attempts now passed original exits 0/0; direct
-native handover and final documentation/closure continue under existing authority.
+Both repaired-source unattended attempts now passed original exits 0/0; the corrected direct native handover and final documentation/closure
+completed under existing authority.
 No separate selection, activation, phase or scoped deployment approval is needed.
 No session-history archive is required. Earlier contract/timebox/policy-blocker
 statements below are retained historical checkpoints superseded by these decisions.
