@@ -1,0 +1,70 @@
+{
+  "scope": "disposable draft only; delivery source candidate unchanged",
+  "application": "Microsoft PowerPoint",
+  "opened_without_repair_prompt": true,
+  "native_diagram_review": "slide 4 inspected; editable shapes and readable text",
+  "shared_layout_edit": "selected title placeholder in native Slide Master and nudged Down three times",
+  "reviewed_after_change": [
+    4,
+    2
+  ],
+  "saved_layout_offsets_before": {
+    "ppt/slideLayouts/slideLayout1.xml": {
+      "x": "1219200",
+      "y": "2590800"
+    },
+    "ppt/slideLayouts/slideLayout2.xml": {
+      "x": "1219200",
+      "y": "2857500"
+    },
+    "ppt/slideLayouts/slideLayout3.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout4.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout5.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout7.xml": {
+      "x": "685800",
+      "y": "457200"
+    }
+  },
+  "saved_layout_offsets_after": {
+    "ppt/slideLayouts/slideLayout7.xml": {
+      "x": "685800",
+      "y": "488730"
+    },
+    "ppt/slideLayouts/slideLayout5.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout4.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout3.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout2.xml": {
+      "x": "1219200",
+      "y": "2857500"
+    },
+    "ppt/slideLayouts/slideLayout1.xml": {
+      "x": "1219200",
+      "y": "2590800"
+    }
+  },
+  "closed_disposable_copy": true,
+  "previous_E5_delivery_untouched": true,
+  "final_deck_review": "due after actual results populated",
+  "source_sha256": "1dd8e3c8a9ba387f60805d6c9fdd91e861c962c5488192eb662286643e5caa7a",
+  "disposable_saved_copy_sha256": "8c0d79fa2e255f8186510ce360320b0cf15e9a37722de4663462957f44dfa9af",
+  "body_title_y_delta_emu": 31530,
+  "interpretation": "Native shared title geometry changed once in the layout and was inspected on slides 4 and 2. Original delivery candidate remained unchanged."
+}

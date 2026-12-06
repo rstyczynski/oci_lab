@@ -1,0 +1,57 @@
+{
+  "source": "fresh qualified E.6 native evidence",
+  "scope": "private copies only; original raw files unchanged; no cloud operation",
+  "cases": [
+    {
+      "case": "foreign-owner",
+      "rejected": true,
+      "reason": "owner differs"
+    },
+    {
+      "case": "wrong-plan",
+      "rejected": true,
+      "reason": "execution correlation differs: plan-id"
+    },
+    {
+      "case": "wrong-outward-bytes",
+      "rejected": true,
+      "reason": "guest command bytes differ"
+    },
+    {
+      "case": "wrong-returned-bytes",
+      "rejected": true,
+      "reason": "guest command bytes differ"
+    },
+    {
+      "case": "public-endpoint",
+      "rejected": true,
+      "reason": "guest endpoint differs"
+    },
+    {
+      "case": "wrong-boot-lineage",
+      "rejected": true,
+      "reason": "guest boot lineage differs"
+    },
+    {
+      "case": "equal-replica-time",
+      "rejected": true,
+      "reason": "current replica is not fresh"
+    },
+    {
+      "case": "residual-inventory",
+      "rejected": true,
+      "reason": "fresh empty inventory not restored"
+    },
+    {
+      "case": "residual-managed-state",
+      "rejected": true,
+      "reason": "managed Terraform state remains"
+    },
+    {
+      "case": "truncated-archive",
+      "rejected": true,
+      "reason": "archive byte count differs"
+    }
+  ],
+  "all_rejected": true
+}

@@ -21,7 +21,14 @@ do not invent approval, resource IDs, or a new fixture to bypass a failed check.
 The walkthrough prints its protected evidence path. Retain native responses,
 state/plans, exact marker comparisons, archival byte counts and cleanup proof.
 An interrupted request needs reconciliation in the same lab before retry.
-The [local instruction review](tests/walkthrough_instruction_review.json) records
-syntax/dependency checks only. Isolated E.6 native execution, independent
-human followability and demo acceptance remain pending their actual execution.
+Use the optional unattended sequencer only after reading its explanation and
+native stage bodies in the walkthrough. Runtime inputs are OCI_CLI_PROFILE,
+OCI_LAB_SERVICE_NAME and OCI_LAB_FIXTURE; all must identify the approved environment.
+
+The [original local instruction review](tests/walkthrough_instruction_review.json)
+is historical syntax/dependency evidence. The fresh [test results](sprint_E.6_tests.md),
+[assessment](sprint_E.6_validation_assessment.md) and [handover](sprint_E.6_handover.md)
+record qualified native execution and its retained source-agent recovery. The
+[matching presentation](sprint_E.6_increment_demo.pptx) explains the same journey.
+Independent human followability remains untested.
 [PLAN](../../PLAN.md) owns sprint status and [BACKLOG](../../BACKLOG.md) owns PBI-035.

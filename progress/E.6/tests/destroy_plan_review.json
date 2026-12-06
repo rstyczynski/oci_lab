@@ -1,0 +1,9 @@
+{
+  "managed_changes": 10,
+  "actions": {
+    "delete": 10
+  },
+  "ownership_state_guard": "passed before apply; exact tracked IDs, child/run owner and delete-only/no-op boundary",
+  "untracked_creates_updates_replacements": 0,
+  "raw_plan": "protected external run evidence"
+}

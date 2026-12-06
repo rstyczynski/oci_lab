@@ -1,0 +1,7 @@
+{
+  "terraform": "1.16.1",
+  "oci_cli": "3.63.0",
+  "python": "3.14.7",
+  "jq": "jq-1.8.2",
+  "provider_lock": "oracle/oci 9.15.0 retained read-only during initialization"
+}

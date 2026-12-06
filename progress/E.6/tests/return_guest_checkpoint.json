@@ -1,0 +1,10 @@
+{
+  "returned_bytes": 52,
+  "exact_newest_data": true,
+  "private_original_ad": "passed native checks",
+  "current_boot_lineage": "passed native check",
+  "original_active_roles": "passed native pair checks",
+  "fresh_final_replica": "passed strictly newer than completed distinct write",
+  "return_submission_to_guest_seconds": 565.0,
+  "normal_prechecks": "in progress; exact teardown pending"
+}

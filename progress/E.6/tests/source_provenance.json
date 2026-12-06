@@ -1,0 +1,10 @@
+{
+  "method_revision": "34bcb07491218282e8c10ea0037832a0d086743d",
+  "source": "progress/E.6/sprint_E.6_increment_demo.md",
+  "sha256": "d6cd4c3fe59ca76b4aeea2264bf8ea0c5b6adadfb7d3174c4d5e95bcd75a3a0b",
+  "stages": 17,
+  "historical_basis": "prepared E.6 native stages and compatible E.5 setup",
+  "scope": "E.6 executes its own fresh lab; historical runs do not qualify acceptance",
+  "red_selector_test": "Seven tests ran before implementation: six passed, planned dispatch errored because check_planned_journey did not exist. After implementation seven passed.",
+  "snapshot_scope": "Historical source snapshot before conditional recovery and queued native lineage/configuration checks; final executed-block comparison is due after the run"
+}

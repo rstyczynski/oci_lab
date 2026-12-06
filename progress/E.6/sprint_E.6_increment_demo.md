@@ -5,20 +5,23 @@
 Move the running private workload to the standby availability domain with native Switchover, verify its exact data and private placement, write a distinct newer marker there, return it to the original AD and verify original roles and protection.
 Both scenarios finish with native log archival, scoped deletion and exact restoration of the original empty lab baseline.
 
-**Prepared instructions; isolated E.6 live qualification is pending.**
-The native operations are adapted from the retained E.4 journey and common E.5 setup.
-The subset, reordered dependencies and cleanup ledger here have only the local checks
-recorded in [instruction review](tests/walkthrough_instruction_review.json).
-No new cloud run, independent-human result or handover acceptance is claimed.
-This explicitly requested pre-sprint document does not start the sprint.
+**Fresh E.6 qualification passed.** The original main worker completed all 17
+native stages with exit 0. Both planned moves returned exact guest bytes,
+normal protection passed and exact teardown restored the empty baseline.
+[Tests](sprint_E.6_tests.md) owns results and
+[assessment](sprint_E.6_validation_assessment.md) owns conclusions and limits.
+Initial source-agent recovery and a read-only timeout remain recorded in
+[bugs](sprint_E.6_bugs.md); independent human followability is untested.
 
 Use these actual Bash commands for the normal walkthrough and Product Owner demo.
 No E.x.1 runbook, control-token prompt or operator runner is required. All native
 command bodies, prerequisite variables and read/poll functions appear below.
 [PLAN](../../PLAN.md) owns sprint scope/status; [BACKLOG](../../BACKLOG.md) owns
 PBI-035; [operating reference](user_manual.md) describes use and limits.
-A matching demo deck and actual handover evidence must be prepared/checked when
-E.6 is executed; none is claimed by this draft.
+The [matching twenty-slide presentation](sprint_E.6_increment_demo.pptx) and
+[handover](sprint_E.6_handover.md) support this same native journey. Slides 1–4
+set scope and architecture, 5–15 show the native journey, 16–19 explain evidence
+and conclusions, and 20 closes the discussion.
 
 ## Before you start
 
@@ -55,9 +58,9 @@ logs private. Use the existing approved fixture instead of creating a new one.
 
 Use Bash, Git, Python 3.10+, jq, OCI CLI 3.63.0, Terraform 1.16.1 and the locked
 OCI provider 9.15.0. Have the owner resolve missing tools/access before starting.
-No isolated-scenario duration has been qualified yet. Reserve time for native
-replication/guest/service waits and complete cleanup; historical E.4/E.5 times
-are not a prediction or acceptance result for this sequence.
+The qualified native journey took 1 h 15 min 37 s, including source-agent
+recovery, freshness waits and cleanup. This is one observation, not a future
+duration guarantee. Reserve time for all native waits and complete teardown.
 
 ## Prepare your Terminal and inputs
 
@@ -117,6 +120,38 @@ print("Protected inputs passed local checks")
 PY_PRIVACY
 ```
 
+## Optional unattended execution
+
+### What the sequencer executes
+
+The thin Bash sequencer reads the 17 native Bash blocks below, verifies their
+order and syntax, checks the owner-only fixture/evidence permissions and runs
+the blocks in one shell without prompts. Terraform and OCI still own every
+material operation shown below. It writes private stage logs and scalar/function
+checkpoints outside Git, stops at the original failure and never retries a
+mutating stage automatically. Reconcile accepted request IDs and current native
+state in the same lab before resuming missing work. This is the unattended
+qualification path; manual reproduction uses the stages below.
+
+With the approved exported runtime inputs already set, check syntax first:
+
+```bash
+bash infra/lab/unattended-planned.sh --check
+```
+
+Expected result: all 17 native stages pass Bash syntax validation; no cloud
+operation occurs. To execute the same sequence in a fresh approved lab:
+
+```bash
+bash infra/lab/unattended-planned.sh --execute
+```
+
+Expected result: each stage passes, both exact data comparisons succeed and
+the final message confirms native journey and exact teardown. A failed stage
+is retained as a failure and requires the reconciliation described below.
+Read the native stage bodies before invoking the sequencer; successful exit
+does not establish independent human followability.
+
 ## Follow the 17 stages in this session
 
 Run stages 1–17 in order. Paste each entire Bash block once, then wait for the
@@ -137,6 +172,8 @@ reference to another run. A new random run_id identifies this attempt.
 Validate the approved fixture, take the exclusive child lock and create isolated evidence/state. This creates local files and a lock, not cloud resources.
 
 Expected result: A new protected evidence path is printed and the exclusive child lock exists. Keep this Bash session open.
+
+Presentation: slide 6. Trace: PBI-035, UC-01, FR-01/02 and NFR-01.
 
 ```bash
 set -euo pipefail
@@ -203,6 +240,8 @@ Read the exact approved hierarchy, two distinct ADs and covering inherited Secur
 
 Expected result: Parent/child and AD assertions pass, no active subcompartments exist, and the covering zone is ACTIVE.
 
+Presentation: slide 6. Trace: PBI-035, UC-01, FR-01/02 and NFR-01.
+
 ```bash
 oci --region "$region" iam compartment get --compartment-id "$parent" > "$demo/parent.json"
 oci --region "$region" iam compartment get --compartment-id "$child" > "$demo/child.json"
@@ -253,6 +292,8 @@ jq -e --arg child "$child" '.data | ."lifecycle-state" == "ACTIVE"
 Record all initial native identities and reject unrelated resources or truncated Search results. This baseline controls final cleanup.
 
 Expected result: before.json is the original empty lab inventory; native pagination/scope checks pass.
+
+Presentation: slide 6. Trace: PBI-035, UC-01, FR-01/02 and NFR-01.
 
 ```bash
 namespace=$(oci --region "$region" os ns get --compartment-id "$child" --query data --raw-output)
@@ -310,6 +351,8 @@ jq -e --slurpfile zone "$demo/zone-before.json" '
 Discover the configured regional service, initialize the locked provider and save the exact Terraform plan. Inspect its printed scope before applying it.
 
 Expected result: Exactly thirteen expected managed creates, no updates/deletes, approved ownership, private subnets/VNIC and private log bucket. The saved-plan guard returns true.
+
+Presentation: slide 7. Trace: PBI-035, UC-01, FR-01/02 and NFR-01.
 
 ```bash
 oci --region "$region" network service list --all > "$demo/services.json"
@@ -369,6 +412,8 @@ Apply only the saved plan. Read the resulting source VM, private subnets, boot g
 
 Expected result: Provisioning completes, private VNIC checks pass and initial-primary.json proves the owned original VM/group membership.
 
+Presentation: slide 7. Trace: PBI-035, UC-01, FR-01/02 and NFR-01.
+
 ```bash
 terraform -chdir=infra/lab apply "$demo/create.tfplan"
 terraform -chdir=infra/lab output -json lab > "$demo/lab.json"
@@ -411,6 +456,8 @@ Submit a unique test marker through Compute Run Command. The command targets thi
 
 Expected result: marker-command.json identifies the exact submitted command. Submission is not yet a successful write.
 
+Presentation: slide 8. Trace: PBI-035, UC-04, FR-02/05/06.
+
 ```bash
 marker="$run_id-e3-marker"
 printf '%s' "$marker" > "$demo/marker-expected"
@@ -430,6 +477,8 @@ write_id=$(jq -er --arg vm "$primary" '.data | select(.target."instance-id" == $
 Poll the exact guest command, require success/zero exit and compare all expected bytes. Do not advance on mere ACCEPTED status.
 
 Expected result: marker-written equals marker-expected and marker-completed-at records the successful comparison.
+
+Presentation: slide 8. Trace: PBI-035, UC-04, FR-02/05/06.
 
 ```bash
 wait_for_guest() {
@@ -455,11 +504,103 @@ cmp "$demo/marker-expected" "$demo/marker-written"
 python3 -c 'from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())' > "$demo/marker-completed-at"
 ```
 
+### Recovery branch for an INVALID source Run Command plugin
+
+If the original source request remains ACCEPTED, query its native plugin status.
+The observed E.6 fault reports INVALID with a refused local Oracle Cloud Agent
+plugin socket. Before any transition, the coordinator may use one native
+SOFTRESET of the same owned source after verifying this exact fault, current
+ownership/AD/RUNNING state, the original ACCEPTED command and absence of the
+outward submission. Preserve the command, state, baseline, lock and original
+failure evidence. This branch is conditional and is not an extra unattended
+main stage. The sequencer keeps polling the original command during recovery.
+After reboot, successful guest bytes and newer replication remain mandatory.
+No unknown plugin failure is automatically repaired by these instructions.
+[Oracle agent troubleshooting](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/manage-plugins-troubleshooting.htm)
+explains the agent diagnostic context; this run’s observed outcome belongs to
+[bugs](sprint_E.6_bugs.md).
+
+```bash
+oci --region "$region" instance-agent plugin get --compartment-id "$child" \
+  --instanceagent-id "$primary" --plugin-name 'Compute Instance Run Command' \
+  > "$demo/source-agent-plugin.json"
+jq -e '.data.status=="INVALID"' "$demo/source-agent-plugin.json"
+oci --region "$region" compute instance get --instance-id "$primary" \
+  > "$demo/source-before-agent-reboot.json"
+jq -e --arg id "$primary" --arg child "$child" --arg run "$run_id" --arg ad "$primary_ad" \
+  '.data | .id==$id and ."compartment-id"==$child and ."freeform-tags"."oci-lab-e1-run"==$run
+    and ."availability-domain"==$ad and ."lifecycle-state"=="RUNNING"' \
+  "$demo/source-before-agent-reboot.json"
+oci --region "$region" instance-agent command-execution get --command-id "$write_id" \
+  --instance-id "$primary" > "$demo/source-command-before-agent-reboot.json"
+jq -e --arg id "$write_id" --arg vm "$primary" '.data | ."instance-agent-command-id"==$id
+  and ."instance-id"==$vm and ."lifecycle-state"=="ACCEPTED"' \
+  "$demo/source-command-before-agent-reboot.json"
+[[ ! -e "$demo/marker-completed-at" && ! -e "$demo/outward-submit.json" ]]
+date -u +%FT%TZ > "$demo/source-agent-reboot-started-at"
+oci --region "$region" compute instance action --instance-id "$primary" --action SOFTRESET \
+  --wait-for-state RUNNING --max-wait-seconds "$timeout" > "$demo/source-agent-reboot.json"
+date -u +%FT%TZ > "$demo/source-agent-reboot-completed-at"
+```
+
+### If the same plugin fault persists after the reboot
+
+Oracle’s [native plugin management](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/manage-plugins.htm)
+supports changing one plugin’s desired state through UpdateInstance. Changes can
+take up to ten minutes. The E.6 coordinator’s conditional recovery below uses
+the same source and original accepted command after the post-reboot INVALID
+connection-refused observation. It preserves all original agent settings,
+disables only Run Command, waits for native STOPPED or exact success of the original
+command, then restores the entire
+original agent configuration with ETag concurrency checks. Keep the protected
+responses and compare restored configuration exactly. Do not retry an ambiguous
+update; reconcile it first. Exact guest bytes, replica freshness and both moves
+remain required. This is native plugin recovery, with no new guest-access path.
+
+```bash
+oci --region "$region" instance-agent plugin get --compartment-id "$child" --instanceagent-id "$primary" --plugin-name 'Compute Instance Run Command' > "$demo/plugin-before-cycle.json"
+jq -e '.data.status=="INVALID" and (.data.message | contains("connect: connection refused"))' "$demo/plugin-before-cycle.json"
+oci --region "$region" compute instance get --instance-id "$primary" > "$demo/instance-before-plugin-cycle.json"
+jq -e --arg id "$primary" --arg child "$child" --arg run "$run_id" --arg ad "$primary_ad" '.data | .id==$id and ."compartment-id"==$child and ."freeform-tags"."oci-lab-e1-run"==$run and ."availability-domain"==$ad and ."lifecycle-state"=="RUNNING"' "$demo/instance-before-plugin-cycle.json"
+oci --region "$region" instance-agent command-execution get --command-id "$write_id" --instance-id "$primary" > "$demo/command-before-plugin-cycle.json"
+jq -e --arg id "$write_id" --arg vm "$primary" '.data | ."instance-agent-command-id"==$id and ."instance-id"==$vm and ."lifecycle-state"=="ACCEPTED"' "$demo/command-before-plugin-cycle.json"
+[[ ! -e "$demo/marker-completed-at" && ! -e "$demo/outward-submit.json" ]]
+jq '.data."agent-config" | {areAllPluginsDisabled:."are-all-plugins-disabled", isManagementDisabled:."is-management-disabled", isMonitoringDisabled:."is-monitoring-disabled", pluginsConfig:[."plugins-config"[] | {name,desiredState:."desired-state"}]}' "$demo/instance-before-plugin-cycle.json" > "$demo/agent-config-original.json"
+jq -e '.areAllPluginsDisabled==false and ([.pluginsConfig[] | select(.name=="Compute Instance Run Command" and .desiredState=="ENABLED")]|length==1)' "$demo/agent-config-original.json"
+jq '.pluginsConfig |= map(if .name=="Compute Instance Run Command" then .desiredState="DISABLED" else . end)' "$demo/agent-config-original.json" > "$demo/agent-config-disabled.json"
+date -u +%FT%TZ > "$demo/plugin-disable-started-at"
+oci --region "$region" compute instance update --instance-id "$primary" --if-match "$(jq -er .etag "$demo/instance-before-plugin-cycle.json")" --agent-config "file://$demo/agent-config-disabled.json" --force > "$demo/plugin-disable-response.json"
+jq -e '.data."agent-config"."plugins-config" | any(.[]; .name=="Compute Instance Run Command" and ."desired-state"=="DISABLED")' "$demo/plugin-disable-response.json"
+deadline=$((SECONDS+timeout))
+while :; do
+    oci --region "$region" instance-agent plugin get --compartment-id "$child" --instanceagent-id "$primary" --plugin-name 'Compute Instance Run Command' > "$demo/plugin-disabled-observation.json"
+    if jq -e '.data.status=="STOPPED"' "$demo/plugin-disabled-observation.json" >/dev/null; then break; fi
+    # The original command may finish while native desired state is propagating.
+    oci --region "$region" instance-agent command-execution get --command-id "$write_id" --instance-id "$primary" > "$demo/command-during-plugin-cycle.json"
+    if jq -e --arg id "$write_id" --arg vm "$primary" --rawfile marker "$demo/marker-expected" '.data | ."instance-agent-command-id"==$id and ."instance-id"==$vm and ."lifecycle-state"=="SUCCEEDED" and .content."exit-code"==0 and .content.text==$marker' "$demo/command-during-plugin-cycle.json" >/dev/null; then
+        date -u +%FT%TZ > "$demo/plugin-cycle-command-succeeded-at"
+        break
+    fi
+    [[ $SECONDS -lt $deadline ]]
+    sleep "$resource_poll_interval"
+done
+date -u +%FT%TZ > "$demo/plugin-cycle-wait-ended-at"
+oci --region "$region" compute instance get --instance-id "$primary" > "$demo/instance-before-plugin-enable.json"
+jq -e --arg id "$primary" --arg child "$child" --arg run "$run_id" '.data | .id==$id and ."compartment-id"==$child and ."freeform-tags"."oci-lab-e1-run"==$run and ."lifecycle-state"=="RUNNING"' "$demo/instance-before-plugin-enable.json"
+oci --region "$region" compute instance update --instance-id "$primary" --if-match "$(jq -er .etag "$demo/instance-before-plugin-enable.json")" --agent-config "file://$demo/agent-config-original.json" --force > "$demo/plugin-enable-response.json"
+jq -S '.data."agent-config"' "$demo/instance-before-plugin-cycle.json" > "$demo/agent-config-before-summary.json"
+jq -S '.data."agent-config"' "$demo/plugin-enable-response.json" > "$demo/agent-config-restored-summary.json"
+cmp "$demo/agent-config-before-summary.json" "$demo/agent-config-restored-summary.json"
+date -u +%FT%TZ > "$demo/plugin-enabled-config-restored-at"
+```
+
 ## Stage 8. Require a newer standby replica
 
 Keep the source running while polling the exact standby replica identity and native sync time.
 
 Expected result: The expected replica is AVAILABLE and time-last-synced is strictly newer than marker-completed-at.
+
+Presentation: slide 8. Trace: PBI-035, UC-04, FR-02/05/06.
 
 ```bash
 replica_deadline=$((SECONDS + timeout))
@@ -489,6 +630,8 @@ done
 Define the bounded native read/poll functions below, create a fresh normal Switchover plan on the original standby and precheck its exact execution. These functions observe native identities/state; they are not an execution wrapper.
 
 Expected result: The owned mutual pair is ACTIVE in original roles; outward-plan.json is the exact ACTIVE SWITCHOVER plan; initial-outward-precheck.json is SUCCEEDED.
+
+Presentation: slide 9. Trace: PBI-035, UC-04, FR-02/05/06.
 
 ```bash
 wait_for_active_plan() {
@@ -533,6 +676,20 @@ wait_for_transition() {
         sleep "$resource_poll_interval"
     done
 }
+# If plugin recovery changed desired state, require its exact restoration first.
+if [[ -e "$demo/plugin-disable-started-at" ]]; then
+    [[ -e "$demo/plugin-enabled-config-restored-at" ]]
+    oci --region "$region" compute instance get --instance-id "$primary" > "$demo/source-agent-config-before-transition.json"
+    jq -S '.data."agent-config"' "$demo/source-agent-config-before-transition.json" > "$demo/source-agent-config-before-transition-summary.json"
+    cmp "$demo/agent-config-before-summary.json" "$demo/source-agent-config-before-transition-summary.json"
+    agent_deadline=$((SECONDS+timeout))
+    while :; do
+        oci --region "$region" instance-agent plugin get --compartment-id "$child" --instanceagent-id "$primary" --plugin-name 'Compute Instance Run Command' > "$demo/source-agent-before-transition.json"
+        if jq -e '.data.status=="RUNNING"' "$demo/source-agent-before-transition.json" >/dev/null; then break; fi
+        [[ $SECONDS -lt $agent_deadline ]]
+        sleep "$resource_poll_interval"
+    done
+fi
 oci --region "$region" disaster-recovery dr-plan create --dr-protection-group-id "$standby_dr" --type SWITCHOVER --display-name "$run_id-planned-outward" --freeform-tags "$(jq -nc --arg run "$run_id" '{"oci-lab-e1-run":$run}')" --wait-for-state SUCCEEDED --wait-for-state FAILED --wait-for-state CANCELED --max-wait-seconds "$timeout" > "$demo/outward-plan-create-wr.json"
 jq -e '.data.status=="SUCCEEDED"' "$demo/outward-plan-create-wr.json"
 oci --region "$region" disaster-recovery dr-plan list --dr-protection-group-id "$standby_dr" --all > "$demo/outward-plans.json"
@@ -551,6 +708,8 @@ Submit native Switchover once, poll its exact ID, require exchanged settled role
 
 Expected result: outward-execution.json succeeds; outward-marker equals the original marker; the destination VM is RUNNING on the private standby subnet.
 
+Presentation: slide 10. Trace: PBI-035, UC-04, FR-02/05/06.
+
 ```bash
 # Execute the exact outward move prechecked in stage 9.
 date -u '+%Y-%m-%dT%H:%M:%SZ' > "$demo/planned-outward-started-at"
@@ -564,6 +723,10 @@ jq -s 'map(.data | {role,state:."lifecycle-state",substate:."lifecycle-sub-state
 outward_vm=$(jq -er '[.data.members[] | select(."member-type"=="COMPUTE_INSTANCE_MOVABLE") | ."member-id"] | select(length==1) | .[0]' "$demo/outward-primary.json")
 oci --region "$region" compute instance get --instance-id "$outward_vm" > "$demo/outward-instance.json"
 jq -e --arg vm "$outward_vm" --arg child "$child" --arg ad "$standby_ad" '.data | .id==$vm and ."compartment-id"==$child and ."availability-domain"==$ad and ."lifecycle-state"=="RUNNING"' "$demo/outward-instance.json"
+# Verify current boot lineage directly from native VM and owned group records.
+outward_group=$(jq -er '[.data.members[] | select(."member-type"=="VOLUME_GROUP") | ."member-id"] | select(length==1) | .[0]' "$demo/outward-primary.json")
+oci --region "$region" bv volume-group get --volume-group-id "$outward_group" > "$demo/outward-boot-group.json"
+jq -e --arg group "$outward_group" --arg child "$child" --slurpfile vm "$demo/outward-instance.json" '.data | .id==$group and ."compartment-id"==$child and $vm[0].data."source-details"."source-type"=="bootVolume" and (."volume-ids" | index($vm[0].data."source-details"."boot-volume-id")!=null)' "$demo/outward-boot-group.json"
 oci --region "$region" compute instance list-vnics --instance-id "$outward_vm" --all > "$demo/outward-vnics.json"
 jq -e --arg subnet "$standby_subnet" '.data | length==1 and all(.[]; ."is-primary" and ."subnet-id"==$subnet and ."public-ip"==null and ((."ipv6-addresses" // [])|length==0))' "$demo/outward-vnics.json"
 content=$(jq -nc --arg script "cat $guest_marker_target" '{source:{sourceType:"TEXT",text:$script},output:{outputType:"TEXT"}}')
@@ -580,6 +743,8 @@ date -u '+%Y-%m-%dT%H:%M:%SZ' > "$demo/planned-outward-verified-at"
 Create the fresh return plan on the now-standby original group. Write a distinct marker on the outward guest, require reverse replica freshness, inspect/prepare the return plan and precheck before the second Switchover.
 
 Expected result: The distinct write comparison passes, reverse replica is AVAILABLE with strictly newer sync, and final-return-precheck.json and final-return-execution.json are SUCCEEDED for their exact IDs.
+
+Presentation: slide 11. Trace: PBI-035, UC-07, FR-02/06/09.
 
 ```bash
 # The original protection group is the current standby: create its fresh return plan.
@@ -643,6 +808,8 @@ Require original settled roles and private original-AD guest. Compare the newest
 
 Expected result: The newest marker is exact, both groups have original ACTIVE roles, final-protection-replica.json is fresh and both normal protection prechecks succeed.
 
+Presentation: slide 12. Trace: PBI-035, UC-07, FR-02/06/09.
+
 ```bash
 # Verify original placement/roles and restore a checked normal protection plan.
 oci --region "$region" disaster-recovery dr-protection-group get --dr-protection-group-id "$primary_dr" > "$demo/final-primary.json"
@@ -665,6 +832,7 @@ final_group=$(jq -er '[.data.members[] | select(."member-type"=="VOLUME_GROUP") 
 deadline=$((SECONDS+timeout))
 while :; do
 oci --region "$region" bv volume-group get --volume-group-id "$final_group" > "$demo/final-protection-group.json"
+jq -e --arg group "$final_group" --arg child "$child" --slurpfile vm "$demo/final-return-instance.json" '.data | .id==$group and ."compartment-id"==$child and $vm[0].data."source-details"."source-type"=="bootVolume" and (."volume-ids" | index($vm[0].data."source-details"."boot-volume-id")!=null)' "$demo/final-protection-group.json"
 final_protection_replica=$(jq -er --arg ad "$standby_ad" '[.data."volume-group-replicas"[] | select(."availability-domain"==$ad) | ."volume-group-replica-id"] | select(length==1) | .[0]' "$demo/final-protection-group.json")
 oci --region "$region" bv volume-group-replica get --volume-group-replica-id "$final_protection_replica" > "$demo/final-protection-replica.json"
 jq -e --arg id "$final_protection_replica" --arg group "$final_group" --arg ad "$standby_ad" '.data | .id==$id and ."volume-group-id"==$group and ."availability-domain"==$ad' "$demo/final-protection-replica.json" >/dev/null
@@ -721,6 +889,8 @@ Retain owned group and terminal execution snapshots, then download every native 
 
 Expected result: fsdr-archive contains the native records and every listed log object with its verified size.
 
+Presentation: slide 13. Trace: PBI-035, UC-05, FR-07 and NFR-04.
+
 ```bash
 # Archive native membership/execution metadata and all logs before disassociation.
 inventory before-cleanup
@@ -749,6 +919,8 @@ printf '%s\n' 'All native logs archived with verified byte counts; inspect curre
 Use only this scenario’s verified native memberships and boot-volume lineage. Reject any live guest/group/boot outside those known identities, child/AD scope or starting-baseline exclusion. Inspect the printed counts before deletion.
 
 Expected result: Every live deletion candidate is admitted by the ledger; no unknown or baseline resource is included.
+
+Presentation: slide 13. Trace: PBI-035, UC-05, FR-07 and NFR-04.
 
 ```bash
 # Build the ledger from this scenario’s verified native membership only.
@@ -781,6 +953,8 @@ printf '%s\n' 'Inspect these exact native identities before disassociation and d
 Disassociate the owned pair, require native work-request success, then terminate/delete only ledger identities and log objects already archived.
 
 Expected result: disassociate-wr.json is SUCCEEDED; native deletions and archive-limited object removals finish without a failed assertion.
+
+Presentation: slide 14. Trace: PBI-035, UC-05, FR-07 and NFR-04.
 
 ```bash
 # Disassociate only the owned ACTIVE pair after all service evidence is archived.
@@ -819,6 +993,8 @@ Create a saved Terraform destroy plan using the retained state. Inspect it and r
 
 Expected result: The saved destroy-plan.json has no creates, updates or replacements; ownership/state guard passes.
 
+Presentation: slide 15. Trace: PBI-035, UC-05, FR-07 and NFR-04.
+
 ```bash
 # Refresh only through the saved native destroy plan; never converge old placement.
 terraform -chdir=infra/lab show -json "$demo/terraform.tfstate" > "$demo/pre-destroy-state.json"
@@ -835,6 +1011,8 @@ printf '%s\n' 'Inspect the exact destroy plan before application.'
 Apply the exact reviewed destroy plan. Poll full native inventory until it matches the original, require empty Terraform state, compare inherited-zone identity/state and release the child lock.
 
 Expected result: Exact baseline restored, Terraform state empty, inherited zone unchanged and lock released.
+
+Presentation: slide 15. Trace: PBI-035, UC-05, FR-07 and NFR-04.
 
 ```bash
 terraform -chdir=infra/lab apply "$demo/destroy.tfplan"
@@ -891,3 +1069,10 @@ reading/pause time distinct from service execution duration. Record the operatio
 submission-to-guest interval separately from submission-to-restored-protection;
 the native execution responses also retain their service start/end timestamps.
 Do not substitute a historical duration for a missing clock in this attempt.
+
+For each move, use the saved Switchover response to report native start-to-end
+duration. Use the corresponding marker read's native creation and terminal
+update timestamps to report the OCI Run Command wait, then use the local exact
+marker checkpoint for the end-to-end verification time. Report any observed VM
+RUNNING time separately when the evidence supports it. E.5 waited 3 min 44 s
+for Run Command on an already running recovered guest. [E.5 timing evidence](../E.5/sprint_E.5_tests.md#crash-recovery-timing-breakdown)

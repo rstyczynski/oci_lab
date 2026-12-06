@@ -1,0 +1,10 @@
+{
+  "initial_observation": "plugin not registered",
+  "later_observation": "INVALID; local Oracle Cloud Agent plugin socket connection refused",
+  "source_marker_request": "original request remains ACCEPTED",
+  "transitions_submitted": false,
+  "cause": "unproven",
+  "raw_evidence": "protected external run directory",
+  "recovery": "same owned source native SOFTRESET after exact guards; outcome pending",
+  "snapshot_scope": "Historical pre-recovery diagnostic; source_agent_recovery.json records the subsequently verified source outcome"
+}

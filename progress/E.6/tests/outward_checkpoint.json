@@ -1,0 +1,9 @@
+{
+  "outward_native_execution": "SUCCEEDED",
+  "outward_exact_source_bytes": 37,
+  "source_match": true,
+  "private_standby_placement": "passed native checks",
+  "current_boot_lineage": "passed native check",
+  "submission_to_guest_seconds": 556.0,
+  "native_service_seconds": 463
+}

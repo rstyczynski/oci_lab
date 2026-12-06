@@ -1,0 +1,7 @@
+# E.6 exact project-native selection; no tests/run.sh wrapper exists.
+smoke:test_transitions.sh
+unit:test_transition_evidence.py
+# Additional A1: bash infra/lab/unattended-planned.sh --check
+# A3: bash infra/lab/unattended-planned.sh --execute
+# Then: python3 -B tests/integration/transition_evidence.py journey "$E6_NATIVE_EVIDENCE" --planned-only
+# Exact native selectors and protected prerequisites are owned by the accepted design/test profile.

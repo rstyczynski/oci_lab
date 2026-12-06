@@ -1,0 +1,27 @@
+{
+  "outward": {
+    "native_service_reported_seconds": 463,
+    "native_start_to_end_seconds": 450.549,
+    "run_command_created_to_success_update_seconds": 41.034,
+    "run_command_created_at": "2026-12-06T20:37:53.813000+00:00",
+    "run_command_success_updated_at": "2026-12-06T20:38:34.847000+00:00",
+    "native_started_at": "2026-12-06T20:29:37.410000+00:00",
+    "native_ended_at": "2026-12-06T20:37:07.959000+00:00",
+    "submission_to_exact_guest_seconds": 556,
+    "command_receipt_sha256": "72d4e87134458fd182ef2052dc30c19e07f9af23e6185f4ca747e970c6058e0d"
+  },
+  "return": {
+    "native_service_reported_seconds": 455,
+    "native_start_to_end_seconds": 449.986,
+    "run_command_created_to_success_update_seconds": 62.639,
+    "run_command_created_at": "2026-12-06T21:02:50.700000+00:00",
+    "run_command_success_updated_at": "2026-12-06T21:03:53.339000+00:00",
+    "native_started_at": "2026-12-06T20:54:40.948000+00:00",
+    "native_ended_at": "2026-12-06T21:02:10.934000+00:00",
+    "submission_to_exact_guest_seconds": 565,
+    "command_receipt_sha256": "4472631d0f6cfec19e9ff6b65acb7a6d5cd071185d55fdd8f2f591f55a260731"
+  },
+  "definition": "Run Command wait is native command creation to the SUCCEEDED execution receipt update; it does not isolate queue, agent or network time. Local exact-guest verification additionally includes polling and byte comparison.",
+  "measurement_limit": "Native API reported duration and start/end subtraction use distinct accounting. No unsupported VM RUNNING boundary or pure recovery estimate is inferred.",
+  "verification": "Recomputed timestamp differences from the unchanged qualified original native responses; exact guest intervals use retained local UTC checkpoints."
+}

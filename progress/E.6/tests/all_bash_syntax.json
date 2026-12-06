@@ -1,0 +1,5 @@
+{
+  "bash_blocks": 24,
+  "all_passed": true,
+  "scope": "Bash syntax only; includes preparation, main stages and conditional recovery branches"
+}

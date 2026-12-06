@@ -1,0 +1,60 @@
+E.6 A3 fresh native planned round trip started 2026-12-06T20:01:56Z
+Raw per-stage command stdout/stderr retained in protected run directory.
+2026-12-06T20:01:56Z stage=01 started
+2026-12-06T20:01:58Z stage=01 passed
+2026-12-06T20:01:58Z stage=02 started
+2026-12-06T20:02:09Z stage=02 passed
+2026-12-06T20:02:09Z stage=03 started
+2026-12-06T20:02:28Z stage=03 passed
+2026-12-06T20:02:28Z stage=04 started
+2026-12-06T20:02:53Z stage=04 passed
+2026-12-06T20:02:53Z stage=05 started
+2026-12-06T20:05:16Z stage=05 passed
+2026-12-06T20:05:16Z stage=06 started
+2026-12-06T20:05:19Z stage=06 passed
+2026-12-06T20:05:19Z stage=07 started
+Source original marker remains ACCEPTED. Read-only plugin response INVALID: local socket connection refused.
+2026-12-06T20:08:28Z same-owned-source SOFTRESET submitted after exact guards.
+2026-12-06T20:08:46Z source native reboot wait completed RUNNING.
+No outward/return transition submitted at this checkpoint. Exact source data remains pending.
+
+Final native stage progress:
+2026-12-06T20:01:56Z stage=01 started
+2026-12-06T20:01:58Z stage=01 passed
+2026-12-06T20:01:58Z stage=02 started
+2026-12-06T20:02:09Z stage=02 passed
+2026-12-06T20:02:09Z stage=03 started
+2026-12-06T20:02:28Z stage=03 passed
+2026-12-06T20:02:28Z stage=04 started
+2026-12-06T20:02:53Z stage=04 passed
+2026-12-06T20:02:53Z stage=05 started
+2026-12-06T20:05:16Z stage=05 passed
+2026-12-06T20:05:16Z stage=06 started
+2026-12-06T20:05:19Z stage=06 passed
+2026-12-06T20:05:19Z stage=07 started
+2026-12-06T20:20:12Z stage=07 passed
+2026-12-06T20:20:12Z stage=08 started
+2026-12-06T20:27:32Z stage=08 passed
+2026-12-06T20:27:32Z stage=09 started
+2026-12-06T20:29:22Z stage=09 passed
+2026-12-06T20:29:22Z stage=10 started
+2026-12-06T20:38:40Z stage=10 passed
+2026-12-06T20:38:40Z stage=11 started
+2026-12-06T21:02:26Z stage=11 passed
+2026-12-06T21:02:26Z stage=12 started
+2026-12-06T21:06:23Z stage=12 passed
+2026-12-06T21:06:23Z stage=13 started
+2026-12-06T21:07:43Z stage=13 passed
+2026-12-06T21:07:43Z stage=14 started
+2026-12-06T21:07:45Z stage=14 passed
+2026-12-06T21:07:45Z stage=15 started
+2026-12-06T21:13:45Z stage=15 passed
+2026-12-06T21:13:45Z stage=16 started
+2026-12-06T21:13:54Z stage=16 passed
+2026-12-06T21:13:54Z stage=17 started
+2026-12-06T21:17:38Z stage=17 passed
+2026-12-06T21:17:38Z stage=17 exit=0
+
+PASS: planned outward/return, distinct exact data, private placement, restored protection, archive and exact teardown
+PASS: native journey evidence
+Original native driver exit: 0

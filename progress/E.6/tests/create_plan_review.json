@@ -1,0 +1,7 @@
+{
+  "managed_changes": 13,
+  "all_create": true,
+  "ownership_private_guard": "passed stage 4 before apply",
+  "baseline_empty": true,
+  "scope": "fresh E.6 run; raw plans remain protected"
+}

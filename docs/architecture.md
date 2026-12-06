@@ -229,3 +229,21 @@ reliability remain unproven.
 The fresh E.5 experiment completed native crash recovery and return with exact source and distinct post-crash markers, direct boot lineage, original ACTIVE roles, strict replica freshness and normal protection readiness. Conditional plan Refresh/Verify and native ownership ledgers retain the existing service boundaries. The source agent required one native reboot before initial marker verification; its underlying fault remains unproven.
 
 The [E.5 assessment](../progress/E.5/sprint_E.5_validation_assessment.md) owns conclusions and limits; [tests](../progress/E.5/sprint_E.5_tests.md) owns qualification. The [native walkthrough](../progress/E.5/sprint_E.5_increment_demo.md) and [manual](../progress/E.5/user_manual.md) own operating steps. This one boot-workload run does not establish production recovery objectives or independent human usability.
+
+## E.6 unattended native planned round trip
+
+The fresh planned-only E.6 experiment completed native Switchover and return,
+with exact source/distinct destination data, current boot lineage, private
+placement, original ACTIVE roles, fresh replication, normal protection prechecks
+and exact teardown. Terraform remained the topology/residual-destroy owner;
+FSDR, Block Volume, Run Command and Object Storage retained their responsibilities.
+The initial source-agent recovery used native Compute/plugin operations and
+restored the complete original agent configuration before either transition.
+Its underlying cause and effective repair remain unproven.
+
+The [E.6 assessment](../progress/E.6/sprint_E.6_validation_assessment.md) owns
+conclusions and measurement limits; [tests](../progress/E.6/sprint_E.6_tests.md)
+owns qualification. The [walkthrough](../progress/E.6/sprint_E.6_increment_demo.md)
+and [manual](../progress/E.6/user_manual.md) own operating steps. One repaired
+boot-workload run does not establish application consistency, independent human
+usability, production reliability or the Lifecycle Architecture milestone.

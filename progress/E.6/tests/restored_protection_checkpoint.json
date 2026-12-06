@@ -1,0 +1,9 @@
+{
+  "normal_switchover_precheck": "SUCCEEDED",
+  "normal_failover_precheck": "SUCCEEDED",
+  "original_active_roles": true,
+  "exact_52_byte_return": true,
+  "strict_current_replica_freshness": true,
+  "return_submission_to_restored_protection_seconds": 708.0,
+  "teardown": "pending"
+}

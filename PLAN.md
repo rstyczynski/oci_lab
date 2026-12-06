@@ -221,7 +221,7 @@ Backlog Items:
 
 ## Sprint E.6 - Validate unattended planned switchover and return
 
-Status: Planned
+Status: Done
 Mode: YOLO
 Speed: NORMAL
 Time limit: none
@@ -230,11 +230,16 @@ Regression: none
 
 Run both planned moves in a fresh private lab without operator interaction.
 Verify exact guest data and placement after each move, restored roles and
-protection, timing and exact teardown. Use the [native walkthrough](progress/E.6/sprint_E.6_increment_demo.md) for the manual journey and demo.
+protection, timing and exact teardown. For each move, report native Switchover duration, OCI Run Command wait and time to exact guest verification as separate measurements. Use the [native walkthrough](progress/E.6/sprint_E.6_increment_demo.md) for the manual journey and demo.
 
 Backlog Items:
 
 * PBI-035. Validate unattended planned switchover and return
+
+Closed after the fresh native planned round trip, A1/A2/A3 and YOLO handover passed.
+Both exact guest markers, restored protection and exact empty teardown were verified.
+The [completion record](progress/E.6/sprint_E.6_documentation.md) links the timing
+breakdown, retained recovery limits and final audit. E.7 remains Planned.
 
 ## Sprint E.7 - Validate unattended recovery drill and Stop Drill
 

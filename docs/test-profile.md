@@ -1,6 +1,6 @@
 # Project test profile
 
-Status: Accepted native build and qualification commands through E.5
+Status: Accepted native build and qualification commands through E.6
 
 This profile specifies the commands for the [E.1 candidate architecture](architecture.md)
 and the acceptance checks for the [first release](srs.md#release-scope-and-acceptance).
@@ -237,3 +237,31 @@ No drill or planned-round-trip evidence is required by this subset.
 
 Regression remains none. [Tests](../progress/E.5/sprint_E.5_tests.md) owns fresh
 results, retained logs and limits. E.5 A1/A2/A3 passed; its test record owns the fresh evidence and retained repairs.
+
+## E.6 unattended planned qualification
+
+The [E.6 accepted design](../progress/E.6/sprint_E.6_design.md#test-specification)
+owns PBI-035’s focused planned-only coverage. A1 selects
+`bash tests/smoke/test_transitions.sh` and
+`bash infra/lab/unattended-planned.sh --check`. A2 selects
+`python3 -B tests/unit/test_transition_evidence.py`, including mutually exclusive
+planned/crash selector dispatch and existing native trust boundaries.
+
+A3 executes `bash infra/lab/unattended-planned.sh --execute` with the approved
+protected runtime configuration explained in the
+[17-stage native walkthrough](../progress/E.6/sprint_E.6_increment_demo.md#optional-unattended-execution).
+It uses the same direct native sequence, without operator interaction. Qualify
+its actual completed evidence with
+`python3 -B tests/integration/transition_evidence.py journey "$E6_NATIVE_EVIDENCE" --planned-only`.
+The read-only checker requires both planned moves, distinct exact guest data,
+private placement, current boot lineage, original ACTIVE roles, fresh replication,
+normal protection prechecks, log archival and exact teardown. No crash/drill
+records qualify or are required for this subset. Regression remains none.
+The [E.6 test record](../progress/E.6/sprint_E.6_tests.md) owns actual outcomes
+and timing; a passing local selector test cannot qualify cloud behavior.
+
+E.6 A1/A2/A3 passed in the fresh qualified run. Eight unit tests include a complete
+synthetic planned journey and eight corruption rejections. Ten additional corruptions
+of private copies of actual E.6 evidence were rejected without changing the original
+raw evidence or creating another cloud experiment. The linked test record retains
+all timestamped gate logs, source-agent recovery and verification limits.

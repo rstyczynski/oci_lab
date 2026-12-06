@@ -1,0 +1,5 @@
+{
+  "return_native_state": "SUCCEEDED",
+  "return_native_service_seconds": 455,
+  "scope": "exact accepted return execution; guest/protection/cleanup checks still pending"
+}

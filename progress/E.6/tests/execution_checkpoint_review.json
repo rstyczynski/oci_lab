@@ -1,0 +1,7 @@
+{
+  "scope": "checkpoint before live completion",
+  "native_blocks_identical_to_launched_source": true,
+  "stages": 17,
+  "maintained_local_file_targets_missing": [],
+  "note": "new E.6 tests/implementation files now exist; final deck/handover/assessment and final audit still pending"
+}

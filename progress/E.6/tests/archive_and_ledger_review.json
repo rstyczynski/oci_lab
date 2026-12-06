@@ -1,0 +1,12 @@
+{
+  "archive_objects": 50,
+  "archive_bytes": 314872,
+  "all_archive_sizes_match": true,
+  "ledger_counts": {
+    "guests": 3,
+    "volume-groups": 3,
+    "boots": 3
+  },
+  "ledger_guard": "passed owned native membership, approved child/ADs and baseline exclusion",
+  "cleanup": "in progress"
+}

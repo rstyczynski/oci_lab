@@ -1,0 +1,54 @@
+{
+  "scope": "one fresh E.6 planned-only private lab; autonomous coordinator; no human input",
+  "original_driver_exit": 0,
+  "main_stages_passed": 17,
+  "outward_bytes": 37,
+  "returned_distinct_bytes": 52,
+  "both_moves_exact": true,
+  "private_current_boot_lineage": true,
+  "original_active_roles_restored": true,
+  "strict_replica_freshness": true,
+  "normal_switchover_and_failover_prechecks": "SUCCEEDED",
+  "archive_objects": 50,
+  "archive_bytes": 314872,
+  "initial_inventory_count": 0,
+  "final_inventory_count": 0,
+  "managed_state_count": 0,
+  "inherited_zone_unchanged": true,
+  "lock_released": true,
+  "durations": {
+    "source_submission_to_verified_seconds": 894.792134,
+    "outward_submission_to_guest_seconds": 556.0,
+    "return_submission_to_guest_seconds": 565.0,
+    "return_submission_to_restored_protection_seconds": 708.0,
+    "archive_through_exact_teardown_seconds": 672.0,
+    "whole_journey_seconds": 4537.0
+  },
+  "source_agent_recovery": "one same-source reboot; one per-plugin disable request followed by exact original-configuration restore; original command succeeded; STOPPED never observed; cause unproven",
+  "limits": [
+    "one marker workload",
+    "one region/two ADs",
+    "coordinator repairs retained",
+    "independent human usability untested",
+    "production recovery objectives unproven",
+    "invoice cost not measured"
+  ],
+  "checker_stdout": "PASS: planned outward/return, distinct exact data, private placement, restored protection, archive and exact teardown\nPASS: native journey evidence",
+  "evidence_hashes": {
+    "outward-execution.json": "ac16795f0f1f7cca9d0e6890c9ec7464d31afe6c7c363adf7bb8ec8f5639d0c1",
+    "final-return-execution.json": "faead94bc0f157781aa9ee279e78ecf84e75416ca823d547e8d7dd9a81e3bcfe",
+    "outward-read-execution.json": "72d4e87134458fd182ef2052dc30c19e07f9af23e6185f4ca747e970c6058e0d",
+    "final-return-read-execution.json": "4472631d0f6cfec19e9ff6b65acb7a6d5cd071185d55fdd8f2f591f55a260731",
+    "final-primary.json": "e3576aaafac7395e5696850c60bab130d81327b333f62f069dde5137d8c5dadd",
+    "final-standby.json": "de739573f37f576deb8fa3f87d2d9fa0c148a53aa78765355053382a0a55a67e",
+    "final-protection-replica.json": "ca926c0a123ae811d28194886998d1bbe07c74b9f192fb0859e402a60800727c",
+    "final-failover-precheck.json": "2e02d055425b1982a084a5066572a62c21170a0fc589aeec69cfa743ba4badd4",
+    "final.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "final-state.json": "66082969f6dd7b41eb2ad3dc839b912e7ba334082d0b9cc187d5117bb9c5ecea"
+  },
+  "native_service_reported_seconds": {
+    "outward": 463,
+    "return": 455
+  },
+  "timing_breakdown": "timing_breakdown.json"
+}

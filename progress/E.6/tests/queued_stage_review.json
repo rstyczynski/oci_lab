@@ -1,0 +1,18 @@
+{
+  "active_stage_at_review": 7,
+  "changed_future_stages": [
+    10,
+    12
+  ],
+  "change": "direct native current boot-volume membership assertions before future guest/protection checkpoints",
+  "reason": "manual journey must expose lineage without relying on evidence checker",
+  "scope": "same PBI acceptance and native service boundaries",
+  "mutations_added": 0,
+  "recovery_branch": "stage 7 same-source reboot separately recorded",
+  "subsequent_review": {
+    "active_stage": 8,
+    "changed_future_stage": 9,
+    "change": "require exact restored full agent configuration and native RUNNING plugin after the observed source recovery, before any transition",
+    "mutations_added": 0
+  }
+}

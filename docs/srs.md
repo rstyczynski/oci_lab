@@ -399,3 +399,14 @@ human usability, production recovery objectives or new use-case acceptance.
 PBI-034 validated the existing UC-01/02/05/06 and FR-01/02/03/06/07/08 marker-workload criteria in one fresh unattended coordinator-led lab. Exact data, original roles/protection and exact teardown passed. Requirements are unchanged.
 
 The [E.5 assessment](../progress/E.5/sprint_E.5_validation_assessment.md) owns conclusions and limits; [tests](../progress/E.5/sprint_E.5_tests.md) owns qualification. The [native walkthrough](../progress/E.5/sprint_E.5_increment_demo.md) and [manual](../progress/E.5/user_manual.md) own operating steps. This one boot-workload run does not establish production recovery objectives or independent human usability.
+
+## E.6 unattended planned-transition evidence
+
+PBI-035 validated the existing UC-01/04/05/07 and FR-01/02/05/06/07/09
+marker-workload criteria in one fresh autonomous coordinator-led lab. Both
+planned moves, exact guest data/private placement, original roles/protection,
+timing and exact teardown passed. Requirements are unchanged.
+The [E.6 assessment](../progress/E.6/sprint_E.6_validation_assessment.md) owns
+conclusions; [tests](../progress/E.6/sprint_E.6_tests.md) owns actual evidence and
+[handover](../progress/E.6/sprint_E.6_handover.md) records the source-agent
+recovery and human-usability limits.

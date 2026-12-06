@@ -1,0 +1,10 @@
+{
+  "source_bytes": 37,
+  "source_exact": true,
+  "marker_verified_at": "2026-12-06T20:20:10.792134+00:00",
+  "configuration_restored_at": "2026-12-06T20:21:06Z",
+  "agent_configuration_exact": true,
+  "stopped_observed": false,
+  "cause": "unproven; overlapping recovery actions prevent attribution",
+  "duplicate_source_commands": 0
+}

@@ -35,8 +35,11 @@ def check_execution(execution, expected):
 
 
 
-def check_journey(directory, crash_only=False):
+def check_journey(directory, crash_only=False, planned_only=False):
     """Qualify IT-1..4 from actual native responses, never summary booleans."""
+    if planned_only:
+        require(not crash_only, "journey subsets are mutually exclusive")
+        return check_planned_journey(directory)
     from e2_guard import replica_ready
     directory = Path(directory).resolve(strict=True)
     read = lambda name: json.loads((directory / name).read_text())
@@ -225,6 +228,95 @@ def check_journey(directory, crash_only=False):
         print('PASS: IT-1 crash return, IT-2 drill, IT-3 outward, IT-4 return, exact teardown')
 
 
+def check_planned_journey(directory):
+    """Qualify the isolated planned round trip using original native responses."""
+    from datetime import datetime
+    from e2_guard import replica_ready
+    directory = Path(directory).resolve(strict=True)
+    read = lambda name: json.loads((directory / name).read_text())
+    stamp = lambda name: (directory / name).read_text().strip()
+    lab, settings = read('lab.json'), read('lab.tfvars.json')['lab']
+    a, b = lab['primary_group_id'], lab['standby_group_id']
+    scope = dict(primary=a, standby=b, compartment=settings['compartment_id'], run=settings['run_id'])
+    check_pair(read('initial-primary.json'), read('initial-standby.json'), scope)
+    check_pair(read('outward-primary.json'), read('outward-standby.json'), scope | {'primary': b, 'standby': a})
+    check_pair(read('final-primary.json'), read('final-standby.json'), scope)
+    for label, plan_name, group, kind in (
+        ('initial-outward-precheck', 'outward-plan.json', b, 'SWITCHOVER_PRECHECK'),
+        ('outward', 'outward-plan.json', b, 'SWITCHOVER'),
+        ('final-return-precheck', 'final-return-plan.json', a, 'SWITCHOVER_PRECHECK'),
+        ('final-return', 'final-return-plan.json', a, 'SWITCHOVER'),
+        ('final-protection-precheck', 'final-protection-plan.json', b, 'SWITCHOVER_PRECHECK'),
+        ('final-failover-precheck', 'final-failover-plan.json', b, 'FAILOVER_PRECHECK')):
+        plan = read(plan_name)['data']
+        require(plan['dr-protection-group-id'] == group and plan['lifecycle-state'] == 'ACTIVE'
+                and plan['compartment-id'] == scope['compartment']
+                and plan['freeform-tags']['oci-lab-e1-run'] == scope['run']
+                and plan['type'] == kind.removesuffix('_PRECHECK'), 'plan ownership/readiness differs')
+        record = label + ('-execution.json' if label in ('outward', 'final-return') else '.json')
+        check_execution(read(record), {'id': read(label+'-submit.json')['data']['id'],
+            'plan-id': plan['id'], 'dr-protection-group-id': group, 'plan-execution-type': kind})
+    original = (directory/'before-final-marker-expected').read_bytes()
+    newest = (directory/'final-write-output').read_bytes()
+    require(original and newest and original != newest, 'planned markers must be nonempty and distinct')
+    require((directory/'marker-written').read_bytes() == original
+            and (directory/'outward-marker').read_bytes() == original
+            and (directory/'final-return-marker').read_bytes() == newest
+            and (directory/'marker-expected').read_bytes() == newest, 'saved planned marker differs')
+    def command_bytes(prefix, vm, expected):
+        command, result = read(prefix+'-command.json')['data'], read(prefix+'-execution.json')['data']
+        require(command['target']['instance-id'] == vm and result['instance-id'] == vm
+                and result['instance-agent-command-id'] == command['id'], 'guest command correlation differs')
+        require(result['lifecycle-state'] == 'SUCCEEDED' and result['content']['exit-code'] == 0
+                and result['content']['output-type'] == 'TEXT'
+                and result['content']['text'].encode() == expected, 'guest command bytes differ')
+    command_bytes('marker', lab['primary_id'], original)
+    outward_vm = read('outward-instance.json')['data']['id']
+    command_bytes('final-write', outward_vm, newest)
+    for label, group_file, volume_file, ad, subnet, marker in (
+        ('outward', 'outward-primary.json', 'final-reverse-volume.json', settings['standby_ad'], lab['standby_subnet_id'], original),
+        ('final-return', 'final-primary.json', 'final-protection-group.json', settings['primary_ad'], lab['primary_subnet_id'], newest)):
+        vm = read(label+'-instance.json')['data']
+        members = read(group_file)['data']['members']
+        require([m['member-id'] for m in members if m['member-type']=='COMPUTE_INSTANCE_MOVABLE'] == [vm['id']],
+                'guest is not native movable member')
+        require(vm['compartment-id'] == scope['compartment'] and vm['availability-domain'] == ad
+                and vm['lifecycle-state'] == 'RUNNING', 'guest placement differs')
+        require(vm['source-details']['source-type'] == 'bootVolume'
+                and vm['source-details']['boot-volume-id'] in read(volume_file)['data']['volume-ids'], 'guest boot lineage differs')
+        vnics = read(label+'-vnics.json')['data']
+        require(len(vnics)==1 and vnics[0]['is-primary'] and vnics[0]['subnet-id']==subnet
+                and vnics[0]['public-ip'] is None and not vnics[0].get('ipv6-addresses'), 'guest endpoint differs')
+        command_bytes(label+'-read', vm['id'], marker)
+    require(replica_ready(read('replica.json')['data'], lab['replica_id'], lab['volume_group_id'],
+                          settings['standby_ad'], stamp('marker-completed-at')), 'initial replica is not fresh')
+    for replica_file, volume_file, owner_file, ad in (
+        ('final-reverse-replica.json','final-reverse-volume.json','outward-primary.json',settings['primary_ad']),
+        ('final-protection-replica.json','final-protection-group.json','final-primary.json',settings['standby_ad'])):
+        volume = read(volume_file)['data']
+        members = [m['member-id'] for m in read(owner_file)['data']['members'] if m['member-type']=='VOLUME_GROUP']
+        require(members == [volume['id']] and volume['compartment-id']==scope['compartment'], 'replica source differs')
+        destinations = [r['volume-group-replica-id'] for r in volume['volume-group-replicas'] if r['availability-domain']==ad]
+        require(len(destinations)==1 and replica_ready(read(replica_file)['data'],destinations[0],volume['id'],ad,
+                                                      stamp('final-write-completed-at')), 'current replica is not fresh')
+    require(read('before.json') == read('final.json') == [], 'fresh empty inventory not restored')
+    require(not [r for r in read('final-state.json').get('values',{}).get('root_module',{}).get('resources',[])
+                 if r['mode']=='managed'], 'managed Terraform state remains')
+    for key in ('id','compartment-id','security-zone-recipe-id','security-zone-target-id','lifecycle-state'):
+        require(read('zone-before.json')['data'][key]==read('zone-after.json')['data'][key], 'inherited zone changed')
+    require(not (directory.parent/('.e1-'+scope['compartment'])).exists(), 'child lock remains')
+    objects = read('fsdr-archive/log-objects.json')['data']
+    objects = objects if isinstance(objects,list) else objects['objects']
+    require(objects, 'native archive is empty')
+    for index,obj in enumerate(objects):
+        require((directory/f'fsdr-archive/log-{index}').stat().st_size==obj['size'], 'archive byte count differs')
+    times = {key:datetime.fromisoformat(stamp(key).replace('Z','+00:00')) for key in (
+        'live-started-at','planned-outward-started-at','planned-outward-verified-at',
+        'planned-return-started-at','planned-return-guest-verified-at','planned-return-verified-at','cleanup-verified-at')}
+    require(list(times.values()) == sorted(times.values()), 'timing checkpoints out of order')
+    print('PASS: planned outward/return, distinct exact data, private placement, restored protection, archive and exact teardown')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='operation', required=True)
@@ -238,14 +330,16 @@ def main():
     execution.add_argument('expected', type=Path)
     journey = sub.add_parser('journey')
     journey.add_argument('directory', type=Path)
-    journey.add_argument('--crash-only', action='store_true')
+    selection = journey.add_mutually_exclusive_group()
+    selection.add_argument('--crash-only', action='store_true')
+    selection.add_argument('--planned-only', action='store_true')
     args = parser.parse_args()
     read = lambda path: json.loads(path.read_text())
     try:
         if args.operation == 'pair':
             check_pair(read(args.primary), read(args.standby), read(args.scope), args.drill)
         elif args.operation == 'journey':
-            check_journey(args.directory, args.crash_only)
+            check_journey(args.directory, args.crash_only, args.planned_only)
         else:
             check_execution(read(args.response), read(args.expected))
     except (ValueError, KeyError, TypeError, OSError) as error:
