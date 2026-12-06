@@ -1,0 +1,5 @@
+{
+  "scope": "Visible tenancy, parent and approved child policies inspected privately; raw statements retained outside Git",
+  "result": "No observed inherited Object Storage read grant applicable to this disposable instance/bucket scope. The lab adds OBJECT_CREATE only. No live guest read-denial probe was performed.",
+  "limits": "Policy review is not independent identity attestation or a live authorization-denial test"
+}

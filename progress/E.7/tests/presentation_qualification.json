@@ -1,0 +1,32 @@
+{
+  "file": "sprint_E.7_increment_demo.pptx",
+  "sha256": "218471440614addae1b01395274ed36053145b559c37a68597d5129b5eca7fca",
+  "slides": 28,
+  "all_final_renders_reviewed": true,
+  "fresh_reviewed_slides": [
+    1,
+    6,
+    10,
+    11,
+    19,
+    20,
+    23,
+    25,
+    26,
+    27,
+    28
+  ],
+  "other_renders": "Byte-identical to retained previously inspected draft renders, matched by SHA-256, including reordered divider",
+  "notes_checked": 28,
+  "package_layout_font_import_validation": "PASS",
+  "native_application": "Microsoft PowerPoint",
+  "final_opened_without_repair": true,
+  "native_copy_inspected_slides": [
+    5,
+    2
+  ],
+  "native_ui_limit": "CUA service reset/disconnected before native navigation to final results/closing slides. Those final slides were reviewed in full-size renders. No saved geometry delta from the new copy test is claimed; unchanged shared-layout behavior reuses the recorded E.6 native proof.",
+  "delivery_unchanged_after_native_review": true,
+  "source_style": "Established E.6 Arial/teal hierarchy; new E.7 commands, measurements, repairs and conclusions",
+  "raw_build_material": "Protected temporary build directory, outside the delivery set"
+}

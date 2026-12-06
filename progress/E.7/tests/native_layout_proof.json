@@ -1,0 +1,70 @@
+{
+  "scope": "Disposable copy only",
+  "application": "Microsoft PowerPoint",
+  "opened_without_repair": true,
+  "master_edit": "Attempted title nudge on disposable copy; no saved geometry delta observed. This is not counted as a fresh propagation proof.",
+  "reviewed_slides": [
+    5,
+    2
+  ],
+  "before": {
+    "ppt/slideLayouts/slideLayout1.xml": {
+      "x": "1219200",
+      "y": "2590800"
+    },
+    "ppt/slideLayouts/slideLayout2.xml": {
+      "x": "1219200",
+      "y": "2857500"
+    },
+    "ppt/slideLayouts/slideLayout3.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout4.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout5.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout7.xml": {
+      "x": "685800",
+      "y": "457200"
+    }
+  },
+  "after": {
+    "ppt/slideLayouts/slideLayout7.xml": {
+      "x": "685800",
+      "y": "457200"
+    },
+    "ppt/slideLayouts/slideLayout5.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout4.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout3.xml": {
+      "x": "685800",
+      "y": "533400"
+    },
+    "ppt/slideLayouts/slideLayout2.xml": {
+      "x": "1219200",
+      "y": "2857500"
+    },
+    "ppt/slideLayouts/slideLayout1.xml": {
+      "x": "1219200",
+      "y": "2590800"
+    }
+  },
+  "final_delivery_unchanged": true,
+  "final_native_review": "Canonical final file opened without repair; UI service disconnected before navigating result and closing slides. All final slide renders separately inspected.",
+  "reused_shared_layout_proof": {
+    "source": "progress/E.6/tests/native_layout_proof.json",
+    "date": "2026-12-06",
+    "sha256": "351fb3984f571657ab9cd75afc55f82f4111a6780ede6ee621d29743f446c5b9",
+    "scope": "Unchanged native shared title helper, Arial styling and body title bounds; E.6 recorded a native three-Down shared-layout edit and inspected slides 4 and 2. Current E.7 copy slides 5 and 2 were inspected natively, and all current content was rendered/reviewed."
+  }
+}

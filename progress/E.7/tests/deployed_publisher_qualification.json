@@ -1,0 +1,11 @@
+{
+  "matches_approved_saved_plan": true,
+  "source_sha256": {
+    "marker_publisher.py": "108669d10990d0b09dd48819421bc1db009659f313f60c20de1cf198bfce1d0f",
+    "marker-start.sh": "7c15fb00322d1bada043ff3da045aa70507b7636f28a34527804fa0809262e07"
+  },
+  "scoped_added_permission": "OBJECT_CREATE",
+  "read_permission_added": false,
+  "public_workload": false,
+  "evidence": "Protected native saved create plan and current source inspected; live source publication succeeded"
+}

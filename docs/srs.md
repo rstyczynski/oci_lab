@@ -80,12 +80,15 @@ FR-02 and FR-03 apply.
 ### UC-03. Run and stop a recovery drill
 
 With the lab ready, A-01 runs Start Drill. The temporary standby guest
-must respond to a guest check while the primary remains reachable. The
-engineer runs Stop Drill and verifies removal of the temporary resources
-and readiness for another exercise. Any drill entry point stays separate
+and primary each publish a fresh report of the expected local marker to a
+private bucket during the drill. The engineer runs Stop Drill and verifies
+removal of the temporary resources and readiness for another exercise.
+Any drill entry point stays separate
 from the active workload endpoint. A loss of primary reachability or
 residual drill resource fails the corresponding check. FR-02, FR-04
 and FR-06 apply.
+
+The [E.7 experiment](../progress/E.7/sprint_E.7_validation_assessment.md) provides one observed private bucket-proof drill, normal readiness and exact teardown result. It does not establish continuous application availability or independent human usability.
 
 ### UC-04. Perform a planned switchover
 
@@ -193,7 +196,7 @@ FR-02, FR-07 and FR-16 apply.
 
 ### Run Command exception
 
-UC-03, UC-04, UC-06 and UC-07 use OCI Compute Run Command for guest
+UC-04, UC-06 and UC-07 use OCI Compute Run Command for guest
 verification. If a live check shows that Run Command or Oracle Cloud
 Agent blocks verification, record that failure. It can justify a
 follow-on backlog item for authorized SSH through OCI Bastion to the
@@ -223,8 +226,11 @@ request, verify guest responsiveness and show the exchanged protection
 group roles.
 
 **FR-06 — Follow-on guest checks (UC-03, UC-04, UC-06 and UC-07).**
-Verify the expected guest response through OCI Compute Run Command.
-Expose verification failures and the Run Command exception path.
+Verify the expected guest response. For UC-03, require fresh private bucket
+reports containing the expected local marker from both guests during the
+drill. Use OCI Compute Run Command for the planned moves and return exercises
+and expose the applicable exception path when verification fails.
+[E.7 validation plan](../progress/E.7/sprint_E.7_increment_demo.md#bucket-marker-verification-plan).
 
 **FR-07 — Teardown and rebuild (UC-05, UC-08 to UC-11 and UC-14).**
 Provide a documented teardown and rebuild path, with inventory checks

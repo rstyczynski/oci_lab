@@ -1,0 +1,17 @@
+{
+  "source_proof": {
+    "guest_observed_at": "2026-12-06T21:51:38.997884+00:00",
+    "object_created_at": "2026-12-06T21:51:39.235000+00:00",
+    "verifier_accepted_at": "2026-12-06T21:54:15.818289+00:00",
+    "expected_bytes": 37,
+    "exact_match": true,
+    "raw_body_sha256": "f6dfe0ed5d0ecf0a86eed87c16160d4faaa0a22c7bc7559b6a4b1298ea6d5512"
+  },
+  "initial_replica": {
+    "state": "AVAILABLE",
+    "last_sync": "2026-12-06T21:51:51+00:00"
+  },
+  "private_placement": true,
+  "run_command_used_for_marker": false,
+  "limits": "Initial provisioning/source publication only; this checkpoint does not qualify the drill"
+}

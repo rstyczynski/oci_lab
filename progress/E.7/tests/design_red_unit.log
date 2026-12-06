@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<checkout>/tests/unit/test_marker_reports.py", line 9, in <module>
+    spec.loader.exec_module(marker)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/infra/lab/marker_publisher.py'

@@ -90,7 +90,8 @@ native replication/recovery, full regression and teardown outcomes.
 
 Recovery drill, planned switchover, failback and return switchover follow
 the first release.
-The follow-on guest checks use OCI Compute Run Command. The
+The recovery drill uses fresh private bucket reports of each guest's local
+marker. Planned moves and return exercises use OCI Compute Run Command. The
 [guest verification exception](progress/I.1/sprint_I.1_setup.md#run-command-exception-path)
 describes SSH through OCI Bastion if a live check establishes the need.
 
@@ -163,13 +164,17 @@ The fresh private lab recovered exact guest bytes after source STOP, returned a 
 
 Start with the [native walkthrough](progress/E.5/sprint_E.5_increment_demo.md), [matching presentation](progress/E.5/sprint_E.5_increment_demo.pptx) and [manual](progress/E.5/user_manual.md). The walkthrough includes preparation and all native commands for a manual run and the Product Owner demo; no separate operator wrapper is required. The [completion record](progress/E.5/sprint_E.5_documentation.md), [tests](progress/E.5/sprint_E.5_tests.md), [assessment](progress/E.5/sprint_E.5_validation_assessment.md) and [handover](progress/E.5/sprint_E.5_handover.md) explain evidence and conclusions.
 
-### E.6 qualified and E.7 prepared native walkthroughs
+### E.6 and E.7 native walkthroughs
 
 The [E.6 planned Switchover and return walkthrough](progress/E.6/sprint_E.6_increment_demo.md)
 is live-qualified with exact cleanup and its recorded recovery limits. The
-[E.7 Start Drill and Stop Drill walkthrough](progress/E.7/sprint_E.7_increment_demo.md)
-is prepared; isolated live qualification and demo acceptance remain pending E.7.
-Both contain their own setup and native commands and require no E.x.1 wrapper.
+[E.7 native drill walkthrough](progress/E.7/sprint_E.7_increment_demo.md) and
+[matching presentation](progress/E.7/sprint_E.7_increment_demo.pptx) show fresh
+exact local bucket proofs from both private guests, native Stop Drill, restored
+protection and exact empty teardown. The [E.7 results](progress/E.7/sprint_E.7_tests.md),
+[assessment](progress/E.7/sprint_E.7_validation_assessment.md), [manual](progress/E.7/user_manual.md)
+and [completion record](progress/E.7/sprint_E.7_documentation.md) explain timings,
+retained repairs and verification limits.
 
 ### Sprint E.4.1 — corrected walkthrough reproduced
 

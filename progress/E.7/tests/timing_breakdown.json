@@ -1,0 +1,168 @@
+{
+  "units": "seconds",
+  "local_checkpoint_precision": "one second except accepted proof verified-at, which retains Python UTC precision",
+  "scope": "one fresh E.7 lab, resumed after an observation parser repair",
+  "cause_of_native_gaps": "not established by receipts",
+  "start": {
+    "submitted_local_at": "2026-12-06T22:01:39Z",
+    "native_created_at": "2026-12-06T22:01:41.607000+00:00",
+    "native_started_at": "2026-12-06T22:01:54.861000+00:00",
+    "native_ended_at": "2026-12-06T22:05:44.025000+00:00",
+    "service_reported_seconds": 242,
+    "timestamp_seconds": 229.164,
+    "local_submission_to_native_start_seconds": 15.861,
+    "native_creation_to_start_seconds": 13.254,
+    "groups": [
+      {
+        "name": "Prechecks - Built In",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:02:03.709000+00:00",
+        "ended_at": "2026-12-06T22:02:26.186000+00:00",
+        "service_reported_seconds": 22,
+        "timestamp_seconds": 22.477,
+        "gap_from_previous_end_seconds": 8.848
+      },
+      {
+        "name": "Volume Groups - Restore for Start Drill",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:02:35.977000+00:00",
+        "ended_at": "2026-12-06T22:03:55.827000+00:00",
+        "service_reported_seconds": 79,
+        "timestamp_seconds": 79.85,
+        "gap_from_previous_end_seconds": 9.791
+      },
+      {
+        "name": "Compute Instances - Launch",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:04:08.654000+00:00",
+        "ended_at": "2026-12-06T22:05:22.409000+00:00",
+        "service_reported_seconds": 73,
+        "timestamp_seconds": 73.755,
+        "gap_from_previous_end_seconds": 12.827
+      }
+    ],
+    "gap_after_last_group_seconds": 21.616,
+    "sum_inter_group_and_edge_gaps_seconds": 53.082
+  },
+  "stop": {
+    "submitted_local_at": "2026-12-06T22:08:40Z",
+    "native_created_at": "2026-12-06T22:08:42.335000+00:00",
+    "native_started_at": "2026-12-06T22:08:43.591000+00:00",
+    "native_ended_at": "2026-12-06T22:13:33.486000+00:00",
+    "service_reported_seconds": 291,
+    "timestamp_seconds": 289.895,
+    "local_submission_to_native_start_seconds": 3.591,
+    "native_creation_to_start_seconds": 1.256,
+    "groups": [
+      {
+        "name": "Prechecks - Built In",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:08:54.786000+00:00",
+        "ended_at": "2026-12-06T22:09:09.579000+00:00",
+        "service_reported_seconds": 14,
+        "timestamp_seconds": 14.793,
+        "gap_from_previous_end_seconds": 11.195
+      },
+      {
+        "name": "Compute Instances - Stop",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:09:27.751000+00:00",
+        "ended_at": "2026-12-06T22:09:38.911000+00:00",
+        "service_reported_seconds": 11,
+        "timestamp_seconds": 11.16,
+        "gap_from_previous_end_seconds": 18.172
+      },
+      {
+        "name": "Compute Instances - Terminate",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:09:59.345000+00:00",
+        "ended_at": "2026-12-06T22:11:22.904000+00:00",
+        "service_reported_seconds": 83,
+        "timestamp_seconds": 83.559,
+        "gap_from_previous_end_seconds": 20.434
+      },
+      {
+        "name": "Compute Instances - Remove from DR Protection Group",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:11:31.939000+00:00",
+        "ended_at": "2026-12-06T22:11:50.113000+00:00",
+        "service_reported_seconds": 18,
+        "timestamp_seconds": 18.174,
+        "gap_from_previous_end_seconds": 9.035
+      },
+      {
+        "name": "Volume Groups - Terminate",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:12:04.065000+00:00",
+        "ended_at": "2026-12-06T22:12:18.749000+00:00",
+        "service_reported_seconds": 14,
+        "timestamp_seconds": 14.684,
+        "gap_from_previous_end_seconds": 13.952
+      },
+      {
+        "name": "Volume Groups - Remove from DR Protection Group",
+        "status": "SUCCEEDED",
+        "started_at": "2026-12-06T22:12:35.941000+00:00",
+        "ended_at": "2026-12-06T22:12:47.063000+00:00",
+        "service_reported_seconds": 11,
+        "timestamp_seconds": 11.122,
+        "gap_from_previous_end_seconds": 17.192
+      }
+    ],
+    "gap_after_last_group_seconds": 46.423,
+    "sum_inter_group_and_edge_gaps_seconds": 136.403
+  },
+  "primary_concurrent_proof": {
+    "object_created_at": "2026-12-06T22:06:11.689000+00:00",
+    "verifier_accepted_at": "2026-12-06T22:07:19.767343+00:00",
+    "meaning": "Fresh exact source proof published after the drill guest exact-data comparison, while drill remained active"
+  },
+  "proofs": {
+    "primary": {
+      "guest_observed_at": "2026-12-06T22:01:55.937261+00:00",
+      "object_created_at": "2026-12-06T22:01:55.955000+00:00",
+      "verifier_accepted_at": "2026-12-06T22:06:08.067769+00:00",
+      "native_start_to_object_seconds": 1.094,
+      "native_start_to_verifier_seconds": 253.206769,
+      "guest_observation_to_object_seconds": 0.017739,
+      "object_to_verifier_seconds": 252.112769
+    },
+    "drill": {
+      "guest_observed_at": "2026-12-06T22:05:04.053358+00:00",
+      "object_created_at": "2026-12-06T22:05:04.304000+00:00",
+      "verifier_accepted_at": "2026-12-06T22:06:10.135353+00:00",
+      "native_start_to_object_seconds": 189.443,
+      "native_start_to_verifier_seconds": 255.274353,
+      "guest_observation_to_object_seconds": 0.250642,
+      "object_to_verifier_seconds": 65.831353
+    }
+  },
+  "both_exact_at": "2026-12-06T22:06:10.135353+00:00",
+  "native_start_to_both_exact_seconds": 255.274353,
+  "local_submission_to_both_exact_seconds": 271.135353,
+  "stage_comparison_checkpoint_at": "2026-12-06T22:06:10Z",
+  "launch_groups": [
+    {
+      "name": "Compute Instances - Launch",
+      "status": "SUCCEEDED",
+      "started_at": "2026-12-06T22:04:08.654000+00:00",
+      "ended_at": "2026-12-06T22:05:22.409000+00:00",
+      "service_reported_seconds": 73,
+      "timestamp_seconds": 73.755,
+      "gap_from_previous_end_seconds": 12.827
+    }
+  ],
+  "native_start_to_launch_completion_seconds": 207.548,
+  "sum_gaps_through_launch_seconds": 31.466,
+  "temporary_resource_removal": {
+    "observed_at": "2026-12-06T22:14:09Z",
+    "native_stop_start_to_observation_seconds": 325.409
+  },
+  "normal_protection_readiness": {
+    "observed_at": "2026-12-06T22:15:01Z",
+    "native_stop_start_to_observation_seconds": 377.409
+  },
+  "final_teardown_verified_at": "2026-12-06T22:25:30Z",
+  "whole_journey_seconds": 2157.0,
+  "final_teardown_after_readiness_seconds": 629.0
+}

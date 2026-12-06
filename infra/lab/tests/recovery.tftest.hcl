@@ -72,3 +72,18 @@ run "recovery_default_off" {
     error_message = "Default landing zone must not activate recovery."
   }
 }
+
+run "marker_publisher_opt_in" {
+  command = plan
+  variables {
+    enable_marker_publisher = true
+  }
+  assert {
+    condition     = length(oci_identity_policy.agent.statements) == 2 && strcontains(oci_identity_policy.agent.statements[1], "{OBJECT_CREATE}") && !strcontains(oci_identity_policy.agent.statements[1], "OBJECT_READ") && strcontains(oci_identity_policy.agent.statements[1], "proofs/${var.lab.run_id}/*")
+    error_message = "Guest publisher may only create proof objects in its run scope."
+  }
+  assert {
+    condition     = strcontains(base64decode(oci_core_instance.primary.metadata.user_data), "/etc/systemd/system/oci-lab-marker.service") && strcontains(base64decode(oci_core_instance.primary.metadata.user_data), "/etc/oci-lab-marker.json")
+    error_message = "Publisher and settings must be installed before the protected boot."
+  }
+}

@@ -243,7 +243,7 @@ breakdown, retained recovery limits and final audit. E.7 remains Planned.
 
 ## Sprint E.7 - Validate unattended recovery drill and Stop Drill
 
-Status: Planned
+Status: Done
 Mode: YOLO
 Speed: NORMAL
 Time limit: none
@@ -251,12 +251,17 @@ Test: smoke, unit, integration
 Regression: none
 
 Run an isolated recovery drill and Stop Drill in a fresh private lab without
-operator interaction. Verify both private guests during the drill, native
-drill cleanup, restored protection, timing and exact teardown. Use the [native walkthrough](progress/E.7/sprint_E.7_increment_demo.md) for the manual journey and demo.
+operator interaction. Following the E.5 and E.6 Run Command findings, verify
+exact local marker data from both private guests through fresh reports in a
+private OCI Object Storage bucket. Measure native Start Drill and Stop Drill
+duration, marker availability, and end-to-end verification. Verify drill
+cleanup, restored protection and exact teardown. See the [bucket marker plan](progress/E.7/sprint_E.7_increment_demo.md#bucket-marker-verification-plan).
 
 Backlog Items:
 
 * PBI-037. Validate unattended recovery drill and Stop Drill
+
+Closed after fresh exact private bucket proofs, native Start/Stop Drill, restored protection, A1/A2/A3, exact empty teardown and the YOLO handover/documentation audit. See the [completion record](progress/E.7/sprint_E.7_documentation.md). Mode and coverage are unchanged.
 
 ## Sprint E.8 - Validate block volume and File Storage recovery
 

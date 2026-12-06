@@ -1,0 +1,42 @@
+{
+  "native_scenario": "One fresh approved private E.7 Start Drill/Stop Drill journey",
+  "initial_runner_exit": 5,
+  "resumed_runner_exit": 0,
+  "repair": "Read-only object response parser; no repeated provisioning or FSDR transition",
+  "expected_local_marker_bytes": 37,
+  "both_exact": true,
+  "primary_concurrent_proof": true,
+  "private_guests_and_bucket": true,
+  "original_protected_membership_and_roles_restored": true,
+  "normal_protection_precheck": "SUCCEEDED",
+  "exact_temporary_resource_baseline": true,
+  "initial_inventory_count": 0,
+  "final_inventory_count": 0,
+  "terraform_managed_state_empty": true,
+  "inherited_zone_unchanged": true,
+  "child_lock_released": true,
+  "cleanup_verified_at": "2026-12-06T22:25:30Z",
+  "archives": {
+    "native_logs": {
+      "objects": 43,
+      "bytes": 245455
+    },
+    "proof_objects": {
+      "objects": 113,
+      "bytes": 37177
+    }
+  },
+  "native_transition_submissions": {
+    "START_DRILL": 1,
+    "STOP_DRILL": 1
+  },
+  "protected_evidence_locator": "Use the approved fixture evidence directory; ${TMPDIR}/oci-e7-native.path locates this runner, and its demo.path locates native raw receipts",
+  "source_receipts": {
+    "initial_walkthrough_sha256": "eef24474e0b79877d2740af333cc52ce810b43880573a545a3e45a3b77b9adb0",
+    "repaired_walkthrough_sha256": "2803b479be1c13948d74f9005617743bed40cdbf0e98e1a1aee0d3a85898299d",
+    "walkthrough_sha256_at_native_receipt_creation": "84da8eda2a5fc5b8bbda36727387772092f2116a88e0b451060cdc385e00bd4b",
+    "current_walkthrough_sha256": "f7de97f2a22cd0d774d7c1ff078b4f5c7ca592d2a9cdd55196a65bbd9017c477"
+  },
+  "supplementary_native_reads": "Source VNIC/bucket raw retention and concurrent primary proof; all performed in the same live lab before teardown",
+  "verification_limits": "Trusted guest publisher, one approved image/region/AD pair; no independent human reproduction, continuous availability, guest read-denial probe or clock calibration"
+}

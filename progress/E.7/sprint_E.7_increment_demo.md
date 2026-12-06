@@ -3,22 +3,105 @@
 ## Goal and qualification status
 
 Start an isolated native recovery drill while the original primary remains serving, independently verify exact marker bytes on both private guests, then Stop Drill and verify removal of temporary resources and restored normal readiness.
-Both scenarios finish with native log archival, scoped deletion and exact restoration of the original empty lab baseline.
+The journey finishes with native log archival, scoped deletion and exact restoration of the original empty lab baseline.
 
-**Prepared instructions; isolated E.7 live qualification is pending.**
-The native operations are adapted from the retained E.4 journey and common E.5 setup.
-The subset, reordered dependencies and cleanup ledger here have only the local checks
-recorded in [instruction review](tests/walkthrough_instruction_review.json).
-No new cloud run, independent-human result or handover acceptance is claimed.
-This explicitly requested pre-sprint document does not start the sprint.
+**Live qualified.** The stages now use the native OCI SDK publisher
+and private bucket proofs. The [results](sprint_E.7_tests.md), [assessment](sprint_E.7_validation_assessment.md) and [handover](sprint_E.7_handover.md) own observed outcomes.
+[Design](sprint_E.7_design.md) owns the accepted technical and test specification.
 
-Use these actual Bash commands for the normal walkthrough and Product Owner demo.
-No E.x.1 runbook, control-token prompt or operator runner is required. All native
-command bodies, prerequisite variables and read/poll functions appear below.
+The [matching presentation](sprint_E.7_increment_demo.pptx) follows this journey.
+Slides 1–6 cover scope and architecture, 7–17 the native walkthrough, 18–23
+results, timing and repairs, and 24–28 conclusions, existing backlog and Q&A. The handover records final presentation review and the YOLO decision.
+
 [PLAN](../../PLAN.md) owns sprint scope/status; [BACKLOG](../../BACKLOG.md) owns
 PBI-037; [operating reference](user_manual.md) describes use and limits.
-A matching demo deck and actual handover evidence must be prepared/checked when
-E.7 is executed; none is claimed by this draft.
+
+## Bucket marker verification plan
+
+E.5 waited **3 min 44 s** for the recovered guest's Run Command read, 49% of
+the **7 min 40 s** from source STOP to verified data. In E.6, the outward
+marker read took **41 s** from command creation to the reported success update.
+E.6 also had to recover an unhealthy source Run Command plugin before verifying
+the initial write. The E.6 wait comes from the retained outward read command
+and execution timestamps. E.7 removes this dependency from marker setup and
+verification. Its timing will come from a fresh drill.
+[E.5 timing evidence](../E.5/sprint_E.5_tests.md#crash-recovery-timing-breakdown) ·
+[E.6 outward checkpoint](../E.6/tests/outward_checkpoint.json) ·
+[E.6 source-agent recovery](../E.6/tests/source_agent_recovery.json)
+
+**Seed the source.** Prepare a guest startup publisher before the first
+protected boot. Allow marker creation only in the configured original AD.
+The source creates the unique synthetic per-run marker on its boot volume,
+flushes the file and publishes the source checkpoint. Require a standby replica
+sync newer than the source checkpoint's Object Storage creation time, which
+follows the completed write. The drill guest inherits the publisher and marker
+on the replicated boot volume. Its publisher must fail the check if the local file is absent. Guest
+authorization allows writing proof objects and does not allow fetching marker
+bytes from Object Storage.
+
+**Verify both guests during the drill.** Each guest publishes the exact bytes
+read from its local file with its own current Compute identity and run ID. Use
+fresh create-only objects under a run-specific marker prefix in the lab's
+private bucket. The source publisher needs to keep reporting while the VM is up
+so the verifier can observe primary availability during the drill. Use instance
+principals with permissions scoped to proof creation, and use the existing
+service gateway. The verifier matches the reports to the independently
+discovered primary and new drill VM IDs and confirms both private placements.
+Use Object Storage creation metadata to reject pre-drill reports. Reject stale
+or mismatched bytes, an unexpected identity, and a missing report by the
+deadline. [OCI instance principals](https://docs.oracle.com/en-us/iaas/Content/Security/Reference/compute_security.htm) ·
+[OCI service gateway](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm)
+
+### Timing for the Product Owner
+
+The primary stays online during the isolated drill. Use the native Start
+Drill execution start as time zero for drill recovery, and record submission
+to native start separately. From native start, report the drill VM’s launch
+group completion, each guest’s first accepted proof object creation time, and
+the local checkpoint when both exact marker comparisons pass. Record each
+publisher's observation of the local marker and successful upload where
+timestamps are available. Keep publication, bucket observation and verifier
+polling distinct. Proof timings describe the verification path. Primary
+availability is evidenced by its fresh reports at the observed checkpoints.
+Also report submission to both verified markers as the end-to-end wait.
+
+For Start Drill and Stop Drill, retain native plan and group start/end
+timestamps and the OCI-reported duration field. Report the duration from
+timestamps separately. Calculate OCI gaps from each recorded group end to the
+next start, plus the time before the first and after the last group. Report the
+gaps through drill VM launch and across each full plan. Include them in elapsed
+time. Leave their internal cause unspecified when the receipts provide no
+explanation. Use UTC and retain source timestamps, precision and the
+calculation behind every reported figure.
+
+For Stop Drill, use native execution start as time zero. Record time to
+native completion, verified removal of temporary resources, and verified
+normal protection readiness as distinct milestones. Report final lab teardown
+separately. Leave a missing milestone unmeasured and explain the evidence
+limit in the Product Owner results. Before handover, reconcile the published
+figures against the retained receipts and correct any timing label or figure
+that uses the wrong start or end boundary. [E.6 timing method](../E.6/sprint_E.6_tests.md#observed-timing-and-limits)
+
+At final teardown, quiesce the source publisher before listing and removing
+the owned marker objects. Retain the accepted reports separately from the
+native FSDR log archive.
+
+### Failover and failback conclusions for future exercises
+
+Start the failover clock when the source VM finishes stopping in an exercised
+outage. For human-initiated failback, request graceful OCI `SOFTSTOP` and
+start the clock when the operator initiates it. Retain both the request and
+stop-completion timestamps. Report destination launch, exact guest verification
+and native plan completion as distinct milestones. E.7 keeps the primary
+online and measures the isolated drill and cleanup from their native execution
+starts. Carry the failover and failback convention into the Product Owner
+conclusions for future exercises. [E.6 timing conclusions](../E.6/sprint_E.6_validation_assessment.md#failover-and-failback-timing)
+
+The walkthrough revision covers the input and Terraform plan checks, source
+setup, drill verification, and the archive/deletion checks below. The native
+FSDR and Block Volume checks remain the basis for placement, readiness and
+cleanup. [Sprint plan](../../PLAN.md#sprint-e7---validate-unattended-recovery-drill-and-stop-drill) ·
+[Drill requirement](../../docs/srs.md#uc-03-run-and-stop-a-recovery-drill)
 
 ## Before you start
 
@@ -28,11 +111,9 @@ current commands also require the covering inherited Security Zone to be ACTIVE;
 they inspect and preserve it, and do not change its policy. Have the lab owner
 confirm the approved cost estimate, permissions and original clean baseline.
 
-Do not start if an earlier worker, lab or cleanup is still active. If you already
-have a numbered operator worker in another Terminal, have its coordinator
-reconcile its process, scope and state first. Do not start a parallel attempt or
-paste these Bash commands into a worker prompt. An existing child lock is a reason
-to reconcile the retained run, not to delete the lock and start over.
+Do not start if an earlier worker, lab or cleanup is still active. Reconcile
+its retained process, scope and state first. Keep the existing child lock until
+its owned resources are removed; never delete a lock to bypass reconciliation.
 
 Have the lab owner supply these four values locally:
 
@@ -134,6 +215,8 @@ reference to another run. A new random run_id identifies this attempt.
 
 ## Stage 1. Configure the protected session
 
+Presentation reference: slide 8. Trace: PBI-037, FR-01, NFR-01.
+
 Validate the approved fixture, take the exclusive child lock and create isolated evidence/state. This creates local files and a lock, not cloud resources.
 
 Expected result: A new protected evidence path is printed and the exclusive child lock exists. Keep this Bash session open.
@@ -199,6 +282,8 @@ terraform() {
 
 ## Stage 2. Verify approved OCI scope and inherited policy
 
+Presentation reference: slide 8. Trace: PBI-037, FR-01, NFR-01.
+
 Read the exact approved hierarchy, two distinct ADs and covering inherited Security Zone. These calls inspect existing policy without changing it.
 
 Expected result: Parent/child and AD assertions pass, no active subcompartments exist, and the covering zone is ACTIVE.
@@ -249,6 +334,8 @@ jq -e --arg child "$child" '.data | ."lifecycle-state" == "ACTIVE"
 ```
 
 ## Stage 3. Record the original inventory
+
+Presentation reference: slide 8. Trace: PBI-037, FR-07, NFR-01.
 
 Record all initial native identities and reject unrelated resources or truncated Search results. This baseline controls final cleanup.
 
@@ -307,6 +394,8 @@ jq -e --slurpfile zone "$demo/zone-before.json" '
 
 ## Stage 4. Save and inspect the private create plan
 
+Presentation reference: slide 9. Trace: PBI-037, FR-01, NFR-01.
+
 Discover the configured regional service, initialize the locked provider and save the exact Terraform plan. Inspect its printed scope before applying it.
 
 Expected result: Exactly thirteen expected managed creates, no updates/deletes, approved ownership, private subnets/VNIC and private log bucket. The saved-plan guard returns true.
@@ -331,7 +420,7 @@ jq --arg profile "$OCI_CLI_PROFILE" --arg run "$run_id" --arg ns "$namespace" --
      image_id,vcn_cidr,primary_cidr,standby_cidr} + $service
      + {run_id:$run, namespace:$ns, security_policy_ids:$policies}),
    public_workload:false, create_security_zone:false,
-   enable_recovery:true, enable_volume_replication:true}' "$fixture" > "$demo/lab.tfvars.json"
+   enable_recovery:true, enable_volume_replication:true, enable_marker_publisher:true}' "$fixture" > "$demo/lab.tfvars.json"
 terraform -chdir=infra/lab init -lockfile=readonly -backend-config="path=$demo/terraform.tfstate"
 terraform -chdir=infra/lab plan -var-file="$demo/lab.tfvars.json" -out="$demo/create.tfplan"
 terraform -chdir=infra/lab show "$demo/create.tfplan"
@@ -365,11 +454,17 @@ chmod 600 "$demo/session-before-apply.sh"
 
 ## Stage 5. Apply the reviewed private topology
 
+Presentation reference: slide 10. Trace: PBI-037, FR-01, NFR-01.
+
 Apply only the saved plan. Read the resulting source VM, private subnets, boot group and paired FSDR membership.
 
 Expected result: Provisioning completes, private VNIC checks pass and initial-primary.json proves the owned original VM/group membership.
 
 ```bash
+jq -e --arg run "$run_id" '.planned_values.root_module.resources
+  | any(.[]; .address=="oci_identity_policy.agent" and (.values.statements|length)==2
+    and (.values.statements[1]|contains("{OBJECT_CREATE}") and contains("proofs/"+$run+"/*")))
+' "$demo/create-plan.json"
 terraform -chdir=infra/lab apply "$demo/create.tfplan"
 terraform -chdir=infra/lab output -json lab > "$demo/lab.json"
 primary=$(jq -er .primary_id "$demo/lab.json")
@@ -382,6 +477,8 @@ primary_dr=$(jq -er .primary_group_id "$demo/lab.json")
 standby_dr=$(jq -er .standby_group_id "$demo/lab.json")
 plan=$(jq -er .failover_plan_id "$demo/lab.json")
 bucket=$(jq -er .bucket_name "$demo/lab.json")
+oci --region "$region" os bucket get --name "$bucket" --namespace-name "$namespace" > "$demo/bucket-verification.json"
+jq -e --arg child "$child" --arg bucket "$bucket" '.data | .name==$bucket and ."compartment-id"==$child and ."public-access-type"=="NoPublicAccess"' "$demo/bucket-verification.json"
 for subnet in "$primary_subnet" "$standby_subnet"; do
     oci --region "$region" network subnet get --subnet-id "$subnet" |
         jq -e --arg child "$child" --arg vcn "$vcn" '.data
@@ -389,10 +486,10 @@ for subnet in "$primary_subnet" "$standby_subnet"; do
                    and ."prohibit-public-ip-on-vnic" == true)
           | {name:."display-name", public_ip_prohibited:."prohibit-public-ip-on-vnic"}'
 done
-oci --region "$region" compute instance list-vnics --instance-id "$primary" --all |
-    jq -e --arg subnet "$primary_subnet" '.data | select(length == 1) | .[0]
+oci --region "$region" compute instance list-vnics --instance-id "$primary" --all > "$demo/source-vnics.json"
+jq -e --arg subnet "$primary_subnet" '.data | select(length == 1) | .[0]
       | select(."is-primary" and ."subnet-id" == $subnet and ."public-ip" == null
-               and ((."ipv6-addresses" // []) | length == 0)) | ."private-ip"'
+               and ((."ipv6-addresses" // []) | length == 0)) | ."private-ip"' "$demo/source-vnics.json"
 
     oci --region "$region" disaster-recovery dr-protection-group get \
         --dr-protection-group-id "$primary_dr" > "$demo/initial-primary.json"
@@ -405,57 +502,99 @@ oci --region "$region" compute instance list-vnics --instance-id "$primary" --al
     ' "$demo/initial-primary.json"
 ```
 
-## Stage 6. Write and flush the source marker
+## Stage 6. Observe the source publisher's first exact local marker
 
-Submit a unique test marker through Compute Run Command. The command targets this run’s source VM, flushes data and returns the bytes.
+Presentation reference: slide 11. Trace: PBI-037, FR-06.
 
-Expected result: marker-command.json identifies the exact submitted command. Submission is not yet a successful write.
+### What the publisher and observer do
+
+Terraform stage 4 embeds the [publisher source](../../infra/lab/marker_publisher.py),
+[startup script](../../infra/lab/marker-start.sh), settings and systemd service in
+cloud-init before the original boot. The service obtains current identity from
+IMDS v2, creates and flushes the marker only in the original AD, and calls native
+OCI SDK PutObject with instance principals and if-none-match '*'. It reads the
+local file on every upload. The replicated service starts on the drill guest
+without repeating cloud-init. Its policy permits only proof creation in this
+run's private bucket and prefix; it cannot fetch expected marker bytes.
+
+The read-only polling function below uses native OCI CLI ListObjects/GetObject, retains
+creation metadata and downloaded bytes, and rejects stale or incorrect reports.
+It polls at ten-second intervals within the configured fixture deadline. It does
+not provision resources or execute FSDR plans. Its arguments identify the exact
+run, independently discovered guest, AD, expected local bytes and freshness bound.
+Errors retain protected receipts for reconciliation; no Run Command fallback is used.
+
+Expected result: the source proof contains exact local marker bytes and its current
+instance identity. A successful upload alone does not establish replica freshness.
 
 ```bash
-marker="$run_id-e3-marker"
+marker="$run_id-e7-marker"
 printf '%s' "$marker" > "$demo/marker-expected"
-write_script="set -eu; umask 077; printf '%s' '$marker' > $guest_marker_target; "
-write_script+="sync; cat $guest_marker_target"
-target=$(jq -nc --arg vm "$primary" '{instanceId:$vm}')
-content=$(jq -nc --arg script "$write_script" '{source:{sourceType:"TEXT",text:$script},output:{outputType:"TEXT"}}')
-oci --region "$region" instance-agent command create --compartment-id "$child" \
-    --display-name "$run_id-marker-write" --timeout-in-seconds "$guest_command_timeout" \
-    --target "$target" --content "$content" \
-    > "$demo/marker-command.json"
-write_id=$(jq -er --arg vm "$primary" '.data | select(.target."instance-id" == $vm) | .id' "$demo/marker-command.json")
-```
-
-## Stage 7. Verify the source marker
-
-Poll the exact guest command, require success/zero exit and compare all expected bytes. Do not advance on mere ACCEPTED status.
-
-Expected result: marker-written equals marker-expected and marker-completed-at records the successful comparison.
-
-```bash
-wait_for_guest() {
-    local id=$1 vm=$2 record=$3 state deadline=$((SECONDS + timeout))
-    while (( SECONDS < deadline )); do
-        oci --region "$region" instance-agent command-execution get --command-id "$id" --instance-id "$vm" > "$record"
-        state=$(jq -er --arg vm "$vm" --arg id "$id" '.data
-          | select(."instance-id" == $vm and ."instance-agent-command-id" == $id) | ."lifecycle-state"' "$record")
-        printf 'Run Command: %s\n' "$state"
-        case "$state" in
-            SUCCEEDED) return 0 ;;
-            FAILED|TIMED_OUT|CANCELED) return 1 ;;
-        esac
+wait_for_bucket_proof() {
+    local proof_vm=$1 proof_ad=$2 proof_after=$3 proof_output=$4
+    local deadline=$((SECONDS+timeout))
+    mkdir -p "$proof_output"
+    while ((SECONDS < deadline)); do
+        oci --region "$region" os object list --namespace-name "$namespace" --bucket-name "$bucket" \
+          --prefix "proofs/$run_id/$proof_vm/" --fields name,size,timeCreated --all > "$proof_output/listing.json"
+        jq -c --arg after "$proof_after" '(.data | if type=="array" then . else .objects end) // [] | sort_by(."time-created")[] | select(."time-created">$after)' "$proof_output/listing.json" > "$proof_output/candidates.jsonl"
+        while IFS= read -r candidate; do
+            printf '%s\n' "$candidate" > "$proof_output/candidate-object.json"
+            proof_name=$(jq -er .name "$proof_output/candidate-object.json")
+            oci --region "$region" os object get --namespace-name "$namespace" --bucket-name "$bucket" \
+              --name "$proof_name" --file - > "$proof_output/candidate-body.json"
+            if python3 - "$proof_output" "$run_id" "$proof_vm" "$proof_ad" "$proof_after" "$demo/marker-expected" <<'PY_PROOF'
+import base64,json,sys
+from datetime import datetime,timezone
+from pathlib import Path
+p=Path(sys.argv[1]);body=json.loads((p/'candidate-body.json').read_text());meta=json.loads((p/'candidate-object.json').read_text())
+def dt(x):return datetime.fromisoformat(x.replace('Z','+00:00'))
+assert (body['run_id'],body['instance_id'],body['availability_domain'])==tuple(sys.argv[2:5])
+assert base64.b64decode(body['marker_base64'],validate=True)==Path(sys.argv[6]).read_bytes()
+assert dt(meta['time-created'])>dt(sys.argv[5])
+assert dt(sys.argv[5])<dt(body['observed_at'])<=dt(meta['time-created'])
+(p/'accepted-body.json').write_text(json.dumps(body,indent=2)+'\n')
+(p/'accepted-object.json').write_text(json.dumps(meta,indent=2)+'\n')
+(p/'verified-at').write_text(datetime.now(timezone.utc).isoformat()+'\n')
+print('Accepted fresh exact local marker from expected guest')
+PY_PROOF
+            then return 0; fi
+        done < "$proof_output/candidates.jsonl"
         sleep "$guest_poll_interval"
     done
-    printf 'Run Command deadline reached. Inspect %s\n' "$record" >&2
+    printf 'No fresh exact proof before deadline; inspect protected receipts.\n' >&2
     return 1
 }
-wait_for_guest "$write_id" "$primary" "$demo/marker-execution.json"
-jq -ej '.data.content | select(."exit-code" == 0 and ."output-type" == "TEXT")
-  | .text | select(type == "string")' "$demo/marker-execution.json" > "$demo/marker-written"
+wait_for_bucket_proof "$primary" "$primary_ad" "$(cat "$demo/live-started-at")" "$demo/source-proof"
+jq '{instance_id,availability_domain,observed_at,marker_base64}' "$demo/source-proof/accepted-body.json"
+jq '{name,created:."time-created",size}' "$demo/source-proof/accepted-object.json"
+```
+
+## Stage 7. Retain the source checkpoint before replication
+
+Presentation reference: slide 11. Trace: PBI-037, FR-06.
+
+The accepted object's service creation time follows the completed local write
+and fsync. Use this conservative bound for the strictly newer standby sync.
+Expected result: marker-written equals marker-expected and marker-completed-at
+contains the native bucket creation timestamp, rather than a Run Command time.
+
+```bash
+python3 - "$demo" <<'PY_SOURCE'
+import base64,json,sys
+from pathlib import Path
+p=Path(sys.argv[1]);body=json.loads((p/'source-proof/accepted-body.json').read_text())
+(p/'marker-written').write_bytes(base64.b64decode(body['marker_base64'],validate=True))
+meta=json.loads((p/'source-proof/accepted-object.json').read_text())
+(p/'marker-completed-at').write_text(meta['time-created']+'\n')
+PY_SOURCE
 cmp "$demo/marker-expected" "$demo/marker-written"
-python3 -c 'from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())' > "$demo/marker-completed-at"
+cat "$demo/marker-completed-at"
 ```
 
 ## Stage 8. Require a newer standby replica
+
+Presentation reference: slide 12. Trace: PBI-037, FR-02, FR-06.
 
 Keep the source running while polling the exact standby replica identity and native sync time.
 
@@ -485,6 +624,8 @@ done
 ```
 
 ## Stage 9. Prepare and precheck the outward Switchover plan
+
+Presentation reference: slide 13. Trace: PBI-037, FR-02, FR-04.
 
 Define the bounded native read/poll functions below, create a fresh normal Switchover plan on the original standby and precheck its exact execution. These functions observe native identities/state; they are not an execution wrapper.
 
@@ -547,9 +688,11 @@ wait_for_transition "$initial_outward_precheck" "$outward_plan" "$standby_dr" "$
 
 ## Stage 10. Start and verify the isolated drill
 
-Create Start Drill, retain the pre-drill inventory, precheck and execute it. Discover the sole new private standby guest and independently read the exact marker from both it and the original primary.
+Presentation reference: slide 13–14. Trace: PBI-037, FR-04, FR-06, NFR-01.
 
-Expected result: Roles remain PRIMARY/STANDBY with native drill state; both guest responses match marker-expected while the drill is running.
+Create Start Drill, retain the pre-drill inventory, precheck and execute it. Discover the sole new private standby guest and independently compare fresh exact local marker reports from it and the original primary.
+
+Expected result: Roles remain PRIMARY/STANDBY with native drill state; both fresh local guest reports match marker-expected while the drill is running.
 
 ```bash
 oci --region "$region" disaster-recovery dr-plan create --dr-protection-group-id "$standby_dr" --type START_DRILL --display-name "$run_id-START_DRILL" --freeform-tags "$(jq -nc --arg run "$run_id" '{"oci-lab-e1-run":$run}')" --wait-for-state SUCCEEDED --wait-for-state FAILED --wait-for-state CANCELED --max-wait-seconds "$timeout" > "$demo/START_DRILL-plan-create-wr.json"
@@ -575,20 +718,25 @@ oci --region "$region" compute instance list --compartment-id "$child" --availab
 drill_vm=$(jq -er --slurpfile baseline "$demo/drill-baseline.json" --arg child "$child" --arg ad "$standby_ad" '[.data[] | select(."lifecycle-state"=="RUNNING" and ."compartment-id"==$child and ."availability-domain"==$ad) | select(.id as $id | $baseline[0] | index($id)==null) | .id] | select(length==1) | .[0]' "$demo/drill-instances.json")
 oci --region "$region" compute instance list-vnics --instance-id "$drill_vm" --all > "$demo/drill-vnics.json"
 jq -e --arg subnet "$standby_subnet" '.data | length==1 and all(.[]; ."is-primary" and ."subnet-id"==$subnet and ."public-ip"==null and ((."ipv6-addresses" // [])|length==0))' "$demo/drill-vnics.json"
-# Independent responses during the drill establish that the real primary still serves.
+# Fresh independent local reports establish availability at these checkpoints.
+# This reuses the read-only polling function explained in stage 6, for each live guest.
+native_start=$(jq -er '.data."time-started"' "$demo/start-drill-execution.json")
 for drill_target in "$primary" "$drill_vm"; do
-    content=$(jq -nc --arg script "cat $guest_marker_target" '{source:{sourceType:"TEXT",text:$script},output:{outputType:"TEXT"}}')
-    oci --region "$region" instance-agent command create --compartment-id "$child" --display-name "$run_id-during-drill" --timeout-in-seconds "$guest_command_timeout" --target "$(jq -nc --arg vm "$drill_target" '{instanceId:$vm}')" --content "$content" > "$demo/during-drill-$drill_target-command.json"
-    drill_read=$(jq -er .data.id "$demo/during-drill-$drill_target-command.json")
-    wait_for_guest "$drill_read" "$drill_target" "$demo/during-drill-$drill_target-execution.json"
-    jq -ej '.data.content | select(."exit-code"==0 and ."output-type"=="TEXT") | .text' "$demo/during-drill-$drill_target-execution.json" > "$demo/during-drill-$drill_target-marker"
-    cmp "$demo/marker-expected" "$demo/during-drill-$drill_target-marker"
+    target_ad=$primary_ad
+    [[ "$drill_target" == "$primary" ]] || target_ad=$standby_ad
+    wait_for_bucket_proof "$drill_target" "$target_ad" "$native_start" "$demo/during-drill-$drill_target-proof"
+    jq '{instance_id,availability_domain,observed_at,marker_base64}' "$demo/during-drill-$drill_target-proof/accepted-body.json"
+    jq '{name,created:."time-created",size}' "$demo/during-drill-$drill_target-proof/accepted-object.json"
 done
-inventory drill-running
 date -u '+%Y-%m-%dT%H:%M:%SZ' > "$demo/drill-guests-verified-at"
+# Also prove the primary publishes after the drill guest's exact comparison.
+wait_for_bucket_proof "$primary" "$primary_ad" "$(cat "$demo/during-drill-$drill_vm-proof/verified-at")" "$demo/primary-concurrent-proof"
+inventory drill-running
 ```
 
 ## Stage 11. Stop Drill and verify temporary resource removal
+
+Presentation reference: slide 15. Trace: PBI-037, FR-04, FR-07.
 
 Create Stop Drill only after Start Drill is running, precheck and execute it, require original ACTIVE roles and the drill guest TERMINATED. Compare all non-history identities with the pre-drill baseline and run the normal protection precheck.
 
@@ -622,21 +770,30 @@ while :; do
     [[ $SECONDS -lt $deadline ]]
     sleep "$resource_poll_interval"
 done
+date -u '+%Y-%m-%dT%H:%M:%SZ' > "$demo/drill-resources-removed-at"
 cp "$demo/post-drill-$index.json" "$demo/post-drill-final.json"
 cp "$demo/post-drill-$index-full.json" "$demo/post-drill-final-full.json"
 oci --region "$region" disaster-recovery dr-plan-execution create-switchover-precheck --plan-id "$outward_plan" --display-name "$run_id-postdrill-protection-precheck" > "$demo/postdrill-precheck-submit.json"
 postdrill_precheck=$(jq -er .data.id "$demo/postdrill-precheck-submit.json")
 wait_for_transition "$postdrill_precheck" "$outward_plan" "$standby_dr" "$demo/postdrill-precheck.json"
+oci --region "$region" bv volume-group-replica get --volume-group-replica-id "$replica" > "$demo/postdrill-replica.json"
+jq -e '.data."lifecycle-state"=="AVAILABLE"' "$demo/postdrill-replica.json"
 date -u '+%Y-%m-%dT%H:%M:%SZ' > "$demo/drill-verified-at"
 ```
 
 ## Stage 12. Archive native records and byte-check all logs
+
+Presentation reference: slide 16. Trace: PBI-037, FR-02, FR-07.
 
 Retain owned group and terminal execution snapshots, then download every native log object and compare its byte count before disassociation.
 
 Expected result: fsdr-archive contains the native records and every listed log object with its verified size.
 
 ```bash
+# Quiesce the remaining publisher before a stable final object inventory.
+oci --region "$region" compute instance action --instance-id "$primary" --action STOP \
+  --wait-for-state STOPPED --max-wait-seconds "$timeout" > "$demo/publisher-stopped.json"
+jq -e '.data."lifecycle-state"=="STOPPED"' "$demo/publisher-stopped.json"
 # Archive native membership/execution metadata and all logs before disassociation.
 inventory before-cleanup
 mkdir "$demo/fsdr-archive"
@@ -647,7 +804,8 @@ for id in "$primary_dr" "$standby_dr"; do
     [[ -s "$demo/fsdr-archive/executions-$id.json" ]] || printf '{"data":[]}' > "$demo/fsdr-archive/executions-$id.json"
     jq -e '(.data.items // .data) | all(.[]; ."lifecycle-state" | IN("ACCEPTED","IN_PROGRESS","WAITING","CANCELING") | not)' "$demo/fsdr-archive/executions-$id.json"
 done
-oci --region "$region" os object list --bucket-name "$bucket" --namespace-name "$namespace" --fields name,size --all > "$demo/fsdr-archive/log-objects.json"
+oci --region "$region" os object list --bucket-name "$bucket" --namespace-name "$namespace" --fields name,size --all > "$demo/fsdr-archive/all-objects.json"
+jq '.data |= (if type=="array" then map(select(.name|startswith("proofs/")|not)) else .objects |= map(select(.name|startswith("proofs/")|not)) end)' "$demo/fsdr-archive/all-objects.json" > "$demo/fsdr-archive/log-objects.json"
 jq -e '.data | (if type=="array" then . else .objects end) | type=="array"' "$demo/fsdr-archive/log-objects.json"
 object_count=$(jq '.data | (if type=="array" then . else .objects end) | length' "$demo/fsdr-archive/log-objects.json")
 for ((i=0;i<object_count;i++)); do
@@ -656,10 +814,22 @@ for ((i=0;i<object_count;i++)); do
     oci --region "$region" os object get --bucket-name "$bucket" --namespace-name "$namespace" --name "$object" --file "$demo/fsdr-archive/log-$i" > "$demo/fsdr-archive/log-$i-receipt.json"
     [[ $(wc -c < "$demo/fsdr-archive/log-$i" | tr -d ' ') == "$expected_size" ]]
 done
-printf '%s\n' 'All native logs archived with verified byte counts; inspect current resources before cleanup.'
+mkdir "$demo/proof-archive"
+jq '.data |= (if type=="array" then map(select(.name|startswith("proofs/"))) else .objects |= map(select(.name|startswith("proofs/"))) end)' "$demo/fsdr-archive/all-objects.json" > "$demo/proof-archive/objects.json"
+proof_count=$(jq '.data | (if type=="array" then . else .objects end) | length' "$demo/proof-archive/objects.json")
+for ((i=0;i<proof_count;i++)); do
+    object=$(jq -er --argjson i "$i" '.data | (if type=="array" then . else .objects end) | .[$i].name' "$demo/proof-archive/objects.json")
+    expected_size=$(jq -er --argjson i "$i" '.data | (if type=="array" then . else .objects end) | .[$i].size' "$demo/proof-archive/objects.json")
+    oci --region "$region" os object get --bucket-name "$bucket" --namespace-name "$namespace" --name "$object" --file "$demo/proof-archive/proof-$i" > "$demo/proof-archive/proof-$i-receipt.json"
+    [[ $(wc -c < "$demo/proof-archive/proof-$i" | tr -d ' ') == "$expected_size" ]]
+done
+printf '%s\n' 'Native logs and proof objects archived separately with verified byte counts.'
+
 ```
 
 ## Stage 13. Build and inspect the exact deletion ledger
+
+Presentation reference: slide 16. Trace: PBI-037, FR-07, NFR-01.
 
 Use only this scenario’s verified native memberships and boot-volume lineage. Reject any live guest/group/boot outside those known identities, child/AD scope or starting-baseline exclusion. Inspect the printed counts before deletion.
 
@@ -688,6 +858,8 @@ printf '%s\n' 'Inspect these exact native identities before disassociation and d
 
 ## Stage 14. Remove only admitted native resources
 
+Presentation reference: slide 16. Trace: PBI-037, FR-07, NFR-01.
+
 Disassociate the owned pair, require native work-request success, then terminate/delete only ledger identities and log objects already archived.
 
 Expected result: disassociate-wr.json is SUCCEEDED; native deletions and archive-limited object removals finish without a failed assertion.
@@ -713,17 +885,24 @@ while IFS= read -r id; do
     jq -e --arg id "$id" --arg child "$child" '.data | .id==$id and ."compartment-id"==$child and ."lifecycle-state"=="AVAILABLE"' "$demo/boot-before-delete-$id.json"
     oci --region "$region" bv boot-volume delete --boot-volume-id "$id" --force --wait-for-state TERMINATED --max-wait-seconds "$timeout" > "$demo/delete-$id.json"
 done < <(jq -r '.[].id' "$demo/live-boots.json")
-# Delete only log objects whose original bytes were archived and size checked.
-oci --region "$region" os object list --bucket-name "$bucket" --namespace-name "$namespace" --fields name,size --all > "$demo/remaining-log-objects.json"
-remaining_count=$(jq '.data | (if type=="array" then . else .objects end) | length' "$demo/remaining-log-objects.json")
-for ((i=0;i<remaining_count;i++)); do
-    object=$(jq -er --argjson i "$i" '.data | (if type=="array" then . else .objects end) | .[$i].name' "$demo/remaining-log-objects.json")
-    jq -e --arg name "$object" '.data | (if type=="array" then . else .objects end) | any(.[]; .name==$name)' "$demo/fsdr-archive/log-objects.json"
-    oci --region "$region" os object delete --bucket-name "$bucket" --namespace-name "$namespace" --name "$object" --force > "$demo/log-delete-$i.json"
-done
+# Delete only remaining objects whose exact bytes were already archived.
+# FSDR may have removed some archived logs during disassociation.
+oci --region "$region" os object list --bucket-name "$bucket" --namespace-name "$namespace" --fields name,size --all > "$demo/remaining-all-objects.json"
+[[ -s "$demo/remaining-all-objects.json" ]] || printf '{"data":[]}\n' > "$demo/remaining-all-objects.json"
+jq -e --slurpfile archived "$demo/fsdr-archive/all-objects.json" '
+  def objects: .data | if type=="array" then . else .objects end;
+  ($archived[0] | objects) as $saved |
+  all(objects[]; . as $current | any($saved[]; .name==$current.name and .size==$current.size))
+' "$demo/remaining-all-objects.json"
+while IFS= read -r object; do
+    oci --region "$region" os object delete --bucket-name "$bucket" --namespace-name "$namespace" --name "$object" --force
+done < <(jq -r '.data | (if type=="array" then . else .objects end) | .[].name' "$demo/remaining-all-objects.json")
+
 ```
 
 ## Stage 15. Save and inspect the exact destroy plan
+
+Presentation reference: slide 17. Trace: PBI-037, FR-07, NFR-01.
 
 Create a saved Terraform destroy plan using the retained state. Inspect it and require only no-ops or exact tracked, owned deletions. Do not apply a fresh normal plan to obsolete VM placement.
 
@@ -741,6 +920,8 @@ printf '%s\n' 'Inspect the exact destroy plan before application.'
 ```
 
 ## Stage 16. Apply teardown and verify the original baseline
+
+Presentation reference: slide 17. Trace: PBI-037, FR-07, NFR-01.
 
 Apply the exact reviewed destroy plan. Poll full native inventory until it matches the original, require empty Terraform state, compare inherited-zone identity/state and release the child lock.
 
@@ -777,13 +958,18 @@ repeating any mutation. A timeout does not prove the request was rejected.
 Do not rerun an entire stage, submit a duplicate transition or start another lab
 to clear an ordinary wait. Do not delete the lock while resources remain.
 
-Stage 4 saves the initial settings/functions in session-before-apply.sh for an
-ambiguous initial apply. Direct execution does not produce an operator worker’s
-per-step checkpoints. If the Bash session is lost, restore only verified retained
-context with the coordinator; do not guess IDs or assume later checkpoint files
-exist. The source-agent fault seen in earlier work is not automatically repaired
-here: keep the original guest command and have the coordinator reconcile it
-before any reset. One service’s success does not waive failed data/protection checks.
+Stage 4 saves initial settings/functions in session-before-apply.sh. The
+optional unattended sequencer also retains verified stage context in its private
+runner directory. Direct manual execution has no additional automatic checkpoints.
+Restore only retained, verified context; do not guess native identities.
+
+The observed first E.7 proof-reader failure was a response-shape mismatch,
+with the source already publishing valid objects. The [repair record](sprint_E.7_bugs.md)
+retains the failed read and same-lab resume. Stage 6 contains read-only native
+object inspection and local comparisons; after reconciling its exact error,
+that read can be repeated without provisioning another lab or submitting a
+native transition. A failed data, placement or protection check still blocks
+advancement. SDK/publisher failure has no silent Run Command fallback.
 
 ## Record the demo result
 
@@ -796,8 +982,32 @@ read-only evidence checker may support a test record, but this walkthrough does
 not require an integration harness to perform or inspect any material operation.
 Local instruction checks do not qualify cloud behavior or human followability.
 
-Timing checkpoints are UTC files in this run’s private evidence. Keep operator
-reading/pause time distinct from service execution duration. Record the operation
-submission-to-guest interval separately from submission-to-restored-protection;
-the native execution responses also retain their service start/end timestamps.
-Do not substitute a historical duration for a missing clock in this attempt.
+Use the [Product Owner timing protocol](#timing-for-the-product-owner) to
+record the revised drill results. Keep operator time separate from service
+execution and verifier time.
+
+## Optional unattended execution
+
+### What the sequencer executes
+
+[unattended-drill.sh](../../infra/lab/unattended-drill.sh) extracts the sixteen
+Bash stage blocks above, records their source hash, checks each with Bash,
+and executes them in order using the approved runtime environment. It stores
+stage logs, native IDs and resumable shell context privately. It does not
+perform a different drill workflow or require a second operator framework.
+Use `--check` for extraction/syntax only; it creates no cloud resources.
+`--execute` performs the full approved live scenario including teardown.
+A failed stage stops dependent work and retains the same state and child lock.
+Reconcile before resuming; never launch another full run to repair one stage.
+
+After completing the approved runtime preparation above, syntax-check this
+walkthrough or execute it unattended:
+
+```bash
+bash infra/lab/unattended-drill.sh --check
+bash infra/lab/unattended-drill.sh --execute
+```
+
+Expected: all sixteen native stages complete with exact baseline restoration.
+An original failure followed by a repaired resume must retain both logs and
+must not be described as an uninterrupted first attempt.

@@ -1,0 +1,30 @@
+{
+  "actual_evidence_corruptions": [
+    {
+      "case": "wrong_identity",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_run",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_ad",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_bytes",
+      "result": "REJECTED"
+    },
+    {
+      "case": "stale_guest_observation",
+      "result": "REJECTED"
+    },
+    {
+      "case": "stale_bucket_object",
+      "result": "REJECTED"
+    }
+  ],
+  "count": 6,
+  "original_evidence_modified": false
+}

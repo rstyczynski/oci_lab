@@ -1,6 +1,6 @@
 # Project test profile
 
-Status: Accepted native build and qualification commands through E.6
+Status: Accepted native build and qualification commands through E.7
 
 This profile specifies the commands for the [E.1 candidate architecture](architecture.md)
 and the acceptance checks for the [first release](srs.md#release-scope-and-acceptance).
@@ -265,3 +265,25 @@ synthetic planned journey and eight corruption rejections. Ten additional corrup
 of private copies of actual E.6 evidence were rejected without changing the original
 raw evidence or creating another cloud experiment. The linked test record retains
 all timestamped gate logs, source-agent recovery and verification limits.
+
+## E.7 unattended bucket-proof drill qualification
+
+The [E.7 design](../progress/E.7/sprint_E.7_design.md#test-specification)
+owns PBI-037 coverage. A1 selects `bash tests/smoke/test_transitions.sh` and
+`bash tests/smoke/test_marker.sh`. A2 selects
+`python3 -B tests/unit/test_marker_reports.py` and `bash tests/unit/test_recovery.sh`.
+Mocked Terraform checks include opt-in publisher metadata and create-only proof policy.
+
+A3 executes `bash infra/lab/unattended-drill.sh --execute` after the approved
+protected runtime preparation in the [native walkthrough](../progress/E.7/sprint_E.7_increment_demo.md).
+The sequencer extracts that same native journey and checkpoints private context.
+It does not replace FSDR operations. After exact teardown, set E7_NATIVE_EVIDENCE
+to this run's actual protected raw directory and run
+`bash tests/integration/check-drill.sh`. The read-only qualifier requires
+fresh exact local proofs from the original and new isolated private guest,
+native Start/Stop Drill, fresh replication, unchanged roles, normal readiness,
+separate proof/native log archives and exact empty baseline. Regression remains none.
+The [E.7 test record](../progress/E.7/sprint_E.7_tests.md) owns observed results;
+a synthetic or historical run does not qualify this sprint.
+
+E.7 A1/A2/A3 passed with exact teardown and six actual-proof corruption rejections. Its test record retains the repaired source-reader and wrapper failures. No regression was run.

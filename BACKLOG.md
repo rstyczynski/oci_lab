@@ -244,6 +244,6 @@ Test: Verify both planned moves, exact guest data, original roles and restored p
 
 Status: Proposed
 
-Run a recovery drill and Stop Drill in a fresh private lab without operator interaction. Verify that the primary remains available during the drill and that the lab returns to normal protection after the temporary resources are removed.
+Run a recovery drill and Stop Drill in a fresh private lab without operator interaction. Use fresh reports in a private bucket to verify the primary and isolated drill guest and remove the Run Command dependency observed in E.5 and E.6. Verify that the lab returns to normal protection after the temporary resources are removed.
 
-Test: Verify matching data from the primary and isolated drill guest, native drill cleanup, normal protection readiness, timing, and exact teardown in an unattended run.
+Test: Verify fresh bucket reports with exact local marker data from both private guests during the drill, record native and verification timings, and verify drill cleanup, restored protection and exact teardown in an unattended run.

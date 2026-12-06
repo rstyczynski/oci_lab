@@ -87,6 +87,12 @@ the groups because that operation deletes execution records and logs.
 [FSDR execution results](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/monitor-progress-dr-plan-executions.html) ·
 [Protection-group disassociation](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/disassociate-disaster-protection-groups.html).
 
+**E.7 drill verification.** The qualified drill uses the existing private Object
+Storage bucket for guest proof under a separate prefix. Each guest publishes
+fresh evidence from its local boot-volume marker via the OCI service gateway.
+FSDR continues to own the drill and its cleanup. E.7 measures how much time
+elapses before both proofs are available. The fresh experiment recovered the exact local marker on both private guests without Run Command, restored normal protection and verified empty teardown. This supports one approved image/AD pair, with trusted guest publication and checkpoint availability limits. [E.7 assessment](../progress/E.7/sprint_E.7_validation_assessment.md) and [E.7 results](../progress/E.7/sprint_E.7_tests.md) own observed conclusions. [E.7 validation plan](../progress/E.7/sprint_E.7_increment_demo.md#bucket-marker-verification-plan) · [SRS drill use case](srs.md#uc-03-run-and-stop-a-recovery-drill).
+
 **Teardown and repeat.** Terraform owns declared resources. Inspect
 resources created or changed by FSDR before destroy, resolve recovery
 resources outside Terraform state with native OCI operations, and compare

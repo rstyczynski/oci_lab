@@ -90,7 +90,7 @@ resource "oci_identity_policy" "agent" {
   compartment_id = var.lab.compartment_id
   name           = format("%s-agent", var.lab.run_id)
   description    = "Allow disposable lab instances to execute their own commands"
-  statements     = [local.agent_policy]
+  statements     = concat([local.agent_policy], var.enable_marker_publisher ? [local.marker_policy] : [])
   freeform_tags  = local.tags
 }
 
@@ -119,6 +119,7 @@ resource "oci_core_subnet" "standby" {
 }
 
 resource "oci_core_instance" "primary" {
+  metadata            = var.enable_marker_publisher ? { user_data = base64encode(local.marker_cloud_init) } : {}
   compartment_id      = var.lab.compartment_id
   availability_domain = var.lab.primary_ad
   display_name        = format("%s-primary", var.lab.run_id)

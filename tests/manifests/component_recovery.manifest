@@ -11,3 +11,8 @@ unit:test_e3_restate.sh
 smoke:test_transitions.sh
 unit:test_transition_evidence.py
 integration:check-transitions.sh
+
+smoke:test_marker.sh
+unit:test_marker_reports.py
+integration:check-drill.sh
+integration:drill_negative_evidence.py
