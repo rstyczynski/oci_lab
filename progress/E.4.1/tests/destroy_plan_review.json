@@ -1,0 +1,22 @@
+{
+  "reviewed_at": "2026-12-06T16:36:31.064561+00:00",
+  "result": "PASS",
+  "managed_action_counts": {
+    "delete": 10
+  },
+  "managed_resource_type_counts": {
+    "oci_core_route_table": 1,
+    "oci_core_security_list": 1,
+    "oci_core_service_gateway": 1,
+    "oci_core_subnet": 2,
+    "oci_core_vcn": 1,
+    "oci_disaster_recovery_dr_protection_group": 2,
+    "oci_identity_policy": 1,
+    "oci_objectstorage_bucket": 1
+  },
+  "all_deletions_exact_pre_destroy_state_identity": true,
+  "all_deletions_owned_and_scoped": true,
+  "no_create_update_replace": true,
+  "saved_native_plan_sha256": "49dad724372cf9f509f14feb49359030cd64a1089af7ffb91267663721c8adb4",
+  "plan_json_sha256": "d7d21eb4ac42d0f68e87bd156ebde5d3e0c419e1a122442335ef8fbefbda0fe3"
+}

@@ -1,0 +1,12 @@
+{
+  "case": "IT-2 isolated drill and native Stop Drill",
+  "result": "PASS",
+  "both_guests_exact_bytes": 44,
+  "temporary_guest_terminated": true,
+  "exact_nonhistory_inventory_match": true,
+  "nonhistory_identity_count": 30,
+  "original_roles_active": true,
+  "normal_protection_precheck": "SUCCEEDED",
+  "verified_at": "2026-12-06T15:42:46Z",
+  "manual_deletion_used": false
+}

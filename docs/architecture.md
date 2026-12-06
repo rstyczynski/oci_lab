@@ -203,3 +203,23 @@ The [assessment](../progress/E.4/sprint_E.4_validation_assessment.md) records si
 repaired failures, measurements and remaining uncertainty. These point-in-time
 boot-volume results do not establish application consistency, unattended
 reliability, later storage/workload cases or Lifecycle Architecture acceptance.
+
+## E.4.1 corrected sequence reproduction
+
+The [fresh simulated-operator experiment](../progress/E.4.1/sprint_E.4.1_validation_assessment.md)
+reproduced crash return, isolated Start/Stop Drill and both planned moves with
+exact guest data, current placement/roles, fresh reverse replicas and normal
+protection prechecks. No workload lifecycle repair or repeated transition was
+needed. An ACTIVE return plan proceeded directly to precheck, supporting the
+conditional plan-preparation rule. Native responsibilities remain unchanged.
+
+The archival Search guard exposed the published 100-record limit. The current
+[walkthrough](../progress/E.4.1/sprint_E.4.1_increment_demo.md) requests 1,000
+and still rejects continuation; larger inventories need complete pagination.
+All 115 records and log objects qualified after correction. Native identity
+ledgers and the saved Terraform destroy plan restored the exact empty baseline,
+with empty state, unchanged inherited zone and released lock.
+[Tests](../progress/E.4.1/sprint_E.4.1_tests.md) distinguish guest verification,
+service duration and protection timing. These single-run observations support
+the corrected sequence under simulation; human usability and production
+reliability remain unproven.

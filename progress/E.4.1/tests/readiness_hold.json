@@ -1,0 +1,8 @@
+{
+  "captured_at": "2026-12-06T14:47:22.679129+00:00",
+  "replica_state": "AVAILABLE",
+  "last_sync": "2026-12-06T14:38:13+00:00",
+  "marker_write_verified_at": "2026-12-06T14:42:41.224579+00:00",
+  "decision": "Hold STOP and Failover until strictly newer sync",
+  "optional_diagnostic": "Published sidecar write; original marker preserved; no causal sync claim"
+}

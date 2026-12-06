@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-06T13:46:28.539746+00:00",
+  "new_narrative_links_checked": 41,
+  "link_errors": [],
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": "",
+  "sensitive_identifier_or_key_matches": [],
+  "completion_audit": "pending independent run and all remaining gates"
+}

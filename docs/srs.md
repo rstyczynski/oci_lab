@@ -381,3 +381,15 @@ steps; [assessment](../progress/E.4/sprint_E.4_validation_assessment.md) explain
 scope and limits. Synthetic checker tests establish local trust boundaries only.
 One repaired native journey does not establish production recovery objectives,
 application consistency or completion of later use cases.
+
+## E.4.1 reproduction evidence
+
+[PBI-032's accepted design](../progress/E.4.1/sprint_E.4.1_design.md) maps the
+unchanged transition and cleanup criteria to a fresh native experiment under
+the Product Owner's explicit simulated-operator amendment. All four cases
+passed with exact guest data, restored protection and exact teardown.
+[Tests](../progress/E.4.1/sprint_E.4.1_tests.md) retain actual assistance,
+timing and the Search-limit instruction repair. The
+[assessment](../progress/E.4.1/sprint_E.4.1_validation_assessment.md) supports
+reproduction of the corrected sequence. It does not establish independent
+human usability, production recovery objectives or new use-case acceptance.

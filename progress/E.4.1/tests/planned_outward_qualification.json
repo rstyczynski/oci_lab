@@ -1,0 +1,7 @@
+{
+  "outcome": "Planned outward guest and roles PASS; reverse readiness follows in stage 21",
+  "marker_bytes": 44,
+  "private_destination": true,
+  "exchanged_mutual_roles_active": true,
+  "guest_verified_at": "2026-12-06T15:53:26Z"
+}

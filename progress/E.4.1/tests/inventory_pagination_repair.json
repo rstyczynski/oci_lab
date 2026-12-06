@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-12-06T16:20:52.378796+00:00",
+  "stage": 23,
+  "original_session_exit": 1,
+  "failure": "OCI Search returned 100 rows and opc-next-page; fail-closed completeness assertion stopped before archival/disassociation",
+  "repair": "Use installed native CLI-supported --limit 1000 and preserve the no-continuation assertion; fail closed above 1000",
+  "original_response_preserved": true,
+  "original_baseline_preserved": true,
+  "new_run_created": false,
+  "workload_transition_repeated": false,
+  "native_lifecycle_repair": false,
+  "resumed_search_record_count": 115,
+  "resumed_search_continuation": false,
+  "original_response_sha256": "251d12285877386c07031e0fab65c4278d88279531b7cac7b7a9e0d439d69981",
+  "resumed_response_sha256": "c08cf5ec838013777a3f3127c349c9c6ff14a41f8ab923e60683c9a9275b952b"
+}

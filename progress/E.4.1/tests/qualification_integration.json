@@ -1,0 +1,25 @@
+{
+  "gate": "A3_integration",
+  "command": [
+    "bash",
+    "tests/integration/check-transitions.sh"
+  ],
+  "environment": "E4_NATIVE_EVIDENCE points to the fresh protected E.4.1 run; raw path omitted",
+  "exit_code": 0,
+  "log": "progress/E.4.1/test_run_A3_integration_20261206_165256.log",
+  "source_revision": "522e285a68d4055f803cf83d4627c2b92d8986f3",
+  "checker_sha256": "79b57aec15a8dae4c65133b5d62ee9c43c9069508677fcc086f44acbb7f7f5a1",
+  "original_native_session_exit": 1,
+  "resumed_native_session_exit": 0,
+  "inventory_instruction_repairs": 1,
+  "repeated_workload_transitions": 0,
+  "required_cases": [
+    "IT-1",
+    "IT-2",
+    "IT-3",
+    "IT-4"
+  ],
+  "includes_exact_cleanup": true,
+  "raw_evidence": "Protected native response/state/fixture/archive outside Git; fresh run provenance and sanitized hashes in native_journey.json",
+  "regression": "none; B1/B2/B3 skipped"
+}

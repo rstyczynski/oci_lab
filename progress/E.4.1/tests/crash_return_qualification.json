@@ -1,0 +1,11 @@
+{
+  "case": "IT-1 crash return",
+  "result": "PASS",
+  "marker_bytes": 44,
+  "original_mutual_roles_active": true,
+  "current_boot_in_protected_group": true,
+  "fresh_opposite_ad_replica": true,
+  "normal_switchover_and_failover_prechecks": "SUCCEEDED",
+  "verified_at": "2026-12-06T15:23:14Z",
+  "assistance": "Published sidecar diagnostic and read-only native observations; no lifecycle repair"
+}

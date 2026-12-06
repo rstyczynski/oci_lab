@@ -1,0 +1,3 @@
+NOT RUN: the stock method tests/run.sh entry point is absent in this project.
+Observer invocation raised FileNotFoundError before starting a test.
+Qualification used the exact native commands in docs/test-profile.md; see tests/qualification_local.json.

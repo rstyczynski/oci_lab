@@ -1,0 +1,29 @@
+{
+  "reviewed_at": "2026-12-06T16:26:08.657032+00:00",
+  "result": "PASS",
+  "review": "Exact native identities checked against owned protection snapshots, approved child and two ADs; no identity from original baseline",
+  "ledgers": {
+    "guests": {
+      "live_count": 4,
+      "known_identity_subset": true,
+      "absent_original_baseline": true,
+      "exact_ledger_sha256": "0da2d2cf71ba74bd6b9d87dbda977de10b47e28f6463ab18a2d090a06c1b43be"
+    },
+    "volume-groups": {
+      "live_count": 4,
+      "known_identity_subset": true,
+      "absent_original_baseline": true,
+      "exact_ledger_sha256": "20fefbf8a44e86c075d1fdfb0b74a7e8cfa5a27c72c06cdc8c072fa845571985"
+    },
+    "boots": {
+      "live_count": 4,
+      "known_identity_subset": true,
+      "absent_original_baseline": true,
+      "exact_ledger_sha256": "82c63393bf823db14e80fd4fd9852e1b7ecccf0848baf4eaa0b8517350f1da96"
+    }
+  },
+  "archive_objects": 115,
+  "archive_bytes": 719928,
+  "archive_all_sizes_match": true,
+  "authorization": "Existing scoped YOLO native walkthrough cleanup"
+}

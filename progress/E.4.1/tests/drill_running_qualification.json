@@ -1,0 +1,10 @@
+{
+  "active_drill_roles_unchanged": true,
+  "independent_guest_results": 2,
+  "exact_marker_bytes": [
+    44,
+    44
+  ],
+  "both_guest_exits": 0,
+  "stop_drill_cleanup": "pending separate native cleanup proof"
+}

@@ -1,0 +1,12 @@
+{
+  "read_only": true,
+  "plugins": [
+    {
+      "name": "Compute Instance Run Command",
+      "status": "RUNNING",
+      "time-last-updated": null,
+      "message": null
+    }
+  ],
+  "exit_code": 0
+}

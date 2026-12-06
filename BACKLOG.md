@@ -215,3 +215,11 @@ Status: Proposed
 Prove that a disposable VM's boot volume replicates as part of a volume group to a second availability domain in the same OCI region. Activate the group replica through OCI Block Volume and verify its contents on a temporary private VM while the source VM stays running.
 
 Test: Verify a standby sync newer than the source marker write, activate the volume group replica, boot the temporary VM from the activated volume, read the exact marker through OCI Compute Run Command, and verify teardown.
+
+### PBI-032. Independently validate the corrected E.4 walkthrough
+
+Status: Proposed
+
+Use a simulated independent operator to follow the corrected walkthrough from a fresh private lab, as authorized by the Product Owner. Check whether the published instructions are sufficient to complete crash failback, an isolated drill, and both planned moves, recording any assistance or improvised repairs. This validates reproducibility under simulation; it does not establish independent human usability.
+
+Test: Observe a simulated independent operator complete a fresh live run that verifies exact guest data, restored protection, and exact teardown, and records assistance, repairs and elapsed time to guest verification and restored protection.

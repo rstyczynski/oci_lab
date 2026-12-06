@@ -1,0 +1,178 @@
+{
+  "source_revision": "522e285a68d4055f803cf83d4627c2b92d8986f3",
+  "walkthrough_sha256": "ece7343e84659b7b14abc0f6168cf02c004044745fbf3a4addc26fc487fa2802",
+  "bash_blocks": [
+    {
+      "block": 1,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 2,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 3,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 4,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 5,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 6,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 7,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 8,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 9,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 10,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 11,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 12,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 13,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 14,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 15,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 16,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 17,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 18,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 19,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 20,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 21,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 22,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 23,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 24,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 25,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 26,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 27,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 28,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 29,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 30,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 31,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 32,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "block": 33,
+      "exit_code": 0,
+      "error": ""
+    }
+  ],
+  "fixture_required_fields_present": true,
+  "fixture_estimate_confirmed": true,
+  "fixture_outside_checkout": true,
+  "evidence_directory_exists": true,
+  "child_lock_present": false,
+  "live_operations_performed": false,
+  "independent_participant": "pending Product Owner identification or explicit criterion decision"
+}

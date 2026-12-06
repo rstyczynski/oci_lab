@@ -169,6 +169,28 @@ Backlog Items:
 * PBI-020. Perform a planned switchover between availability domains
 * PBI-021. Return after planned switchover
 
+## Sprint E.4.1 - Independently validate the corrected E.4 walkthrough
+
+Status: Done
+Mode: YOLO
+Speed: NORMAL
+Time limit: none
+Test: smoke, unit, integration
+Regression: none
+
+The Product Owner authorized `E.4.1` as a one-off sprint ID for this Elaboration
+follow-up, scheduled before E.5. By the Product Owner's explicit resume decision,
+a simulated independent operator will use the corrected walkthrough from a fresh private lab to complete
+crash failback, an isolated drill and both planned moves. Verify guest data,
+restored protection and exact teardown, and record the time to guest verification
+and restored protection. Record any assistance or repair required.
+The operator simulation does not establish independent human usability.
+YOLO execution and ordinary phase decisions require no further confirmation.
+
+Backlog Items:
+
+* PBI-032. Independently validate the corrected E.4 walkthrough
+
 ## Sprint E.5 - Validate block volume and File Storage recovery
 
 Status: Planned

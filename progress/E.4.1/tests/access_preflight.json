@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-06T13:45:03.236025+00:00",
+  "operation": "OCI IAM get approved child compartment",
+  "exit_code": 0,
+  "active": true,
+  "expected_parent": true,
+  "resource_mutations": 0,
+  "raw_response": "retained outside checkout"
+}

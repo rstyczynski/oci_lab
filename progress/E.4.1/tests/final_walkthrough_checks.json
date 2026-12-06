@@ -1,0 +1,147 @@
+{
+  "checked_at": "2026-12-06T16:53:08.775679+00:00",
+  "walkthrough_sha256": "b0a24aaaccd7f3aaf10037f4a8b3f4f7131e083d1fd80bea577a410254a89aef",
+  "bash_fences": 33,
+  "syntax_results": [
+    {
+      "fence": 1,
+      "exit_code": 0
+    },
+    {
+      "fence": 2,
+      "exit_code": 0
+    },
+    {
+      "fence": 3,
+      "exit_code": 0
+    },
+    {
+      "fence": 4,
+      "exit_code": 0
+    },
+    {
+      "fence": 5,
+      "exit_code": 0
+    },
+    {
+      "fence": 6,
+      "exit_code": 0
+    },
+    {
+      "fence": 7,
+      "exit_code": 0
+    },
+    {
+      "fence": 8,
+      "exit_code": 0
+    },
+    {
+      "fence": 9,
+      "exit_code": 0
+    },
+    {
+      "fence": 10,
+      "exit_code": 0
+    },
+    {
+      "fence": 11,
+      "exit_code": 0
+    },
+    {
+      "fence": 12,
+      "exit_code": 0
+    },
+    {
+      "fence": 13,
+      "exit_code": 0
+    },
+    {
+      "fence": 14,
+      "exit_code": 0
+    },
+    {
+      "fence": 15,
+      "exit_code": 0
+    },
+    {
+      "fence": 16,
+      "exit_code": 0
+    },
+    {
+      "fence": 17,
+      "exit_code": 0
+    },
+    {
+      "fence": 18,
+      "exit_code": 0
+    },
+    {
+      "fence": 19,
+      "exit_code": 0
+    },
+    {
+      "fence": 20,
+      "exit_code": 0
+    },
+    {
+      "fence": 21,
+      "exit_code": 0
+    },
+    {
+      "fence": 22,
+      "exit_code": 0
+    },
+    {
+      "fence": 23,
+      "exit_code": 0
+    },
+    {
+      "fence": 24,
+      "exit_code": 0
+    },
+    {
+      "fence": 25,
+      "exit_code": 0
+    },
+    {
+      "fence": 26,
+      "exit_code": 0
+    },
+    {
+      "fence": 27,
+      "exit_code": 0
+    },
+    {
+      "fence": 28,
+      "exit_code": 0
+    },
+    {
+      "fence": 29,
+      "exit_code": 0
+    },
+    {
+      "fence": 30,
+      "exit_code": 0
+    },
+    {
+      "fence": 31,
+      "exit_code": 0
+    },
+    {
+      "fence": 32,
+      "exit_code": 0
+    },
+    {
+      "fence": 33,
+      "exit_code": 0
+    }
+  ],
+  "primary_stages": 27,
+  "primary_source_matches_executed_blocks_except_recorded_deltas": true,
+  "recorded_deltas": [
+    "UTC observer stamp after exact-byte assertions",
+    "BUG-1 native Search limit 100 to 1000; live inventory helper corrected on same-run resume"
+  ],
+  "optional_fences": 6,
+  "optional_native_execution": "Only published sidecar diagnostic used; other conditional recovery/inspection examples syntax checked, not freshly executed"
+}

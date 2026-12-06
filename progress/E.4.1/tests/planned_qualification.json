@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "cases": [
+    "IT-3 planned outward move and reverse readiness",
+    "IT-4 planned return and restored normal protection"
+  ],
+  "outward_marker_bytes": 44,
+  "planned_return_marker_bytes": 50,
+  "both_guest_private_placement_and_boot_lineage": true,
+  "original_mutual_roles_active_after_return": true,
+  "fresh_reverse_replicas": true,
+  "normal_switchover_and_failover_prechecks": "SUCCEEDED",
+  "verified_at": "2026-12-06T16:17:43Z",
+  "whole_lab_cleanup": "pending shared stages 23\u201327"
+}

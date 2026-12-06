@@ -1,0 +1,305 @@
+{
+  "scope": "Fresh E.4.1 live OCI run by Product Owner-authorized simulated independent operator",
+  "independent_human_usability": false,
+  "source": {
+    "operator": "Codex simulated independent operator, explicitly authorized",
+    "source_revision": "522e285a68d4055f803cf83d4627c2b92d8986f3",
+    "walkthrough_sha256": "ece7343e84659b7b14abc0f6168cf02c004044745fbf3a4addc26fc487fa2802",
+    "stages": 27,
+    "conditional_branches": "not automatically selected",
+    "private_control": "retained outside checkout"
+  },
+  "stages": {
+    "stage-01": {
+      "started": "2026-12-06T14:35:44Z",
+      "completed": "2026-12-06T14:35:45Z"
+    },
+    "stage-02": {
+      "started": "2026-12-06T14:35:45Z",
+      "completed": "2026-12-06T14:35:56Z"
+    },
+    "stage-03": {
+      "started": "2026-12-06T14:35:56Z",
+      "completed": "2026-12-06T14:36:12Z"
+    },
+    "stage-04": {
+      "started": "2026-12-06T14:36:12Z",
+      "completed": "2026-12-06T14:36:35Z"
+    },
+    "stage-05": {
+      "started": "2026-12-06T14:36:55Z",
+      "completed": "2026-12-06T14:39:32Z"
+    },
+    "stage-06": {
+      "started": "2026-12-06T14:39:32Z",
+      "completed": "2026-12-06T14:39:33Z"
+    },
+    "stage-07": {
+      "started": "2026-12-06T14:39:33Z",
+      "completed": "2026-12-06T14:42:41Z"
+    },
+    "stage-08": {
+      "started": "2026-12-06T14:42:41Z",
+      "completed": "2026-12-06T14:47:48Z"
+    },
+    "stage-09": {
+      "started": "2026-12-06T14:47:48Z",
+      "completed": "2026-12-06T14:48:41Z"
+    },
+    "stage-10": {
+      "started": "2026-12-06T14:48:41Z",
+      "completed": "2026-12-06T14:51:47Z"
+    },
+    "stage-11": {
+      "started": "2026-12-06T14:51:47Z",
+      "completed": "2026-12-06T14:51:48Z"
+    },
+    "stage-12": {
+      "started": "2026-12-06T14:51:48Z",
+      "completed": "2026-12-06T14:51:53Z"
+    },
+    "stage-13": {
+      "started": "2026-12-06T14:51:53Z",
+      "completed": "2026-12-06T14:56:29Z"
+    },
+    "stage-14": {
+      "started": "2026-12-06T14:56:40Z",
+      "completed": "2026-12-06T15:02:52Z"
+    },
+    "stage-15": {
+      "started": "2026-12-06T15:02:52Z",
+      "completed": "2026-12-06T15:10:29Z"
+    },
+    "stage-16": {
+      "started": "2026-12-06T15:10:29Z",
+      "completed": "2026-12-06T15:19:41Z"
+    },
+    "stage-17": {
+      "started": "2026-12-06T15:19:41Z",
+      "completed": "2026-12-06T15:23:30Z"
+    },
+    "stage-18": {
+      "started": "2026-12-06T15:23:52Z",
+      "completed": "2026-12-06T15:33:57Z"
+    },
+    "stage-19": {
+      "started": "2026-12-06T15:33:57Z",
+      "completed": "2026-12-06T15:42:46Z"
+    },
+    "stage-20": {
+      "started": "2026-12-06T15:43:25Z",
+      "completed": "2026-12-06T15:53:26Z"
+    },
+    "stage-21": {
+      "started": "2026-12-06T15:54:15Z",
+      "completed": "2026-12-06T16:12:54Z"
+    },
+    "stage-22": {
+      "started": "2026-12-06T16:12:54Z",
+      "completed": "2026-12-06T16:17:43Z"
+    },
+    "stage-23": {
+      "started": "2026-12-06T16:18:24Z",
+      "failed": "2026-12-06T16:20:52Z",
+      "restarted": "2026-12-06T16:21:43Z",
+      "completed": "2026-12-06T16:24:09Z"
+    },
+    "stage-24": {
+      "started": "2026-12-06T16:24:09Z",
+      "completed": "2026-12-06T16:24:09Z"
+    },
+    "stage-25": {
+      "started": "2026-12-06T16:26:10Z",
+      "completed": "2026-12-06T16:36:18Z"
+    },
+    "stage-26": {
+      "started": "2026-12-06T16:36:18Z",
+      "completed": "2026-12-06T16:36:25Z"
+    },
+    "stage-27": {
+      "started": "2026-12-06T16:36:31Z",
+      "completed": "2026-12-06T16:39:19Z"
+    }
+  },
+  "session_exit": "0",
+  "original_session_exit": "1",
+  "executions": {
+    "failover": {
+      "lifecycle-state": "SUCCEEDED",
+      "time-created": "2026-12-06T14:48:50.256000+00:00",
+      "time-started": "2026-12-06T14:48:58.758000+00:00",
+      "time-ended": "2026-12-06T14:51:33.331000+00:00",
+      "execution-duration-in-sec": 163
+    },
+    "crash_return": {
+      "lifecycle-state": "SUCCEEDED",
+      "time-created": "2026-12-06T15:10:32.009000+00:00",
+      "time-started": "2026-12-06T15:10:37.293000+00:00",
+      "time-ended": "2026-12-06T15:17:36.889000+00:00",
+      "execution-duration-in-sec": 424
+    },
+    "start_drill": {
+      "lifecycle-state": "SUCCEEDED",
+      "time-created": "2026-12-06T15:25:38.057000+00:00",
+      "time-started": "2026-12-06T15:25:51.965000+00:00",
+      "time-ended": "2026-12-06T15:29:39.123000+00:00",
+      "execution-duration-in-sec": 241
+    },
+    "stop_drill": {
+      "lifecycle-state": "SUCCEEDED",
+      "time-created": "2026-12-06T15:35:41.262000+00:00",
+      "time-started": "2026-12-06T15:35:53.386000+00:00",
+      "time-ended": "2026-12-06T15:41:14.103000+00:00",
+      "execution-duration-in-sec": 332
+    },
+    "planned_outward": {
+      "lifecycle-state": "SUCCEEDED",
+      "time-created": "2026-12-06T15:43:27.249000+00:00",
+      "time-started": "2026-12-06T15:43:32.897000+00:00",
+      "time-ended": "2026-12-06T15:51:04.938000+00:00",
+      "execution-duration-in-sec": 457
+    },
+    "planned_return": {
+      "lifecycle-state": "SUCCEEDED",
+      "time-created": "2026-12-06T16:05:07.546000+00:00",
+      "time-started": "2026-12-06T16:05:11.358000+00:00",
+      "time-ended": "2026-12-06T16:12:44.465000+00:00",
+      "execution-duration-in-sec": 456
+    }
+  },
+  "verification_stamps": {
+    "stop-started-at": "2026-12-06T14:48:42Z",
+    "recovery-verified-at": "2026-12-06T14:56:29Z",
+    "crash-return-verified-at": "2026-12-06T15:23:14Z",
+    "planned-outward-verified-at": "2026-12-06T15:53:26Z",
+    "planned-return-verified-at": "2026-12-06T16:17:43Z",
+    "drill-verified-at": "2026-12-06T15:42:46Z",
+    "cleanup-verified-at": "2026-12-06T16:39:19Z",
+    "marker-completed-at": "2026-12-06T14:42:41.224579+00:00",
+    "return-write-completed-at": "2026-12-06T15:03:53.784193+00:00",
+    "final-write-completed-at": "2026-12-06T15:57:01.948673+00:00",
+    "observed-guest-stage-07-at": "2026-12-06T14:42:41Z",
+    "observed-guest-stage-13-at": "2026-12-06T14:56:29Z",
+    "observed-guest-stage-16-at": "2026-12-06T15:19:41Z",
+    "observed-guest-stage-18-at": "2026-12-06T15:32:13Z\n2026-12-06T15:33:42Z",
+    "observed-guest-stage-20-at": "2026-12-06T15:53:26Z",
+    "observed-guest-stage-21-at": "2026-12-06T15:57:01Z",
+    "observed-guest-stage-22-at": "2026-12-06T16:15:20Z"
+  },
+  "intervals": {
+    "whole_native_journey": {
+      "start_utc": "2026-12-06T14:35:44Z",
+      "end_utc": "2026-12-06T16:39:19Z",
+      "elapsed_seconds": 7415.0,
+      "definition": "UTC stage 1 start to verified exact cleanup; excludes later A3/documentation/slide QA"
+    },
+    "crash_stop_to_guest": {
+      "start_utc": "2026-12-06T14:48:42Z",
+      "end_utc": "2026-12-06T14:56:29Z",
+      "elapsed_seconds": 467.0,
+      "definition": "Host STOP initiation to exact recovered-marker byte comparison"
+    },
+    "crash_return_submission_to_guest": {
+      "start_utc": "2026-12-06T15:10:32.009000+00:00",
+      "end_utc": "2026-12-06T15:19:41Z",
+      "elapsed_seconds": 548.991,
+      "definition": "Native execution time-created as submission proxy to host exact-byte assertion"
+    },
+    "crash_return_submission_to_protection": {
+      "start_utc": "2026-12-06T15:10:32.009000+00:00",
+      "end_utc": "2026-12-06T15:23:14Z",
+      "elapsed_seconds": 761.991,
+      "definition": "Native submission proxy through guest, roles, fresh replica and normal protection prechecks"
+    },
+    "planned_outward_submission_to_guest": {
+      "start_utc": "2026-12-06T15:43:27.249000+00:00",
+      "end_utc": "2026-12-06T15:53:26Z",
+      "elapsed_seconds": 598.751,
+      "definition": "Native execution time-created as submission proxy to host exact-byte assertion"
+    },
+    "planned_return_submission_to_guest": {
+      "start_utc": "2026-12-06T16:05:07.546000+00:00",
+      "end_utc": "2026-12-06T16:15:20Z",
+      "elapsed_seconds": 612.454,
+      "definition": "Native execution time-created as submission proxy to host exact-byte assertion"
+    },
+    "planned_return_submission_to_protection": {
+      "start_utc": "2026-12-06T16:05:07.546000+00:00",
+      "end_utc": "2026-12-06T16:17:43Z",
+      "elapsed_seconds": 755.454,
+      "definition": "Native submission proxy through guest, roles, fresh replica and normal protection prechecks"
+    },
+    "planned_outward_submission_to_reverse_readiness": {
+      "start_utc": "2026-12-06T15:43:27.249000+00:00",
+      "end_utc": "2026-12-06T16:04:57.957000+00:00",
+      "elapsed_seconds": 1290.708,
+      "definition": "Native outward submission proxy through fresh reverse write/replica and successful return precheck, includes inspection pause"
+    },
+    "drill_submission_to_both_guests": {
+      "start_utc": "2026-12-06T15:25:38.057000+00:00",
+      "end_utc": "2026-12-06T15:33:42Z",
+      "elapsed_seconds": 483.943,
+      "definition": "Native Start Drill submission proxy to both exact host marker assertions"
+    },
+    "stop_drill_submission_to_readiness": {
+      "start_utc": "2026-12-06T15:35:41.262000+00:00",
+      "end_utc": "2026-12-06T15:42:46Z",
+      "elapsed_seconds": 424.738,
+      "definition": "Native Stop Drill submission proxy to exact projected inventory and normal readiness"
+    }
+  },
+  "source_sha256": {
+    "before.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "final.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "final-state.json": "66082969f6dd7b41eb2ad3dc839b912e7ba334082d0b9cc187d5117bb9c5ecea",
+    "zone-before.json": "bcd146f553dbf80f0df806ed854e280fd7c87170275b0d40f697baadd1610cda",
+    "zone-after.json": "bcd146f553dbf80f0df806ed854e280fd7c87170275b0d40f697baadd1610cda",
+    "returned-read-execution.json": "80bde670f448eb27dbef2ff515930675b55e9becb9ec3f3713ef6d790927a5a9",
+    "outward-read-execution.json": "1aa05ef259f471b664bbd51ede25dcd6fe5c1797094d6a38d69738ab154ff9f9",
+    "final-return-read-execution.json": "15386a44336cf11bbf54528b3bf224935bcc73bb5b72357bd7ce3496f15fd195",
+    "reverse-replica.json": "27dfd84facda45244807a9a9466c666c1c10ae4c4d1eb2ad5c2a21b4a89f0804",
+    "postreturn-replica.json": "8c43db99aacf783c1d4e92dd0b6f07d8a99f8003f05bb3897ce6a191ee01854f",
+    "final-reverse-replica.json": "b06f3b8184114a4984c96c4b4fc2cd5a72a547a55f7ed981b1eb6b3a8c90da32",
+    "final-protection-replica.json": "afb17571615e3ccb6215b91f549ee60b38cda7730a6d60c9fed9f98be539ad8a"
+  },
+  "cleanup": {
+    "initial_count": 0,
+    "final_count": 0,
+    "exact_inventory_match": true,
+    "empty_managed_state": true,
+    "inherited_zone_unchanged": true,
+    "lock_released": true
+  },
+  "archive": {
+    "objects": 115,
+    "bytes": 719928,
+    "download_sizes_match": true
+  },
+  "plan_preparation": {
+    "decisions": {
+      "final-return-refresh-decision.json": {
+        "state": "ACTIVE",
+        "substate": null
+      },
+      "final-protection-refresh-decision.json": {
+        "state": "ACTIVE",
+        "substate": null
+      },
+      "final-failover-refresh-decision.json": {
+        "state": "ACTIVE",
+        "substate": null
+      }
+    },
+    "work_requests": {
+      "postreturn-failover-refresh-wr.json": "SUCCEEDED",
+      "postreturn-failover-verify-wr.json": "SUCCEEDED"
+    }
+  },
+  "limits": [
+    "Single simulated-operator run; no independent human usability claim",
+    "Native time-created is a submission proxy, not a client request-send timestamp",
+    "UTC host verification stamps have one-second resolution",
+    "Intervals include documented observation pauses and overlap; do not sum them",
+    "No production recovery objective, application consistency or invoice measurement"
+  ]
+}

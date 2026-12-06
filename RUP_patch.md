@@ -631,3 +631,16 @@ procedures. Do not infer acceptance from silence or from passing automated
 tests. Continue the canonical Phase 5 documentation approval and sprint
 status procedure only after the demonstration decision is recorded; this
 patch does not itself mark a sprint complete or authorize a remote push.
+
+## E.4.1 operator simulation and autonomous execution
+
+For Sprint E.4.1, the Product Owner explicitly replaced the unavailable
+independent-engineer prerequisite with a simulated independent operator in the
+same Codex chat. Execute the corrected native OCI walkthrough in a fresh private
+lab under the existing scoped test authorization. Record assistance, repairs,
+measurement limits and the distinction from independent human usability.
+Resolve selection, activation, design, internal transitions and YOLO handover/
+documentation decisions autonomously; do not request these confirmations again.
+This scoped instruction preserves the pinned method, native-technology rules,
+test coverage, evidence requirements and exact cleanup; it does not authorize
+unrelated cloud actions or remote pushes.

@@ -143,6 +143,23 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
+### Sprint E.4.1 — corrected walkthrough reproduced
+
+Closed in YOLO mode on 2026-12-06. PBI-032 passed its Product Owner-authorized
+simulated-operator criterion: crash return, isolated drill/Stop Drill, both
+planned moves, exact guest data, restored protection and exact teardown.
+A1/A2/A3 passed. The native Search limit required one documented repair;
+original failure evidence is retained and no workload transition was repeated.
+Independent human usability remains untested.
+
+Start with the [native walkthrough](progress/E.4.1/sprint_E.4.1_increment_demo.md),
+[matching presentation](progress/E.4.1/sprint_E.4.1_increment_demo.pptx) and
+[manual](progress/E.4.1/user_manual.md). The
+[completion record](progress/E.4.1/sprint_E.4.1_documentation.md),
+[test evidence](progress/E.4.1/sprint_E.4.1_tests.md),
+[assessment](progress/E.4.1/sprint_E.4.1_validation_assessment.md) and
+[handover](progress/E.4.1/sprint_E.4.1_handover.md) explain outcomes and limits.
+
 ### Sprint E.4 — native return, drill and planned round trip validated
 
 Closed on 2026-12-06 in YOLO mode; PBI-018–021 are Done. The actual private

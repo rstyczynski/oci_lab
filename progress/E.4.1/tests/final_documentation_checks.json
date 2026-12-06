@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-06T16:59:15.874905+00:00",
+  "links_checked": 328,
+  "link_errors": [],
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": "",
+  "sensitive_identifier_or_key_matches": [],
+  "trailing_whitespace": [],
+  "staged_index_check": {
+    "staged_scope": "PASS: E.4.1 only",
+    "staged_links_and_anchors": "PASS",
+    "links_checked": 329,
+    "traceability_links": 13,
+    "sprint_closure_consistent": true,
+    "concurrent_future_work_excluded": true
+  }
+}

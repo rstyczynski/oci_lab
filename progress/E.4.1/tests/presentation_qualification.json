@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-06T16:53:02.410154+00:00",
+  "accepted": true,
+  "file": "sprint_E.4.1_increment_demo.pptx",
+  "sha256": "769078739d78af08ff11fff8d2095466776fba389569e62147aaebcba233bdb6",
+  "bytes": 75281,
+  "slides": 18,
+  "package_integrity": "PASS",
+  "layout_findings": 0,
+  "layout_warnings": 0,
+  "font_policy": "PASS: Arial and 0.5 pt grid",
+  "first_party_import": "PASS: 18 slides",
+  "native_shared_title_layout_proof": "PASS on disposable copy, slides 2 and 4; source/delivery unchanged",
+  "visual_review": "All 18 slides; unchanged slides hash matched; changed results 15\u201317 and closing 18 viewed after finalization",
+  "speaker_notes": {
+    "slides": 18,
+    "cues_and_current_source_references": true
+  },
+  "slide_map_agenda_dividers_closing": "PASS",
+  "sensitive_identifier_or_key_matches": false,
+  "limits": [
+    "Structural validators do not establish native font rendering",
+    "Native PowerPoint proof exercised a disposable draft with the same shared layout; final deck package is byte-identical to the inspected rendered candidate"
+  ]
+}

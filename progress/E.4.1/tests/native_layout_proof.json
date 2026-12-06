@@ -1,0 +1,60 @@
+{
+  "native_app": "Microsoft PowerPoint",
+  "proof_copy_only": true,
+  "slides_visually_inspected": [
+    2,
+    4
+  ],
+  "before": {
+    "layouts": [
+      {
+        "layout": "ppt/slideLayouts/slideLayout7.xml",
+        "title_offset": {
+          "x": "685800",
+          "y": "457200"
+        }
+      }
+    ],
+    "slides": {
+      "2": {
+        "layout": [
+          "/ppt/slideLayouts/slideLayout7.xml"
+        ],
+        "title_has_direct_transform": false
+      },
+      "4": {
+        "layout": [
+          "/ppt/slideLayouts/slideLayout7.xml"
+        ],
+        "title_has_direct_transform": false
+      }
+    }
+  },
+  "after": {
+    "layouts": [
+      {
+        "layout": "ppt/slideLayouts/slideLayout7.xml",
+        "title_offset": {
+          "x": "685800",
+          "y": "467710"
+        }
+      }
+    ],
+    "slides": {
+      "2": {
+        "layout": [
+          "../slideLayouts/slideLayout7.xml"
+        ],
+        "title_has_direct_transform": false
+      },
+      "4": {
+        "layout": [
+          "../slideLayouts/slideLayout7.xml"
+        ],
+        "title_has_direct_transform": false
+      }
+    }
+  },
+  "shared_title_offset_changed": true,
+  "first_attempt": "Text/caret selection made no layout change; repeated with exact placeholder border, native Repeat Nudge Object confirmed"
+}

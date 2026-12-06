@@ -1,6 +1,6 @@
 # Project test profile
 
-Status: Accepted native build and qualification commands through E.4
+Status: Accepted native build and qualification commands through E.4.1
 
 This profile specifies the commands for the [E.1 candidate architecture](architecture.md)
 and the acceptance checks for the [first release](srs.md#release-scope-and-acceptance).
@@ -195,3 +195,21 @@ crash-return, drill, planned-outward, planned-return and exact teardown outcomes
 are required. Regression none skips all B gates. All three gates passed in E.4;
 the [test record](../progress/E.4/sprint_E.4_tests.md) links original logs and
 sanitized qualification receipts. Older sprint evidence remains historical.
+
+## E.4.1 simulated operator qualification
+
+The [E.4.1 design](../progress/E.4.1/sprint_E.4.1_design.md#test-specification)
+reuses the exact E.4 native checks for a fresh Product Owner-authorized simulated
+independent operator run. A1 selects `bash tests/smoke/test_transitions.sh` and A2
+selects `python3 -B tests/unit/test_transition_evidence.py`. There is no project
+`tests/run.sh`; the native commands above own actual execution.
+
+A3 executes the [complete current walkthrough](../progress/E.4.1/sprint_E.4.1_increment_demo.md)
+from an empty approved private child, then selects
+`E4_NATIVE_EVIDENCE="$E4_NATIVE_EVIDENCE" bash tests/integration/check-transitions.sh`
+against that run's protected evidence directory. The environment variable name
+is the checker's existing interface; it does not select historical E.4 evidence.
+All four outcomes and exact teardown are required. Regression none skips B gates.
+The [E.4.1 test record](../progress/E.4.1/sprint_E.4.1_tests.md) owns results,
+measurement definitions, assistance and verification limits. Simulation does not
+establish independent human usability.
