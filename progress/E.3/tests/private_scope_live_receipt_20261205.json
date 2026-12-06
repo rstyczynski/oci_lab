@@ -1,0 +1,48 @@
+{
+  "observed_utc": "2026-12-05T21:53:52.770707+00:00",
+  "status": "recovery passed; automatic cleanup running",
+  "protected_resume_locator": "[protected local path]",
+  "attempt": 1,
+  "original_exit_observed": false,
+  "security_zone_enforcement": "excluded by Product Owner decision",
+  "stages": [
+    "2026-12-05T21:22:09Z preflight",
+    "2026-12-05T21:22:40Z terraform-setup",
+    "2026-12-05T21:24:59Z e3-private-network",
+    "2026-12-05T21:25:03Z smoke-vm",
+    "2026-12-05T21:29:05Z smoke-verified",
+    "2026-12-05T21:29:05Z e3-marker-write",
+    "2026-12-05T21:36:37Z e3-precheck-submit",
+    "2026-12-05T21:37:29Z e3-precheck-succeeded",
+    "2026-12-05T21:37:32Z e3-primary-stop",
+    "2026-12-05T21:37:43Z e3-failover-submit",
+    "2026-12-05T21:41:13Z e3-failover-succeeded",
+    "2026-12-05T21:51:12Z e3-marker-verified",
+    "2026-12-05T21:51:12Z cleanup",
+    "2026-12-05T21:51:12Z e3-native-cleanup",
+    "2026-12-05T21:51:25Z e3-disassociate"
+  ],
+  "precheck": "SUCCEEDED",
+  "failover": "SUCCEEDED",
+  "primary_stopped": true,
+  "private_recovered_vnic": true,
+  "exact_recovered_marker": true,
+  "marker_completed_at": "2026-12-05T21:32:34.679640+00:00",
+  "replica_synced_at": "2026-12-05T21:34:24+00:00",
+  "crash_started_at": "2026-12-05T21:37:32Z",
+  "recovery_verified_at": "2026-12-05T21:51:12Z",
+  "observed_recovery_interval_seconds": 820.0,
+  "plugin_reset_or_guest_repair": false,
+  "cleanup_verified": false,
+  "second_attempt_started": false,
+  "source_hashes_unchanged": true,
+  "native_archive": {
+    "objects": 6,
+    "bytes": 50720
+  },
+  "shared_copy_sanitization": {
+    "original_summary_sha256": "7f44bb180ff1c07425708bbb45a9bdf099b3cca1ea049da43e2a0df813acf074",
+    "private_locator_paths_omitted": true,
+    "original_summary_retained_privately": true
+  }
+}

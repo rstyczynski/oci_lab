@@ -1,0 +1,2 @@
+PASS: guarded post-failover restate, active no-op and ownership/peer/execution/terminal-state rejection
+PASS: both peers settled after archiving and before first disassociation

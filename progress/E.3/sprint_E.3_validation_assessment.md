@@ -1,107 +1,155 @@
 # E.3 validation assessment
 
-Status: Security Zone prerequisite removed by Product Owner decision; fresh live
-qualification pending, with no initial-release acceptance asserted.
-The [SRS](../../docs/srs.md) owns requirements, the [architecture](../../docs/architecture.md)
-owns technology responsibilities, the [design](sprint_E.3_design.md) owns the
-experiment, and the [test record](sprint_E.3_tests.md) owns observed results.
+Status: two complete repaired-source unattended passes and the corrected direct
+native handover passed; technical acceptance reviews pass. No initial-release or Lifecycle Architecture acceptance
+is asserted. The [SRS](../../docs/srs.md) owns requirements, the
+[architecture](../../docs/architecture.md) owns the baseline, the
+[design](sprint_E.3_design.md) owns the experiment and the
+[test record](sprint_E.3_tests.md) owns observed results. Use the
+[native walkthrough](sprint_E.3_increment_demo.md) and [operating guide](user_manual.md)
+for the user journey.
 
 ## PBI-012 — assumptions and use-case evidence
 
-Private sandbox and guest access: E.1's accepted 2026-12-04 result and E.2's
-2026-12-05 closure establish the reviewed child/AD topology, inherited Security
-Zone, private guest access and baseline-equivalent teardown for their scopes.
-E.3 repeats these checks on fresh resources; prior evidence does not establish
-FSDR service behavior. Current E.3 preflight and native 13-create plan passed.
+**Private sandbox and service permissions (UC-01).** E.1/E.2 established the
+reviewed child/AD topology, private guest access and storage-recovery paths.
+E.3's [first complete native receipt](tests/unattended_attempt_1_20261205.json)
+adds actual same-region DR group association, generated built-in Failover plan,
+FSDR precheck, service IAM operation and private recovered placement. The exact
+saved-plan guard admits the declared 13-create topology and excludes changes to
+shared policy. Synthetic identity/action negatives supplement this native proof;
+operator read access or provider mocks alone would not establish service behavior.
 
-Storage recovery: E.2 established newer-than-marker replication and native
-activation/private marker recovery. E.3 retains a fresh marker flush timestamp
-and requires strictly newer correctly identified replica metadata before crash.
-Remaining evidence: the exact marker after FSDR-owned activation in both attempts.
+**Replicated data (UC-02).** The source guest wrote and flushed a unique 37-byte
+marker. Native replica identity/AD/source were checked and its sync timestamp was
+strictly later than the host-observed completed write. FSDR performed the native
+volume-group Failover and compute Launch groups. The destination group identified
+a new running VM in the standby AD; its primary VNIC used the standby private
+subnet with no public IPv4 or IPv6 addresses. Compute Run Command returned exit 0
+and the exact original bytes independently of FSDR's successful execution status.
 
-Same-region FSDR pairing and member mapping: Oracle documentation supports the
-topology; pinned-provider mock configuration and native saved-plan guards passed.
-Remaining evidence: successful live group association, built-in plan creation and
-precheck under actual service IAM, plus the recovered guest's native membership,
-AD and private subnet. Operator read access alone is insufficient proof.
+**Crash validity and repeatability (UC-02).** The workflow rereads the owned source,
+issues native Compute STOP and independently confirms the exact VM STOPPED before
+submitting Failover. It does not merely invoke a plan against a healthy source.
+Precheck/API/identity/marker-negative tests fail closed. The first repaired-source
+attempt's original exit is zero; the supervisor admits the second only after
+verified cleanup and freezes the same source hashes across both. The [aggregate receipt](tests/unattended_qualification_20261206.json) verifies
+both original zero exits, distinct fresh identities and markers, unchanged
+source and exact cleanup between them; their two-run technical criterion passes.
 
-Crash validity and observable recovery (UC-02): the new code verifies the owned
-primary, issues native STOP, confirms exact STOPPED identity, then invokes native
-Failover and checks the private guest and exact marker independently of plan
-success. Synthetic flow, API-error, identity and marker-negative tests passed.
-Remaining evidence: both live attempts, including execution and guest receipts.
+**Resource accountability (UC-05).** Each complete native pass archived six FSDR
+log objects with exact size checks before changing group state. Both groups were
+owned peers with no active execution. The successful recovered destination's
+known manual-restate condition was reset with native same-role PRIMARY update,
+fresh ETag and successful owned work request; both peers reread ACTIVE before
+native disassociation. Recovered compute/group/boot deletion required membership,
+nonbaseline identity and original-replica lineage. A targeted Terraform update
+disabled original replication without restoring moved DR members. Final state
+contained zero resources and final OCI inventory exactly equaled the empty
+baseline after replica termination/search propagation.
 
-Resource accountability (UC-05): cleanup verifies group identities, refuses active
-executions, archives object bytes before disassociation, verifies recovered member
-lineage, guards source replication disable and Terraform destruction, then
-compares final inventory exactly. Synthetic plan/flow/archive checks passed.
-Remaining evidence: successful automatic cleanup after each real attempt and a
-clean rebuild between them. Partial native recovery can expose additional cleanup
-states; preserve and reconcile any ambiguous resource before a new attempt.
+**Independent operation.** No cloud workflow intervention occurred during either
+complete pass. Host idle-sleep prevention was active from admission; it is an
+environment condition, not an isolated explanation for timing differences.
+Both original zero exits satisfy the accepted unattended criterion. The separate
+P9 handover requires direct native operations and final material review. No trial
+by an engineer new to the project is claimed; that is proposed unscheduled
+[PBI-029](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab).
 
-Independent operation (UC-01/UC-02/UC-05): the sequential qualification process
-requires no intervention after its approved fixture is staged. It launches the
-second attempt only after the first original exit is zero, including exact cleanup.
-Remaining evidence: both original exits, observed interventions and P9 review.
-No claim about a new engineer's independent walkthrough (PBI-029) is made.
+<a id="pbi-013-review--scope-refinement-accepted"></a>
 
-## PBI-013 — evidence-linked requirements interpretation
+## PBI-013 — requirements refinement
 
-The Product Owner removed Security Zone enforcement from E.3 acceptance;
-private placement and recovery requirements remain. The SRS sandbox assumption is updated
-from wholly unverified to the scope established by E.1/E.2, while FSDR remains
-explicitly unverified pending E.3. Logs and receipts must distinguish native plan
-success, guest command success, exact data recovery and cleanup. Readiness is
-not a recovery result. Known guest-agent delays remain a distinct verification
-risk rather than a reason to waive the guest check.
-
-Record crash-started-at immediately before issuing STOP and recovery-verified-at
-after the exact marker comparison. Their difference includes STOP API completion
-and native/guest waits; it is a measured end-to-end interval with that basis,
-not a claim of exact outage detection time. Marker-completed-at identifies the
-flushed synthetic data; newer replica metadata plus exact guest bytes prove that
-marker survived. They do not establish an application-wide recovery point or a
-production recovery target. Report actual resource footprint/runtime and distinguish
-planning estimates from invoices.
-
-## PBI-014 — architecture readiness
-
-Terraform remains the provisioning owner. Native Compute simulates loss, native
-FSDR owns the recovery plan and runtime disassociation, Block Volume provides
-replication, and Compute Run Command proves the guest result. Shell only submits
-native operations and checks evidence/identity. Targeted replication disable may
-update only the original owned group and its no-op dependencies; a general apply
-must not restore stale protection-group membership after FSDR moves resources.
-
-The candidate baseline cannot yet be declared stabilized: live permissions,
-precheck, failover, recovered marker and automatic teardown are open. E.8 owns
-Lifecycle Architecture and any Construction decision; E.3 does not advance that
-milestone. Update this assessment from the actual native outcomes before marking
-any assigned root PBI complete.
-
-## Historical acceptance gap
-
-The live effective recipe contains only a weak-SSL load-balancer control. E.1's
-conditional public-subnet probe did not qualify the unconditional E.3 requirement.
-The [decision record](sprint_E.3_openquestions.md) defines the administrator/PO
-policy action. E.3 needs a pre-apply effective-recipe guard and fresh native denial
-proof before it can qualify crash recovery. The inherited recipe was preserved.
-
-## Current interpretation after Product Owner decision
-
-The [2026-12-05 scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
-supersedes the preceding acceptance-gap prerequisite. No enforcement proof is
-claimed. E.3 continues with direct private-network checks and unchanged recovery,
-guest-marker and cleanup criteria. Shared policy is preserved.
-
-## PBI-013 review — scope refinement accepted
-
-The recorded Product Owner decision removes enforcement proof only for E.3,
-retaining private subnet/VNIC checks, exact guest marker recovery and cleanup.
+The [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removed Security Zone enforcement proof from E.3 acceptance only. Private subnet,
+VNIC, guest-marker and exact teardown criteria remain. The inherited recipe was
+preserved, and no enforcement guarantee is claimed. The SRS sandbox assumption
+now records established native operation and verified repeat qualification,
+while preserving separate representative-engineer and release acceptance.
 Reviewed UC-01, FR-01, NFR-01, first-release acceptance, PBI-017 and E.3's plan
-entry together: their current wording is consistent and traces to the observed
-inherited-policy mismatch and explicit scope decision. The public-only denial
-probe and blocking hook are absent from E.3; E.1/E.2 behavior remains unchanged.
-The product vision still promises a private disposable recovery lab rather than
-production assurance. This completes the PBI-013 requirements refinement review;
-remaining native recovery risks belong to PBI-011/012/014/017 and are not waived.
+together with the product vision: their current interpretation is consistent.
+This review completed in commit 86a5bf8. Historical guard/denial-probe evidence
+remains in the design, bug and decision records; its old blocking hook is
+superseded, not a current deployment approval requirement.
+
+## PBI-014 — architecture baseline and limits
+
+The observed native path supports the accepted ownership boundaries: Terraform
+provisions original infrastructure; Block Volume replicates storage; Compute
+simulates primary loss; FSDR owns plan order, activation and recovered compute;
+Run Command verifies guest data. Shell submits native operations and checks
+scope/results. It does not replace the technologies' native orchestration.
+The direct walkthrough exposes those operations independently of the test harness.
+
+The native failures refine cleanup architecture. A successful Failover may leave
+PRIMARY/NEEDS_ATTENTION and require explicit restate. A success-only waiter can
+hide a failed work request; wait on terminal failure states too, then inspect
+status, operation and resource. Native free-text lifecycle detail can truncate
+at 255 characters: guard the intact exact execution/restate phrase together with
+full structured identities, rather than a truncated trailing group ID. Fresh-ETag
+same-role update, both-peer readiness and log-before-disassociation are retained
+baseline constraints. Unknown attention state, active execution or ambiguous
+lineage remains a stop-and-reconcile condition. The [bug record](sprint_E.3_bugs.md)
+retains both failed original exits and their exact manual reconciliation; neither
+is counted as a pass.
+
+The E.3 candidate baseline now has both complete runs and awaits final review.
+It addresses this one-VM initial-release crash path and identifies remaining risks
+rather than implying the whole roadmap is proven. E.4 owns return/failback and
+planned transitions; E.5–E.8 own the additional storage, database, endpoint and
+cross-region experiments. PBI-015/016 and E.8 retain the Lifecycle Architecture
+and Construction decisions. Those assignments remain Planned in
+[PLAN](../../PLAN.md), and E.3 does not execute them or change release acceptance.
+
+## Measurements, cost and interpretation
+
+For the first complete pass, host-observed source STOP start to exact marker
+verification was 487 seconds. Native precheck reported 42 seconds and native
+Failover 191 seconds. The broader interval includes Compute STOP completion,
+polling and guest-agent waits. Marker flush preceded STOP by about 246 seconds;
+the marker was about 733 seconds old at verification and replica metadata was
+about 36 seconds later than write completion. These measurements establish one
+flushed synthetic value's survival, not a production recovery target or an
+application-wide recovery point. Native event times can precede host observations;
+no unisolated service or host cause is asserted.
+
+The source and recovered VMs were VM.Standard.E5.Flex, one OCPU/8 GB each, and
+the replica reported 47 GB. Six archived native objects totaled 50,979 bytes.
+The [guide's cost basis](user_manual.md#cost-basis-and-actual-usage) uses the dated December 5
+E.2 compute/storage pricing and the fresh FSDR price receipt. Its two-hour,
+two-VM/two-protected-OCPU, 100-GB-volume allowance is deliberately conservative.
+An additional one-hour native-handover slot takes that conservative allowance
+to about USD 0.449; USD 1 remains the rounded planning estimate, not an invoice
+or spending cap. Earlier failed attempts incurred additional resources and their
+retained timings are separate from this qualification allowance. The pair took
+59.4 minutes under its supervisor (stage spans 1,847 and 1,715 seconds); each run
+used the same observed VM/replica sizes. Twelve archived objects totaled 101,958
+bytes. The second recovery interval was 433 seconds, with native precheck 40 seconds
+and Failover 189 seconds. The different intervals are not an isolated performance
+comparison of the cleanup repair.
+
+One region, two approved ADs, one image/shape and one synthetic file do not cover
+application consistency, sustained data change, arbitrary workloads, regional
+outage, failback, cross-region recovery or production capacity. Guest-agent
+queuing was observed and remains a verification latency risk. Independent
+engineer followability and human feedback are separate from automatic qualification
+and cannot be inferred from its exit codes.
+
+## Technical acceptance review — 2026-12-06
+
+PBI-012 review passes: every significant E.3 assumption and UC-01/02/05 path has
+native evidence or explicitly identified remaining work. Both original exits,
+private placement, STOPPED source, native execution, independent guest/data proof
+and exact cleanup are linked above; one-marker, agent-latency, human-followability
+and later-sprint limits remain explicit. No synthetic check is presented as native
+service or human evidence.
+
+PBI-014 review passes for the E.3 architectural baseline: the architecture and
+editable topology address the initial-release one-VM path, component ownership,
+private service access, data freshness, verification and resource accountability.
+Retain direct OCI provider resources for this validated prototype; adoption of
+the published FSDR module is an unassessed optional consolidation, not a dependency
+or an implied result. Remaining significant release risks and their owners are
+recorded rather than hidden by the baseline decision. E.8 retains milestone and
+Construction authority. The corrected [direct native handover](sprint_E.3_handover.md) also passed. P8
+completion audit/commits and manager closure remain separate gates.

@@ -150,7 +150,7 @@ cleanup-plan identity, crash ordering and archive/disassociation boundaries.
 A3 selects two sequential `bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute`
 attempts with original exit 0 and verified teardown after each. The protected
 fixture confirms the E.3-inclusive estimate; current sprint invocation authorizes
-scoped tests. See the [current operating guide](../progress/E.3/user_manual.md#explanation-of-integrated-native-execution-and-teardown).
+scoped tests. See the [current operating guide](../progress/E.3/user_manual.md#open-and-follow-the-direct-native-sequence).
 The runner now supports execution; prior readiness-only descriptions identify the
 previous revision. Actual integration status remains in the current test record.
 
@@ -160,3 +160,9 @@ omits the superseded effective-recipe unit selector, and the synthetic flow
 suite checks the actual private landing-zone hook, wrong smoke output and failed
 private-subnet checks. The native runner skips the denial probe while retaining
 private guest and exact teardown criteria. This does not revise E.1/E.2 history.
+
+E.3 also selects `bash tests/unit/test_e3_restate.sh` for guarded native
+post-failover restate and terminal cleanup work requests. It exercises the real
+two-peer archive/restate/disassociate order using synthetic APIs; live A3 must
+qualify the same path after reconciliation. See the
+[accepted fold-in design](../progress/E.3/sprint_E.3_design.md#fold-in-bug-4--settle-post-failover-state-before-teardown).

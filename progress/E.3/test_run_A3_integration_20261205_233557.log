@@ -1,0 +1,21 @@
+Native E.3 unattended attempt 2; sanitized stage log. Raw responses/state remain private.
+2026-12-05T23:35:57Z preflight
+2026-12-05T23:36:28Z terraform-setup
+2026-12-05T23:38:43Z e3-private-network
+2026-12-05T23:38:48Z smoke-vm
+2026-12-05T23:42:37Z smoke-verified
+2026-12-05T23:42:37Z e3-marker-write
+2026-12-05T23:50:04Z e3-precheck-submit
+2026-12-05T23:50:55Z e3-precheck-succeeded
+2026-12-05T23:50:58Z e3-primary-stop
+2026-12-05T23:51:05Z e3-failover-submit
+2026-12-05T23:54:18Z e3-failover-succeeded
+2026-12-05T23:58:11Z e3-marker-verified
+2026-12-05T23:58:11Z cleanup
+2026-12-05T23:58:11Z e3-native-cleanup
+2026-12-05T23:58:25Z e3-restate-recovered-group
+2026-12-05T23:58:28Z e3-disassociate
+2026-12-06T00:04:32Z cleanup-verified
+Original runner exit: 0. No cloud workflow intervention.
+Native precheck, Failover, exact private guest marker and automatic teardown: PASS.
+Final inventory equals empty baseline; Terraform resources: 0.

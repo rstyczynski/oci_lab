@@ -1,0 +1,25 @@
+Native integration observer; raw OCI/state logs retained at protected resume locator.
+2026-12-05T21:22:09Z preflight
+2026-12-05T21:22:40Z terraform-setup
+2026-12-05T21:24:59Z e3-private-network
+2026-12-05T21:25:03Z smoke-vm
+2026-12-05T21:29:05Z smoke-verified
+2026-12-05T21:29:05Z e3-marker-write
+2026-12-05T21:36:37Z e3-precheck-submit
+2026-12-05T21:37:29Z e3-precheck-succeeded
+2026-12-05T21:37:32Z e3-primary-stop
+2026-12-05T21:37:43Z e3-failover-submit
+2026-12-05T21:41:13Z e3-failover-succeeded
+2026-12-05T21:51:12Z e3-marker-verified
+2026-12-05T21:51:12Z cleanup
+2026-12-05T21:51:12Z e3-native-cleanup
+2026-12-05T21:51:25Z e3-disassociate
+Recovery marker matched. Automatic cleanup running; original runner exit pending.
+
+Subsequent verified outcome: native disassociation work request FAILED (peer NEEDS_ATTENTION).
+Only the CLI waiter for that already-failed request was stopped.
+Original runner exit: 143 at 2026-12-05T21:57:49.882108+00:00.
+No second attempt admitted. Reconciliation retained the exclusive child lock.
+This failed attempt does not satisfy unattended recovery-and-cleanup acceptance.
+Manual reconciliation cleanup-verified: 2026-12-05T22:07:37Z. Empty managed state and initial/final inventories both [].
+Reconciliation original exit: 0. Failed attempt original exit remains 143; no unattended pass.

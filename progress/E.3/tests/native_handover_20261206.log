@@ -1,0 +1,25 @@
+Developer-led direct native P9 walkthrough; not an unattended qualification attempt.
+2026-12-06T00:22:30Z stage-01 complete
+2026-12-06T00:22:39Z stage-02 complete
+2026-12-06T00:23:29Z stage-03 complete
+2026-12-06T00:23:59Z stage-04 complete
+2026-12-06T00:27:30Z stage-05 complete
+2026-12-06T00:27:57Z stage-06 complete
+2026-12-06T00:31:03Z stage-07 complete
+2026-12-06T00:35:34Z stage-08 complete
+2026-12-06T00:37:01Z stage-09 complete
+2026-12-06T00:41:00Z stage-10 complete
+2026-12-06T00:41:28Z stage-11 complete
+2026-12-06T00:41:33Z stage-12 complete
+2026-12-06T00:44:40Z stage-13 complete
+2026-12-06T00:45:05Z stage-14 complete
+2026-12-06T00:45:13Z stage-15 complete
+2026-12-06T00:45:51Z stage-16 complete
+2026-12-06T00:48:41Z stage-17 complete
+2026-12-06T00:48:44Z stage-18 complete
+2026-12-06T00:50:08Z stage-19 complete
+2026-12-06T00:50:53Z stage-20 complete
+2026-12-06T00:54:57Z stage-21 complete
+Initial manual session exit: 130 after local read-only timestamp-check indentation failure.
+Corrected comparison compiled/tested and executed on retained owned state before precheck/STOP.
+Resumed manual session exit: 0. Exact marker and empty state/baseline verified.

@@ -143,18 +143,23 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
-### Sprint E.3 — FSDR qualification in progress
+### Sprint E.3 — Native FSDR crash path validated
 
-E.3 is active in YOLO mode. The [design](progress/E.3/sprint_E.3_design.md)
-separates topology qualification from guarded native failover execution.
-The [test record](progress/E.3/sprint_E.3_tests.md) records current coverage;
-Read-only native FSDR plan qualification now passes; the [operating guide](progress/E.3/user_manual.md) explains it.
-The integrated prototype passed local tests and native provisioning, then stopped
-before crash on an insufficient inherited Security Zone recipe. Exact cleanup
-passed. The [Product Owner decision](progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
-removes that enforcement prerequisite. Two complete native attempts, final review
-and handover remain pending. The
-[draft walkthrough](progress/E.3/sprint_E.3_increment_demo.md) organizes the pending review.
+The opt-in prototype passed smoke/unit gates and
+[two unattended native recoveries](progress/E.3/tests/unattended_qualification_20261206.json)
+with original exits 0/0, exact private guest markers and empty state/baselines
+after each clean rebuild. The developer also completed the corrected
+[direct Terraform/OCI walkthrough](progress/E.3/sprint_E.3_increment_demo.md)
+and exact teardown. Use its [editable presentation](progress/E.3/sprint_E.3_increment_demo.pptx),
+[operating guide](progress/E.3/user_manual.md),
+[handover/limits](progress/E.3/sprint_E.3_handover.md) and
+[documentation summary](progress/E.3/sprint_E.3_documentation.md) to review the increment.
+Security Zone enforcement remains excluded by the explicit
+[scope decision](progress/E.3/sprint_E.3_openquestions.md#product-owner-decision--2026-12-05);
+shared policy was preserved. This qualifies the one-VM architectural path;
+independent engineer followability and initial-release/Lifecycle Architecture
+acceptance remain separate. E.3 closure is recorded through PLAN and the board;
+no later sprint is activated by these results.
 
 ### Sprint E.2 — Native cross-AD volume group recovery
 

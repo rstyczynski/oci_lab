@@ -1,4 +1,4 @@
-# Native execution submission/polling helper. Not connected to --execute yet.
+# Native execution submission/polling helper used by E.3 --execute.
 # The caller owns protected run_dir, verified outputs and scoped cloud().
 e3_execute_plan() {
     local action=$1 label=$2 plan group execution end state

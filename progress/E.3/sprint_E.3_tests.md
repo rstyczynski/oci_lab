@@ -2,11 +2,28 @@
 
 ## Current outcome
 
-Current scope was revised by the [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05):
-Security Zone enforcement is excluded and no administrator policy change is
-required. The first attempt and policy-rejection results below are historical.
-Fresh ordered A1 smoke and A2 unit gates passed. A3 native qualification is
-running; both complete crash-recovery outcomes remain unverified.
+Current scope follows the [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05):
+Security Zone enforcement is excluded. Two earlier native recoveries returned
+exact private guest markers, but automatic cleanup failed; neither counts as an
+unattended pass. Their original exits remain 143 and 1. Exact manual reconciliation
+verified empty state and baseline at 22:07:37 and 23:04:14 UTC. See the
+[first reconciliation receipt](tests/failed_cleanup_reconciliation_20261205.json)
+and [truncated-detail retry receipt](tests/failed_truncated_detail_reconciliation_20261205.json).
+
+Fresh ordered A1/A2 for the corrected guard passed with original exits zero;
+the [local receipt](tests/truncated_restate_local_receipt_20261205.json) names
+all selectors. Final [A3 qualification](tests/unattended_qualification_20261206.json)
+passed with two original exits 0/0 on unchanged repaired source, separated by
+exact cleanup and a fresh rebuild. Both native prechecks and Failovers passed;
+both private standby guests returned the exact 37-byte marker. Both final OCI
+inventories equaled empty baselines and both Terraform states contained zero
+resources. Stop-to-marker intervals were 487 and 433 seconds. Twelve native
+logs totaling 101,958 bytes were archived and size checked. The supervisor
+completed at 00:04:32 UTC on December 6; its host idle-sleep assertion ended
+with it. No cloud workflow intervention occurred. Regression is none. Direct
+native P9 handover completed after the documented local timestamp correction;
+final documentation audit/commits and manager closure follow.
+Earlier observer receipts/logs are historical snapshots.
 
 ### Historical checkpoint before the scope revision
 
@@ -20,19 +37,58 @@ The new pre-apply guard rejects this recipe without provisioning. See the
 
 ## Artifacts
 
-[Initial plan-only test](tests/red_topology.log) records unresolved computed
-conditions. [Mock apply red test](tests/red_topology_apply.log) isolates the
-missing explicit destination AD; default-off passed. Final smoke and unit gate
-logs and exit receipts are added below after observed completion.
+Timestamped gate logs below retain observed executions; earlier source/settings
+checkpoints are historical and the current gate receipts identify the qualifying
+selectors and original exits. Raw native responses/state/fixture remain protected.
 
-## Remaining criteria
+- [test_run_A1_smoke_20261205_204730.log](test_run_A1_smoke_20261205_204730.log)
+- [test_run_A1_smoke_20261205_205102.log](test_run_A1_smoke_20261205_205102.log)
+- [test_run_A1_smoke_20261205_205620.log](test_run_A1_smoke_20261205_205620.log)
+- [test_run_A1_smoke_20261205_210240.log](test_run_A1_smoke_20261205_210240.log)
+- [test_run_A1_smoke_20261205_211310.log](test_run_A1_smoke_20261205_211310.log)
+- [test_run_A1_smoke_20261205_211430.log](test_run_A1_smoke_20261205_211430.log)
+- [test_run_A1_smoke_20261205_212148.log](test_run_A1_smoke_20261205_212148.log)
+- [test_run_A1_smoke_20261205_220253.log](test_run_A1_smoke_20261205_220253.log)
+- [test_run_A1_smoke_20261205_225809.log](test_run_A1_smoke_20261205_225809.log)
+- [test_run_A1_smoke_focused_20261205_205800.log](test_run_A1_smoke_focused_20261205_205800.log)
+- [test_run_A2_unit_20261205_204812.log](test_run_A2_unit_20261205_204812.log)
+- [test_run_A2_unit_20261205_205150.log](test_run_A2_unit_20261205_205150.log)
+- [test_run_A2_unit_20261205_210250.log](test_run_A2_unit_20261205_210250.log)
+- [test_run_A2_unit_20261205_211310.log](test_run_A2_unit_20261205_211310.log)
+- [test_run_A2_unit_20261205_211430.log](test_run_A2_unit_20261205_211430.log)
+- [test_run_A2_unit_20261205_212148.log](test_run_A2_unit_20261205_212148.log)
+- [test_run_A2_unit_20261205_220253.log](test_run_A2_unit_20261205_220253.log)
+- [test_run_A2_unit_20261205_225809.log](test_run_A2_unit_20261205_225809.log)
+- [test_run_A2_unit_focused_20261205_205800.log](test_run_A2_unit_focused_20261205_205800.log)
+- [test_run_A3_integration_20261205_212209.log](test_run_A3_integration_20261205_212209.log)
+- [test_run_A3_integration_20261205_220742.log](test_run_A3_integration_20261205_220742.log)
+- [test_run_A3_integration_20261205_230510.log](test_run_A3_integration_20261205_230510.log)
+- [test_run_A3_integration_20261205_233557.log](test_run_A3_integration_20261205_233557.log)
 
-PBI-011 remains under construction until the native execution path is runnable.
-PBI-012 needs the significant-assumption assessment; PBI-013 needs evidence-linked
-requirements review; PBI-014 needs a baseline review against initial-release risks.
-PBI-017 still requires Security Zone enforcement, plan readiness, forced primary
-loss, native plan execution, private guest and exact marker in two clean rebuilds
-with verified teardown. These are all unverified for E.3.
+Supporting handover logs are [native stages](tests/native_handover_20261206.log)
+and the [local timestamp failure](tests/failed_native_timestamp_20261206.log).
+Red/green guard evidence and reconciliations remain linked in the chronology and
+bug record. [Final A3 receipt](tests/unattended_qualification_20261206.json),
+[native handover](tests/native_handover_20261206.json),
+[presentation quality](tests/presentation_quality_20261206.json) and
+[documentation quality](tests/documentation_quality_20261206.json) collect the
+current criterion, hash and quality evidence.
+
+## Acceptance and closure boundary
+
+All assigned technical acceptance reviews and the corrected direct native P9
+handover pass. PBI-011.2/PBI-017 have both full unattended native receipts;
+PBI-012/014 have evidence/risk and baseline reviews; PBI-013's scope-linked
+refinement is accepted. P8 completion commits and manager closure follow.
+No initial-release representative-engineer or Lifecycle Architecture acceptance
+is inferred from these prototype results.
+
+## Historical local qualification checkpoints
+
+The following chronology preserves the settings, source and outcomes at each
+earlier checkpoint. Later scope/method decisions supersede its former blocker
+and finite time-limit statements; the current profile is YOLO NORMAL, no time
+limit, Test smoke/unit/integration and Regression none.
 
 ## Observed qualification
 
@@ -188,7 +244,7 @@ selected command. A2 includes native topology mocks, saved-plan and cleanup
 Python suites, execution, private-smoke/crash-flow and log archive shell suites.
 Regression remains none. The approved protected fixture and USD 1 planning
 estimate are reused for two fresh sequential native attempts; raw logs and state
-remain outside Git at the locator `/private/tmp/oci-lab-e3-resume.path`.
+remain outside Git at the locator `[protected local path]`.
 The second attempt starts only after the first runner returns original exit 0,
 including exact baseline-equivalent teardown. Current native outcome is pending;
 no crash/recovery or completed sprint is inferred from launch.
@@ -203,7 +259,7 @@ is needed. No session-history archive is required by current policy.
 
 The retained scope-revised A1/A2 logs at 21:21:48 UTC both have original exit 0;
 the [receipt](tests/private_scope_local_receipt_20261205.json) names exact selectors.
-The detached sequence at `/private/tmp/oci-lab-e3-resume.path` is already active;
+The detached sequence at `[protected local path]` is already active;
 this invocation resumed observation rather than starting a duplicate. Its source
 hashes match the current code. First-attempt private source smoke passed at
 21:29:05 UTC after the API initially reported ACCEPTED and the plugin reported
@@ -215,3 +271,162 @@ passed against the explicit decision and accepted private-lab vision. Its applic
 checks are consistency, link/anchor validation and the retained local source tests;
 A3 qualifies the separate recovery outcomes and remains pending. No root-PBI or
 sprint completion beyond this requirements refinement is inferred.
+
+## Post-failover cleanup repair qualification
+
+The expected [red UT-8](tests/red_post_failover_restate_20261205.log) failed on
+the missing helper before implementation. The [development green check](tests/green_post_failover_restate_20261205.log)
+then passed the exact manual-restate guard, terminal-state rejection and real
+two-peer cleanup entry-point ordering. UT-6 was extended with the native ACTIVE
+group and successful work-request response. Fresh ordered
+[A1 smoke](test_run_A1_smoke_20261205_220253.log) and
+[A2 unit](test_run_A2_unit_20261205_220253.log) passed with original exits zero.
+The [receipt](tests/post_failover_local_receipt_20261205.json) names every selector;
+current manifests include UT-8. These are local/synthetic results. Native same-role
+restate, fully automatic teardown and two clean attempts remain to be qualified.
+
+## Truncated native attention detail — retry
+
+The fresh retry returned original exit 1 at 22:55:52 UTC after successful native
+precheck, STOP, Failover and exact private marker. Cleanup rejected a 255-character
+manual-restate detail because its trailing group ID was truncated. No second
+attempt started. UT-8's new [red case](tests/red_truncated_restate_detail_20261205.log)
+then failed on that same assumption; the
+[green check](tests/green_truncated_restate_detail_20261205.log) accepts the intact
+exact execution/restate phrase while preserving all full structured ownership,
+peer and successful-execution checks and rejecting a foreign execution reason.
+Fresh ordered [A1](test_run_A1_smoke_20261205_225809.log) and
+[A2](test_run_A2_unit_20261205_225809.log) returned original exit 0; their
+[receipt](tests/truncated_restate_local_receipt_20261205.json) names the complete
+current manifest selectors. Reconciliation verified the corrected native restate
+work request SUCCEEDED and an ACTIVE reread. Exact final cleanup and two fresh
+fully automatic attempts remain required; this recovery is not counted as a pass.
+
+The local worker received a temporary process-bound idle-sleep assertion during
+the failed retry. Native command update timestamps preceded host-observed
+completion; no cause was isolated. Future qualification uses a process-bound
+assertion from admission. No cloud workflow repair was applied to an admitted
+attempt until it had exited nonzero and the exclusive cleanup lock was reacquired.
+
+## Current executable qualification procedures
+
+The current manifest selects two smoke scripts and seven unit scripts. Smoke
+uses the native pinned Terraform toolchain and CLI syntax/readiness checks.
+Unit qualification uses native provider mocks, saved-plan and cleanup mutation
+boundaries, native execution submission/polling guards, private crash flow,
+log archiving and post-failover restate. The shell suites replace cloud APIs with
+synthetic native responses; they do not prove cloud behavior. Run from the checkout
+root in this order and retain each original exit and gate log.
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+bash tests/smoke/test_e3.sh
+bash tests/smoke/test_e3_execution.sh
+```
+
+Only after smoke succeeds, run all current unit selectors:
+
+```bash
+bash tests/unit/test_recovery.sh
+python3 -B tests/unit/test_e3_plan.py
+bash tests/unit/test_e3_execution.sh
+python3 -B tests/unit/test_e3_cleanup.py
+bash tests/unit/test_e3_flow.sh
+bash tests/unit/test_e3_archive.sh
+bash tests/unit/test_e3_restate.sh
+```
+
+The integration runner is supporting test automation, separate from the
+[direct native user walkthrough](sprint_E.3_increment_demo.md). It acquires the
+child lock, inventories the approved scope, guards the exact saved Terraform
+plan, provisions privately, writes and flushes a unique marker and requires newer
+replica metadata. It runs native precheck, verifies and stops the source, submits
+native Failover, checks recovered membership/private placement/guest/marker, then
+archives logs and prepares both native peers before disassociation. It reconciles
+recovery-created resources, uses a guarded targeted source-replication update and
+requires empty Terraform state plus exact baseline equality. Any failure retains
+its original exit and prevents the next attempt; manual reconciliation is not an
+unattended pass. Source hashes and separate private logs identify the tested code.
+
+Use the already approved protected fixture from the operating guide with the
+E.3-inclusive estimate confirmed. This sprint invocation covers its scoped live
+tests and cleanup. Each invocation performs one complete attempt; --runs is
+rejected. Start the second only after the first original zero exit and
+cleanup-verified. The following dependent invocation expresses that boundary:
+
+```bash
+read -r -p "Approved protected E.3 fixture absolute path: " E3_FIXTURE
+bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute &&
+    bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute
+```
+
+A native provider cache may be forwarded through TF_PLUGIN_CACHE_DIR when already
+populated with the pinned package; it does not share state or change the read-only
+lock file. Retain private native logs/state outside Git, and export only sanitized
+outcomes and artifact hashes. Regression none skips every Phase B gate.
+
+## First complete repaired-source attempt — 2026-12-05
+
+The [sanitized A3 log](test_run_A3_integration_20261205_230510.log) and
+[criterion receipt](tests/unattended_attempt_1_20261205.json) retain the original
+zero exit, stage times, evidence/source hashes and every recovery/cleanup check.
+Native precheck reported 42 seconds and native Failover 191 seconds. The broader
+487-second stop-to-marker interval includes Compute STOP, polling and recovered
+agent wait; it is not a production recovery target. The flushed marker preceded
+STOP by about 246 seconds and was about 733 seconds old at verification; replica
+metadata was strictly later than the write by about 36 seconds. These are one
+synthetic value's timestamps, not an application-wide recovery point.
+
+Both source and recovered VMs were VM.Standard.E5.Flex, one OCPU and 8 GB each;
+the replica reported 47 GB. Actual log archive was six objects/50,979 bytes.
+Temporary host idle-sleep prevention was active from admission; no cloud workflow
+intervention occurred. The final inventory settled through native replica
+termination and search-index propagation before equality passed. Attempt 2 is
+separately required; no result for it is inferred here.
+
+## Final repaired-source A3 pair — 2026-12-06
+
+The [aggregate receipt](tests/unattended_qualification_20261206.json) verifies
+same source and approved fixture, distinct original/recovered identities, new
+DR groups/plan/storage/subnets and different markers, with exact empty baseline
+and state after each. [Attempt 1](tests/unattended_attempt_1_20261205.json) and
+[attempt 2](tests/unattended_attempt_2_20261206.json) retain each criterion and
+raw-evidence hashes. Sanitized gate logs are
+[test_run_A3_integration_20261205_230510.log](test_run_A3_integration_20261205_230510.log)
+and [test_run_A3_integration_20261205_233557.log](test_run_A3_integration_20261205_233557.log).
+The second native precheck reported 40 seconds and Failover 189 seconds; its
+broader stop-to-marker interval was 433 seconds. Each attempt archived six
+objects/50,979 bytes. Total supervisor duration was about 59.4 minutes.
+Different runtimes are observations, not an isolated performance improvement.
+The two earlier failed original exits remain 143 and 1 and are excluded from
+these final corrected-source passes.
+
+The [cleanup source review](tests/cleanup_source_review_20261205.json) records
+resolving Oracle post-Failover/disassociation references, pinned provider 9.15.0
+source and installed CLI help. Latest online CLI docs are distinguished from
+installed version proof. Native input preparation and built-in execution
+projection remain supporting preparation evidence, not the separate direct
+handover result.
+
+## Direct native handover outcome — 2026-12-06
+
+The [native receipt](tests/native_handover_20261206.json) verifies all 21 corrected
+walkthrough blocks, exact 37-byte marker, private standby guest, native precheck/
+Failover/restate/disassociation, every archived log size, empty Terraform state,
+exact empty inventory and unchanged zone identity. The
+[stage log](tests/native_handover_20261206.log) distinguishes original manual exit
+130 after a read-only local timestamp-copy failure from resumed completion exit 0.
+The [exact local failure log](tests/failed_native_timestamp_20261206.log) and
+[comparison checks](tests/native_timestamp_comparison_20261206.json) retain the
+repair and newer/older/equal boundary results. Product source remained unchanged
+from A3. This is developer-led direct native evidence, not another unattended pass.
+The manual recovery interval was 436 seconds; six archived objects totaled 50,720
+bytes. The handover owns interpretation, feedback and material-quality decisions.
+
+## Final test-format correction
+
+The staged whitespace check found a trailing space in UT-8 after the working-tree
+check had passed while that file was untracked. Removed only that whitespace;
+[focused UT-8 recheck](tests/final_restate_format_check_20261206.log) exited 0.
+No product source or test behavior changed. The audit now checks staged and
+working-tree whitespace before the local completion commit is corrected.

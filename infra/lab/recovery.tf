@@ -1,4 +1,4 @@
-# E.2 storage replication is independent of the deferred E.3 FSDR prototype.
+# Shared E.2 storage replication and opt-in E.3 native FSDR topology.
 data "oci_core_vnic_attachments" "primary" {
   count          = var.enable_recovery ? 1 : 0
   compartment_id = var.lab.compartment_id

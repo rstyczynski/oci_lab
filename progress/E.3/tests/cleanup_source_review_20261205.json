@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-12-05T23:46:57.999406+00:00",
+  "scope": "Material post-failover cleanup decisions; previous accepted technology references remain in design/architecture.",
+  "references": [
+    {
+      "url": "https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/resetting-dr-configuration.html",
+      "resolved": true,
+      "supports": "Post-Failover cleanup and explicit lifecycle reset are separate from recovery. This lab destroys resources; it does not claim reverse protection."
+    },
+    {
+      "url": "https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/disassociate-disaster-protection-groups.html",
+      "resolved": true,
+      "supports": "Disassociation removes plans, executions and Object Storage execution logs; archive them first."
+    },
+    {
+      "url": "https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/disaster-recovery/dr-protection-group/update-role.html",
+      "resolved": true,
+      "reference_version": "Online latest currently 3.96.0; not substituted for installed version proof.",
+      "supports": "Native role update, ETag concurrency, multiple waiter terminal states. Installed 3.63.0 command help separately returned original exit 0 with PRIMARY, --if-match and all four terminal states used."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oracle/terraform-provider-oci/v9.15.0/internal/service/disaster_recovery/disaster_recovery_dr_protection_group_resource.go",
+      "resolved": true,
+      "retrieval": "Web reader failed; native curl fallback original exit 0.",
+      "sha256": "3fe567eb59e30c5c6014bdfba9ce43fd7bfb0b4bd7343a02baac4160ff07301c",
+      "supports": "Pinned Delete calls DeleteDrProtectionGroup directly. Disassociation is an explicit update path; cleanup must settle runtime state before declared resource destruction."
+    }
+  ],
+  "native_qualification": "The first repaired-source native receipt independently verifies actual same-role PRIMARY update, successful work request and exact cleanup. The online reference does not prove that observed response."
+}

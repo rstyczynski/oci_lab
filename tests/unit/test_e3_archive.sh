@@ -26,7 +26,7 @@ cloud() {
         'disaster-recovery dr-protection-group get')
             local tag=run
             [[ "$mode" != foreign ]] || tag=foreign
-            printf '{"data":{"id":"primary","compartment-id":"child","peer-id":"peer","freeform-tags":{"oci-lab-e1-run":"%s"}}}' "$tag" ;;
+            printf '{"data":{"id":"primary","compartment-id":"child","peer-id":"peer","lifecycle-state":"ACTIVE","freeform-tags":{"oci-lab-e1-run":"%s"}}}' "$tag" ;;
         'os object get')
             [[ "$*" == *'--name log'* ]] || return 1
             while (( $# )); do if [[ "$1" == --file ]]; then shift; printf abc > "$1"; fi; shift; done
@@ -34,7 +34,8 @@ cloud() {
             printf 'download\n' >> "$run_dir/trace" ;;
         'disaster-recovery dr-protection-group disassociate')
             [[ $(cat "$run_dir/fsdr-archive/object-0") == abc ]] || return 1
-            printf 'disassociate\n' >> "$run_dir/trace" ;;
+            printf 'disassociate\n' >> "$run_dir/trace"
+            printf '{"data":{"status":"SUCCEEDED","operation-type":"DISASSOCIATE_DR_PROTECTION_GROUP","resources":[{"identifier":"primary"}]}}' ;;
         'os object delete') printf 'delete\n' >> "$run_dir/trace" ;;
         *) return 1 ;;
     esac

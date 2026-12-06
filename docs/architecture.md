@@ -61,9 +61,9 @@ policy. The follow-on Run Command exception remains defined in the SRS.
 state for each disposable run. Use the provider's direct resources for
 the initial volume group, protection groups and plan. They expose replica
 placement, peer association and plan configuration directly. The
-Oracle-published FSDR module remains a reuse option if E.3 confirms that
-its two regional provider inputs can represent the same-region pairing
-and required member mappings. Give each resource one provisioning owner.
+Oracle-published FSDR module remains an unassessed optional consolidation.
+E.3 retains the directly validated provider resources; module adoption is not
+a baseline dependency or a claimed E.3 result. Give each resource one provisioning owner.
 [OCI provider volume group](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/core_volume_group.html) ·
 [OCI provider protection group](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/disaster_recovery_dr_protection_group.html) ·
 [OCI provider DR plan](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/disaster_recovery_dr_plan.html) ·
@@ -134,33 +134,48 @@ A3 and exact cleanup; B1/B2 regression passed. Full integration regression
 passed; final native presentation QA passed; see the closure summary.
 The first failed run required bounded native recovery.
 
-## E.3 qualification in progress
+<a id="e3-qualification-in-progress"></a>
+
+## E.3 validated prototype baseline
 
 The [E.3 design](../progress/E.3/sprint_E.3_design.md) refines PBI-011 into
-configuration qualification and guarded native execution. Its
-[test record](../progress/E.3/sprint_E.3_tests.md) distinguishes mock provider
-coverage from pending live FSDR acceptance. Explicitly map movable compute to
-the standby AD as well as its private subnet. Same-region peer support is
-documented, but live permissions, plan readiness, failover and recovery-created
-resource cleanup remain unverified. E.3 does not establish Lifecycle Architecture.
+explicit native topology, saved-plan guards and guarded crash execution. The
+[test record](../progress/E.3/sprint_E.3_tests.md) separates mock/provider and
+synthetic checks from native results. Live same-region pairing, precheck,
+Failover, standby AD/private VNIC placement and exact guest-marker recovery
+have been observed. Earlier complete-attempt outcomes failed during cleanup;
+these recoveries alone did not satisfy the two-run criterion. Fresh unattended
+qualification on the corrected cleanup source subsequently passed twice with
+original exits 0/0 and exact empty state/baselines. See the
+[criterion receipt](../progress/E.3/tests/unattended_qualification_20261206.json).
 
-The [E.3 operating guide](../progress/E.3/user_manual.md) documents read-only
-FSDR inventory and saved-plan checks. E.3's separate guard retains E.1/E.2's
-mutation boundaries by checking only the explicit FSDR additions before delegating
-the unchanged resources. The live execution/teardown prototype is now under qualification; its two-run
-acceptance remains pending.
+Terraform owns the original infrastructure. Native FSDR owns recovery order,
+replica activation, recovered compute membership and runtime disassociation.
+Cleanup archives every native log before state changes, verifies both owned
+peers and terminal executions, and handles the exact successful-Failover
+manual-restate condition with native same-role PRIMARY update and a fresh ETag.
+The native work request must succeed for the owned resource and both groups
+must reread ACTIVE before disassociation. Match complete structured identities
+and the intact execution/restate phrase; native free-text lifecycle detail can
+be truncated at 255 characters. Unknown attention conditions remain blocking.
 
-The [E.3 validation assessment](../progress/E.3/sprint_E.3_validation_assessment.md)
-tracks current risks and native ownership. Its integrated prototype archives logs
-before native FSDR disassociation and uses a guarded targeted Terraform update
-to disable original replication without restoring moved DR members. Native live
-results must qualify this path before the E.3 baseline can be stabilized.
+Recovered compute/storage deletion uses group membership and original replica
+lineage. A guarded targeted Terraform update disables original replication
+without restoring FSDR-moved DR membership, then an exact destroy removes the
+remaining original resources. Zero state and final inventory equality remain
+mandatory. The [operating guide](../progress/E.3/user_manual.md) and
+[direct native walkthrough](../progress/E.3/sprint_E.3_increment_demo.md) expose
+these operations independently of the supporting test harness. The
+[validation assessment](../progress/E.3/sprint_E.3_validation_assessment.md)
+retains remaining risks; E.3 does not establish Lifecycle Architecture.
 
-E.3's first live provisioning succeeded, then stopped on a Security Zone
-[acceptance gap](../progress/E.3/sprint_E.3_openquestions.md). The Product Owner
-subsequently removed enforcement proof from E.3 acceptance on 2026-12-05.
-The current E.3 runner skips the effective-recipe guard and public-subnet probe,
-while verifying private subnets, zero public guest endpoints, guest ownership and
-exact smoke output. Shared policy remains untouched. The canceled attempt's
-[native receipt](../progress/E.3/tests/live_qualification_receipt_20261205.json)
-records exact teardown; fresh crash-recovery qualification is still required.
+The original inherited-recipe [acceptance gap](../progress/E.3/sprint_E.3_openquestions.md)
+was resolved by the Product Owner's 2026-12-05 scope decision removing Security
+Zone enforcement proof from E.3 acceptance. The E.3 runner skips that guard and
+public-subnet probe while retaining direct private subnet/VNIC checks. Shared
+policy remains unchanged; no enforcement guarantee is claimed. Historical
+[native cancellation evidence](../progress/E.3/tests/live_qualification_receipt_20261205.json)
+and the current bug/test records preserve the observed failures and exact
+reconciliations. The [technical baseline review](../progress/E.3/sprint_E.3_validation_assessment.md#technical-acceptance-review--2026-12-06)
+passes with release risks retained; the corrected direct native handover also
+passed. Sprint closure follows the recorded quality/audit procedure.

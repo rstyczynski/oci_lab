@@ -1,0 +1,39 @@
+{
+  "observed_utc": "2026-12-05T23:05:42.010388+00:00",
+  "status": "failed native retry exactly reconciled; not an unattended pass",
+  "original_exit": 1,
+  "original_exit_utc": "2026-12-05T22:55:52.386777+00:00",
+  "native_precheck": "SUCCEEDED",
+  "native_failover": "SUCCEEDED",
+  "private_guest_marker_exact": true,
+  "crash_to_marker_seconds": 454.0,
+  "automatic_cleanup": "FAILED closed on truncated native attention reason",
+  "native_attention_detail_characters": 255,
+  "second_attempt_admitted": false,
+  "reconciliation_native_restate_status": "SUCCEEDED",
+  "reconciliation_native_restate_operation": "UPDATE_ROLE_DR_PROTECTION_GROUP",
+  "reconciliation_cleanup_verified_utc": "2026-12-05T23:04:14Z",
+  "reconciliation_original_exit": 0,
+  "initial_identity_count": 0,
+  "final_identity_count": 0,
+  "inventory_equal": true,
+  "archived_execution_log_objects": 6,
+  "archived_log_bytes": 50247,
+  "failed_native_source_snapshot_sha256": "97ad36322aaf0f67b9c1c2a8c620551b1654751f5b7e1922a87776db5d4d4f74",
+  "latest_native_locator": "[protected local path]",
+  "retained_evidence_sha256": {
+    "stages.log": "fdafb68018ced7f05978f612b3343df80bf4fc462d8370ff6743387aae3cb5bf",
+    "restate-work-request.json": "613ad6d4fc4d88e36292d9f92d6a8504778ea12624479bcff6e24839376ea3c2",
+    "reconcile-disassociate.json": "15e857e9dc1d9436411085ead3ae9658804fbcf2daa4241866dcf111767847dd",
+    "recovered-marker-execution.json": "aac4d1a1e9f67a84f77fac63122755d0112358b2a8075e3f4afc0608017e64e9",
+    "initial.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "final.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "terraform.tfstate": "966472d955d4710631c6b7881c23029807e8d08108528a23dd44c05d5d54afa0"
+  },
+  "required_next": "Two fresh complete automatic attempts and direct-native P9 handover.",
+  "shared_copy_sanitization": {
+    "original_summary_sha256": "08b542a5784f30f978b78b1a7f44055769d2e0517f76d639da4a03188085f948",
+    "private_locator_paths_omitted": true,
+    "original_summary_retained_privately": true
+  }
+}

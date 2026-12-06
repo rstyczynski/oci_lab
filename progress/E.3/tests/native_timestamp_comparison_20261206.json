@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-12-06T00:36:11.185070+00:00",
+  "bug": "BUG-5",
+  "original_manual_shell_exit": 130,
+  "source_still_owned_RUNNING_after_fix": true,
+  "precheck_or_stop_before_fix": false,
+  "embedded_python_blocks_compiled": 4,
+  "newer_sync_comparison_exit": 0,
+  "older_sync_boundary_exit": 1,
+  "corrected_native_comparison_completed_utc": "2026-12-06T00:35:34Z",
+  "marker_write_completed_utc": "2026-12-06T00:31:03.068207+00:00",
+  "native_last_sync_used": "2026-12-06T00:31:20+00:00",
+  "failed_local_log_sha256": "3ab6341ddf38fdddef780f69323459ee1d473d943d4075519fe9c5f9ee708da1",
+  "corrected_local_log_sha256": "e6bac5fd9d4845aebce2c433542c71b6bc0b51c6dd8f9006ce3f84184767a2c2",
+  "limits": "Local documentation command correction, not a product-code change or an extra unattended pass.",
+  "equal_sync_boundary_exit": 1,
+  "retained_local_failure_log": "tests/failed_native_timestamp_20261206.log",
+  "ownership_recheck_sha256": "df0c0a83545a10f102ca6d73bd00db5ce0ccb0f29db8fd20ffc7bf427bec98fc"
+}

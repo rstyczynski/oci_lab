@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-12-05T23:24:44.103180+00:00",
+  "scope": "Actual native Failover result from the active qualification; guest/cleanup and full-attempt exit remain separate outcomes.",
+  "native_result_sha256": "168928006e87d87862bbbf1d892172f1cd4e27e8490ece47a78e2a5e990a35ea",
+  "projected_result": {
+    "state": "SUCCEEDED",
+    "groups": [
+      {
+        "name": "Volume Groups - Failover",
+        "status": "SUCCEEDED",
+        "steps": [
+          {
+            "status": "SUCCEEDED"
+          }
+        ]
+      },
+      {
+        "name": "Compute Instances - Launch",
+        "status": "SUCCEEDED",
+        "steps": [
+          {
+            "status": "SUCCEEDED"
+          }
+        ]
+      }
+    ]
+  }
+}

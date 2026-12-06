@@ -2,6 +2,18 @@
 
 Status: Accepted autonomously in YOLO mode on 2026-12-05.
 
+Current interpretation on December 6 follows the explicit
+[scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+and the integrated/post-failover refinements below. Security Zone enforcement
+is excluded; private placement, readiness, forced primary loss, native recovery,
+exact guest marker and exact cleanup remain mandatory. The
+[current manifest](new_tests.manifest) selects two smoke scripts, seven unit
+scripts and the native integration entry point twice. All those gates passed
+on the repaired source; [tests](sprint_E.3_tests.md) owns results. The initial
+pending/boundary statements below are retained design chronology, not current
+operator instructions. Use the [native walkthrough](sprint_E.3_increment_demo.md)
+for the direct user sequence. Handover/closure remain separate gates.
+
 [Setup](sprint_E.3_setup.md) owns scope and authorization;
 [architecture](../../docs/architecture.md) owns native service responsibilities;
 [test profile](../../docs/test-profile.md) owns command conventions.
@@ -237,3 +249,48 @@ from the current E.3 manifest; keep its pure validator and historical evidence.
 Run ordered A1 smoke, A2 unit (all remaining current manifest selectors), then A3
 two fresh sequential native attempts with original exits and exact inventories.
 Regression remains none. This revision does not waive crash, recovery or cleanup.
+
+## Fold-in BUG-4 — settle post-failover state before teardown
+
+Accepted in YOLO mode after the scope-revised native run recovered its private
+marker but teardown failed. OCI reported a successful Failover execution while
+the destination DR group was PRIMARY/NEEDS_ATTENTION with a manual-restate detail.
+Disassociation failed with peer-state rejection; the CLI waited only for SUCCEEDED
+and therefore kept polling an already FAILED request. The waiter was stopped,
+original exit 143 retained, and the child cleanup lock reacquired. This attempt
+cannot count toward either unattended acceptance run.
+
+Archive executions, membership and log bytes before any state change. For an
+owned destination group in the exact manual-restate condition of the retained
+successful Failover, submit native update-role with its current PRIMARY role and
+fresh ETag. Require the exact native work request to succeed and reread ACTIVE
+identity/peer before disassociation. Do not reset unknown attention conditions,
+foreign groups, failed/active executions or a missing execution identity. This is
+native cleanup preparation, not failback or reverse-protection configuration.
+Oracle's [post-failover procedure](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/resetting-dr-configuration.html)
+and [resource-state guidance](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/lifecylce-states-fsdr.html)
+explain the state reset; live qualification must verify the CLI operation.
+
+Every native cleanup work-request waiter must return on SUCCEEDED, FAILED,
+CANCELED or NEEDS_ATTENTION, then explicitly validate success, operation type and
+owned resource identity. A CLI exit zero on a requested failure state is not a
+cleanup pass. UT-8 selects tests/unit/test_e3_restate.sh: successful guarded restate
+and reread, already-active no reset, wrong ownership/peer/destination, absent or
+failed Failover, unknown attention reason, failed reset, failed disassociation and
+wrong work-request resource must reject. Extend UT-6's native response fixture to
+include real state and successful disassociation work-request fields. Run fresh
+ordered A1/A2 for changed source, then two new complete native attempts after exact
+reconciliation of the failed attempt. No completed run is recovered retroactively.
+
+### BUG-4 observed detail truncation
+
+The next native attempt again recovered the exact private marker, then the new
+cleanup guard rejected the native manual-restate detail. Original exit 1 is
+retained and attempt 2 was not admitted. Inspection found a 255-character detail
+ending mid-group identifier; the exact Failover execution/restate phrase was
+intact. UT-8 now reproduces a truncated trailing group identity and rejects a
+foreign execution in the reason. Match the intact exact execution/restate phrase;
+full destination identity, scope, run tag, peer and successful execution remain
+mandatory structured checks. Do not compare identity against truncated free text.
+Reconcile this attempt under the child lock, then rerun A1/A2 and two fresh native
+attempts. This is a fold-in correction, not an accepted partial teardown.

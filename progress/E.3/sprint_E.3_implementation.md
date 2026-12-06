@@ -1,6 +1,12 @@
 # E.3 implementation
 
-Status: Partial. See [design](sprint_E.3_design.md) and [tests](sprint_E.3_tests.md).
+Status: implemented prototype with verified repaired-source A1/A2/A3. See the accepted
+[design](sprint_E.3_design.md), current [tests](sprint_E.3_tests.md) and
+[assessment](sprint_E.3_validation_assessment.md). The complete repaired-source
+unattended pair has original exits 0/0 with exact recovery/cleanup and clean
+rebuild. P9 and technical root-PBI reviews pass; P8 completion commits and closure follow. The chronology below
+retains earlier implementation boundaries; its historical pending/blocked
+statements do not supersede this checkpoint or the current test record.
 
 ## PBI-011.1
 
@@ -94,3 +100,90 @@ verification with private subnet/VNIC, owned primary and exact guest smoke check
 Inherited policy, shared E.1/E.2 code, plan/cleanup guards and two-run recovery
 acceptance are preserved. UT-5 covers the changed hook; historical UT-7 is no
 longer selected for current acceptance. No remote push is authorized.
+
+## BUG-4 fold-in — native post-failover teardown preparation
+
+The scope-revised native attempt recovered the exact private guest marker, but
+its disassociation work request failed on a peer NEEDS_ATTENTION state. Stopped
+only the CLI polling that already failed request; original exit 143 prevents a
+second unattended attempt. The exclusive child lock and complete archived logs
+are retained for reconciliation. No recovery/cleanup success is inferred from
+this partial result.
+
+The new cleanup helper settles both peers after archiving and before any
+first disassociation. It allows native same-role PRIMARY restate only for the
+exact owned destination, successful Failover execution and explicit manual-restate
+condition, using a fresh ETag. It then verifies ACTIVE scope/peer. Cleanup native
+waiters return on terminal failures and require SUCCEEDED, exact operation type
+and resource identity independently of CLI exit. UT-8 and extended UT-6 cover
+the boundary with synthetic native responses. Fresh local gates and two new full
+native attempts remain due. Corrected stale source comments while changing this
+component; no additional product behavior is implied.
+
+## BUG-4 detail-truncation repair and first complete result
+
+The next native retry recovered its marker but exited 1 when the guard compared
+an ID against native lifecycle detail truncated at 255 characters. The repaired
+helper matches the intact exact execution/manual-restate phrase and checks full
+structured destination, owner, run tag, peer and successful execution identities.
+UT-8 includes that native truncation case and rejects foreign execution text.
+Ordered A1/A2 passed on the corrected source. After exact reconciliation, the
+fresh first attempt completed automatically at 23:35:57 UTC, original exit 0,
+including successful native restate/disassociation, marker match, empty state and
+baseline equality. The second runs only after that zero exit and source-hash check.
+Neither earlier failed recovery is counted retroactively.
+
+## Current assigned-item review
+
+PBI-011.2's two unattended attempts now pass in full; the
+[criterion receipt](tests/unattended_qualification_20261206.json) maps each native
+outcome, distinct fresh identities and exact cleanup to retained evidence.
+PBI-011's prototype therefore exercises its intended UC-01/02/05 paths, with
+smoke/unit negatives and native recovery proof. PBI-017's specified two-run
+technical acceptance passes. PBI-012 and PBI-014's evidence/risk and baseline
+reviews pass in the [assessment](sprint_E.3_validation_assessment.md); PBI-013's
+requirements refinement completed in 86a5bf8. Their P8 completion audit/commits,
+direct native P9 handover and final documentation acceptance remain separate.
+No initial-release representative-engineer or Lifecycle Architecture decision
+is implied.
+
+## PBI-011 — executable prototype review
+
+The [native Terraform topology](../../infra/lab/recovery.tf),
+[execution entry point](../../tests/integration/run-e3.sh) and
+[recovery/cleanup helper](../../tests/integration/e3_recovery.sh) implement the
+accepted [children](sprint_E.3_design.md#pbi-011-1). Readiness, forced loss,
+native recovery, independent private guest/data checks and scoped teardown are
+executable. The current [two-run receipt](tests/unattended_qualification_20261206.json)
+verifies the intended architectural paths; this is an opt-in prototype.
+
+## PBI-012 — assumptions/use-case review
+
+The [assessment](sprint_E.3_validation_assessment.md#pbi-012--assumptions-and-use-case-evidence)
+links UC-01/02/05 and each significant risk to native or synthetic evidence and
+explicit remaining work. Both complete automatic runs and the corrected direct
+handover support the review without claiming production or independent-user proof.
+
+## PBI-013 — requirements refinement review
+
+The [SRS](../../docs/srs.md) and [scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+preserve the accepted private recovery/cleanup criteria while excluding Security
+Zone enforcement for E.3. Commit 86a5bf8 accepted that refinement; subsequent
+native observations now refine established sandbox/recovery assumptions.
+
+## PBI-014 — baseline review
+
+The [architecture](../../docs/architecture.md#e3-validated-prototype-baseline) and
+[technical review](sprint_E.3_validation_assessment.md#technical-acceptance-review--2026-12-06)
+retain native ownership, exact cleanup constraints and remaining release risks.
+Direct provider resources are verified; optional module adoption is unassessed.
+The baseline does not decide Lifecycle Architecture or Construction.
+
+## PBI-017 — repeatable exercise review
+
+Two original zero exits with clean rebuild, exact private guest marker and exact
+teardown meet its specified technical acceptance. The developer's corrected
+[native walkthrough](sprint_E.3_increment_demo.md) and [handover](sprint_E.3_handover.md)
+expose every material operation independently of the test harness. The manual
+session's retained local correction is not a third unattended pass. No independent
+engineer reaction or followability study is claimed.

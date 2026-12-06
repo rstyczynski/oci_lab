@@ -39,6 +39,50 @@ e2_verify() {
     set_stage e3-marker-verified
 }
 
+# CLI waiters return zero for any requested state; validate the native result.
+e3_require_work_request() {
+    local file=$1 id=$2 operation=$3
+    jq -e --arg id "$id" --arg operation "$operation" '.data |
+        .status=="SUCCEEDED" and ."operation-type"==$operation
+        and any(.resources[]?; .identifier==$id)' "$file" >/dev/null ||
+        die 'native cleanup work request did not succeed for the owned resource'
+}
+
+e3_prepare_group_for_disassociation() {
+    local id=$1 peer=$2 execution etag
+    cloud disaster-recovery dr-protection-group get --dr-protection-group-id "$id" > "$run_dir/current-peer.json" ||
+        die 'native group read failed before disassociation'
+    jq -e --arg id "$id" --arg child "$child" --arg run "$run_id" --arg peer "$peer" '.data |
+        .id==$id and ."compartment-id"==$child and ."freeform-tags"."oci-lab-e1-run"==$run
+        and (."peer-id"==$peer or ."peer-id"==null)' "$run_dir/current-peer.json" >/dev/null ||
+        die 'native cleanup group ownership or peer differs'
+    case "$(jq -er '.data."lifecycle-state"' "$run_dir/current-peer.json")" in
+        ACTIVE) return ;;
+        NEEDS_ATTENTION) ;;
+        *) die 'native cleanup group is not ready for disassociation' ;;
+    esac
+    [[ "$id" == "$(output_id standby_group_id)" && -s "$run_dir/failover-execution.id" ]] ||
+        die 'attention state is not the verified recovered destination'
+    execution=$(cat "$run_dir/failover-execution.id")
+    jq -e --arg id "$execution" --arg group "$id" --arg plan "$(output_id failover_plan_id)" '.data |
+        .id==$id and ."dr-protection-group-id"==$group and ."plan-id"==$plan
+        and ."lifecycle-state"=="SUCCEEDED"' "$run_dir/failover-execution.json" >/dev/null ||
+        die 'cannot restate without the exact successful native Failover'
+    jq -e --arg execution "$execution" --arg id "$id" '.data |
+        .role=="PRIMARY" and (."life-cycle-details" | type=="string"
+        and contains("Failover DR Plan Execution ["+$execution+"] requires manual restate"))'         "$run_dir/current-peer.json" >/dev/null || die 'unrecognized post-failover attention condition'
+    etag=$(jq -er '.etag | select(type=="string" and length>0)' "$run_dir/current-peer.json") || die 'missing fresh group ETag'
+    set_stage e3-restate-recovered-group
+    cloud disaster-recovery dr-protection-group update-role --dr-protection-group-id "$id" --role PRIMARY         --if-match "$etag" --wait-for-state SUCCEEDED --wait-for-state FAILED --wait-for-state CANCELED         --wait-for-state NEEDS_ATTENTION --max-wait-seconds "$guest_timeout" > "$run_dir/restate-work-request.json" ||
+        die 'native post-failover restate failed'
+    e3_require_work_request "$run_dir/restate-work-request.json" "$id" UPDATE_ROLE_DR_PROTECTION_GROUP
+    cloud disaster-recovery dr-protection-group get --dr-protection-group-id "$id" > "$run_dir/current-peer.json" ||
+        die 'native group reread failed after restate'
+    jq -e --arg id "$id" --arg child "$child" --arg run "$run_id" --arg peer "$peer" '.data |
+        .id==$id and ."compartment-id"==$child and ."freeform-tags"."oci-lab-e1-run"==$run
+        and ."lifecycle-state"=="ACTIVE" and (."peer-id"==$peer or ."peer-id"==null)'         "$run_dir/current-peer.json" >/dev/null || die 'native restate did not establish the owned ACTIVE group'
+}
+
 e3_archive_and_disassociate() {
     local address id index=0 count name expected_size
     mkdir -p "$run_dir/fsdr-archive"
@@ -55,15 +99,25 @@ e3_archive_and_disassociate() {
             "$run_dir/fsdr-archive/executions-$index.json" >/dev/null || die 'FSDR execution still active; retain and reconcile before cleanup'
     done
     e3_archive_logs
+    # Settle both peers before submitting the first disassociation.
+    for name in "$run_dir/fsdr-archive/"group-*.json; do
+        [[ -f "$name" ]] || continue
+        if jq -e '.data."peer-id" != null' "$name" >/dev/null; then
+            e3_prepare_group_for_disassociation "$(jq -er '.data.id' "$name")" "$(jq -er '.data."peer-id"' "$name")"
+        fi
+    done
     for name in "$run_dir/fsdr-archive/"group-*.json; do
         [[ -f "$name" ]] || continue
         if jq -e '.data."peer-id" != null' "$name" >/dev/null; then
             id=$(jq -er '.data.id' "$name")
-            cloud disaster-recovery dr-protection-group get --dr-protection-group-id "$id" > "$run_dir/current-peer.json"
+            e3_prepare_group_for_disassociation "$id" "$(jq -er '.data."peer-id"' "$name")"
             if jq -e '.data."peer-id" != null' "$run_dir/current-peer.json" >/dev/null; then
                 set_stage e3-disassociate
                 cloud disaster-recovery dr-protection-group disassociate --type DEFAULT --dr-protection-group-id "$id" \
-                    --wait-for-state SUCCEEDED --max-wait-seconds "$guest_timeout" > "$run_dir/disassociate-$id.log"
+                    --wait-for-state SUCCEEDED --wait-for-state FAILED --wait-for-state CANCELED \
+                    --wait-for-state NEEDS_ATTENTION --max-wait-seconds "$guest_timeout" > "$run_dir/disassociate-$id.log" ||
+                    die 'native disassociation submission or wait failed'
+                e3_require_work_request "$run_dir/disassociate-$id.log" "$id" DISASSOCIATE_DR_PROTECTION_GROUP
             fi
         fi
     done

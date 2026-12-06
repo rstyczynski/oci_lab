@@ -1,0 +1,49 @@
+$ bash tests/unit/test_recovery.sh
+Initializing provider plugins...
+- Reusing previous version of oracle/oci from the dependency lock file
+- Using oracle/oci v9.15.0 from the shared cache directory
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+tests/recovery.tftest.hcl... in progress
+  run "recovery_topology"... pass
+  run "recovery_default_off"... pass
+tests/recovery.tftest.hcl... tearing down
+tests/recovery.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+Original exit: 0
+$ python3 -B tests/unit/test_e3_plan.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+Original exit: 0
+$ bash tests/unit/test_e3_execution.sh
+PASS: native precheck/failover submission, identity, terminal-state and timeout checks
+Original exit: 0
+$ python3 -B tests/unit/test_e3_cleanup.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+Original exit: 0
+$ bash tests/unit/test_e3_flow.sh
+PASS: crash sequence, failed precheck/STOP/marker checks and cleanup-hook ordering
+Original exit: 0
+$ bash tests/unit/test_e3_archive.sh
+PASS: native archive-before-disassociation, active/foreign/size and unarchived-object checks
+Original exit: 0
+$ bash tests/unit/test_e3_restate.sh
+PASS: guarded post-failover restate, active no-op and ownership/peer/execution/terminal-state rejection
+PASS: both peers settled after archiving and before first disassociation
+Original exit: 0

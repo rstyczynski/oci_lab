@@ -1,0 +1,41 @@
+{
+  "observed_utc": "2026-12-05T22:08:06.525563+00:00",
+  "status": "failed attempt reconciled; does not count toward acceptance",
+  "original_exit": 143,
+  "original_exit_utc": "2026-12-05T21:57:49.882108+00:00",
+  "native_precheck": "SUCCEEDED",
+  "native_failover": "SUCCEEDED",
+  "private_guest_marker_exact": true,
+  "marker_bytes": 37,
+  "crash_to_marker_seconds": 820,
+  "automatic_cleanup": "FAILED: peer NEEDS_ATTENTION rejected disassociation",
+  "failed_work_request_code": "403 invalid peer lifecycle state; not evidence of an IAM denial",
+  "manual_reconciliation_required": true,
+  "reconciliation_cleanup_verified_utc": "2026-12-05T22:07:37Z",
+  "reconciliation_original_exit": 0,
+  "initial_identity_count": 0,
+  "final_identity_count": 0,
+  "inventory_equal": true,
+  "managed_state_instances": 0,
+  "archived_execution_log_objects": 6,
+  "archived_log_bytes": 50720,
+  "source_of_state_reset": "Successful native UPDATE_ROLE_DR_PROTECTION_GROUP request observed at 21:57:44 UTC; initiating actor not established. Our older-ETag request returned 412 and a fresh ACTIVE read prevented an unnecessary retry.",
+  "protected_failed_run_locator": "[protected local path]",
+  "protected_fresh_qualification_locator": "[protected local path]",
+  "retained_evidence_sha256": {
+    "stages.log": "f9f4c7cd272f5d6bfd78c321b74b3378e4feba06f7261aa030a464722cd4db54",
+    "recovered-marker-execution.json": "d3616f5f6aaa978693879cb43582d7451645dcf8753808d11120311d76a32f15",
+    "observed-disassociation-work-requests.json": "28c58f84e6611f25e670409ebae54a74e729c8731d28b52012fb1de1a6c74a2c",
+    "observed-disassociation-errors.json": "d661284dede20f185a3191db073f6230a7bb9282e6906269271e887e79563f4f",
+    "reconcile-disassociate.json": "3c156a5c37b1962492ac51102b4001f3f179c3066d2205641043db53f2ba0cad",
+    "initial.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "final.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "terraform.tfstate": "41feaa4f712e15dcc9d1a8e543b9bad0be0ff0d97a5765e4a8e49cbb63c1ac66"
+  },
+  "required_next": "Two fresh unattended complete attempts on the repaired source plus direct-native P9 handover; no retroactive success claim.",
+  "shared_copy_sanitization": {
+    "original_summary_sha256": "d45ca8374106a1979215f1a702fc2c19cbe20934cc457a4882dcb2c4bf969e74",
+    "private_locator_paths_omitted": true,
+    "original_summary_retained_privately": true
+  }
+}

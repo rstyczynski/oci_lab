@@ -1,0 +1,87 @@
+{
+  "started_utc": "2026-12-05T22:02:53.633340+00:00",
+  "regression": "none",
+  "gates": [
+    {
+      "gate": "A1_smoke",
+      "log": "test_run_A1_smoke_20261205_220253.log",
+      "selectors": [
+        {
+          "command": [
+            "bash",
+            "tests/smoke/test_e3.sh"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "bash",
+            "tests/smoke/test_e3_execution.sh"
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "gate": "A2_unit",
+      "log": "test_run_A2_unit_20261205_220253.log",
+      "selectors": [
+        {
+          "command": [
+            "bash",
+            "tests/unit/test_recovery.sh"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "python3",
+            "-B",
+            "tests/unit/test_e3_plan.py"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "bash",
+            "tests/unit/test_e3_execution.sh"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "python3",
+            "-B",
+            "tests/unit/test_e3_cleanup.py"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "bash",
+            "tests/unit/test_e3_flow.sh"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "bash",
+            "tests/unit/test_e3_archive.sh"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "bash",
+            "tests/unit/test_e3_restate.sh"
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "completed_utc": "2026-12-05T22:03:03.274626+00:00",
+  "passed": true
+}

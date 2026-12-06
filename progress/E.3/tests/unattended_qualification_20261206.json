@@ -1,0 +1,57 @@
+{
+  "observed_utc": "2026-12-06T00:22:04.221800+00:00",
+  "status": "PASS",
+  "gate": "A3_integration",
+  "manifest": "progress/E.3/new_tests.manifest",
+  "selector": "integration:run-e3.sh",
+  "invocation": "bash tests/integration/run-e3.sh --fixture <approved protected path> --execute; twice, sequentially only after zero exit",
+  "regression": "none",
+  "original_exits": [
+    0,
+    0
+  ],
+  "checks": {
+    "two_original_zero_exits": true,
+    "both_full_criterion_receipts": true,
+    "same_source_manifest": true,
+    "source_still_matches": true,
+    "same_approved_fixture": true,
+    "fresh_primary_recovered_groups_plan": true,
+    "different_markers": true,
+    "empty_baseline_after_each": true,
+    "second_admitted_by_sequential_supervisor_after_first_zero": true,
+    "no_cloud_workflow_intervention": true,
+    "child_lock_released": true
+  },
+  "attempt_receipts": [
+    {
+      "path": "tests/unattended_attempt_1_20261205.json",
+      "sha256": "6859b8aa8bba490703e5f57cf1c831bdc20a094d65a5739c9459fd24964c7b3a"
+    },
+    {
+      "path": "tests/unattended_attempt_2_20261206.json",
+      "sha256": "c07dd6e807549f444e5f63d8dca4705ee8213fd3a653a868546a03dc8ecad54a"
+    }
+  ],
+  "source_manifest_sha256": "d7f4274f360d7c07a69469f5d5d1b7b9b027603a66e161a48f3b78726afb0fef",
+  "supervisor_started_utc": "2026-12-05T23:05:10.483276+00:00",
+  "completed_utc": "2026-12-06T00:04:32.890729+00:00",
+  "supervisor_elapsed_seconds": 3562.407453,
+  "crash_to_marker_seconds": [
+    487.0,
+    433.0
+  ],
+  "archived_log_objects": 12,
+  "archived_log_bytes": 101958,
+  "prior_failed_original_exits": [
+    143,
+    1
+  ],
+  "prior_failures_counted_as_pass": false,
+  "limits": [
+    "Two qualifying attempts on one approved Frankfurt AD pair, image and shape.",
+    "One exact flushed synthetic marker each; no production recovery objective or application-wide recovery point.",
+    "Direct native P9 handover and final documentation reviews are separate gates, still pending at this receipt.",
+    "Temporary idle-sleep assertion active throughout; no isolated cause for timestamp gaps or recovery-interval differences."
+  ]
+}

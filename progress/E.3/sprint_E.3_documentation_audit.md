@@ -183,3 +183,83 @@ PBI-013 pre-commit verification passed: 202 local file-link targets and all expl
 child design anchors resolved, native qualification source hashes still matched,
 and git diff --check was clean. Reused the retained 21:21:48 UTC A1/A2 local
 receipt only for the unchanged scope-revised source; no new native result is claimed.
+
+## PBI-011.2 completion audit — 2026-12-06
+
+Commit 86a5bf8 is the preceding PBI-013 refinement marker. The current increment
+completes PBI-011.2's exact two-unattended-run criterion on unchanged repaired
+source. The final A1/A2 selectors passed (two smoke and seven unit scripts), and
+A3 original exits are 0/0 with distinct fresh identities/markers, clean rebuild,
+exact empty inventories and zero state after each. Twelve real logs totaled
+101,958 bytes and were size-checked before state changes. Historical exits 143
+and 1 remain failures with exact reconciliation; they are not retroactive passes.
+Regression remains none. Current source hashes still match the native A3 manifest.
+
+Reviewed root SRS, architecture and test profile against the explicit scope
+revision and actual native results. SRS preserves first-release representative
+engineer acceptance separately from the verified prototype; architecture retains
+native ownership, direct provider resources, explicit restate/lineage/targeted-update
+constraints and later risks. Latest web docs are distinguished from pinned 9.15.0
+source and installed 3.63.0 CLI evidence. No shared recipe was changed or enforcement
+guarantee invented. Reviewed setup/current contract, accepted design/test specification,
+implementation and functional tests together: old timebox/readiness/policy-blocker
+statements are explicitly historical and current selectors/criteria agree.
+
+Reviewed README, manual, matching walkthrough/deck, assessment, handover and board.
+The direct native journey completed all 21 corrected blocks, exact private guest
+marker and empty state/baseline. Its local Python-copy failure retains manual exit
+130 and the corrected resumed exit 0; four embedded bodies compile and newer/older/
+equal timestamp checks pass. No integration test harness operates or reveals the
+native manual journey. The manual recovery interval was 436 seconds and six logs
+of 50,720 bytes were archived before native cleanup. All copyable material operations
+were executed with the reviewed inputs; the VS Code viewing command exited zero.
+No independent engineer reaction or acceptance is inferred.
+
+The 33-slide revision passed package/layout/notes/font/reimport checks with no
+findings or warnings. Every slide has individual full-size visual coverage,
+reusing a prior inspection only for byte-identical rendered PNGs. The actual
+PowerPoint two-slide shared-layout mutation proof is retained and all 15 final
+master/layout parts are equivalent after only generated-ID normalization. Later
+native window access failed; no fresh exact-final native opening is claimed.
+The required unchanged-layout proof is reused rather than inventing a new approval
+or desktop dependency. P9 material quality is accepted autonomously in YOLO.
+
+Corrected a preserved PBI-013 assessment anchor, clarified original DR-plan scope
+inheritance, repaired the timestamp-copy example and synchronized slide numbering,
+failures, costs and status descriptions. Current pre-closure board items are tested
+and Sprint implemented, aligned with actual completed gates/reviews; PLAN remains
+Progress/YOLO. The older analysed rows no longer describe completed technical review.
+All five assigned root PBIs have 60 functional document links. Pre-commit checks
+resolved 380 local targets/anchors, checked 25 Bash snippets and four embedded Python
+bodies, and passed git diff --check; the retained documentation receipt is refreshed
+after this audit. Sensitive-data checks cover owned new/changed text and PPTX parts.
+Raw fixture/IDs/state/responses stay protected; shared evidence contains outcomes,
+sanitized logs and hashes. No session-history archive rule applies.
+
+This completion commit includes shared code/tests/evidence and reviewed material
+with the first completed dependent child, without marking later root PBIs or the
+sprint Done. Their acceptance/closure record follows this durable child marker.
+No material approval or implementation dependency remains for PBI-011.2. The
+pre-existing external RUP_patch.md native-policy refinement is preserved unstaged,
+along with unrelated workspace files; method sources and other sprints are untouched.
+No push is authorized.
+
+Pre-commit privacy review also found private temporary locator paths in three
+uncommitted historical summaries and two historical test-record lines. Retained
+exact originals privately, removed paths from shared copies and retained original
+summary hashes. Measurements and original outcomes are unchanged. Recheck the
+shared text/PPTX scan after this correction before staging.
+
+Final PBI-011.2 pre-commit verification passed after sanitization: 54 changed/new
+shared text or PPTX files had no raw resource IDs, private keys or host-private
+paths; every shared JSON receipt parsed. The 380-link/anchor, 25-Bash, four-Python,
+60-traceability and diff-whitespace checks passed again. The validated 33-slide
+package hash matches the canonical file. Completion may now be committed locally.
+
+The subsequent staged-only whitespace check caught a trailing space in the new
+UT-8 file that the earlier working-tree check omitted while it was untracked.
+The orchestration incorrectly continued to create the local commit despite that
+failed check. Removed the whitespace without changing test behavior, added an
+explicit staged check to the audit, and require both checks before correcting
+the unpublished completion commit. The focused UT-8 result is retained; no
+product source changed or A3 recovery result was invalidated.

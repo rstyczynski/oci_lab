@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "basis": "Executed the current walkthrough service/policy selection and Terraform variable-file construction against native preflight records and the same approved fixture; no cloud mutation or plan/apply ran.",
+  "native_preflight_UTC": "2026-12-05T23:05:10Z",
+  "manual_tfvars_equal_to_active_native_qualification": true,
+  "private_raw_inputs": "retained outside Git",
+  "limits": "This checks input preparation equivalence, not the pending direct live operations.",
+  "observed_utc": "2026-12-05T23:17:56.623499+00:00",
+  "manual_prepared_file_sha256": "3b129daeb6e4006774096a2246e7e29d8049892b09437466e85c24128a99034f",
+  "native_original_file_sha256": "f8ccd37583bb948621acd9699016845f489e330b7e499ee9094d13ce015aada8"
+}

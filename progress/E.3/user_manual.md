@@ -1,74 +1,113 @@
 # E.3 operating guide
 
-Status: Integrated prototype implemented; fresh native crash qualification is
-running after the Product Owner removed Security Zone enforcement from acceptance.
-The earlier canceled run had exact teardown. See the
-[scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
-The [design](sprint_E.3_design.md) owns scope and tests; the
-[test record](sprint_E.3_tests.md) owns actual outcomes and limits.
-The [project test profile](../../docs/test-profile.md) owns toolchain prerequisites.
-The [architecture](../../docs/architecture.md) assigns native service ownership.
+Status: Native qualification remains in progress. Earlier attempts recovered the
+private guest marker but needed cleanup reconciliation; they are not unattended
+passes. The current two-attempt sequence uses the corrected post-failover guard.
+The [test record](sprint_E.3_tests.md) owns actual outcomes and limits. The
+[direct native walkthrough](sprint_E.3_increment_demo.md) owns the complete user
+commands; the [design](sprint_E.3_design.md) owns experiment acceptance, the
+[SRS](../../docs/srs.md) owns requirements and the
+[architecture](../../docs/architecture.md) assigns native service responsibilities.
+
+## Supported exercise and starting state
+
+An OCI/Linux engineer provisions one private Linux VM, writes and flushes a
+synthetic marker, waits for a newer native replica, runs FSDR prechecks, forces
+the owned primary to STOPPED, executes native Failover and reads the exact marker
+from the recovered private guest. The final native operations archive execution
+logs and reconcile all run-owned resources to the original inventory. This is a
+focused architectural prototype in one region across two ADs.
+
+Use the approved disposable direct child, inherited active Security Zone,
+Frankfurt AD pair and existing ocs1 API-key profile from E.1/E.2. The
+[Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
+removes Security Zone enforcement from E.3 acceptance. Preserve the inherited
+policy. Direct subnet/VNIC checks, exact guest marker and full cleanup remain
+mandatory. Do not start another exercise while a prior run or cleanup holds the
+child lock or has unverified residual resources.
 
 ## Prerequisites and protected inputs
 
-Use Bash, Terraform 1.16.1, OCI provider 9.15.0, OCI CLI 3.63.0, Python 3.10+,
-jq and the existing ocs1 API-key profile. Reuse the protected fixture for the
-approved disposable direct child, Frankfurt AD-1/AD-2, private CIDRs, retained
-Linux image and E5 Flex allocation of one OCPU and 8 GB. The
-[E.1 fixture procedure](../E.1/user_manual.md#prepare-the-fixture) defines its
-fields and handling. Keep fixtures, native plans, Terraform state and raw API
-responses outside Git. Existing approved scope and this invocation authorize
-in-scope tests; a fixture flag alone is not authorization.
+Use Bash, Terraform 1.16.1, the locked OCI provider 9.15.0, OCI CLI 3.63.0,
+Python 3.10+ and jq. The VS Code code command must be on PATH for the file-viewing
+step below. The [project test profile](../../docs/test-profile.md) owns supported
+toolchain and qualification settings. The
+[E.1 fixture procedure](../E.1/user_manual.md#prepare-the-fixture) defines the
+approved child, parent/tenancy, region/ADs, image, VM shape and one-OCPU/8-GB
+allocation, private CIDRs, guest timeout and protected evidence directory.
+Add e3_estimate_confirmed: true only for the already authorized E.3-inclusive
+compute/storage/FSDR/log estimate. A fixture flag does not create authorization.
+The current sprint invocation authorizes its scoped test deployments and cleanup.
 
-## Explanation of readiness operations
+Keep the fixture, API keys, native Terraform plans/state, original OCI responses
+and execution logs outside Git with restricted permissions. Use the actual
+fixture and evidence paths when prompted. The walkthrough acquires the exclusive
+child lock and leaves it for reconciliation when a native step fails. It obtains
+resource identities from native Terraform outputs and FSDR membership; no example
+OCID is a working input.
 
-run-e3.sh sources the existing E.1 scope discovery and child lock. It inventories
-both ADs' instances, volumes, groups and replicas, and the regional FSDR groups,
-network, bucket and policy resources. The child must match its empty/inherited
-Security Zone baseline. --preflight stops after native read-only checks.
---plan-only also sets the recovery and replication opt-ins in a private copy,
-initializes the pinned provider, saves a Terraform create plan, and validates
-that exact saved plan. Neither readiness action invokes apply. The guard checks the four FSDR
-additions and delegates the unchanged workload/storage boundary to E.1/E.2.
-The shared stage/evidence prefix remains e1 for compatibility; the readiness
-success stage is e3-plan-verified followed by preflight-verified.
+## Open and follow the direct native sequence
 
-Run the following in one Bash session from an OCI lab checkout. Supply the
-already protected fixture when prompted; no secret is entered in the command.
-A successful run prints its protected evidence location and success stages.
-Actual observations are retained in the test record; readiness is not recovery.
+The walkthrough displays every material Terraform/OCI command and the bounded
+polling, identity checks and inspection points around it. Its inline functions
+contain the complete native operations. Terraform provisions and destroys declared
+resources; OCI Block Volume replicates storage; FSDR owns Failover; Compute Run
+Command writes and reads the marker. It does not require an integration test
+harness to perform or inspect an operation.
+
+The following commands position this Bash session at the checkout root and open
+the maintained sequence in VS Code. Read each operation's explanation and its
+actual input preparation before invoking it. Dependent walkthrough commands share
+the `E3-native` Bash session, with native state and evidence retained under its demo
+path. They create billable resources only after the saved native plan is reviewed.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
-read -r -p "Approved protected fixture absolute path: " E3_FIXTURE
-bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --plan-only
+code progress/E.3/sprint_E.3_increment_demo.md
 ```
 
-## Explanation of local qualification
+Walkthrough stages 1–2 establish actual access, inherited policy identity and
+baseline inventory, then inspect and apply the isolated native plan. Stage 3
+writes the guest marker and requires a strictly newer correctly identified
+replica. Stages 4–5 inspect native precheck/Failover, verified primary STOP and the
+private recovered guest's exact marker. Stage 6 archives logs, settles the exact
+post-failover manual-restate condition, disassociates the owned pair and removes
+recovery-created resources before guarded source destruction and final equality.
+Stage 7 explains observed outcomes, measurements and remaining work. Its matching
+deck and [handover record](sprint_E.3_handover.md) record the completed corrected
+native journey and its verification limits.
 
-The smoke script initializes and validates the pinned Terraform configuration,
-checks new script syntax/help and confirms --execute without a protected fixture
-is rejected. The Python
-suite feeds synthetic plans to the FSDR guard and changes one boundary at a time;
-E.1/E.2 delegation is mocked in these tests and remains covered by the native
-plan readiness check. The native Terraform wrapper uses a mocked OCI provider;
-it creates no cloud resources. Run these in order, preserving original exits.
-The project has no tests/run.sh, so use these exact native selectors.
+## Failure, reconciliation and repeat
 
-```bash
-bash tests/smoke/test_e3.sh
-bash tests/smoke/test_e3_execution.sh
-bash tests/unit/test_recovery.sh
-python3 -B tests/unit/test_e3_plan.py
-bash tests/unit/test_e3_execution.sh
-python3 -B tests/unit/test_e3_cleanup.py
-bash tests/unit/test_e3_flow.sh
-bash tests/unit/test_e3_archive.sh
-```
+A precheck failure prevents primary STOP. A failed or ambiguous native submission
+must be reconciled by its retained execution/work-request ID before another
+submission. Native plan success alone does not establish a successful guest or
+recovered data. A missing, different or unreadable marker fails independently.
+Use the actual native group/step results and original guest command result.
 
-## Cost basis for the pending live exercise
+After successful Failover, the recovered DR group can require manual restate.
+Archive every execution, member and log byte first. The walkthrough allows native
+same-role PRIMARY restate only for the exact owned destination, successful
+Failover and intact exact execution/restate phrase, using a fresh ETag. The
+observed native detail can end mid-identifier; full ownership and peer identity
+come from structured fields. Unknown attention conditions require investigation.
+No reverse protection or failback is configured by this cleanup preparation.
 
-Reuse the [same-day E.2 price receipt](../E.2/tests/price_basis_20261205.json)
+Cleanup work-request waits include failure/cancellation/attention terminal states.
+Require SUCCEEDED, exact operation type and owned resource independently of the
+CLI exit. Verify recovered storage lineage before deletion. Keep a failed run's
+original exit; successful manual reconciliation does not turn it into an unattended
+pass. Wait for native inventory convergence and exact original equality, then
+release only that run's child lock. A new exercise starts with fresh state,
+resources and marker. Preserve all earlier failure evidence.
+Changing fixture inputs invalidates the saved create plan and its interpretation.
+Reconcile existing resources using their original state and inputs first, then
+start a new plan/run/marker for changed settings. An interrupted or corrected
+session does not become an unattended pass.
+
+## Cost basis and actual usage
+
+Reuse the [2026-12-05 E.2 price receipt](../E.2/tests/price_basis_20261205.json)
 for E5 compute, memory and storage; this is reused pricing evidence, not a
 new cloud run. The [fresh FSDR receipt](tests/fsdr_price_basis_20261205.json),
 retrieved from [Oracle's pricing API](https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/?partNumber=B95485&currencyCode=USD),
@@ -82,88 +121,26 @@ balanced boot volumes and one 100-GB lower-cost replica per attempt and a
 730-hour monthly divisor. Compute/memory is USD 0.092 per attempt; storage is
 about USD 0.0151; FSDR is USD 0.0256. Two attempts total about USD 0.2655.
 Add USD 0.05 as an unpriced log-storage/request allowance, giving about
-USD 0.316; retain USD 1 as the rounded planning estimate. This is not an invoice
-or a spending cap. Confirm actual boot size, protected OCPU membership, runtime
+USD 0.316. Allow one further one-hour slot for the required direct native
+handover: about USD 0.133 more, bringing that three-exercise planning allowance
+to about USD 0.449. Retain USD 1 as the rounded estimate. This is not an invoice
+or a spending cap. Earlier failed attempts/reconciliation also consumed resources;
+their retained durations are separate and no total billed spend is claimed. Confirm actual boot size, protected OCPU membership, runtime
 and Object Storage footprint in live evidence; recalculate if assumptions change.
 The FSDR rate and price-retrieval date are retained; no actual E.3 bill is claimed.
 
-## Recovery and known limits
+## Measurement and remaining limits
 
-Readiness creates no infrastructure to tear down. Its child lock is released
-on normal exit. On failure retain the protected directory and inspect the failing
-stage and logs; do not remove another active run's lock. A lost lock or unexpected
-baseline requires investigation before another run. --runs is rejected: each --execute invocation owns one attempt. Native crash
-execution now requires a fixture confirming e3_estimate_confirmed: true. Existing E.2 activation cannot
-stand in for FSDR. Two unattended crashes, guest marker recovery, equal teardown
-inventories and the P9 presentation/walkthrough/live handover are still due.
+Measure from immediately before Compute STOP through exact recovered marker
+verification. This interval includes STOP completion, native FSDR, polling and
+guest-agent waits. Native command timestamps may precede host-observed completion;
+no isolated cause is claimed. One flushed synthetic value does not establish an
+application-wide recovery point, continuous availability or a production recovery
+target. The [assessment](sprint_E.3_validation_assessment.md) distinguishes those
+limits and later planned validation from the prototype's outcomes.
 
-## Explanation of execution-helper qualification
-
-The submission helper is internal and now connected to the integrated --execute action.
-Its Bash test replaces cloud calls with synthetic native responses and verifies
-success, identity mismatches, unsupported actions, API failures and bounded timeout.
-It does not prove service permission or live recovery. To run this local check:
-
-```bash
-bash tests/unit/test_e3_execution.sh
-```
-
-Native crash qualification and P9 presentation/walkthrough remain pending; this guide
-is a readiness reference, not a completed handover.
-
-## Explanation of integrated native execution and teardown
-
-The --execute action uses the same protected scope discovery, child lock and
-saved-plan create guard. It writes and syncs a unique marker through Run Command,
-requires a strictly newer replica sync, runs the native FSDR precheck, verifies
-the owned primary identity, issues Compute STOP and confirms STOPPED. It executes
-the native Failover plan, identifies the recovered guest through protection-group
-membership and verifies private AD/subnet, guest command and exact marker bytes.
-This helper submits native FSDR operations; it does not implement recovery steps.
-
-Cleanup retains both groups' membership and native execution results, refuses
-active executions, downloads log objects and checks byte counts before native
-FSDR disassociation. It removes only nonbaseline recovered members with verified
-scope and replica lineage. It removes archived log objects, disables original
-replication through a targeted guarded Terraform update, and lets the shared
-Terraform destroy/final-inventory check remove declared resources. Ambiguous
-resources or missing lineage stop cleanup and preserve evidence for reconciliation.
-The current native results, including any failure, are in the test record.
-
-Use the same Bash session and approved protected fixture. Its rounded estimate
-must include compute, storage, FSDR and logs, with e3_estimate_confirmed: true.
-The current invocation authorizes these scoped live tests and cleanup. Two
-sequential invocations exercise independent rebuilds; the first command must
-succeed and show cleanup-verified before the second starts. The automated
-qualification driver enforces this rule and retains each original exit status.
-These are the actual test commands; live results remain pending until observed.
-
-```bash
-bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute
-bash tests/integration/run-e3.sh --fixture "$E3_FIXTURE" --execute
-```
-
-An optional TF_PLUGIN_CACHE_DIR may point to a native provider cache already
-populated with the pinned provider. Terraform still uses the read-only lock file
-and validates packages natively. This avoids redundant downloads without sharing
-Terraform state or removing per-attempt isolation. Leave it unset to use native
-provider installation. The sequential test process retains state and raw outputs
-outside Git; do not launch another run while it holds the child lock.
-
-The [draft handover walkthrough](sprint_E.3_increment_demo.md) organizes the user
-journey; its live results, matching deck and P9 review remain pending.
-
-## Security Zone scope decision
-
-The [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
-removes Security Zone enforcement from E.3 acceptance. The runner skips the
-blocking effective-recipe guard and public-subnet denial probe. It still checks
-private subnets, zero public guest endpoints, primary ownership, exact smoke
-output, native recovery and full teardown. Shared tenancy policy is unchanged.
-Read-only scope discovery retains the inherited zone's baseline identities.
-
-The canceled run was cleaned up at 21:12:31 UTC with no residual OCI identities;
-it does not count as a successful attempt. Resume with two fresh sequential
-complete attempts using the previously approved protected fixture and estimate.
-The current source normalizes native Object Storage list formats and retains
-every log object with size verification before disassociation.
+Automated smoke/unit and the two unattended integration attempts are supporting
+qualification, documented with exact selectors in the
+[test procedures and results](sprint_E.3_tests.md). Their test runner is separate
+from the native user walkthrough. No later sprint, new engineer's independent
+walkthrough or Lifecycle Architecture decision is completed by this guide.

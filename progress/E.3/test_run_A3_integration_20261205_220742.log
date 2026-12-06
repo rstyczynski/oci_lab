@@ -1,0 +1,23 @@
+Native E.3 retry; sanitized stage log. Raw responses/state remain private.
+2026-12-05T22:07:43Z preflight
+2026-12-05T22:08:15Z terraform-setup
+2026-12-05T22:10:41Z e3-private-network
+2026-12-05T22:10:45Z smoke-vm
+2026-12-05T22:28:17Z smoke-verified
+2026-12-05T22:28:17Z e3-marker-write
+2026-12-05T22:47:09Z e3-precheck-submit
+2026-12-05T22:48:00Z e3-precheck-succeeded
+2026-12-05T22:48:03Z e3-primary-stop
+2026-12-05T22:48:10Z e3-failover-submit
+2026-12-05T22:51:09Z e3-failover-succeeded
+2026-12-05T22:55:37Z e3-marker-verified
+2026-12-05T22:55:37Z cleanup
+2026-12-05T22:55:37Z e3-native-cleanup
+2026-12-05T22:57:46Z cleanup
+2026-12-05T22:57:46Z e3-native-cleanup
+2026-12-05T22:57:49Z e3-restate-recovered-group
+2026-12-05T22:57:54Z e3-reconcile-disassociate
+2026-12-05T23:04:14Z cleanup-verified
+Original runner exit: 1 at 2026-12-05T22:55:52.386777+00:00.
+Cause: native 255-character attention detail truncated its trailing group ID; exact structured ownership remained valid.
+Manual reconciliation exit: 0; exact initial/final inventories []; original failed attempt is not a pass.
