@@ -1,13 +1,13 @@
 provider "oci" {
   auth                = "APIKey"
-  config_file_profile = "ocs1"
+  config_file_profile = var.oci_profile
   region              = var.lab.region
 }
 
 provider "oci" {
   alias               = "cloud_guard"
   auth                = "APIKey"
-  config_file_profile = "ocs1"
+  config_file_profile = var.oci_profile
   region              = var.lab.reporting_region
 }
 

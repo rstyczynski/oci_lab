@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "observed_utc": "2026-12-06T09:42:37.831064+00:00",
+  "offline_checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/unit/test_e2_guard.py"
+      ],
+      "exit": 0,
+      "log": "check-00.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/unit/test_e1_guard.py"
+      ],
+      "exit": 0,
+      "log": "check-01.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/unit/test_e3_plan.py"
+      ],
+      "exit": 0,
+      "log": "check-02.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/unit/test_e2_plan.py"
+      ],
+      "exit": 0,
+      "log": "check-03.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/unit/test_e3_cleanup.py"
+      ],
+      "exit": 0,
+      "log": "check-04.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/unit/test_e3_policy.py"
+      ],
+      "exit": 0,
+      "log": "check-05.log"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/unit/test_e3_execution.sh"
+      ],
+      "exit": 0,
+      "log": "check-06.log"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/unit/test_e3_restate.sh"
+      ],
+      "exit": 0,
+      "log": "check-07.log"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/unit/test_e1_lifecycle.sh"
+      ],
+      "exit": 0,
+      "log": "check-08.log"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/unit/test_e2_lifecycle.sh"
+      ],
+      "exit": 0,
+      "log": "check-09.log"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/unit/test_e3_flow.sh"
+      ],
+      "exit": 0,
+      "log": "check-10.log"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/unit/test_e3_archive.sh"
+      ],
+      "exit": 0,
+      "log": "check-11.log"
+    }
+  ],
+  "readonly_shared_runner_preflight": "PASS",
+  "documentation": {
+    "observed_utc": "2026-12-06T09:42:37.429474+00:00",
+    "markdown_files": 25,
+    "local_targets_and_anchors": 424,
+    "E3_shell_blocks_syntax_checked": 25,
+    "embedded_python_blocks_compiled": 4,
+    "assigned_PBI_traceability_links": 60,
+    "diff_check_exit": 0,
+    "staged_diff_check_exit": 0,
+    "issues": [],
+    "passed": true
+  },
+  "current_native_walkthrough_blocks_match_executed_receipt": 21,
+  "presentation_command_syntax_blocks": 14,
+  "privacy_scan": {
+    "scoped_files_and_xml_parts": 110,
+    "raw_resource_ids_keys_host_paths_or_tokens_found": false
+  },
+  "raw_logs": "Protected local evidence retained outside Git"
+}

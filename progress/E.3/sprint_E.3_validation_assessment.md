@@ -103,12 +103,30 @@ and Construction decisions. Those assignments remain Planned in
 
 ## Measurements, cost and interpretation
 
+### Conclusions on Block Volume replication
+
+The three original qualification and handover runs measured **16.9–82.8 s**
+from host-observed marker write completion to OCI Block Volume's reported
+`time-last-synced`. The [manual walkthrough](tests/native_handover_20261206.json)
+measured **16.9 s**, [unattended run 1](tests/unattended_attempt_1_20261205.json)
+measured **36.0 s**, and [unattended run 2](tests/unattended_attempt_2_20261206.json)
+measured **82.8 s**. An [earlier run](tests/private_scope_live_receipt_20261205.json)
+measured **109.3 s** and recovered the exact marker. Its cleanup remained unverified.
+
+Subtract the host-observed completion timestamp from the replica's reported
+sync timestamp. This measures the elapsed time between those two records.
+E.3 verified the exact marker bytes after Failover. This supports the
+architecture's use of asynchronous Block Volume replication for the tested
+private cross-AD workload. The moment the marker became recoverable and a
+workload-wide recovery point remain unmeasured.
+
+### Recovery timing and cost
+
 For the first complete pass, host-observed source STOP start to exact marker
 verification was 487 seconds. Native precheck reported 42 seconds and native
 Failover 191 seconds. The broader interval includes Compute STOP completion,
-polling and guest-agent waits. Marker flush preceded STOP by about 246 seconds;
-the marker was about 733 seconds old at verification and replica metadata was
-about 36 seconds later than write completion. These measurements establish one
+polling and guest-agent waits. Marker flush preceded STOP by about 246 seconds.
+The marker was about 733 seconds old at verification. These measurements establish one
 flushed synthetic value's survival, not a production recovery target or an
 application-wide recovery point. Native event times can precede host observations;
 no unisolated service or host cause is asserted.

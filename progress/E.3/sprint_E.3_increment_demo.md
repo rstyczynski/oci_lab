@@ -1,10 +1,10 @@
 # E.3 increment walkthrough
 
-Verified direct native P9 walkthrough for the E.3 prototype. Terraform provisions
+Direct walkthrough for the E.3 prototype. Terraform provisions
 the disposable lab, Block Volume replicates its boot group, FSDR recovers the VM
 in the standby AD and Compute Run Command verifies its exact marker through the
-private service path. The corrected 21-block sequence completed with exact
-teardown in this chat; the initial timestamp-copy error and its repair remain
+private service path. The recorded 21-block run completed with exact teardown.
+The initial timestamp-copy error and its repair remain
 visible in the [handover](sprint_E.3_handover.md). This manual journey is separate
 from PBI-017's two passing unattended qualification attempts. The
 [test record](sprint_E.3_tests.md) owns results and the
@@ -20,13 +20,25 @@ in the handover and presentation receipt.
 This stage covers [UC-01](../../docs/srs.md#uc-01-prepare-the-lab) under [PBI-011](../../BACKLOG.md#pbi-011-build-an-executable-architectural-prototype) and [PBI-017](../../BACKLOG.md#pbi-017-rehearse-cross-ad-crash-failover-in-a-private-lab).
 
 Use Bash, Terraform 1.16.1, the locked OCI provider 9.15.0, OCI CLI 3.63.0,
-jq, Python 3 and the existing `ocs1` API-key profile. Reuse the
+jq, Python 3 and an approved OCI API-key profile. Reuse the
 [approved protected fixture](user_manual.md#prerequisites-and-protected-inputs)
-and confirm the child, Frankfurt AD pair, image, shape, private CIDRs,
+and confirm the child, region, AD pair, image, shape, private CIDRs,
 permissions and cost estimate. Start only after any previous execution and
 cleanup have finished. The commands below share one Bash session named `E3-native`. Stop at
 any failed command or unexpected result. Keep the fixture, state, plans,
 native responses and logs in the protected evidence directory.
+
+### Configuration
+
+Set the OCI API-key profile and the full name of the regional **All Services**
+service from your approved environment. The protected fixture supplies the
+region, compartment IDs, and other lab settings. OCI CLI reads
+`OCI_CLI_AUTH` and `OCI_CLI_PROFILE` for all commands in this Bash session.
+This section sets shared OCI and Terraform defaults, polling intervals, and
+the guest marker path. OCI uses 10-second connect and 60-second read timeouts
+with automatic retries disabled. The session bypasses local OCI CLI defaults.
+The fixture supplies the overall wait deadline. Commands show their target
+regions and Terraform root.
 
 These commands read fixture values, create a private evidence directory and
 take the same child lock used by qualification. Keep the lock if the session
@@ -34,16 +46,35 @@ ends before cleanup. Reconcile the retained evidence and release it only after
 confirming the original process has stopped and the child is back at baseline.
 The inline Python check resolves the actual fixture and evidence paths,
 including symlinks, before creating files. Native CLI calls use explicit API-key
-authentication and bounded network waits. Terraform receives an isolated data
-directory and a minimal environment so ambient CLI/provider overrides do not
-alter the reviewed operation.
+authentication and bounded network waits. The Terraform function starts each
+command with a clean environment and uses a data directory under the demo
+evidence path. Each command selects the Terraform root explicitly.
 
 ```bash
 set -euo pipefail
 umask 077
 cd "$(git rev-parse --show-toplevel)"
+read -r -p 'OCI API-key profile: ' OCI_CLI_PROFILE
+read -r -p 'Regional All Services service name: ' OCI_LAB_SERVICE_NAME
+export OCI_CLI_AUTH=api_key
+export OCI_CLI_RC_FILE=/dev/null
+OCI_LAB_CONNECTION_TIMEOUT=10
+OCI_LAB_READ_TIMEOUT=60
+guest_command_timeout=60
+guest_poll_interval=10
+resource_poll_interval=15
+terraform_lock_timeout=30s
+guest_marker_path=/var/tmp/oci-lab-e3-marker
+guest_marker_target=$(jq -rn --arg path "$guest_marker_path" '$path | @sh')
+oci() {
+    command oci --connection-timeout "$OCI_LAB_CONNECTION_TIMEOUT" \
+        --read-timeout "$OCI_LAB_READ_TIMEOUT" --no-retry "$@"
+}
+export OCI_CLI_PROFILE OCI_LAB_SERVICE_NAME
+: "${OCI_CLI_PROFILE:?Enter an OCI API-key profile}"
+: "${OCI_LAB_SERVICE_NAME:?Enter the regional All Services service name}"
 read -r -p 'Absolute path to the approved E.3 fixture: ' fixture
-jq -e '.region == "eu-frankfurt-1" and .primary_ad != .standby_ad
+jq -e '(.region | type == "string" and length > 0) and .primary_ad != .standby_ad
   and .e3_estimate_confirmed == true and (.estimated_run_cost | type == "number" and . > 0)
   and (.cost_currency | IN("EUR", "USD"))
   and (.guest_timeout | type == "number" and . == floor and . > 0 and . <= 14400)' "$fixture"
@@ -71,41 +102,38 @@ mkdir "$lock"
 demo=$(mktemp -d "$evidence_root/e3-demo.XXXXXXXX")
 printf 'Protected demo evidence: %s\n' "$demo"
 run_id=$(python3 -c 'from secrets import token_hex; print("e1-" + token_hex(12))')
-work=(oci --auth api_key --profile ocs1 --cli-rc-file /dev/null --region "$region"
-      --connection-timeout 10 --read-timeout 60 --no-retry)
-guard=(oci --auth api_key --profile ocs1 --cli-rc-file /dev/null --region "$reporting"
-       --connection-timeout 10 --read-timeout 60 --no-retry)
-export TF_DATA_DIR="$demo/tf-data"
-tf=(env -i HOME="$HOME" PATH="$PATH" TF_DATA_DIR="$demo/tf-data"
-    TF_IN_AUTOMATION=1 TF_INPUT=0 terraform -chdir=infra/lab)
+terraform() {
+    command env -i HOME="$HOME" PATH="$PATH" TF_DATA_DIR="$demo/tf-data" \
+        TF_IN_AUTOMATION=1 TF_INPUT=0 terraform "$@"
+}
 ```
 
 Read the compartment and ADs directly in OCI. Verify both are in the
 approved region, the child belongs to the active approved parent, and the child
-has no active subcompartments. Discover the active covering Security Zone through Cloud Guard at the child,
-parent and tenancy scopes, taking the nearest unambiguous active match. Record
+has no active subcompartments. Discover the active covering Security Zone through Cloud Guard at the child, parent and tenancy scopes, taking the nearest unambiguous active match. Record
 its zone and recipe IDs as the inherited baseline.
+
 E.3 preserves inherited policy and demonstrates private networking under
 the [scope decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05).
 
 ```bash
-"${work[@]}" iam compartment get --compartment-id "$parent" > "$demo/parent.json"
-"${work[@]}" iam compartment get --compartment-id "$child" > "$demo/child.json"
-jq -e --arg tenancy "$tenancy" '.data | .name == "rstyczynski"
-  and ."compartment-id" == $tenancy and ."lifecycle-state" == "ACTIVE"' "$demo/parent.json"
+oci --region "$region" iam compartment get --compartment-id "$parent" > "$demo/parent.json"
+oci --region "$region" iam compartment get --compartment-id "$child" > "$demo/child.json"
+jq -e --arg parent "$parent" --arg tenancy "$tenancy" '
+  .data | .id == $parent and ."compartment-id" == $tenancy and ."lifecycle-state" == "ACTIVE"' "$demo/parent.json"
 jq -e --arg parent "$parent" '.data | ."compartment-id" == $parent
   and ."lifecycle-state" == "ACTIVE"' "$demo/child.json"
-"${work[@]}" iam compartment list --compartment-id "$child" --all > "$demo/children.json"
+oci --region "$region" iam compartment list --compartment-id "$child" --all > "$demo/children.json"
 [[ -s "$demo/children.json" ]] || printf '{"data":[]}\n' > "$demo/children.json"
 jq -e '[(.data // [])[] | select(."lifecycle-state" != "DELETED")] | length == 0' "$demo/children.json"
-"${work[@]}" iam availability-domain list --compartment-id "$tenancy" > "$demo/ads.json"
+oci --region "$region" iam availability-domain list --compartment-id "$tenancy" > "$demo/ads.json"
 jq -e --arg a "$primary_ad" --arg b "$standby_ad" '[.data[].name]
   | index($a) != null and index($b) != null' "$demo/ads.json"
-"${guard[@]}" cloud-guard configuration get --compartment-id "$tenancy" |
+oci --region "$reporting" cloud-guard configuration get --compartment-id "$tenancy" |
     jq -e --arg region "$reporting" '.data | .status == "ENABLED" and ."reporting-region" == $region'
 zone=
 for scope in "$child" "$parent" "$tenancy"; do
-    "${guard[@]}" cloud-guard security-zone-collection list-security-zones \
+    oci --region "$reporting" cloud-guard security-zone-collection list-security-zones \
         --compartment-id "$scope" --is-required-security-zones-in-subtree false --all \
         > "$demo/zone-candidates.json"
     if [[ ! -s "$demo/zone-candidates.json" ]]; then
@@ -115,7 +143,7 @@ for scope in "$child" "$parent" "$tenancy"; do
       select(."compartment-id"==$scope and ."lifecycle-state"!="DELETED") | .id' \
         "$demo/zone-candidates.json" > "$demo/zone-candidates.ids"
     while IFS= read -r candidate; do
-        "${guard[@]}" cloud-guard security-zone get --security-zone-id "$candidate" \
+        oci --region "$reporting" cloud-guard security-zone get --security-zone-id "$candidate" \
             > "$demo/zone-candidate.json"
         if jq -e --arg child "$child" '.data | ."compartment-id"==$child or
           ((."inherited-by-compartments" // []) | index($child)!=null)' "$demo/zone-candidate.json"; then
@@ -127,7 +155,7 @@ for scope in "$child" "$parent" "$tenancy"; do
     [[ -z "$zone" ]] || break
 done
 [[ -n "$zone" ]]
-"${guard[@]}" cloud-guard security-zone get --security-zone-id "$zone" > "$demo/zone-before.json"
+oci --region "$reporting" cloud-guard security-zone get --security-zone-id "$zone" > "$demo/zone-before.json"
 jq -e --arg child "$child" '.data | ."lifecycle-state" == "ACTIVE"
   and (."compartment-id" == $child or ((."inherited-by-compartments" // []) | index($child) != null))' \
   "$demo/zone-before.json"
@@ -142,29 +170,33 @@ the explicit size checks normalize only that successful empty result to data [].
 An API error still stops the shell. A paginated search requires reconciliation first.
 
 ```bash
-namespace=$("${work[@]}" os ns get --compartment-id "$child" --query data --raw-output)
+namespace=$(oci --region "$region" os ns get --compartment-id "$child" --query data --raw-output)
 inventory() {
     local phase=$1 ad index=0 search_region record
     local dir="$demo/inventory-$phase"
     mkdir "$dir"
-    "${work[@]}" compute instance list --compartment-id "$child" --all > "$dir/instances.json"
-    "${work[@]}" network vcn list --compartment-id "$child" --all > "$dir/vcns.json"
-    "${work[@]}" network subnet list --compartment-id "$child" --all > "$dir/subnets.json"
-    "${work[@]}" network service-gateway list --compartment-id "$child" --all > "$dir/gateways.json"
-    "${work[@]}" iam policy list --compartment-id "$child" --all > "$dir/policies.json"
-    "${work[@]}" os bucket list --compartment-id "$child" --namespace-name "$namespace" --all > "$dir/buckets.json"
-    "${work[@]}" disaster-recovery dr-protection-group list --compartment-id "$child" --all > "$dir/dr-groups.json"
+    oci --region "$region" compute instance list --compartment-id "$child" --all > "$dir/instances.json"
+    oci --region "$region" network vcn list --compartment-id "$child" --all > "$dir/vcns.json"
+    oci --region "$region" network subnet list --compartment-id "$child" --all > "$dir/subnets.json"
+    oci --region "$region" network service-gateway list --compartment-id "$child" --all > "$dir/gateways.json"
+    oci --region "$region" iam policy list --compartment-id "$child" --all > "$dir/policies.json"
+    oci --region "$region" \
+        os bucket list --compartment-id "$child" --namespace-name "$namespace" --all > "$dir/buckets.json"
+    oci --region "$region" \
+        disaster-recovery dr-protection-group list --compartment-id "$child" --all > "$dir/dr-groups.json"
     for ad in "$primary_ad" "$standby_ad"; do
         index=$((index + 1))
-        "${work[@]}" bv boot-volume list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/boot-$index.json"
-        "${work[@]}" bv volume list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/block-$index.json"
-        "${work[@]}" bv volume-group list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/groups-$index.json"
-        "${work[@]}" bv volume-group-replica list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/replicas-$index.json"
+        oci --region "$region" \
+            bv boot-volume list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/boot-$index.json"
+        oci --region "$region" \
+            bv volume list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/block-$index.json"
+        oci --region "$region" \
+            bv volume-group list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/groups-$index.json"
+        oci --region "$region" \
+            bv volume-group-replica list --compartment-id "$child" --availability-domain "$ad" --all > "$dir/replicas-$index.json"
     done
     for search_region in $(printf '%s\n' "$region" "$reporting" | sort -u); do
-        oci --auth api_key --profile ocs1 --cli-rc-file /dev/null --region "$search_region" \
-            --connection-timeout 10 --read-timeout 60 --no-retry \
-            search resource structured-search --limit 100 \
+        oci --region "$search_region" search resource structured-search --limit 100 \
             --query-text "query all resources where compartmentId = '$child'" > "$dir/search-$search_region.json"
         [[ -s "$dir/search-$search_region.json" ]] ||
             printf '{"data":[]}\n' > "$dir/search-$search_region.json"
@@ -196,15 +228,15 @@ This stage covers private provisioning in [UC-01](../../docs/srs.md#uc-01-prepar
 
 The Terraform root owns the private VCN, source VM, boot group replica,
 log bucket, DR protection groups and standby Failover plan. Read the
-Frankfurt service endpoint and the provider input IDs. The policy IDs
+configured regional service endpoint and the provider input IDs. The policy IDs
 satisfy the existing Terraform input schema. `create_security_zone: false`
 preserves the inherited zone and recipe.
 
 ```bash
-"${work[@]}" network service list --all > "$demo/services.json"
-service=$(jq -ce '[.data[] | select(.name == "All FRA Services In Oracle Services Network")]
+oci --region "$region" network service list --all > "$demo/services.json"
+service=$(jq -ce --arg name "$OCI_LAB_SERVICE_NAME" '[.data[] | select(.name == $name)]
   | select(length == 1) | .[0] | {service_id:.id,service_cidr:."cidr-block"}' "$demo/services.json")
-"${guard[@]}" cloud-guard security-policy-collection list-security-policies \
+oci --region "$reporting" cloud-guard security-policy-collection list-security-policies \
     --compartment-id "$tenancy" --all > "$demo/policy-catalog.json"
 policies=$(jq -ce '
   ["deny_db_instance_public_access","deny_public_exposure_of_security_zone_instances",
@@ -214,15 +246,16 @@ policies=$(jq -ce '
     | select(.key as $name | $names | index($name))]
   | select(length == 4 and ([.[].key]|sort) == $names and ([.[].value]|unique|length) == 4)
   | from_entries' "$demo/policy-catalog.json")
-jq --arg run "$run_id" --arg ns "$namespace" --argjson service "$service" --argjson policies "$policies" '
-  {lab: ({compartment_id,region,reporting_region,primary_ad,standby_ad,shape,ocpus,memory_in_gbs,
+jq --arg profile "$OCI_CLI_PROFILE" --arg run "$run_id" --arg ns "$namespace" --argjson service "$service" --argjson policies "$policies" '
+  {oci_profile:$profile,
+   lab: ({compartment_id,region,reporting_region,primary_ad,standby_ad,shape,ocpus,memory_in_gbs,
      image_id,vcn_cidr,primary_cidr,standby_cidr} + $service
      + {run_id:$run, namespace:$ns, security_policy_ids:$policies}),
    public_workload:false, create_security_zone:false,
    enable_recovery:true, enable_volume_replication:true}' "$fixture" > "$demo/lab.tfvars.json"
-"${tf[@]}" init -input=false -lockfile=readonly -backend-config="path=$demo/terraform.tfstate"
-"${tf[@]}" plan -input=false -var-file="$demo/lab.tfvars.json" -out="$demo/create.tfplan"
-"${tf[@]}" show "$demo/create.tfplan"
+terraform -chdir=infra/lab init -lockfile=readonly -backend-config="path=$demo/terraform.tfstate"
+terraform -chdir=infra/lab plan -var-file="$demo/lab.tfvars.json" -out="$demo/create.tfplan"
+terraform -chdir=infra/lab show "$demo/create.tfplan"
 ```
 
 Expect 13 creates and zero changes or destroys. Read the saved plan and verify
@@ -236,8 +269,8 @@ Use the outputs to inspect what was actually created. This demonstrates
 PBI-011 and private placement under UC-01.
 
 ```bash
-"${tf[@]}" apply "$demo/create.tfplan"
-"${tf[@]}" output -json lab > "$demo/lab.json"
+terraform -chdir=infra/lab apply "$demo/create.tfplan"
+terraform -chdir=infra/lab output -json lab > "$demo/lab.json"
 primary=$(jq -er .primary_id "$demo/lab.json")
 vcn=$(jq -er .vcn_id "$demo/lab.json")
 primary_subnet=$(jq -er .primary_subnet_id "$demo/lab.json")
@@ -249,13 +282,13 @@ standby_dr=$(jq -er .standby_group_id "$demo/lab.json")
 plan=$(jq -er .failover_plan_id "$demo/lab.json")
 bucket=$(jq -er .bucket_name "$demo/lab.json")
 for subnet in "$primary_subnet" "$standby_subnet"; do
-    "${work[@]}" network subnet get --subnet-id "$subnet" |
+    oci --region "$region" network subnet get --subnet-id "$subnet" |
         jq -e --arg child "$child" --arg vcn "$vcn" '.data
           | select(."compartment-id" == $child and ."vcn-id" == $vcn
                    and ."prohibit-public-ip-on-vnic" == true)
           | {name:."display-name", public_ip_prohibited:."prohibit-public-ip-on-vnic"}'
 done
-"${work[@]}" compute instance list-vnics --instance-id "$primary" --all |
+oci --region "$region" compute instance list-vnics --instance-id "$primary" --all |
     jq -e --arg subnet "$primary_subnet" '.data | select(length == 1) | .[0]
       | select(."is-primary" and ."subnet-id" == $subnet and ."public-ip" == null
                and ((."ipv6-addresses" // []) | length == 0)) | ."private-ip"'
@@ -275,12 +308,12 @@ as the replica freshness boundary.
 ```bash
 marker="$run_id-e3-marker"
 printf '%s' "$marker" > "$demo/marker-expected"
-write_script="set -eu; umask 077; printf '%s' '$marker' > /var/tmp/oci-lab-e3-marker; "
-write_script+="sync; cat /var/tmp/oci-lab-e3-marker"
+write_script="set -eu; umask 077; printf '%s' '$marker' > $guest_marker_target; "
+write_script+="sync; cat $guest_marker_target"
 target=$(jq -nc --arg vm "$primary" '{instanceId:$vm}')
 content=$(jq -nc --arg script "$write_script" '{source:{sourceType:"TEXT",text:$script},output:{outputType:"TEXT"}}')
-"${work[@]}" instance-agent command create --compartment-id "$child" \
-    --display-name "$run_id-marker-write" --timeout-in-seconds 60 \
+oci --region "$region" instance-agent command create --compartment-id "$child" \
+    --display-name "$run_id-marker-write" --timeout-in-seconds "$guest_command_timeout" \
     --target "$target" --content "$content" \
     > "$demo/marker-command.json"
 write_id=$(jq -er --arg vm "$primary" '.data | select(.target."instance-id" == $vm) | .id' "$demo/marker-command.json")
@@ -295,7 +328,7 @@ newline.
 wait_for_guest() {
     local id=$1 vm=$2 record=$3 state deadline=$((SECONDS + timeout))
     while (( SECONDS < deadline )); do
-        "${work[@]}" instance-agent command-execution get --command-id "$id" --instance-id "$vm" > "$record"
+        oci --region "$region" instance-agent command-execution get --command-id "$id" --instance-id "$vm" > "$record"
         state=$(jq -er --arg vm "$vm" --arg id "$id" '.data
           | select(."instance-id" == $vm and ."instance-agent-command-id" == $id) | ."lifecycle-state"' "$record")
         printf 'Run Command: %s\n' "$state"
@@ -303,7 +336,7 @@ wait_for_guest() {
             SUCCEEDED) return 0 ;;
             FAILED|TIMED_OUT|CANCELED) return 1 ;;
         esac
-        sleep 10
+        sleep "$guest_poll_interval"
     done
     printf 'Run Command deadline reached. Inspect %s\n' "$record" >&2
     return 1
@@ -321,30 +354,42 @@ subsecond precision and time zones. Stop at the fixture deadline if a
 newer sync has not appeared.
 
 ```bash
-wait_for_replica() {
-    local replica_deadline=$((SECONDS + timeout))
-    while :; do
-        "${work[@]}" bv volume-group-replica get --volume-group-replica-id "$replica" > "$demo/replica.json"
-        jq -e --arg id "$replica" --arg source "$source_group" --arg ad "$standby_ad" '.data
-          | .id == $id and ."volume-group-id" == $source and ."availability-domain" == $ad' "$demo/replica.json"
-        if jq -er '.data | select(."lifecycle-state" == "AVAILABLE")
-          | ."time-last-synced" | select(type == "string")' "$demo/replica.json" > "$demo/last-sync" &&
-          python3 -c 'from datetime import datetime; import sys
+replica_deadline=$((SECONDS + timeout))
+while :; do
+    oci --region "$region" bv volume-group-replica get --volume-group-replica-id "$replica" > "$demo/replica.json"
+    jq -e --arg id "$replica" --arg source "$source_group" --arg ad "$standby_ad" '.data
+      | .id == $id and ."volume-group-id" == $source and ."availability-domain" == $ad' "$demo/replica.json"
+    if jq -er '.data | select(."lifecycle-state" == "AVAILABLE")
+      | ."time-last-synced" | select(type == "string")' "$demo/replica.json" > "$demo/last-sync" &&
+      python3 -c 'from datetime import datetime; import sys
 marker, replica = (datetime.fromisoformat(x.replace("Z", "+00:00")) for x in sys.argv[1:])
 if replica <= marker:
     raise SystemExit(1)
 print(replica.isoformat())' "$(cat "$demo/marker-completed-at")" "$(cat "$demo/last-sync")"; then
-            break
-        fi
-        if (( SECONDS >= replica_deadline )); then
-            printf 'No strictly newer replica sync within the fixture deadline.\n' >&2
-            return 1
-        fi
-        sleep 15
-    done
-}
-wait_for_replica
+        break
+    fi
+    if (( SECONDS >= replica_deadline )); then
+        printf 'No strictly newer replica sync within the fixture deadline.\n' >&2
+        exit 1
+    fi
+    sleep "$resource_poll_interval"
+done
 ```
+
+### Observed Block Volume sync intervals
+
+The three original qualification and handover runs measured **16.9–82.8 s**
+from host-observed marker write completion to OCI Block Volume's reported
+`time-last-synced`. The [manual walkthrough](tests/native_handover_20261206.json)
+measured **16.9 s**, [unattended run 1](tests/unattended_attempt_1_20261205.json)
+measured **36.0 s**, and [unattended run 2](tests/unattended_attempt_2_20261206.json)
+measured **82.8 s**. An [earlier run](tests/private_scope_live_receipt_20261205.json)
+measured **109.3 s**, recovered the exact marker, and left cleanup unverified.
+
+The interval uses the host's observation of marker completion and the
+replica's reported sync timestamp. The experiment did not measure the exact
+instant the marker became recoverable. The exact byte comparison after
+Failover verifies that the marker survived.
 
 ## 4. Run FSDR prechecks, stop the source and execute Failover
 
@@ -359,24 +404,24 @@ the plan and protection group, and prints each observed state. A failed, ambiguo
 execution requires inspection and reconciliation before another submission.
 
 ```bash
-"${work[@]}" disaster-recovery dr-plan get --dr-plan-id "$plan" > "$demo/failover-plan.json"
+oci --region "$region" disaster-recovery dr-plan get --dr-plan-id "$plan" > "$demo/failover-plan.json"
 jq -e --arg plan "$plan" --arg group "$standby_dr" '.data | .id == $plan
   and ."dr-protection-group-id" == $group and .type == "FAILOVER"
   and ."lifecycle-state" == "ACTIVE"' "$demo/failover-plan.json"
-"${work[@]}" disaster-recovery dr-plan-execution create-failover-precheck \
+oci --region "$region" disaster-recovery dr-plan-execution create-failover-precheck \
     --plan-id "$plan" --display-name "$run_id-precheck" > "$demo/precheck-submit.json"
 precheck=$(jq -er .data.id "$demo/precheck-submit.json")
 wait_for_fsdr() {
     local id=$1 record=$2 state deadline=$((SECONDS + timeout))
     while (( SECONDS < deadline )); do
-        "${work[@]}" disaster-recovery dr-plan-execution get --dr-plan-execution-id "$id" > "$record"
+        oci --region "$region" disaster-recovery dr-plan-execution get --dr-plan-execution-id "$id" > "$record"
         state=$(jq -er --arg id "$id" --arg plan "$plan" --arg group "$standby_dr" '.data
           | select(.id == $id and ."plan-id" == $plan and ."dr-protection-group-id" == $group)
           | ."lifecycle-state"' "$record")
         printf 'FSDR: %s\n' "$state"
         case "$state" in
             SUCCEEDED) return 0 ;;
-            ACCEPTED|IN_PROGRESS|WAITING) sleep 15 ;;
+            ACCEPTED|IN_PROGRESS|WAITING) sleep "$resource_poll_interval" ;;
             *) return 1 ;;
         esac
     done
@@ -392,17 +437,17 @@ the confirmed disposable source VM. Wait for `STOPPED` and independently read
 that state before requesting recovery on the standby protection group.
 
 ```bash
-"${work[@]}" compute instance get --instance-id "$primary" > "$demo/source-before-stop.json"
+oci --region "$region" compute instance get --instance-id "$primary" > "$demo/source-before-stop.json"
 jq -e --arg id "$primary" --arg child "$child" --arg ad "$primary_ad" --arg run "$run_id" '.data
   | .id == $id and ."compartment-id" == $child and ."availability-domain" == $ad
     and ."freeform-tags"."oci-lab-e1-run" == $run and ."lifecycle-state" == "RUNNING"' \
     "$demo/source-before-stop.json"
 date -u '+%Y-%m-%dT%H:%M:%SZ' > "$demo/stop-started-at"
-"${work[@]}" compute instance action --instance-id "$primary" --action STOP \
+oci --region "$region" compute instance action --instance-id "$primary" --action STOP \
     --wait-for-state STOPPED --max-wait-seconds "$timeout" > "$demo/source-stop.json"
-"${work[@]}" compute instance get --instance-id "$primary" |
+oci --region "$region" compute instance get --instance-id "$primary" |
     jq -e --arg id "$primary" '.data | .id == $id and ."lifecycle-state" == "STOPPED"'
-"${work[@]}" disaster-recovery dr-plan-execution create-failover \
+oci --region "$region" disaster-recovery dr-plan-execution create-failover \
     --plan-id "$plan" --display-name "$run_id-failover" > "$demo/failover-submit.json"
 failover=$(jq -er .data.id "$demo/failover-submit.json")
 wait_for_fsdr "$failover" "$demo/failover.json"
@@ -416,7 +461,7 @@ group's **Plan executions** in OCI Console. A failed step requires retaining its
 native evidence and reconciling its resources before another submission.
 
 ```bash
-"${work[@]}" disaster-recovery dr-plan-execution get --dr-plan-execution-id "$failover" \
+oci --region "$region" disaster-recovery dr-plan-execution get --dr-plan-execution-id "$failover" \
     > "$demo/failover-final.json"
 jq '.data | {state:."lifecycle-state", groups:[."group-executions"[] |
   {name:."display-name", status, steps:[."step-executions"[] | {status}]}]}' "$demo/failover-final.json"
@@ -467,26 +512,25 @@ VNIC. Then use Compute Run Command to read the Linux marker from that VM.
 This demonstrates UC-02 and UC-05 under PBI-017.
 
 ```bash
-"${work[@]}" disaster-recovery dr-protection-group get --dr-protection-group-id "$standby_dr" \
+oci --region "$region" disaster-recovery dr-protection-group get --dr-protection-group-id "$standby_dr" \
     > "$demo/recovered-group.json"
 recovered=$(jq -er --arg group "$standby_dr" --arg primary "$primary" '.data
   | select(.id == $group)
   | [.members[] | select(."member-type" == "COMPUTE_INSTANCE_MOVABLE") | ."member-id"]
   | select(length == 1 and .[0] != $primary) | .[0]' "$demo/recovered-group.json")
 jq -e --arg id "$recovered" 'index($id) == null' "$demo/before.json"
-"${work[@]}" compute instance get --instance-id "$recovered" |
+oci --region "$region" compute instance get --instance-id "$recovered" |
     jq -e --arg id "$recovered" --arg child "$child" --arg ad "$standby_ad" '.data
       | select(.id == $id and ."compartment-id" == $child and ."availability-domain" == $ad
                and ."lifecycle-state" == "RUNNING") | ."availability-domain"'
-"${work[@]}" compute instance list-vnics --instance-id "$recovered" --all |
+oci --region "$region" compute instance list-vnics --instance-id "$recovered" --all |
     jq -e --arg subnet "$standby_subnet" '.data | select(length == 1) | .[0]
       | select(."is-primary" and ."subnet-id" == $subnet and ."public-ip" == null
                and ((."ipv6-addresses" // []) | length == 0)) | ."private-ip"'
 target=$(jq -nc --arg vm "$recovered" '{instanceId:$vm}')
-content='{"source":{"sourceType":"TEXT","text":"cat /var/tmp/oci-lab-e3-marker"},
-"output":{"outputType":"TEXT"}}'
-"${work[@]}" instance-agent command create --compartment-id "$child" \
-    --display-name "$run_id-marker-read" --timeout-in-seconds 60 \
+content=$(jq -nc --arg script "cat $guest_marker_target" '{source:{sourceType:"TEXT",text:$script},output:{outputType:"TEXT"}}')
+oci --region "$region" instance-agent command create --compartment-id "$child" \
+    --display-name "$run_id-marker-read" --timeout-in-seconds "$guest_command_timeout" \
     --target "$target" --content "$content" \
     > "$demo/read-command.json"
 read_id=$(jq -er --arg vm "$recovered" '.data | select(.target."instance-id" == $vm) | .id' "$demo/read-command.json")
@@ -524,10 +568,11 @@ replica. Stop before cleanup if ownership, membership or lineage is ambiguous.
 
 ```bash
 for id in "$primary_dr" "$standby_dr"; do
-    "${work[@]}" disaster-recovery dr-protection-group get --dr-protection-group-id "$id" > "$demo/group-$id.json"
+    oci --region "$region" \
+        disaster-recovery dr-protection-group get --dr-protection-group-id "$id" > "$demo/group-$id.json"
     jq -e --arg id "$id" --arg child "$child" --arg run "$run_id" '.data | .id == $id
       and ."compartment-id" == $child and ."freeform-tags"."oci-lab-e1-run" == $run' "$demo/group-$id.json"
-    "${work[@]}" disaster-recovery dr-plan-execution list --dr-protection-group-id "$id" --all \
+    oci --region "$region" disaster-recovery dr-plan-execution list --dr-protection-group-id "$id" --all \
         > "$demo/executions-$id.json"
     [[ -s "$demo/executions-$id.json" ]] || printf '{"data":[]}\n' > "$demo/executions-$id.json"
     jq -e '.data | if type == "array" then . else .items end
@@ -539,13 +584,13 @@ jq -e --arg peer "$standby_dr" '.data."peer-id" == $peer' "$demo/group-$primary_
 recovered_group=$(jq -er --arg source "$source_group" '[.data.members[]
   | select(."member-type" == "VOLUME_GROUP") | ."member-id"]
   | select(length == 1 and .[0] != $source) | .[0]' "$demo/group-$standby_dr.json")
-"${work[@]}" bv volume-group get --volume-group-id "$recovered_group" > "$demo/recovered-volume-group.json"
+oci --region "$region" bv volume-group get --volume-group-id "$recovered_group" > "$demo/recovered-volume-group.json"
 recovered_boot=$(jq -er --arg child "$child" --arg ad "$standby_ad" --arg replica "$replica" '.data
   | select(."compartment-id" == $child and ."availability-domain" == $ad
            and ."lifecycle-state" == "AVAILABLE" and ."source-details".type == "volumeGroupReplicaId"
            and ."source-details"."volume-group-replica-id" == $replica)
   | ."volume-ids" | select(length == 1) | .[0]' "$demo/recovered-volume-group.json")
-"${work[@]}" bv boot-volume get --boot-volume-id "$recovered_boot" |
+oci --region "$region" bv boot-volume get --boot-volume-id "$recovered_boot" |
     jq -e --arg group "$recovered_group" --arg child "$child" --arg ad "$standby_ad" '.data
       | ."volume-group-id" == $group and ."compartment-id" == $child
         and ."availability-domain" == $ad and ."lifecycle-state" == "AVAILABLE"'
@@ -562,7 +607,8 @@ native execution logs, so finish the archive first.
 [[ "$bucket" == "$run_id-logs" ]]
 mkdir "$demo/fsdr-archive"
 list_objects() {
-    "${work[@]}" os object list --bucket-name "$bucket" --namespace-name "$namespace" --fields name,size --all |
+    oci --region "$region" \
+        os object list --bucket-name "$bucket" --namespace-name "$namespace" --fields name,size --all |
         jq -e 'if (.data|type) == "array" then .data
           elif (.data.objects?|type) == "array" then .data.objects
           elif (.objects|type) == "array" then .objects
@@ -573,7 +619,7 @@ list_objects > "$demo/fsdr-archive/objects.json"
 for ((i=0; i<$(jq length "$demo/fsdr-archive/objects.json"); i++)); do
     object=$(jq -er --argjson i "$i" '.[$i].name' "$demo/fsdr-archive/objects.json")
     size=$(jq -er --argjson i "$i" '.[$i].size' "$demo/fsdr-archive/objects.json")
-    "${work[@]}" os object get --bucket-name "$bucket" --namespace-name "$namespace" \
+    oci --region "$region" os object get --bucket-name "$bucket" --namespace-name "$namespace" \
         --name "$object" --file "$demo/fsdr-archive/object-$i" > "$demo/fsdr-archive/receipt-$i.json"
     [[ $(wc -c < "$demo/fsdr-archive/object-$i") -eq "$size" ]]
 done
@@ -592,7 +638,7 @@ CLI exit. Settle both peers before submitting the first disassociation.
 
 ```bash
 for id in "$primary_dr" "$standby_dr"; do
-    "${work[@]}" disaster-recovery dr-protection-group get --dr-protection-group-id "$id" \
+    oci --region "$region" disaster-recovery dr-protection-group get --dr-protection-group-id "$id" \
         > "$demo/current-$id.json"
     jq -e --arg id "$id" --arg child "$child" --arg run "$run_id" '.data | .id==$id
       and ."compartment-id"==$child and ."freeform-tags"."oci-lab-e1-run"==$run' "$demo/current-$id.json"
@@ -606,7 +652,7 @@ for id in "$primary_dr" "$standby_dr"; do
           and (."life-cycle-details" | type=="string"
             and contains("Failover DR Plan Execution ["+$execution+"] requires manual restate"))' "$demo/current-$id.json"
         etag=$(jq -er .etag "$demo/current-$id.json")
-        "${work[@]}" disaster-recovery dr-protection-group update-role \
+        oci --region "$region" disaster-recovery dr-protection-group update-role \
             --dr-protection-group-id "$id" --role PRIMARY --if-match "$etag" \
             --wait-for-state SUCCEEDED --wait-for-state FAILED --wait-for-state CANCELED \
             --wait-for-state NEEDS_ATTENTION --max-wait-seconds "$timeout" > "$demo/restate.json"
@@ -618,7 +664,7 @@ for id in "$primary_dr" "$standby_dr"; do
     fi
 done
 for id in "$primary_dr" "$standby_dr"; do
-    "${work[@]}" disaster-recovery dr-protection-group get --dr-protection-group-id "$id" \
+    oci --region "$region" disaster-recovery dr-protection-group get --dr-protection-group-id "$id" \
         > "$demo/active-$id.json"
     peer=$primary_dr
     [[ "$id" == "$standby_dr" ]] || peer=$standby_dr
@@ -634,18 +680,18 @@ were verified above. Terraform owns the source-side objects and will remove
 them separately. Inspect each native terminal state before proceeding.
 
 ```bash
-"${work[@]}" disaster-recovery dr-protection-group disassociate --type DEFAULT \
+oci --region "$region" disaster-recovery dr-protection-group disassociate --type DEFAULT \
     --dr-protection-group-id "$standby_dr" --wait-for-state SUCCEEDED --wait-for-state FAILED \
     --wait-for-state CANCELED --wait-for-state NEEDS_ATTENTION \
     --max-wait-seconds "$timeout" > "$demo/disassociate.json"
 jq -e --arg id "$standby_dr" '.data | .status=="SUCCEEDED"
   and ."operation-type"=="DISASSOCIATE_DR_PROTECTION_GROUP"
   and any(.resources[]; .identifier==$id)' "$demo/disassociate.json"
-"${work[@]}" compute instance terminate --instance-id "$recovered" --preserve-boot-volume true \
+oci --region "$region" compute instance terminate --instance-id "$recovered" --preserve-boot-volume true \
     --force --wait-for-state TERMINATED --max-wait-seconds "$timeout"
-"${work[@]}" bv volume-group delete --volume-group-id "$recovered_group" --force \
+oci --region "$region" bv volume-group delete --volume-group-id "$recovered_group" --force \
     --wait-for-state TERMINATED --max-wait-seconds "$timeout"
-"${work[@]}" bv boot-volume delete --boot-volume-id "$recovered_boot" --force \
+oci --region "$region" bv boot-volume delete --boot-volume-id "$recovered_boot" --force \
     --wait-for-state TERMINATED --max-wait-seconds "$timeout"
 ```
 
@@ -661,7 +707,8 @@ jq -e --slurpfile archived "$demo/fsdr-archive/objects.json" \
 jq -er '.[].name' "$demo/remaining-objects.json" > "$demo/remaining-object-names" ||
     jq -e 'length == 0' "$demo/remaining-objects.json"
 while IFS= read -r object; do
-    "${work[@]}" os object delete --bucket-name "$bucket" --namespace-name "$namespace" --name "$object" --force
+    oci --region "$region" \
+        os object delete --bucket-name "$bucket" --namespace-name "$namespace" --name "$object" --force
 done < "$demo/remaining-object-names"
 list_objects | jq -e 'length == 0'
 ```
@@ -675,42 +722,39 @@ have already removed the plan during disassociation.
 
 ```bash
 jq '.disable_volume_group_replication = true' "$demo/lab.tfvars.json" > "$demo/cleanup.tfvars.json"
-"${tf[@]}" plan -input=false -lock-timeout=30s '-target=oci_core_volume_group.boot[0]' \
+terraform -chdir=infra/lab plan -lock-timeout="$terraform_lock_timeout" '-target=oci_core_volume_group.boot[0]' \
     -var-file="$demo/cleanup.tfvars.json" -out="$demo/disable-replication.tfplan"
-"${tf[@]}" show "$demo/disable-replication.tfplan"
+terraform -chdir=infra/lab show "$demo/disable-replication.tfplan"
 ```
 
 ```bash
-"${tf[@]}" apply "$demo/disable-replication.tfplan"
-"${tf[@]}" state list
-"${tf[@]}" plan -destroy -input=false -lock-timeout=30s -var-file="$demo/cleanup.tfvars.json" \
+terraform -chdir=infra/lab apply "$demo/disable-replication.tfplan"
+terraform -chdir=infra/lab state list
+terraform -chdir=infra/lab plan -destroy -lock-timeout="$terraform_lock_timeout" -var-file="$demo/cleanup.tfvars.json" \
     -out="$demo/destroy.tfplan"
-"${tf[@]}" show "$demo/destroy.tfplan"
+terraform -chdir=infra/lab show "$demo/destroy.tfplan"
 ```
 
 ```bash
-"${tf[@]}" apply "$demo/destroy.tfplan"
-remaining_state=$("${tf[@]}" state list)
+terraform -chdir=infra/lab apply "$demo/destroy.tfplan"
+remaining_state=$(terraform -chdir=infra/lab state list)
 [[ -z "$remaining_state" ]]
-wait_for_baseline() {
-    local inventory_deadline=$((SECONDS + timeout))
-    local attempt=0 after
-    while :; do
-        after="after-$attempt"
-        inventory "$after"
-        if diff -u "$demo/before.json" "$demo/$after.json"; then
-            break
-        fi
-        if (( SECONDS >= inventory_deadline )); then
-            printf 'Inventory still differs. Retain the lock and reconcile.\n' >&2
-            return 1
-        fi
-        attempt=$((attempt + 1))
-        sleep 15
-    done
-}
-wait_for_baseline
-"${guard[@]}" cloud-guard security-zone get --security-zone-id "$zone" > "$demo/zone-after.json"
+inventory_deadline=$((SECONDS + timeout))
+attempt=0
+while :; do
+    after="after-$attempt"
+    inventory "$after"
+    if diff -u "$demo/before.json" "$demo/$after.json"; then
+        break
+    fi
+    if (( SECONDS >= inventory_deadline )); then
+        printf 'Inventory still differs. Retain the lock and reconcile.\n' >&2
+        exit 1
+    fi
+    attempt=$((attempt + 1))
+    sleep "$resource_poll_interval"
+done
+oci --region "$reporting" cloud-guard security-zone get --security-zone-id "$zone" > "$demo/zone-after.json"
 for phase in before after; do
     jq -S '.data | {id, state:."lifecycle-state", recipe:."security-zone-recipe-id",
        target:."security-zone-target-id", scope:."compartment-id"}' "$demo/zone-$phase.json" > "$demo/zone-$phase-summary.json"
@@ -732,7 +776,8 @@ and a fresh marker, after the first has returned to baseline.
 
 This review covers [PBI-012](../../BACKLOG.md#pbi-012-validate-critical-technical-assumptions-and-use-cases), [PBI-013](../../BACKLOG.md#pbi-013-refine-use-cases-and-supplementary-requirements) and [PBI-014](../../BACKLOG.md#pbi-014-stabilize-the-architecture-baseline), alongside PBI-011/017 outcomes.
 
-Show stop-to-marker timing, the accepted placement, private addressing and
+Show the [Block Volume sync intervals](#observed-block-volume-sync-intervals),
+stop-to-marker timing, the accepted placement, private addressing and
 the exact marker comparison. Inspect one native failure or material limitation
 with retained evidence. Explain that a successfully recovered marker measures
 this one-VM exercise. Use the assessment for cost assumptions and the scope

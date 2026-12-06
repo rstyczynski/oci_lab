@@ -1,0 +1,53 @@
+Fresh direct native rerun of progress/E.3/sprint_E.3_increment_demo.md
+Approved protected fixture reused; 21 exact native command blocks with review checkpoints.
+
+2026-12-06T08:55:45Z block-01 started
+2026-12-06T08:55:45Z block-01 completed
+2026-12-06T08:56:00Z block-02 started
+2026-12-06T08:56:11Z block-02 completed
+2026-12-06T08:56:11Z block-03 started
+2026-12-06T08:56:27Z block-03 completed
+2026-12-06T08:56:27Z block-04 started
+2026-12-06T08:56:50Z block-04 completed
+2026-12-06T08:57:24Z block-05 started
+2026-12-06T09:00:38Z block-05 completed
+2026-12-06T09:00:38Z block-06 started
+2026-12-06T09:00:39Z block-06 completed
+2026-12-06T09:00:39Z block-07 started
+2026-12-06T09:04:30Z block-07 completed
+2026-12-06T09:04:30Z block-08 started
+2026-12-06T09:10:59Z block-08 completed
+2026-12-06T09:11:34Z block-09 started
+2026-12-06T09:12:27Z block-09 completed
+2026-12-06T09:12:45Z block-10 started
+2026-12-06T09:16:25Z block-10 completed
+2026-12-06T09:16:25Z block-11 started
+2026-12-06T09:16:26Z block-11 completed
+2026-12-06T09:17:33Z block-12 started
+2026-12-06T09:17:38Z block-12 completed
+2026-12-06T09:17:42Z block-13 started
+2026-12-06T09:21:12Z block-13 completed
+2026-12-06T09:21:12Z block-14 started
+2026-12-06T09:21:19Z block-14 completed
+2026-12-06T09:21:19Z block-15 started
+2026-12-06T09:21:27Z block-15 completed
+2026-12-06T09:21:27Z block-16 started
+2026-12-06T09:21:33Z block-16 completed
+2026-12-06T09:21:53Z block-17 started
+2026-12-06T09:24:41Z block-17 completed
+2026-12-06T09:24:42Z block-18 started
+2026-12-06T09:24:45Z block-18 completed
+2026-12-06T09:24:45Z block-19 started
+2026-12-06T09:24:49Z block-19 completed
+2026-12-06T09:25:16Z block-20 started
+2026-12-06T09:25:22Z block-20 completed
+2026-12-06T09:26:34Z block-21 started
+2026-12-06T09:30:04Z block-21 completed
+
+Original whole-session exit: 0
+Exact recovered marker: 37 bytes
+Native log archive: 6 objects, 50835 bytes
+Initial/final live inventory identities: 0/0
+Terraform state empty; inherited zone summary unchanged; owned child lock released.
+Terraform sources and all executed command blocks match the current walkthrough.
+Raw native responses, plans, state and full command logs remain protected outside Git.

@@ -19,8 +19,8 @@ set_stage() {
 oci_at() {
     local target_region=$1
     shift
-    env -i HOME="$HOME" PATH="$PATH" oci --auth api_key --profile ocs1 \
-        --config-file "$profile_file" --cli-rc-file /dev/null --region "$target_region" \
+    env -i HOME="$HOME" PATH="$PATH" OCI_CLI_AUTH=api_key OCI_CLI_PROFILE="$OCI_CLI_PROFILE" \
+        OCI_CLI_RC_FILE=/dev/null oci --config-file "$profile_file" --region "$target_region" \
         --connection-timeout 10 --read-timeout 60 --no-retry "$@"
 }
 
@@ -122,12 +122,12 @@ discover_existing_zone() {
 preflight() {
     set_stage preflight
     cloud iam compartment get --compartment-id "$parent" > "$run_dir/parent.json"
-    jq -e --arg tenancy "$tenancy" '.data | .name == "rstyczynski"
-        and ."compartment-id" == $tenancy and ."lifecycle-state" == "ACTIVE"' "$run_dir/parent.json" >/dev/null ||
-        die "parent is not the active tenancy-level rstyczynski compartment"
+    jq -e --arg parent "$parent" --arg tenancy "$tenancy" '
+        .data | .id == $parent and ."compartment-id" == $tenancy and ."lifecycle-state" == "ACTIVE"' \
+        "$run_dir/parent.json" >/dev/null || die "the approved parent is not an active tenancy-level compartment"
     cloud iam compartment get --compartment-id "$child" > "$run_dir/child.json"
     jq -e --arg parent "$parent" '.data | ."compartment-id" == $parent and ."lifecycle-state" == "ACTIVE"' \
-        "$run_dir/child.json" >/dev/null || die "target is not an active direct child of rstyczynski"
+        "$run_dir/child.json" >/dev/null || die "target is not an active direct child of the approved parent"
     cloud_list iam compartment list --compartment-id "$child" --all > "$run_dir/children.json"
     jq -e '[.data[] | select(."lifecycle-state" != "DELETED")] | length == 0' "$run_dir/children.json" >/dev/null ||
         die "the lab child contains subcompartments"
@@ -169,12 +169,13 @@ preflight() {
     jq '{estimated_run_cost,cost_currency}' "$run_dir/settings.json" > "$run_dir/cost-estimate.json"
     cloud network service list --all > "$run_dir/services.json"
     local service
-    service=$(jq -ce '[.data[] | select(.name == "All FRA Services In Oracle Services Network")]
+    service=$(jq -ce --arg name "$OCI_LAB_SERVICE_NAME" '[.data[] | select(.name == $name)]
         | select(length == 1) | .[0] | {service_id:.id,service_cidr:."cidr-block"}' "$run_dir/services.json") ||
-        die "could not uniquely identify the Frankfurt Oracle services destination"
+        die "could not uniquely identify the configured regional Oracle services destination"
     cloud_list instance-agent command list --compartment-id "$child" --limit 1 > "$run_dir/command-api.json"
-    jq --arg run "$run_id" --arg namespace "$namespace" --argjson policies "$policy_ids" --argjson service "$service" --argjson create_zone "$create_security_zone" '
-        {lab: ({compartment_id,region,reporting_region,primary_ad,standby_ad,shape,ocpus,memory_in_gbs,
+    jq --arg profile "$OCI_CLI_PROFILE" --arg run "$run_id" --arg namespace "$namespace" --argjson policies "$policy_ids" --argjson service "$service" --argjson create_zone "$create_security_zone" '
+        {oci_profile:$profile,
+         lab: ({compartment_id,region,reporting_region,primary_ad,standby_ad,shape,ocpus,memory_in_gbs,
             image_id,vcn_cidr,primary_cidr,standby_cidr}
           + $service + {run_id:$run,namespace:$namespace,security_policy_ids:$policies}),
          public_workload:false,enable_recovery:false,create_security_zone:$create_zone}' "$run_dir/settings.json" > "$run_dir/terraform.tfvars.json"

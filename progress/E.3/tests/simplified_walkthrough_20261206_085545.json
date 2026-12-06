@@ -1,0 +1,258 @@
+{
+  "status": "PASS",
+  "scope": "Fresh direct native rerun of the simplified E.3 walkthrough; no sprint lifecycle change",
+  "checks": {
+    "all_21_verbatim_blocks_exit_zero": true,
+    "whole_session_original_exit_zero": true,
+    "approved_fixture_unchanged": true,
+    "exact_13_creates": true,
+    "both_exact_guest_markers": true,
+    "marker-execution.json_valid": true,
+    "read-execution.json_valid": true,
+    "replica_strictly_newer_than_marker": true,
+    "exact_source_stopped": true,
+    "precheck.json_valid": true,
+    "failover-final.json_valid": true,
+    "all_native_failover_groups_and_steps_succeeded": true,
+    "new_running_recovered_guest_in_approved_standby": true,
+    "private_recovered_primary_vnic": true,
+    "all_native_logs_archived_with_exact_sizes": true,
+    "native_restate_succeeded_if_needed": true,
+    "owned_disassociation_succeeded": true,
+    "independent_post_disassociation_gets_show_no_peers": true,
+    "final_inventory_exactly_equals_original": true,
+    "terraform_state_empty": true,
+    "inherited_zone_summary_unchanged": true,
+    "child_lock_released": true,
+    "terraform_sources_unchanged_during_run": true,
+    "all_executed_commands_match_current_walkthrough": true
+  },
+  "blocks": 21,
+  "baseline_resource_count": 0,
+  "final_resource_count": 0,
+  "marker_bytes": 37,
+  "marker_sha256": "8799061bf151909a4d81a306aa7eb2be1792f56aa9ff93f6e1f6a82ab4f2a1c8",
+  "marker_completed_utc": "2026-12-06T09:04:30.009012+00:00",
+  "replica_synced_utc": "2026-12-06T09:08:33+00:00",
+  "stop_started_utc": "2026-12-06T09:12:46Z",
+  "marker_verified_utc": "2026-12-06T09:21:12Z",
+  "stop_to_marker_seconds": 506.0,
+  "archived_log_objects": 6,
+  "archived_log_bytes": 50835,
+  "source_sha256": {
+    "progress/E.3/sprint_E.3_increment_demo.md": "2134c5623eea393b8615399b0aac30530c86b347bdef709d0f9ef4fbd9b96c08",
+    "infra/lab/outputs.tf": "565d71f136d9a3e95a3fb96206c0a5ba9719694407efa898930917816c957bc1",
+    "infra/lab/main.tf": "fd7b11f04df1e2e2b6c3b107d0bc12af558de05f4d9dd7622c7df9816827240c",
+    "infra/lab/versions.tf": "9c6afa0dd5cd9b385108a27b475346a23fefae3cfb36fc08af45000f6739167d",
+    "infra/lab/variables.tf": "c2ef71b5b05e1e1b82b53b3b95e319550e9dc905054ee87e87f931c81022582a",
+    "infra/lab/recovery.tf": "47f3397a6966de03ef16dd1881b666a6051e465dd0b440f6e1f358ad6369936f",
+    "infra/lab/.terraform.lock.hcl": "8bcc5a41f313ee604f05fb2eb07bb5141077c7515a3298755fd344b8c0391c23"
+  },
+  "block_sha256": {
+    "1": "37d889d6e7cd8c30754e84cd6d6583df4652be491a9f8b4deb46b84b96c9661c",
+    "2": "768794a38d49e7312b95978b448945f6ce7eaf73c62995a0693aac5ec8beba64",
+    "3": "42c372c6bd31be2d529d76cf684e3c9c1649b4fe4742711b03d853a71a0484c0",
+    "4": "41713c7f83605d685a3a13a75358764fa839c4d6aa97a319698d156d2be25ca8",
+    "5": "b466e3333a343b77867cc283f2d8d17ecbd2679e8643b1ca2af16650da272fe7",
+    "6": "910f1ccc328f27dab2c92ac87521d2e12872aa899ac7c8f754062863e08eebaa",
+    "7": "d006d398f4548bf99a5e1fa428532c2ff711dea136aba035712d5238da92fabc",
+    "8": "5f8745650acd03788648c8c575f5067aabcf3982b4dd7027f747afea490afb6e",
+    "9": "a8717edf909e5654a5c62084cce3a4c11ca8ac1f71bb2cada25f1ce5dd34167e",
+    "10": "b203b961c961375222fdc25833eb8c6d71e009b4adcc9e4be66e1b2d1e13e425",
+    "11": "126b20276c425fb0b43338fce1ce7573f504ee9a6fe3fed02314fb211ad74971",
+    "12": "d15f568b19f3cb729805085271b3bde6e4bedb447cffa06da74fe408f5099efb",
+    "13": "a6af0998667ff7370b3d6a3bb0827b8d9caf8526b2babf8d62fc642653706e60",
+    "14": "9eb2f50e7bf576059c3efd44d63f349589d801e59769774554580c25a681d0c6",
+    "15": "7802cd8b053078d10f07adc9a48b3b267b95293e5dc91d03447806cfe2047c98",
+    "16": "2254caa849ee31a4b051fe565ab32a69b3ae1b7cd672c65a1737a43ec615e823",
+    "17": "589e628b054a6538e0b8875f758225321a855d488dbe139227d83d3d724f29f9",
+    "18": "0f43eda0dd772357b7220b08ff35bc757b432b482e4952ba1355ab845702d5ed",
+    "19": "f4283e549934eb0ed0446a674ba015e0c34dbab1d465cf896d9f25b2be509611",
+    "20": "612aa22203bcee9a594ae05df3bb0f67c3ba394fa05235148cf01f91ee56e9da",
+    "21": "ef83e1fb011ada2a1c680edb60fcea8c7e5832b4057cfe5c5d6f0383385bc15f"
+  },
+  "fsdr_status_snapshots": [
+    {
+      "observed_utc": "2026-12-06T09:23:47.392947+00:00",
+      "label": "after-disassociation",
+      "groups": {
+        "original_primary": {
+          "state": "ACTIVE",
+          "role": "UNCONFIGURED",
+          "peer_is_expected": false,
+          "has_peer": false
+        },
+        "recovery_destination": {
+          "state": "ACTIVE",
+          "role": "UNCONFIGURED",
+          "peer_is_expected": false,
+          "has_peer": false
+        }
+      }
+    },
+    {
+      "observed_utc": "2026-12-06T09:17:31.682764+00:00",
+      "label": "after-failover",
+      "groups": {
+        "original_primary": {
+          "state": "ACTIVE",
+          "role": "PRIMARY",
+          "peer_is_expected": true,
+          "has_peer": true
+        },
+        "recovery_destination": {
+          "state": "NEEDS_ATTENTION",
+          "role": "PRIMARY",
+          "peer_is_expected": true,
+          "has_peer": true
+        }
+      }
+    },
+    {
+      "observed_utc": "2026-12-06T09:00:46.068794+00:00",
+      "label": "after-provisioning",
+      "groups": {
+        "original_primary": {
+          "state": "ACTIVE",
+          "role": "PRIMARY",
+          "peer_is_expected": true,
+          "has_peer": true
+        },
+        "recovery_destination": {
+          "state": "ACTIVE",
+          "role": "STANDBY",
+          "peer_is_expected": true,
+          "has_peer": true
+        }
+      }
+    },
+    {
+      "observed_utc": "2026-12-06T09:21:50.981487+00:00",
+      "label": "after-restate",
+      "groups": {
+        "original_primary": {
+          "state": "ACTIVE",
+          "role": "PRIMARY",
+          "peer_is_expected": true,
+          "has_peer": true
+        },
+        "recovery_destination": {
+          "state": "ACTIVE",
+          "role": "PRIMARY",
+          "peer_is_expected": true,
+          "has_peer": true
+        }
+      }
+    },
+    {
+      "observed_utc": "2026-12-06T09:12:43.186476+00:00",
+      "label": "before-failover",
+      "groups": {
+        "original_primary": {
+          "state": "ACTIVE",
+          "role": "PRIMARY",
+          "peer_is_expected": true,
+          "has_peer": true
+        },
+        "recovery_destination": {
+          "state": "ACTIVE",
+          "role": "STANDBY",
+          "peer_is_expected": true,
+          "has_peer": true
+        }
+      }
+    },
+    {
+      "observed_utc": "2026-12-06T09:11:32.090092+00:00",
+      "label": "before-precheck",
+      "groups": {
+        "original_primary": {
+          "state": "ACTIVE",
+          "role": "PRIMARY",
+          "peer_is_expected": true,
+          "has_peer": true
+        },
+        "recovery_destination": {
+          "state": "ACTIVE",
+          "role": "STANDBY",
+          "peer_is_expected": true,
+          "has_peer": true
+        }
+      }
+    }
+  ],
+  "steps": [
+    "2026-12-06T08:55:45Z block-01 started",
+    "2026-12-06T08:55:45Z block-01 completed",
+    "2026-12-06T08:56:00Z block-02 started",
+    "2026-12-06T08:56:11Z block-02 completed",
+    "2026-12-06T08:56:11Z block-03 started",
+    "2026-12-06T08:56:27Z block-03 completed",
+    "2026-12-06T08:56:27Z block-04 started",
+    "2026-12-06T08:56:50Z block-04 completed",
+    "2026-12-06T08:57:24Z block-05 started",
+    "2026-12-06T09:00:38Z block-05 completed",
+    "2026-12-06T09:00:38Z block-06 started",
+    "2026-12-06T09:00:39Z block-06 completed",
+    "2026-12-06T09:00:39Z block-07 started",
+    "2026-12-06T09:04:30Z block-07 completed",
+    "2026-12-06T09:04:30Z block-08 started",
+    "2026-12-06T09:10:59Z block-08 completed",
+    "2026-12-06T09:11:34Z block-09 started",
+    "2026-12-06T09:12:27Z block-09 completed",
+    "2026-12-06T09:12:45Z block-10 started",
+    "2026-12-06T09:16:25Z block-10 completed",
+    "2026-12-06T09:16:25Z block-11 started",
+    "2026-12-06T09:16:26Z block-11 completed",
+    "2026-12-06T09:17:33Z block-12 started",
+    "2026-12-06T09:17:38Z block-12 completed",
+    "2026-12-06T09:17:42Z block-13 started",
+    "2026-12-06T09:21:12Z block-13 completed",
+    "2026-12-06T09:21:12Z block-14 started",
+    "2026-12-06T09:21:19Z block-14 completed",
+    "2026-12-06T09:21:19Z block-15 started",
+    "2026-12-06T09:21:27Z block-15 completed",
+    "2026-12-06T09:21:27Z block-16 started",
+    "2026-12-06T09:21:33Z block-16 completed",
+    "2026-12-06T09:21:53Z block-17 started",
+    "2026-12-06T09:24:41Z block-17 completed",
+    "2026-12-06T09:24:42Z block-18 started",
+    "2026-12-06T09:24:45Z block-18 completed",
+    "2026-12-06T09:24:45Z block-19 started",
+    "2026-12-06T09:24:49Z block-19 completed",
+    "2026-12-06T09:25:16Z block-20 started",
+    "2026-12-06T09:25:22Z block-20 completed",
+    "2026-12-06T09:26:34Z block-21 started",
+    "2026-12-06T09:30:04Z block-21 completed"
+  ],
+  "raw_evidence": "Protected local evidence retained outside Git; resume locator held locally",
+  "limits": [
+    "One approved profile, region, AD pair, image and shape.",
+    "One exact flushed synthetic marker; no production recovery target or application-wide consistency claim.",
+    "This validates the current uncommitted simplification, without changing historical qualification results.",
+    "Stop-to-marker elapsed time includes review checkpoints and extra read-only status queries."
+  ],
+  "current_walkthrough_sha256": "1b57ddda35d290dab01ac8a39df7ea5f2b774bf02d766bff99901d15e38dff1f",
+  "walkthrough_prose_changed_during_run": true,
+  "observed_utc": "2026-12-06T09:30:58.773710+00:00",
+  "base_commit": "d4af02067ae74f08e5a5ec62a0ddb02f3e161a88",
+  "execution_mode": "Verbatim native Bash blocks with review checkpoints and supplemental read-only OCI status observations",
+  "local_checks": {
+    "terraform_format_and_validate": "PASS",
+    "native_mock_tests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "python_scope_guard_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "independent_saved_plan_reviews": [
+      "13 creates only",
+      "one owned source-group replication update only",
+      "12 owned deletes only"
+    ]
+  },
+  "started_utc": "2026-12-06T08:55:45Z",
+  "completed_utc": "2026-12-06T09:30:04Z"
+}

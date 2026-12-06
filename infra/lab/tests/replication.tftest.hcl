@@ -4,6 +4,7 @@ mock_provider "oci" {
 }
 
 variables {
+  oci_profile = "test-profile"
   lab = {
     compartment_id   = "ocid1.compartment.oc1..child"
     region           = "eu-frankfurt-1"

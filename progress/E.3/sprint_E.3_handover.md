@@ -11,6 +11,24 @@ The [manual](user_manual.md), [native walkthrough](sprint_E.3_increment_demo.md)
 [test record](sprint_E.3_tests.md), [assessment](sprint_E.3_validation_assessment.md)
 and [documentation summary](sprint_E.3_documentation.md) form the review path.
 
+## Elaboration conclusions for Product Owner review
+
+The three original complete cross-AD exercises measured **16.9–82.8 s** from
+host-observed marker write completion to the replica's reported sync time.
+The [manual walkthrough](tests/native_handover_20261206.json) measured **16.9 s**,
+[unattended run 1](tests/unattended_attempt_1_20261205.json) measured **36.0 s**,
+and [unattended run 2](tests/unattended_attempt_2_20261206.json) measured **82.8 s**.
+An [earlier run](tests/private_scope_live_receipt_20261205.json) measured
+**109.3 s** and recovered the marker. Its cleanup remained unverified.
+
+The timing starts when the host verifies the marker write and ends at OCI's
+`time-last-synced` timestamp. The recovered guest returned the exact bytes
+after Failover. The experiment leaves the exact time those bytes became
+recoverable unmeasured. This supports the architecture's use of asynchronous
+Block Volume replication for the tested private cross-AD workload. A production
+recovery point remains open.
+Slides 11 and 25 cover the measurement and its limits.
+
 ## Starting state, preflight and rehearsal
 
 E.3 remained YOLO, NORMAL/no time limit, Test smoke/unit/integration and Regression
@@ -110,9 +128,14 @@ and Q&A. All slides were rendered and individually inspected, reusing a prior
 inspection only when the entire PNG was byte-identical. Package integrity, layout,
 notes/headings, reference-font policy and first-party reimport passed without
 findings/warnings. There are no chart/table data objects. The
-[presentation receipt](tests/presentation_quality_20261206.json) records exact hashes
-and final refresh; [documentation checks](tests/documentation_quality_20261206.json)
-record local links, Bash/Python snippets and traceability.
+[closure presentation receipt](tests/presentation_quality_20261206.json) records
+the original hashes; [documentation checks](tests/documentation_quality_20261206.json)
+record the closure links, Bash/Python snippets and traceability. The subsequent
+[simplification receipt](tests/presentation_simplification_20261206.json) identifies
+the current deck and command review. All 33 current slides were rendered; changed
+slides were inspected individually, and other slide parts were preserved exactly.
+The [fresh native rerun](tests/simplified_walkthrough_20261206_085545.json) verified
+all 21 walkthrough blocks and exact cleanup back to the original empty baseline.
 
 An actual 32-slide export previously opened in PowerPoint without repair. A native
 shared Body-layout title change in a separate disposable copy propagated to slides

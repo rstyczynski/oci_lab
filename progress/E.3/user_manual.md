@@ -19,7 +19,7 @@ logs and reconcile all run-owned resources to the original inventory. This is a
 focused architectural prototype in one region across two ADs.
 
 Use the approved disposable direct child, inherited active Security Zone,
-Frankfurt AD pair and existing ocs1 API-key profile from E.1/E.2. The
+AD pair from the protected fixture, and approved OCI API-key profile. The
 [Product Owner decision](sprint_E.3_openquestions.md#product-owner-decision--2026-12-05)
 removes Security Zone enforcement from E.3 acceptance. Preserve the inherited
 policy. Direct subnet/VNIC checks, exact guest marker and full cleanup remain
@@ -38,6 +38,8 @@ allocation, private CIDRs, guest timeout and protected evidence directory.
 Add e3_estimate_confirmed: true only for the already authorized E.3-inclusive
 compute/storage/FSDR/log estimate. A fixture flag does not create authorization.
 The current sprint invocation authorizes its scoped test deployments and cleanup.
+Set the OCI profile and regional All Services name in the
+[walkthrough's configuration section](sprint_E.3_increment_demo.md#configuration).
 
 Keep the fixture, API keys, native Terraform plans/state, original OCI responses
 and execution logs outside Git with restricted permissions. Use the actual

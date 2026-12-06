@@ -19,17 +19,16 @@ def read(path):
         return json.load(file)
 
 
-def fixture(path, profile_file, checkout):
+def fixture(path, profile_file, checkout, profile):
     require(not Path(path).resolve().is_relative_to(Path(checkout).resolve()),
             "keep the approved fixture outside the checkout")
     settings = read(path)
     config = configparser.ConfigParser(interpolation=None)
     config.read(profile_file)
-    require(config.get("ocs1", "tenancy") == settings["tenancy_id"],
-            "ocs1 tenancy differs from the fixture")
-    require(settings["region"] == "eu-frankfurt-1", "unexpected lab region")
-    require(re.fullmatch(r"[a-z]{2}-[a-z]+-\d+", settings["reporting_region"]),
-            "invalid Cloud Guard reporting region")
+    require(config.get(profile, "tenancy", fallback=None) == settings["tenancy_id"],
+            "OCI profile tenancy differs from the fixture")
+    for field in ("region", "reporting_region"):
+        require(re.fullmatch(r"[a-z]{2}-[a-z]+-\d+", settings[field]), f"invalid {field}")
     for field, kind in (("tenancy_id", "tenancy"), ("parent_id", "compartment"),
                         ("compartment_id", "compartment"), ("image_id", "image")):
         require(re.fullmatch(rf"ocid1\.{kind}\.[\w.-]+", settings[field]),
@@ -83,6 +82,7 @@ def check_plan(plan, expected, mode, state):
     addresses = WORKLOAD | CLOUD_GUARD if expected["create_security_zone"] else WORKLOAD
     require(set(changes) <= addresses, "plan contains an unreviewed resource")
     require(plan["variables"]["lab"]["value"] == terraform
+            and plan["variables"]["oci_profile"]["value"] == expected["oci_profile"]
             and plan["variables"]["public_workload"]["value"] is False
             and plan["variables"]["enable_recovery"]["value"] is False
             and plan["variables"]["create_security_zone"]["value"] is expected["create_security_zone"],
@@ -92,7 +92,7 @@ def check_plan(plan, expected, mode, state):
         values = config["provider_config"][key]["expressions"]
         require(values["region"]["references"][0] == "var.lab." + region
                 and values["auth"]["constant_value"] == "APIKey"
-                and values["config_file_profile"]["constant_value"] == "ocs1",
+                and values["config_file_profile"]["references"] == ["var.oci_profile"],
                 "saved plan uses an unexpected provider region or profile")
     configured = {resource["address"]: resource
                   for resource in config["root_module"]["resources"]}

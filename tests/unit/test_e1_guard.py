@@ -43,7 +43,8 @@ class DestroyPlanTests(unittest.TestCase):
     def setUp(self):
         self.address = "oci_core_instance.primary"
         self.lab = {"compartment_id": "child", "run_id": "run-one"}
-        self.variables = {"lab": self.lab, "public_workload": False, "enable_recovery": False, "create_security_zone": False}
+        self.variables = {"lab": self.lab, "oci_profile": "test-profile", "public_workload": False,
+                          "enable_recovery": False, "create_security_zone": False}
         self.state = {self.address: "primary-id"}
         self.plan = {
             "resource_changes": [{
@@ -59,7 +60,7 @@ class DestroyPlanTests(unittest.TestCase):
                     key: {"expressions": {
                         "region": {"references": ["var.lab." + region]},
                         "auth": {"constant_value": "APIKey"},
-                        "config_file_profile": {"constant_value": "ocs1"},
+                        "config_file_profile": {"references": ["var.oci_profile"]},
                     }}
                     for key, region in (("oci", "region"), ("oci.cloud_guard", "reporting_region"))
                 },

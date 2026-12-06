@@ -161,10 +161,13 @@ main() {
         command -v "$command_name" >/dev/null || die "missing $command_name"
     done
     repo=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
+    # Environment configuration. Use the approved API-key profile and regional All Services name.
+    : "${OCI_CLI_PROFILE:?Set OCI_CLI_PROFILE to the approved OCI API-key profile}"
+    : "${OCI_LAB_SERVICE_NAME:?Set OCI_LAB_SERVICE_NAME to the regional All Services service name}"
     profile_file="$HOME/.oci/config"
     settings_file=$(mktemp "${TMPDIR:-/tmp}/oci-lab-e1-settings.XXXXXXXX")
     trap 'rm -f -- "$settings_file"' EXIT
-    guard fixture "$fixture_path" "$profile_file" "$repo" > "$settings_file"
+    guard fixture "$fixture_path" "$profile_file" "$repo" "$OCI_CLI_PROFILE" > "$settings_file"
     region=$(jq -r .region "$settings_file")
     reporting_region=$(jq -r .reporting_region "$settings_file")
     tenancy=$(jq -r .tenancy_id "$settings_file")

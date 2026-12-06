@@ -1,3 +1,14 @@
+variable "oci_profile" {
+  description = "Approved OCI API-key profile name."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = length(trimspace(var.oci_profile)) > 0
+    error_message = "Supply the approved OCI API-key profile name."
+  }
+}
+
 variable "lab" {
   description = "Approved E.1 run inputs. The operator supplies tenancy-specific values outside Git."
   type = object({

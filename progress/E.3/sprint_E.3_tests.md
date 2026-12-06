@@ -430,3 +430,34 @@ check had passed while that file was untracked. Removed only that whitespace;
 [focused UT-8 recheck](tests/final_restate_format_check_20261206.log) exited 0.
 No product source or test behavior changed. The audit now checks staged and
 working-tree whitespace before the local completion commit is corrected.
+
+## Simplified walkthrough rerun — 2026-12-06 08:55 UTC
+
+The Product Owner requested a fresh end-to-end rerun of the simplified
+[direct native walkthrough](sprint_E.3_increment_demo.md) with the approved
+fixture. All 21 verbatim Bash blocks and the complete session returned original
+exit 0. Native precheck and Failover succeeded, the recovered private guest
+returned the exact 37-byte marker, and all six native log objects were archived
+with verified byte counts. The source-group replication update and final destroy
+plan passed independent scope/ownership reviews before application.
+
+The [verification receipt](tests/simplified_walkthrough_20261206_085545.json) and
+[stage log](tests/simplified_walkthrough_20261206_085545.log) record the new run.
+Cleanup restored exact initial/final inventory equality, both empty, with zero
+Terraform resources, unchanged inherited-zone summary and released child lock.
+Fresh native FSDR reads also confirmed group state/roles before and after Failover,
+ACTIVE peers after state reset, and no peer association after disassociation.
+Formatting/validation, nine native mock tests and four Python guard tests passed.
+
+This post-closure validation records the current working-tree simplification.
+All executed command blocks, Terraform sources and the approved fixture stayed
+unchanged. Prose edits observed during the run are distinguished by full-document
+and command-block hashes in the receipt. Review checkpoints and supplemental
+read-only queries are included in the observed elapsed time. Historical sprint
+qualification and lifecycle records retain their existing outcomes.
+
+The subsequent [commit verification](tests/commit_verification_20261206.json)
+records twelve passing offline checks and a passing read-only shared-runner
+preflight. The [presentation simplification check](tests/presentation_simplification_20261206.json)
+records the current deck hash, all 33 renders, fourteen syntax-checked native
+command blocks and the preserved native-layout verification limit.

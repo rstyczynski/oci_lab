@@ -33,8 +33,20 @@ and no OCI credentials.
 [Terraform mock providers](https://developer.hashicorp.com/terraform/language/tests/mocking).
 
 The [E.1 operating guide](../progress/E.1/user_manual.md) defines the fixture,
-approved disposable child, service access and evidence handling. The runner
-and Terraform configuration both select `ocs1`.
+approved disposable child, service access and evidence handling.
+
+### Integration configuration
+
+Before running an E.1, E.2, or E.3 integration command, set the API-key
+profile name from your OCI configuration and the full name of the regional
+**All Services** service in the approved environment. The runner passes the
+same profile to OCI CLI and Terraform.
+
+```bash
+read -r -p 'OCI API-key profile: ' OCI_CLI_PROFILE
+read -r -p 'Regional All Services service name: ' OCI_LAB_SERVICE_NAME
+export OCI_CLI_PROFILE OCI_LAB_SERVICE_NAME
+```
 
 ## Build, smoke and unit
 

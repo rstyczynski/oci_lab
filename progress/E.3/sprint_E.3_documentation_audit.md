@@ -335,3 +335,39 @@ Method/document checks passed: 417 local targets/anchors across 25 Markdown
 files, 25 Bash snippets, four embedded Python bodies, 60 assigned-PBI traceability
 links, and working-tree whitespace. The staged whitespace check must also pass
 immediately before each commit.
+
+## Runtime configuration and simplified walkthrough commit
+
+The integrated product chunk makes the OCI API-key profile a required Terraform
+input and shares approved profile/service configuration with the integration
+runner. Provider-plan guards and mock fixtures follow the same input. It includes
+the test profile, manual, direct walkthrough, synchronized editable presentation,
+architectural conclusions and sanitized fresh-run evidence. The 16.9–82.8-second
+range explicitly describes the three original qualification/handover runs; the
+later simplified rerun has its own receipt and timestamps.
+
+The [fresh native receipt](tests/simplified_walkthrough_20261206_085545.json)
+confirms all 21 verbatim blocks and the complete session exited zero, exact marker
+recovery, six archived logs totaling 50,835 bytes, empty initial/final inventory,
+empty Terraform state, unchanged inherited-zone summary and released lock.
+All 21 current command-block hashes still match that execution. Native FSDR
+status observations cover before/after Failover, state reset and disassociation.
+No cloud rerun is needed for subsequent prose and presentation synchronization.
+
+[Commit verification](tests/commit_verification_20261206.json) records twelve
+passing offline guard/lifecycle/plan/execution/cleanup/archive checks, shared-runner
+read-only preflight, local documentation checks and privacy scanning. Fresh live
+validation already passed formatting/validation, nine native mocked Terraform
+cases and four scope-guard tests. Bash syntax checks also pass for both changed
+shared shell scripts. Working-tree and staged whitespace must pass before commit.
+
+The [current presentation receipt](tests/presentation_simplification_20261206.json)
+records package, layout, font, notes/headings and Artifact Tool import checks.
+All 33 slides were rendered, fourteen native command blocks pass Bash syntax,
+and the changed slides were inspected individually. Fourteen slide XML parts
+changed from the reviewed source; all other parts, including master/layout and
+relationship parts, are byte-identical. The exact-final PowerPoint opening was
+not repeated; the retained native shared-layout proof remains explicitly scoped.
+Privacy scanning found no raw resource IDs, private keys, host-private paths or
+tokens in scoped shared text or presentation XML. No implementation or approval
+dependency remains for this authorized commit and push.
