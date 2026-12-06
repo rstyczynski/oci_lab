@@ -1,0 +1,3 @@
+Command: python3 -B tests/integration/transition_evidence.py journey $E5_NATIVE_EVIDENCE --crash-only
+PASS: IT-1 crash failover, distinct-data return, restored protection, archive and exact teardown
+PASS: native journey evidence

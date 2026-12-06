@@ -1,0 +1,22 @@
+[
+  {
+    "gate": "A1_driver",
+    "command": [
+      "bash",
+      "infra/lab/unattended-crash.sh",
+      "--check"
+    ],
+    "exit_code": 0,
+    "log": "progress/E.5/test_run_A1_driver_20261206_173646.log"
+  },
+  {
+    "gate": "A2_unit",
+    "command": [
+      "python3",
+      "-B",
+      "tests/unit/test_transition_evidence.py"
+    ],
+    "exit_code": 0,
+    "log": "progress/E.5/test_run_A2_unit_20261206_173647.log"
+  }
+]

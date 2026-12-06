@@ -35,7 +35,7 @@ def check_execution(execution, expected):
 
 
 
-def check_journey(directory):
+def check_journey(directory, crash_only=False):
     """Qualify IT-1..4 from actual native responses, never summary booleans."""
     from e2_guard import replica_ready
     directory = Path(directory).resolve(strict=True)
@@ -53,7 +53,8 @@ def check_journey(directory):
         ('outward-primary.json', 'outward-standby.json', reverse, False),
         ('final-primary.json', 'final-standby.json', scope, False),
     ):
-        check_pair(read(first), read(second), expected, drill)
+        if not crash_only or first in ("reverse-primary.json", "returned-primary.json"):
+            check_pair(read(first), read(second), expected, drill)
     executions = (
         ('precheck', 'failover-plan.json', b, 'FAILOVER_PRECHECK'),
         ('failover', 'failover-plan.json', b, 'FAILOVER'),
@@ -73,6 +74,9 @@ def check_journey(directory):
         ('final-failover-precheck', 'final-failover-plan.json', b, 'FAILOVER_PRECHECK'),
     )
     for label, plan_file, group, kind in executions:
+        if crash_only and label not in ('precheck', 'failover', 'return-precheck', 'return',
+                                       'postreturn-precheck', 'postreturn-failover-precheck'):
+            continue
         plan = read(plan_file)['data']
         require(plan['dr-protection-group-id'] == group and
                 plan['lifecycle-state'] == 'ACTIVE' and
@@ -96,6 +100,8 @@ def check_journey(directory):
         ('final-return', 'final-return-instance.json', 'final-return-vnics.json', 'final-write-output', settings['primary_ad'], lab['primary_subnet_id'], 'final-primary.json', 'final-protection-group.json'),
     )
     for label, instance_file, vnic_file, marker_file, ad, subnet, owner_file, volume_file in guest_cases:
+        if crash_only and label != 'returned':
+            continue
         instance = read(instance_file)['data']
         members = [member['member-id'] for member in read(owner_file)['data']['members']
                    if member['member-type'] == 'COMPUTE_INSTANCE_MOVABLE']
@@ -119,24 +125,25 @@ def check_journey(directory):
         require(result['lifecycle-state'] == 'SUCCEEDED' and result['content']['exit-code'] == 0 and
                 result['content']['text'].encode() == (directory / marker_file).read_bytes(),
                 'guest marker differs')
-    primary_vm = read('returned-instance.json')['data']['id']
-    drill_vm = read('stopped-drill-instance.json')['data']['id']
-    require(primary_vm != drill_vm and drill_vm not in read('drill-baseline.json'),
-            'drill guest is not isolated from baseline')
-    for vm in (primary_vm, drill_vm):
-        command = read('during-drill-' + vm + '-command.json')['data']
-        result = read('during-drill-' + vm + '-execution.json')['data']
-        require(command['target']['instance-id'] == vm and result['instance-id'] == vm and
-                result['instance-agent-command-id'] == command['id'], 'drill guest correlation differs')
-        require(result['lifecycle-state'] == 'SUCCEEDED' and result['content']['exit-code'] == 0 and
-                result['content']['text'].encode() == (directory / 'return-written').read_bytes(),
-                'simultaneous drill guest marker differs')
-    require(any(instance['id'] == drill_vm and instance['availability-domain'] == settings['standby_ad']
-                and instance['lifecycle-state'] == 'RUNNING' for instance in read('drill-instances.json')['data']),
-            'drill guest was not running in standby AD')
-    drill_vnics = read('drill-vnics.json')['data']
-    require(len(drill_vnics) == 1 and drill_vnics[0]['subnet-id'] == lab['standby_subnet_id'] and
-            drill_vnics[0]['public-ip'] is None, 'drill endpoint is not the expected private subnet')
+    if not crash_only:
+        primary_vm = read('returned-instance.json')['data']['id']
+        drill_vm = read('stopped-drill-instance.json')['data']['id']
+        require(primary_vm != drill_vm and drill_vm not in read('drill-baseline.json'),
+                'drill guest is not isolated from baseline')
+        for vm in (primary_vm, drill_vm):
+            command = read('during-drill-' + vm + '-command.json')['data']
+            result = read('during-drill-' + vm + '-execution.json')['data']
+            require(command['target']['instance-id'] == vm and result['instance-id'] == vm and
+                    result['instance-agent-command-id'] == command['id'], 'drill guest correlation differs')
+            require(result['lifecycle-state'] == 'SUCCEEDED' and result['content']['exit-code'] == 0 and
+                    result['content']['text'].encode() == (directory / 'return-written').read_bytes(),
+                    'simultaneous drill guest marker differs')
+        require(any(instance['id'] == drill_vm and instance['availability-domain'] == settings['standby_ad']
+                    and instance['lifecycle-state'] == 'RUNNING' for instance in read('drill-instances.json')['data']),
+                'drill guest was not running in standby AD')
+        drill_vnics = read('drill-vnics.json')['data']
+        require(len(drill_vnics) == 1 and drill_vnics[0]['subnet-id'] == lab['standby_subnet_id'] and
+                drill_vnics[0]['public-ip'] is None, 'drill endpoint is not the expected private subnet')
     replicas = (
         ('reverse-replica.json', 'reverse-volume.json', 'reverse-primary.json', settings['primary_ad'], 'return-write-completed-at'),
         ('postreturn-replica.json', 'postreturn-volume-group.json', 'returned-primary.json', settings['standby_ad'], 'return-write-completed-at'),
@@ -144,6 +151,8 @@ def check_journey(directory):
         ('final-protection-replica.json', 'final-protection-group.json', 'final-primary.json', settings['standby_ad'], 'final-write-completed-at'),
     )
     for name, volume_file, owner_file, ad, completed_file in replicas:
+        if crash_only and name not in ('reverse-replica.json', 'postreturn-replica.json'):
+            continue
         data, volume = read(name)['data'], read(volume_file)['data']
         members = [member['member-id'] for member in read(owner_file)['data']['members']
                    if member['member-type'] == 'VOLUME_GROUP']
@@ -154,20 +163,66 @@ def check_journey(directory):
         require(len(destinations) == 1 and
                 replica_ready(data, destinations[0], members[0], ad, text(completed_file)),
                 'owned replica is not strictly newer than the completed write')
-    # Native plan/execution history persists; it is not a temporary drill stack.
-    project = lambda identities: [identity for identity in identities if not
-        identity.startswith(('ocid1.drplan.', 'ocid1.drplanexecution.'))]
-    for projected, full in (('drill-baseline.json', 'drill-baseline-full.json'),
-                            ('post-drill-final.json', 'post-drill-final-full.json')):
-        require(read(projected) == project(read(full)), 'drill inventory projection differs')
-    require(read('drill-baseline.json') == read('post-drill-final.json'), 'Stop Drill did not restore baseline')
-    require(read('stopped-drill-instance.json')['data']['lifecycle-state'] == 'TERMINATED', 'drill guest remains')
+    if not crash_only:
+        # Native plan/execution history persists; it is not a temporary drill stack.
+        project = lambda identities: [identity for identity in identities if not
+            identity.startswith(('ocid1.drplan.', 'ocid1.drplanexecution.'))]
+        for projected, full in (('drill-baseline.json', 'drill-baseline-full.json'),
+                                ('post-drill-final.json', 'post-drill-final-full.json')):
+            require(read(projected) == project(read(full)), 'drill inventory projection differs')
+        require(read('drill-baseline.json') == read('post-drill-final.json'), 'Stop Drill did not restore baseline')
+        require(read('stopped-drill-instance.json')['data']['lifecycle-state'] == 'TERMINATED', 'drill guest remains')
     require(read('before.json') == read('final.json'), 'final resource inventory differs from baseline')
     require(not [resource for resource in read('final-state.json').get('values', {}).get('root_module', {}).get('resources', [])
                  if resource['mode'] == 'managed'], 'Terraform managed state is not empty')
     for field in ('id', 'compartment-id', 'security-zone-recipe-id', 'security-zone-target-id', 'lifecycle-state'):
         require(read('zone-before.json')['data'][field] == read('zone-after.json')['data'][field], 'inherited zone changed')
-    print('PASS: IT-1 crash return, IT-2 drill, IT-3 outward, IT-4 return, exact teardown')
+    if crash_only:
+        initial = read('initial-primary.json')['data']
+        require(initial['id']==a and initial['compartment-id']==scope['compartment']
+                and initial['freeform-tags']['oci-lab-e1-run']==scope['run']
+                and initial['role']=='PRIMARY', 'initial ownership differs')
+        command,result=read('marker-command.json')['data'],read('marker-execution.json')['data']
+        require(command['target']['instance-id']==lab['primary_id']
+                and result['instance-id']==lab['primary_id']
+                and result['instance-agent-command-id']==command['id']
+                and result['lifecycle-state']=='SUCCEEDED' and result['content']['exit-code']==0
+                and result['content']['text'].encode()==(directory/'crash-marker-expected').read_bytes(),
+                'source marker or command correlation differs')
+        require(replica_ready(read('replica.json')['data'],lab['replica_id'],lab['volume_group_id'],
+                              settings['standby_ad'],text('marker-completed-at')), 'initial replica is not fresh')
+        require(not (directory.parent/('.e1-'+scope['compartment'])).exists(), 'child lock remains')
+        recovered = read('recovered-instance.json')['data']
+        members = read('reverse-primary.json')['data']['members']
+        require([m['member-id'] for m in members if m['member-type']=='COMPUTE_INSTANCE_MOVABLE'] == [recovered['id']],
+                'recovered guest is not the native movable member')
+        require(recovered['id'] != lab['primary_id'] and recovered['compartment-id']==scope['compartment']
+                and recovered['availability-domain']==settings['standby_ad']
+                and recovered['lifecycle-state']=='RUNNING', 'recovered placement differs')
+        require(recovered['source-details']['source-type']=='bootVolume' and
+                recovered['source-details']['boot-volume-id'] in read('reverse-volume-before.json')['data']['volume-ids'],
+                'recovered boot lineage differs')
+        vnics=read('recovered-vnics.json')['data']
+        require(len(vnics)==1 and vnics[0]['is-primary'] and vnics[0]['subnet-id']==lab['standby_subnet_id']
+                and vnics[0]['public-ip'] is None and not vnics[0].get('ipv6-addresses'), 'recovered endpoint differs')
+        for prefix, vm, marker in (('read', recovered['id'], 'crash-marker-expected'),
+                                    ('return-write', recovered['id'], 'return-written')):
+            command, result=read(prefix+'-command.json')['data'],read(prefix+'-execution.json')['data']
+            require(command['target']['instance-id']==vm and result['instance-id']==vm
+                    and result['instance-agent-command-id']==command['id'], 'recovered command correlation differs')
+            require(result['lifecycle-state']=='SUCCEEDED' and result['content']['exit-code']==0
+                    and result['content']['text'].encode()==(directory/marker).read_bytes(), 'recovered command bytes differ')
+        require((directory/'crash-marker-expected').read_bytes() != (directory/'return-written').read_bytes(),
+                'post-crash marker must be distinct')
+        objects=read('fsdr-archive/log-objects.json')['data']
+        objects=objects if isinstance(objects,list) else objects['objects']
+        require(len(objects)>0, 'native archive is empty')
+        for index, obj in enumerate(objects):
+            require((directory/f'fsdr-archive/log-{index}').stat().st_size==obj['size'], 'archived log size differs')
+        require((directory/'cleanup-verified-at').is_file(), 'cleanup completion timestamp missing')
+        print('PASS: IT-1 crash failover, distinct-data return, restored protection, archive and exact teardown')
+    else:
+        print('PASS: IT-1 crash return, IT-2 drill, IT-3 outward, IT-4 return, exact teardown')
 
 
 def main():
@@ -183,16 +238,17 @@ def main():
     execution.add_argument('expected', type=Path)
     journey = sub.add_parser('journey')
     journey.add_argument('directory', type=Path)
+    journey.add_argument('--crash-only', action='store_true')
     args = parser.parse_args()
     read = lambda path: json.loads(path.read_text())
     try:
         if args.operation == 'pair':
             check_pair(read(args.primary), read(args.standby), read(args.scope), args.drill)
         elif args.operation == 'journey':
-            check_journey(args.directory)
+            check_journey(args.directory, args.crash_only)
         else:
             check_execution(read(args.response), read(args.expected))
-    except (ValueError, KeyError, TypeError) as error:
+    except (ValueError, KeyError, TypeError, OSError) as error:
         parser.exit(1, 'Evidence rejected: ' + str(error) + '\n')
     print('PASS: native ' + args.operation + ' evidence')
 

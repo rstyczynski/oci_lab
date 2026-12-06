@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-06T18:32:54.121711+00:00",
+  "archive_objects": 36,
+  "archive_bytes": 239651,
+  "all_original_byte_counts_match": true,
+  "native_execution_lists_terminal": true,
+  "ledger_sources": "this run initial/recovered/returned owned membership and boot lineage",
+  "live_deletion_ledger_counts": {
+    "guests": 2,
+    "volume-groups": 2,
+    "boots": 2
+  },
+  "ownership_scope_ad_and_baseline_exclusion_checked": true,
+  "native_inventory_continuation_guard_passed": true,
+  "original_log_list_sha256": "48253864d8e55d41dc0b8c875e09e173c0542732b7b21fb9e713e2f08b746762",
+  "final_teardown": "pending"
+}

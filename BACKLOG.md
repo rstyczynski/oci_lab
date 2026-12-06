@@ -223,3 +223,11 @@ Status: Proposed
 Use a simulated independent operator to follow the corrected walkthrough from a fresh private lab, as authorized by the Product Owner. Check whether the published instructions are sufficient to complete crash failback, an isolated drill, and both planned moves, recording any assistance or improvised repairs. This validates reproducibility under simulation; it does not establish independent human usability.
 
 Test: Observe a simulated independent operator complete a fresh live run that verifies exact guest data, restored protection, and exact teardown, and records assistance, repairs and elapsed time to guest verification and restored protection.
+
+### PBI-034. Validate unattended crash failover and failback
+
+Status: Proposed
+
+Run the crash recovery and return exercise end to end on a fresh private lab without operator interaction. Demonstrate recovered guest data in the standby AD and restoration of the original roles and protection after failback.
+
+Test: Verify exact marker data in both ADs at the expected checkpoints, elapsed time to guest verification and restored protection, and exact teardown in an unattended run.

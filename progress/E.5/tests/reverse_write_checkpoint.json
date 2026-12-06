@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-06T18:12:05.037007+00:00",
+  "exact_distinct_postcrash_bytes": 44,
+  "guest_command_correlated": true,
+  "native_reverse_roles_active_and_owned": true,
+  "write_completed_at": "2026-12-06T18:10:47.458687+00:00",
+  "postcrash_marker_sha256": "b67af07d1d3255099c5674b5b19eff414bd4ecc676d15d070799114d567fa3e1",
+  "observed_reverse_replica_state": "AVAILABLE",
+  "observed_reverse_sync": "2026-12-06T18:06:45+00:00",
+  "return_gate": "waiting for strictly newer sync; final return qualification pending"
+}

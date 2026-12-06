@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-06T18:04:02.322397+00:00",
+  "native_failover_succeeded_and_correlated": true,
+  "exact_source_and_recovered_bytes": 37,
+  "recovered_guest_private_in_standby_ad": true,
+  "guest_command_correlated": true,
+  "source_stop_at": "2026-12-06T17:55:33Z",
+  "guest_verified_at": "2026-12-06T18:03:13Z",
+  "stop_to_guest_seconds": 460.0,
+  "marker_sha256": "34c7cf8f2beb9cf7e8d082ba7c4bb84cbfb4eb29d87fef0c29d690188cb7c529",
+  "sprint_acceptance": "partial checkpoint; return/protection/archive/teardown still required"
+}

@@ -223,3 +223,9 @@ with empty state, unchanged inherited zone and released lock.
 service duration and protection timing. These single-run observations support
 the corrected sequence under simulation; human usability and production
 reliability remain unproven.
+
+## E.5 unattended native crash and return
+
+The fresh E.5 experiment completed native crash recovery and return with exact source and distinct post-crash markers, direct boot lineage, original ACTIVE roles, strict replica freshness and normal protection readiness. Conditional plan Refresh/Verify and native ownership ledgers retain the existing service boundaries. The source agent required one native reboot before initial marker verification; its underlying fault remains unproven.
+
+The [E.5 assessment](../progress/E.5/sprint_E.5_validation_assessment.md) owns conclusions and limits; [tests](../progress/E.5/sprint_E.5_tests.md) owns qualification. The [native walkthrough](../progress/E.5/sprint_E.5_increment_demo.md) and [manual](../progress/E.5/user_manual.md) own operating steps. This one boot-workload run does not establish production recovery objectives or independent human usability.

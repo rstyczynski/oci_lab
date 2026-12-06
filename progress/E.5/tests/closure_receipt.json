@@ -1,0 +1,24 @@
+{
+  "closed_at": "2026-12-06T18:45:07.546887+00:00",
+  "sprint": "E.5",
+  "sprint_status": "Done",
+  "pbi": "PBI-034",
+  "pbi_status": "Done",
+  "mode": "YOLO",
+  "speed": "NORMAL",
+  "time_limit": "none",
+  "test": [
+    "smoke",
+    "unit",
+    "integration"
+  ],
+  "regression": "none",
+  "root_working_tree_sha256": {
+    "BACKLOG.md": "18e8a22528e03f61b772b3fa153a10d672ec91b76fc9605bd6d8a6a63305c824",
+    "PLAN.md": "d620be90887f3d364df4b5e5ceaaef5203e48a152b1a96ecc2ecc5e824c0a22d",
+    "PROGRESS_BOARD.md": "19e13b080f8f1f318d8c59ebd60282407c77760bfed08d3bd7814ed5c0fd0516",
+    "RUP_patch.md": "c1bbdde346ec1e042e5a399c4ba1fe5bf1ca46a6ee8dcba5b4c98b1b07b13d1c"
+  },
+  "future_planning_and_operator_drafts_preserved": true,
+  "remote_push_performed": false
+}

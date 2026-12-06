@@ -1,6 +1,6 @@
 # Project test profile
 
-Status: Accepted native build and qualification commands through E.4.1
+Status: Accepted native build and qualification commands through E.5
 
 This profile specifies the commands for the [E.1 candidate architecture](architecture.md)
 and the acceptance checks for the [first release](srs.md#release-scope-and-acceptance).
@@ -213,3 +213,27 @@ All four outcomes and exact teardown are required. Regression none skips B gates
 The [E.4.1 test record](../progress/E.4.1/sprint_E.4.1_tests.md) owns results,
 measurement definitions, assistance and verification limits. Simulation does not
 establish independent human usability.
+
+## E.5 unattended crash qualification
+
+The [E.5 design](../progress/E.5/sprint_E.5_design.md#test-specification) owns
+the focused crash-only experiment for PBI-034. A1 selects
+`bash tests/smoke/test_transitions.sh` and
+`bash infra/lab/unattended-crash.sh --check`. A2 selects
+`python3 -B tests/unit/test_transition_evidence.py`, including the saved-plan
+Boolean/string false and negative scope/private-endpoint checks.
+
+A3 executes `bash infra/lab/unattended-crash.sh --execute` with the protected
+runtime configuration described in the [manual](../progress/E.5/user_manual.md).
+The [walkthrough](../progress/E.5/sprint_E.5_increment_demo.md) owns all 22
+native stages and explains the driver before invocation. Qualify this run's
+protected raw directory with
+`python3 -B tests/integration/transition_evidence.py journey "$E5_NATIVE_EVIDENCE" --crash-only`
+after setting E5_NATIVE_EVIDENCE to its actual completed native evidence path.
+The checker is read-only and requires source/recovered/returned command bytes,
+private placement, native ownership/roles/boot lineage, replica freshness,
+normal protection readiness, native archive and exact teardown.
+No drill or planned-round-trip evidence is required by this subset.
+
+Regression remains none. [Tests](../progress/E.5/sprint_E.5_tests.md) owns fresh
+results, retained logs and limits. E.5 A1/A2/A3 passed; its test record owns the fresh evidence and retained repairs.

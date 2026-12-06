@@ -1,0 +1,8 @@
+{
+  "observed_at": "2026-12-06T17:49:13.119555+00:00",
+  "replica_state": "AVAILABLE",
+  "replica_sync": "2026-12-06T17:46:16+00:00",
+  "write_completed_at": "2026-12-06T17:48:19.113123+00:00",
+  "strictly_newer": false,
+  "source_stop_held": true
+}

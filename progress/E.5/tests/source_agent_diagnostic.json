@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-12-06T17:42:55.995433+00:00",
+  "run_command_status": "INVALID",
+  "native_message": "local Oracle Cloud Agent plugin socket connection refused",
+  "source_marker_command_state": "ACCEPTED",
+  "source_stop_not_submitted": true,
+  "action": "retain same accepted command and observe startup/agent readiness before a native recovery action",
+  "reference": "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/manage-plugins.htm"
+}

@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-06T17:49:13.117646+00:00",
+  "same_original_marker_request_succeeded": true,
+  "exact_source_bytes": 37,
+  "source_marker_sha256": "34c7cf8f2beb9cf7e8d082ba7c4bb84cbfb4eb29d87fef0c29d690188cb7c529",
+  "source_write_completed_at": "2026-12-06T17:48:19.113123+00:00",
+  "source_reboot_started_at": "2026-12-06T17:45:59Z",
+  "source_reboot_completed_at": "2026-12-06T17:46:33Z",
+  "no_operator_input": true,
+  "plugin_root_cause": "unproven; local plugin socket refusal observed",
+  "native_plugin_status_may_lag_guest_execution": true,
+  "plugin_final_status": "RUNNING",
+  "plugin_status_updated_at": "2026-12-06T17:49:48.194000+00:00",
+  "plugin_observation_at": "2026-12-06T17:49:48Z"
+}

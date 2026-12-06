@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-06T17:35:14.531627+00:00",
+  "managed_creates": 13,
+  "only_create": true,
+  "scope_and_run_tags_checked": true,
+  "private_subnets": true,
+  "private_guest": true,
+  "private_bucket": true,
+  "initial_review_rejected_string_false": true,
+  "same_saved_plan_passed_after_type_repair": true,
+  "raw_sha256": "db38a5cb9fb1ec17d3b8d2192817e955a0ed54f0730ba5da59436a9c73811fce"
+}

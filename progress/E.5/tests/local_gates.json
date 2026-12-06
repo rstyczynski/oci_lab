@@ -1,0 +1,31 @@
+[
+  {
+    "gate": "A1_smoke",
+    "command": [
+      "bash",
+      "tests/smoke/test_transitions.sh"
+    ],
+    "exit_code": 0,
+    "log": "progress/E.5/test_run_A1_smoke_20261206_173238.log"
+  },
+  {
+    "gate": "A1_driver",
+    "command": [
+      "bash",
+      "infra/lab/unattended-crash.sh",
+      "--check"
+    ],
+    "exit_code": 0,
+    "log": "progress/E.5/test_run_A1_driver_20261206_173302.log"
+  },
+  {
+    "gate": "A2_unit",
+    "command": [
+      "python3",
+      "-B",
+      "tests/unit/test_transition_evidence.py"
+    ],
+    "exit_code": 0,
+    "log": "progress/E.5/test_run_A2_unit_20261206_173303.log"
+  }
+]

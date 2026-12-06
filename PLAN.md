@@ -191,21 +191,25 @@ Backlog Items:
 
 * PBI-032. Independently validate the corrected E.4 walkthrough
 
-## Sprint E.5 - Validate block volume and File Storage recovery
+## Sprint E.5 - Validate unattended crash failover and failback
 
-Status: Planned
-Mode: managed
+Status: Done
+Mode: YOLO
+Speed: NORMAL
+Time limit: none
 Test: smoke, unit, integration
 Regression: none
 
-Validate an attached data block volume and a File Storage export in
-separate failover exercises. Record the mount and data checks for each
-dependency from the recovered VM.
+After E.4.1 closes, run crash failover and failback in a fresh private lab
+without operator interaction. Verify exact guest data at both checkpoints,
+restored roles and protection, timing and exact teardown. Follow the
+[E.5 execution brief](progress/E.5/execution_brief.md).
+
+Closed on 2026-12-06 after exact crash/return data, restored protection, A1/A2/A3, verified empty teardown, native P9 handover and the final documentation audit. See the [completion record](progress/E.5/sprint_E.5_documentation.md). Mode and coverage are unchanged.
 
 Backlog Items:
 
-* PBI-022. Recover an attached data block volume during failover
-* PBI-023. Recover OCI File Storage during failover
+* PBI-034. Validate unattended crash failover and failback
 
 ## Sprint E.6 - Validate database and combined recovery
 

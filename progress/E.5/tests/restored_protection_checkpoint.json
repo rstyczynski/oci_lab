@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-06T18:31:58.410966+00:00",
+  "original_owned_roles_active": true,
+  "both_recovered_boot_lineages_verified": true,
+  "opposite_ad_replica_available_and_newer_than_write": true,
+  "normal_switchover_and_failover_prechecks_succeeded": true,
+  "refresh_and_verify_required_and_succeeded": true,
+  "restored_protection_at": "2026-12-06T18:30:49Z",
+  "return_start_to_protection_seconds": 889.0,
+  "sprint_acceptance": "archive and exact teardown still required"
+}

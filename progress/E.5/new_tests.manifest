@@ -1,0 +1,4 @@
+# E.5 exact project-native selection; no tests/run.sh wrapper exists.
+smoke:test_transitions.sh
+unit:test_transition_evidence.py
+# Integration: infra/lab/unattended-crash.sh --execute followed by crash-only native evidence qualification.

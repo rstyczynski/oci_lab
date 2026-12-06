@@ -1,0 +1,146 @@
+{
+  "checked_at": "2026-12-06T18:43:39.309093+00:00",
+  "slides": [
+    {
+      "slide": 1,
+      "sha256": "a53a4ef5c02d06b2f61a2b71893ecfe95221d8636f4c8df0f30b085a33a186b1",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 2,
+      "sha256": "4ac7a21d70940551f5430c44282c2336d91bbcf121f33602cb48ecf9ddf47edb",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 3,
+      "sha256": "98f98ec4e12b7ad598df26696590e0a4a6b66bbb2e3771669c41a4e7605f0203",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 4,
+      "sha256": "3283d3d2a5128b563839b31588843fafe291ccddaba31ff9df20bed5dd82f148",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 5,
+      "sha256": "19e7a47d6b26b8f30cb0eb8dfc396647b878d7d0c6200e152a0bf4ce8391c116",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 6,
+      "sha256": "2b2db0afcf8057d7808d531b56e05cb3f9b448af867f5370e9902d26f91e6328",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 7,
+      "sha256": "9511efbc487e7281acba1cc093c7a23f14ed75429f7ec97171f9f7f9518d5cda",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 8,
+      "sha256": "78ebd3fe5d6fed5b602454e0e1b7555a8e00267a9ebb7f90bae45104c2ac511f",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 9,
+      "sha256": "c28ebb92d382a284d2d7702a0627cfff243abf7adfd243b7b55d60e0ca843d87",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 10,
+      "sha256": "356628360a97f9f0768984546a9a9c0e0fbdf24412b0fe96eeeb22d8b6b98416",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 11,
+      "sha256": "3c4773774126e8775546ca5e2c294e2c744bfd5ef5a02ef265ce6adf67f71bc7",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 12,
+      "sha256": "21d7b413d7c98452c2fedb4762a46e621175a3fbdaf9286939fac4557ae8d9ce",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 13,
+      "sha256": "2d178c322878d66de9df2e147a321aba5f389a32a40b1276b37ee8eb0e00ed30",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "final render inspected"
+    },
+    {
+      "slide": 14,
+      "sha256": "5751469301e383596a5071819c875892a36950fd9642164abd300b760ca758ea",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 15,
+      "sha256": "43b6ce0980cac35692de2215499f3f52bdbd0f121faf02345f77a6eb4dfebc5b",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 16,
+      "sha256": "d4ae4f3e63f0a918f58ca33165f72730ebb74000a22f77636101f53a27df9469",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "final render inspected"
+    },
+    {
+      "slide": 17,
+      "sha256": "9d7ad378b6144d7a076831afd4ee84de82fa103ed379eef88d9fae2fa27f499b",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "final render inspected"
+    },
+    {
+      "slide": 18,
+      "sha256": "4c227fbb7656051d91aa0fe0a80caa776bd417d6b0038a56543c4b2360513083",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "final render inspected"
+    },
+    {
+      "slide": 19,
+      "sha256": "182ace23251b2548fcd875e91e6e9a40721f5fd03edcf12ebaec8395852121b7",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "byte-identical previously inspected render"
+    },
+    {
+      "slide": 20,
+      "sha256": "3f706edf93c68f480b8a667e49c0deccf7406b6077f96a6344b55afbc865f2ef",
+      "readable": true,
+      "no_unintended_clipping_or_overlap": true,
+      "review": "final render inspected"
+    }
+  ],
+  "result": "PASS"
+}

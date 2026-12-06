@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-06T18:27:16.622599+00:00",
+  "native_return_succeeded_and_correlated": true,
+  "exact_distinct_returned_bytes": 44,
+  "private_original_ad_and_subnet": true,
+  "original_native_roles_active": true,
+  "guest_command_correlated": true,
+  "return_started_at": "2026-12-06T18:16:00Z",
+  "guest_verified_at": "2026-12-06T18:26:23Z",
+  "return_to_guest_seconds": 623.0,
+  "marker_sha256": "b67af07d1d3255099c5674b5b19eff414bd4ecc676d15d070799114d567fa3e1",
+  "sprint_acceptance": "protection/archive/teardown still required"
+}

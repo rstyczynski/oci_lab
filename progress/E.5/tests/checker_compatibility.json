@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-06T17:38:47.645147+00:00",
+  "source_sprint": "E.4.1",
+  "claim": "default complete-journey selector still accepts the retained qualified native records; not E.5 live acceptance",
+  "exit_code": 0,
+  "output": "PASS: IT-1 crash return, IT-2 drill, IT-3 outward, IT-4 return, exact teardown\nPASS: native journey evidence\n",
+  "error": "",
+  "source_receipt": "progress/E.4.1/tests/native_journey.json",
+  "source_receipt_sha256": "74336f74b887df3ea756acd38743cffd0ea2ed064ee162aa1619ae0d4c19e365",
+  "source_completion_commit": "3a487cd15508fb0e3bba24295d53120936b39704",
+  "historical_run_date": "2026-12-06",
+  "checker_sha256_at_review": "43b3b6070749c2df85e9c248ffdb75bf7f88dd0d4ab4b9610cc1aa92d22213de"
+}

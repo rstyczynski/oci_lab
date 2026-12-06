@@ -49,6 +49,54 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_pair(self.a, self.b, self.scope, drill=True)
 
+    def test_saved_create_plan_private_boundary(self):
+        """Use native jq against synthetic plans, including provider string booleans."""
+        import json
+        import os
+        import re
+        import subprocess
+        import tempfile
+        repo=Path(__file__).resolve().parents[2]
+        text=(repo/'progress/E.5/sprint_E.5_increment_demo.md').read_text()
+        stage=re.search(r'^## Stage 4\..*?(?=^## Stage 5\.)',text,re.M|re.S)[0]
+        code=re.search(r'^```bash\n(.*?)^```$',stage,re.M|re.S)[1]
+        guard=code[code.index('    terraform -chdir=infra/lab show -json'):]
+        addresses=['oci_core_instance.primary','oci_core_route_table.private',
+                   'oci_core_security_list.agent','oci_core_service_gateway.lab',
+                   'oci_core_subnet.primary','oci_core_subnet.standby','oci_core_vcn.lab',
+                   'oci_core_volume_group.boot[0]','oci_disaster_recovery_dr_plan.failover[0]',
+                   'oci_disaster_recovery_dr_protection_group.primary[0]',
+                   'oci_disaster_recovery_dr_protection_group.standby[0]',
+                   'oci_identity_policy.agent','oci_objectstorage_bucket.logs[0]']
+        plan={'resource_changes':[{'address':a,'type':a.split('.')[0],'mode':'managed',
+              'change':{'actions':['create'],'after':{'compartment_id':'child',
+              'freeform_tags':{'oci-lab-e1-run':'owned'},'prohibit_public_ip_on_vnic':True,
+              'create_vnic_details':[{'assign_public_ip':'false'}],'access_type':'NoPublicAccess'}}}
+              for a in addresses]}
+        with tempfile.TemporaryDirectory() as directory:
+            def run(candidate):
+                env=os.environ | {'demo':directory,'child':'child','run_id':'owned',
+                                  'test_plan':json.dumps(candidate)}
+                result=subprocess.run(['bash','-ec','terraform() { printf "%s" "$test_plan"; };\n'+guard],
+                                      env=env,capture_output=True,text=True)
+                return result.returncode
+            self.assertEqual(run(plan),0)
+            boolean=copy.deepcopy(plan)
+            boolean['resource_changes'][0]['change']['after']['create_vnic_details'][0]['assign_public_ip']=False
+            self.assertEqual(run(boolean),0)
+            for field,value in [('public',True),('public','true'),('owner','foreign'),
+                                ('scope','foreign'),('action',['update']),('subnet',False),
+                                ('bucket','ObjectRead'),('extra',None)]:
+                candidate=copy.deepcopy(plan);changes=candidate['resource_changes']
+                if field=='public': changes[0]['change']['after']['create_vnic_details'][0]['assign_public_ip']=value
+                elif field=='owner': changes[0]['change']['after']['freeform_tags']['oci-lab-e1-run']=value
+                elif field=='scope': changes[0]['change']['after']['compartment_id']=value
+                elif field=='action': changes[0]['change']['actions']=value
+                elif field=='subnet': changes[4]['change']['after']['prohibit_public_ip_on_vnic']=value
+                elif field=='bucket': changes[-1]['change']['after']['access_type']=value
+                else: changes.append(copy.deepcopy(changes[0]))
+                with self.subTest(field=field,value=value): self.assertNotEqual(run(candidate),0)
+
     def test_execution_success(self):
         check_execution(self.execution, self.expected)
 

@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-06T18:47:05.835027+00:00",
+  "local_links_and_anchors_checked": 321,
+  "walkthrough_bash_blocks_syntax_checked": 24,
+  "copyable_exit_commands": 0,
+  "native_identifiers_in_shared_delivery": 0,
+  "traceability_links_checked": 12,
+  "final_slide_count": 20,
+  "native_notes_count": 20,
+  "dedicated_closing_verified": true,
+  "python_syntax_passed": true,
+  "driver_syntax_passed": true,
+  "git_diff_check_passed": true,
+  "errors": [],
+  "result": "PASS"
+}

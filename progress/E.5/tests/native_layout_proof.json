@@ -1,0 +1,25 @@
+{
+  "native_powerpoint_opened": true,
+  "slides_inspected": [
+    2,
+    4
+  ],
+  "disposable_title_geometry_change_visible_on_both": true,
+  "final_delivery_unchanged": true,
+  "proof_sha256": "99d235b0cf3d29679d673b5245a23a6b4da3cd19b63495405bc2023d8f8d258d",
+  "shared_layout_change": {
+    "candidate.pptx": [
+      {
+        "x": "685800",
+        "y": "457200"
+      }
+    ],
+    "native-layout-proof.pptx": [
+      {
+        "x": "685800",
+        "y": "677917"
+      }
+    ]
+  },
+  "font_test": "font-size edit did not propagate through explicit text runs; geometry inheritance tested instead"
+}

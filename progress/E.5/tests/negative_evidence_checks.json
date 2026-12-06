@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-06T18:42:08.823620+00:00",
+  "positive_fresh_native_evidence_passed": true,
+  "negative_cases": [
+    {
+      "case": "foreign owner",
+      "rejected": true,
+      "reason": "Evidence rejected: owner differs"
+    },
+    {
+      "case": "wrong execution plan",
+      "rejected": true,
+      "reason": "Evidence rejected: execution correlation differs: plan-id"
+    },
+    {
+      "case": "wrong recovered bytes",
+      "rejected": true,
+      "reason": "Evidence rejected: recovered command bytes differ"
+    },
+    {
+      "case": "wrong returned bytes",
+      "rejected": true,
+      "reason": "Evidence rejected: guest marker differs"
+    },
+    {
+      "case": "public recovered endpoint",
+      "rejected": true,
+      "reason": "Evidence rejected: recovered endpoint differs"
+    },
+    {
+      "case": "wrong current boot",
+      "rejected": true,
+      "reason": "Evidence rejected: guest boot is not in the protected current volume group"
+    },
+    {
+      "case": "equal reverse replica timestamp",
+      "rejected": true,
+      "reason": "Evidence rejected: owned replica is not strictly newer than the completed write"
+    },
+    {
+      "case": "extra final resource",
+      "rejected": true,
+      "reason": "Evidence rejected: final resource inventory differs from baseline"
+    },
+    {
+      "case": "truncated archive log",
+      "rejected": true,
+      "reason": "Evidence rejected: archived log size differs"
+    }
+  ],
+  "scope": "isolated copies of this run; no source evidence changes or OCI mutation"
+}

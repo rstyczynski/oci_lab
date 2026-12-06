@@ -644,3 +644,17 @@ documentation decisions autonomously; do not request these confirmations again.
 This scoped instruction preserves the pinned method, native-technology rules,
 test coverage, evidence requirements and exact cleanup; it does not authorize
 unrelated cloud actions or remote pushes.
+
+## E.5–E.7 transition sprint execution
+
+The Product Owner assigned E.5 to crash failover and failback, E.6 to
+planned switchover and return, and E.7 to Start Drill and Stop Drill.
+Each standalone automated exercise is followed by its independent-operator
+counterpart using the same sprint ID with a `.1` suffix. Each run uses a
+fresh approved private lab and verifies its own evidence and exact teardown.
+Both modes run in YOLO at NORMAL speed with no sprint time limit, with
+smoke, unit and integration coverage and no regression run.
+
+In the automated sprints, the coordinator executes the workflow end to end,
+polls native operation state, handles recoverable failures and advances from
+verified outcomes without a routine approval or operator-input pause.

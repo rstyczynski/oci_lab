@@ -143,6 +143,12 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
+### Sprint E.5 — unattended crash recovery and return verified
+
+The fresh private lab recovered exact guest bytes after source STOP, returned a distinct post-crash value to the original AD, restored protection and finished with exact teardown. The autonomous coordinator repaired two local stops and one source-agent fault in the same lab. This single marker experiment establishes the observed native path, with the recorded limits.
+
+Start with the [native walkthrough](progress/E.5/sprint_E.5_increment_demo.md), [matching presentation](progress/E.5/sprint_E.5_increment_demo.pptx) and [manual](progress/E.5/user_manual.md). The [completion record](progress/E.5/sprint_E.5_documentation.md), [tests](progress/E.5/sprint_E.5_tests.md), [assessment](progress/E.5/sprint_E.5_validation_assessment.md) and [handover](progress/E.5/sprint_E.5_handover.md) explain evidence and conclusions.
+
 ### Sprint E.4.1 — corrected walkthrough reproduced
 
 Closed in YOLO mode on 2026-12-06. PBI-032 passed its Product Owner-authorized

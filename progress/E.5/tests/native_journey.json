@@ -1,0 +1,153 @@
+{
+  "checked_at": "2026-12-06T18:42:07.339969+00:00",
+  "pbi": "PBI-034",
+  "qualification": "PASS",
+  "published_main_stages_match_executed_blocks": true,
+  "executed_stage_sha256": {
+    "1": "a5ba5a10c35b08432e56acd3c0ff7043a22c02e4860f5feaf565c4a62dd3745d",
+    "2": "768794a38d49e7312b95978b448945f6ce7eaf73c62995a0693aac5ec8beba64",
+    "3": "5e5176e37fba2048bcb1f984207dd9205537e93776ee6282974ee4ba3982dd29",
+    "4": "4f243cfac345820f4a9abc6e7597eda9ed274b1d8865cc7d1cfad3fa05162c41",
+    "5": "bf75ecbeaa3524c49bfade32856d422f8b6a05de56ef020a0f1ef5be98606c99",
+    "6": "910f1ccc328f27dab2c92ac87521d2e12872aa899ac7c8f754062863e08eebaa",
+    "7": "d006d398f4548bf99a5e1fa428532c2ff711dea136aba035712d5238da92fabc",
+    "8": "0a8d8590573f532dc4bd2a6ec1a6d16466aeff0b8e2e38b20cffccf3febb7b00",
+    "9": "a8717edf909e5654a5c62084cce3a4c11ca8ac1f71bb2cada25f1ce5dd34167e",
+    "10": "b203b961c961375222fdc25833eb8c6d71e009b4adcc9e4be66e1b2d1e13e425",
+    "11": "126b20276c425fb0b43338fce1ce7573f504ee9a6fe3fed02314fb211ad74971",
+    "12": "2d3dfeb50eab731c7d5e2d1423c3c7948e8b4b686b114ab2d9ca3c983955bc8c",
+    "13": "a6af0998667ff7370b3d6a3bb0827b8d9caf8526b2babf8d62fc642653706e60",
+    "14": "144b44199b08752199eb0f15f490660ad3f8abbe707a9c5214ae8b5acd7b1b54",
+    "15": "7f6273d77653648f48f271f2c5c9b404efe11e8f28ccbb7d2b2bc1e4b923dac7",
+    "16": "1f5f6cbfa59d4f88fbd51ff7733adb4fd4b427a7a6cf452b6599004e37d83dd3",
+    "17": "fbb1a0eea113198a686ab5f0af19d668f7cba10a2fe8c459d2b152178a0e8709",
+    "18": "8ab6007db2f350579c8241aaec2bc8f683b4dbcf3f4743cee8417f46b2a4aac9",
+    "19": "06839356d46ec607a4b8c9d65b26736a05150e0e42ae969329784200b3884a70",
+    "20": "f96d81700bd84a961cffa9f44fe0ed8d440d85abd19485996a8dd1a3cd1fb2af",
+    "21": "e758c559699330743dd20eb543dbb8b1a630c3f635ce97c50d64fe20589eaae3",
+    "22": "658e73a101a6174ae121a6ab51ea2a86a129c503acaef690b2cbcd7c99b60ebd"
+  },
+  "mode": "YOLO",
+  "speed": "NORMAL",
+  "time_limit": "none",
+  "test": [
+    "smoke",
+    "unit",
+    "integration"
+  ],
+  "regression": "none",
+  "base_revision": "3a487cd15508fb0e3bba24295d53120936b39704",
+  "method_revision": "34bcb07491218282e8c10ea0037832a0d086743d",
+  "utc_boundaries": {
+    "live_start": "2026-12-06T17:33:31Z",
+    "source_write_completed": "2026-12-06T17:48:19.113123+00:00",
+    "source_stop": "2026-12-06T17:55:33Z",
+    "recovered_guest_verified": "2026-12-06T18:03:13Z",
+    "return_preparation_start": "2026-12-06T18:03:15Z",
+    "return_submission_start": "2026-12-06T18:16:00Z",
+    "returned_guest_verified": "2026-12-06T18:26:23Z",
+    "restored_protection_verified": "2026-12-06T18:30:49Z",
+    "teardown_start": "2026-12-06T18:30:51Z",
+    "cleanup_verified": "2026-12-06T18:41:06Z"
+  },
+  "elapsed_seconds": {
+    "live_start_to_recovered_guest": 1782.0,
+    "source_stop_to_recovered_guest": 460.0,
+    "return_start_to_returned_guest": 623.0,
+    "return_start_to_restored_protection": 889.0,
+    "return_preparation_to_restored_protection": 1654.0,
+    "live_start_to_restored_protection": 3438.0,
+    "archive_through_exact_teardown": 615.0,
+    "whole_native_journey": 4055.0
+  },
+  "native_executions": [
+    {
+      "operation": "initial failover precheck",
+      "native_type": "FAILOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "started_at": "2026-12-06T17:54:40.740000+00:00",
+      "ended_at": "2026-12-06T17:55:14.272000+00:00",
+      "service_seconds": 33.532
+    },
+    {
+      "operation": "crash failover",
+      "native_type": "FAILOVER",
+      "state": "SUCCEEDED",
+      "started_at": "2026-12-06T17:55:55.236000+00:00",
+      "ended_at": "2026-12-06T17:59:00.807000+00:00",
+      "service_seconds": 185.571
+    },
+    {
+      "operation": "return precheck",
+      "native_type": "SWITCHOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "started_at": "2026-12-06T18:14:56.506000+00:00",
+      "ended_at": "2026-12-06T18:15:42.290000+00:00",
+      "service_seconds": 45.784
+    },
+    {
+      "operation": "crash return",
+      "native_type": "SWITCHOVER",
+      "state": "SUCCEEDED",
+      "started_at": "2026-12-06T18:16:08.735000+00:00",
+      "ended_at": "2026-12-06T18:24:39.407000+00:00",
+      "service_seconds": 510.672
+    },
+    {
+      "operation": "restored switchover precheck",
+      "native_type": "SWITCHOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "started_at": "2026-12-06T18:28:02.497000+00:00",
+      "ended_at": "2026-12-06T18:28:47.933000+00:00",
+      "service_seconds": 45.436
+    },
+    {
+      "operation": "restored normal failover precheck",
+      "native_type": "FAILOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "started_at": "2026-12-06T18:30:12.673000+00:00",
+      "ended_at": "2026-12-06T18:30:46.235000+00:00",
+      "service_seconds": 33.562
+    }
+  ],
+  "archived_execution_type_counts": {
+    "FAILOVER": 1,
+    "FAILOVER_PRECHECK": 2,
+    "SWITCHOVER": 1,
+    "SWITCHOVER_PRECHECK": 2
+  },
+  "source_marker_bytes": 37,
+  "return_marker_bytes": 44,
+  "distinct_postcrash_marker": true,
+  "initial_inventory_count": 0,
+  "final_inventory_count": 0,
+  "final_managed_resources": 0,
+  "inherited_zone_unchanged": true,
+  "lock_released": true,
+  "archive_objects": 36,
+  "archive_bytes": 239651,
+  "cleanup_ledger_live_counts": {
+    "guests": 2,
+    "volume-groups": 2,
+    "boots": 2
+  },
+  "destroy_managed_deletions": 10,
+  "coordinator_stops": 2,
+  "source_agent_native_reboots": 1,
+  "operator_input_during_run": false,
+  "repeated_failover_or_return_execution": false,
+  "raw_receipt_file_count": 240,
+  "raw_receipts_aggregate_sha256": "ac002b0ffa2564914237123fc53f0f44a50933dbb69e7debfb04f7c6271ef3da",
+  "source_sha256_at_native_qualification": {
+    "infra/lab/unattended-crash.sh": "f04d35ea3d5d06bae7ace9fa10cad06cdf9fce0863e8aa244fefc1b2d5f85c70",
+    "tests/integration/transition_evidence.py": "43b3b6070749c2df85e9c248ffdb75bf7f88dd0d4ab4b9610cc1aa92d22213de",
+    "tests/unit/test_transition_evidence.py": "64d35e66684c907adba8c9061e27abed7c0bbfa4314f3c02dcd806134aa85321",
+    "progress/E.5/sprint_E.5_increment_demo.md": "b2cc388de24bfae92ca4d4f0a7c4713f5ed2cbc1a1c51477e896bcffd8905077"
+  },
+  "limits": [
+    "one private boot-volume marker workload in one region and two ADs",
+    "coordinator repairs retained; no reliability or independent-human-usability claim",
+    "no application-consistency, continuous-availability, production-recovery-target or invoice-cost result",
+    "sprint-invocation timestamp unavailable; live start and operation boundaries retained"
+  ]
+}

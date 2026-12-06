@@ -1,0 +1,6 @@
+Command: python3 -B tests/unit/test_transition_evidence.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.387s
+
+OK

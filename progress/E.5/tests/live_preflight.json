@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-06T17:38:18.019689+00:00",
+  "approved_scope_and_two_ads_verified": true,
+  "inherited_zone_cover_verified": true,
+  "initial_inventory_count": 0,
+  "one_protected_state_and_lock": true,
+  "fresh_run": true,
+  "native_fixture_outside_git": true,
+  "raw_baseline_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

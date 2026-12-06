@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-06T18:43:39.309093+00:00",
+  "package_passed": true,
+  "layout_font_and_import_checks_passed": true,
+  "all_final_slides_inspected": true,
+  "slide_count": 20,
+  "native_layout_propagation_checked_on_disposable_copy": true,
+  "candidate_and_validated_final_byte_identical": true,
+  "pptx_sha256": "e0111fc0f8fdbce5a6048d8a3427e88608ea5a71cbbac3ac3d4f6dd91fce01c5",
+  "finalizer_report_retained_privately": true,
+  "style_reference": "progress/E.4.1/sprint_E.4.1_increment_demo.pptx; Arial, teal palette and body layout reused; E.5 content and evidence are new"
+}

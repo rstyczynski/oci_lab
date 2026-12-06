@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-06T17:51:41.938618+00:00",
+  "applied_before_stages_executed": true,
+  "changes": [
+    {
+      "stage": 14,
+      "purpose": "explicit UTC measurement boundary",
+      "sha256": "144b44199b08752199eb0f15f490660ad3f8abbe707a9c5214ae8b5acd7b1b54"
+    },
+    {
+      "stage": 16,
+      "purpose": "explicit UTC measurement boundary",
+      "sha256": "1f5f6cbfa59d4f88fbd51ff7733adb4fd4b427a7a6cf452b6599004e37d83dd3"
+    },
+    {
+      "stage": 18,
+      "purpose": "explicit UTC measurement boundary",
+      "sha256": "8ab6007db2f350579c8241aaec2bc8f683b4dbcf3f4743cee8417f46b2a4aac9"
+    },
+    {
+      "stage": 17,
+      "purpose": "direct native JSON inspection of both recovered boot lineages before cleanup; no harness dependency",
+      "sha256": "fbb1a0eea113198a686ab5f0af19d668f7cba10a2fe8c459d2b152178a0e8709",
+      "applied_at": "2026-12-06T18:26:04.174116+00:00"
+    }
+  ],
+  "other_pre_execution_repairs": [
+    "stage 17 lifecycle substate check",
+    "stage 4 native Boolean/string false guard"
+  ],
+  "criterion_and_native_operations_unchanged": true
+}

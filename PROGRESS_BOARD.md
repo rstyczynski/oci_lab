@@ -29,8 +29,7 @@
 | Sprint E.4 | Done | PBI-020 | Done |
 | Sprint E.4 | Done | PBI-021 | Done |
 | Sprint E.4.1 | Done | PBI-032 | Done |
-| Sprint E.5 | Planned | PBI-022 | Planned |
-| Sprint E.5 | Planned | PBI-023 | Planned |
+| Sprint E.5 | Done | PBI-034 | Done |
 | Sprint E.6 | Planned | PBI-024 | Planned |
 | Sprint E.6 | Planned | PBI-025 | Planned |
 | Sprint E.7 | Planned | PBI-026 | Planned |

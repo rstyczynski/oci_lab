@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-06T18:43:40.129182+00:00",
+  "phase": "P8 documentation validation",
+  "failed_check": "checkpoint restoration Bash block 24 syntax",
+  "observed_error": "unexpected EOF while looking for matching apostrophe",
+  "cause": "apostrophe in required-variable diagnostic word",
+  "fix": "use a diagnostic without an apostrophe",
+  "recheck_receipt": "final_documentation_checks.json",
+  "recheck_result": "PASS",
+  "cloud_or_native_evidence_changed": false
+}

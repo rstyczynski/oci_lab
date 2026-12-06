@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-06T18:37:44.465358+00:00",
+  "managed_deletions": 10,
+  "managed_noops": 0,
+  "no_managed_create_update_or_replacement": true,
+  "exact_tracked_ids_scope_and_run_tags_checked": true,
+  "saved_plan_sha256": "b6933a33a18b74b9e604ff3ac76a03b71f4607ed7accd8196c09d10d4f712230",
+  "plan_json_sha256": "54d2a739e73f38158f1eb34608c3c3e5b95836cd18345ce84ba4be3ee3492305",
+  "applied_plan": "this exact saved plan; final cleanup pending"
+}

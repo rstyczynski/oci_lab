@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-06T18:25:21.115674+00:00",
+  "source_checkpoint_stage": 15,
+  "native_settings_and_functions_restored": true,
+  "fixture_environment_restored": true,
+  "same_run_and_state_verified": true,
+  "child_lock_present": true,
+  "cloud_operations_performed": false,
+  "exit_code": 0
+}

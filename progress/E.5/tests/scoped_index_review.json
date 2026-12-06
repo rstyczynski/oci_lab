@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-06T18:47:05.182723+00:00",
+  "source_head": "3a487cd15508fb0e3bba24295d53120936b39704",
+  "root_selections": {
+    "BACKLOG.md": {
+      "selected_sha256": "d2181f246acd1278957e8bfe79a56f39db4626693c9515de3d79d0e317e3a42d",
+      "working_tree_sha256": "18e8a22528e03f61b772b3fa153a10d672ec91b76fc9605bd6d8a6a63305c824",
+      "concurrent_input_left_unstaged": true
+    },
+    "PLAN.md": {
+      "selected_sha256": "ee5de979d7031f17f17fd79c35280703bde67fc63a00a4c49933a41df908eb56",
+      "working_tree_sha256": "d620be90887f3d364df4b5e5ceaaef5203e48a152b1a96ecc2ecc5e824c0a22d",
+      "concurrent_input_left_unstaged": true
+    },
+    "PROGRESS_BOARD.md": {
+      "selected_sha256": "acadddf711ff066079ef53b85fbbc59c8a3cae57330895f4dd85979042937377",
+      "working_tree_sha256": "19e13b080f8f1f318d8c59ebd60282407c77760bfed08d3bd7814ed5c0fd0516",
+      "concurrent_input_left_unstaged": true
+    },
+    "RUP_patch.md": {
+      "selected_sha256": "2eff6f62e4772142450742284b32a5eaf68ae58b84c1cc9e9cde7f7480c1047e",
+      "working_tree_sha256": "c1bbdde346ec1e042e5a399c4ba1fe5bf1ca46a6ee8dcba5b4c98b1b07b13d1c",
+      "concurrent_input_left_unstaged": true
+    }
+  },
+  "selected_scope": "E.5 assignment and Done closure, PBI-034 definition, applicable automated execution policy",
+  "excluded_scope": "Supplied future planning, operator policy and operator drafts; working-tree roadmap references in handover are explicitly labeled supplied input.",
+  "root_working_tree_unchanged": true,
+  "existing_index_empty": true,
+  "method_revision": "34bcb07491218282e8c10ea0037832a0d086743d",
+  "result": "PASS"
+}

@@ -393,3 +393,9 @@ timing and the Search-limit instruction repair. The
 [assessment](../progress/E.4.1/sprint_E.4.1_validation_assessment.md) supports
 reproduction of the corrected sequence. It does not establish independent
 human usability, production recovery objectives or new use-case acceptance.
+
+## E.5 unattended crash evidence
+
+PBI-034 validated the existing UC-01/02/05/06 and FR-01/02/03/06/07/08 marker-workload criteria in one fresh unattended coordinator-led lab. Exact data, original roles/protection and exact teardown passed. Requirements are unchanged.
+
+The [E.5 assessment](../progress/E.5/sprint_E.5_validation_assessment.md) owns conclusions and limits; [tests](../progress/E.5/sprint_E.5_tests.md) owns qualification. The [native walkthrough](../progress/E.5/sprint_E.5_increment_demo.md) and [manual](../progress/E.5/user_manual.md) own operating steps. This one boot-workload run does not establish production recovery objectives or independent human usability.
