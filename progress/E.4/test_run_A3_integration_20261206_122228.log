@@ -1,0 +1,3 @@
+Selector: E4_NATIVE_EVIDENCE="$E4_NATIVE_EVIDENCE" bash tests/integration/check-transitions.sh
+PASS: IT-1 crash return, IT-2 drill, IT-3 outward, IT-4 return, exact teardown
+PASS: native journey evidence

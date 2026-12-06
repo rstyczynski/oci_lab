@@ -126,7 +126,7 @@ adopting that step.
 E.2's source teardown retains Terraform ownership: a guarded in-place native
 UpdateVolumeGroup disables replication before destroy. The [accepted refinement](../progress/E.2/sprint_E.2_design.md#native-terraform-teardown-prerequisite--2026-12-05)
 records the pinned-provider setting and immutable membership/scope boundary.
-The [current test record](../progress/E.2/sprint_E.2_tests.md#current-outcome--2026-12-05)
+The [current test record](../progress/E.2/sprint_E.2_tests.md#current-gate-outcome)
 records verified activation/private boot attachment and automatic teardown,
 including exact guest marker recovery on attempt 4 after the prior plugin timeout.
 Its interrupted cleanup was reconciled. Attempt 5 passed original whole-command
@@ -179,3 +179,27 @@ and the current bug/test records preserve the observed failures and exact
 reconciliations. The [technical baseline review](../progress/E.3/sprint_E.3_validation_assessment.md#technical-acceptance-review--2026-12-06)
 passes with release risks retained; the corrected direct native handover also
 passed. Sprint closure follows the recorded quality/audit procedure.
+
+## E.4 transition validation
+
+The [E.4 accepted experiment](../progress/E.4/sprint_E.4_design.md) validated
+crash return, isolated drill/Stop Drill and planned Switchover in both directions
+on a fresh private boot-volume lab. FSDR owns plans and transitions; Block Volume
+owns reverse replication. Manual post-failover reconciliation, reverse protection
+and movable-member subnet mapping are demonstrated native preparation steps.
+Wait for exact mutual group settlement and the current AVAILABLE replica with
+sync newer than the completed write. Prepare plans from their actual state:
+Refresh/Verify when required, directly review ACTIVE plans, then precheck.
+
+[Tests](../progress/E.4/sprint_E.4_tests.md) verify exact guest data, current member
+and boot lineage, private placement, roles, readiness and exact final teardown.
+Generated planned-move source termination groups were disabled; retained stopped
+copies were explicitly reconciled and removed. Normal Terraform convergence can
+restore obsolete members after FSDR movement, so cleanup requires native identity
+review and a saved scoped destroy plan. The
+[operating guide](../progress/E.4/user_manual.md) and
+[direct walkthrough](../progress/E.4/sprint_E.4_increment_demo.md) own that sequence.
+The [assessment](../progress/E.4/sprint_E.4_validation_assessment.md) records six
+repaired failures, measurements and remaining uncertainty. These point-in-time
+boot-volume results do not establish application consistency, unattended
+reliability, later storage/workload cases or Lifecycle Architecture acceptance.

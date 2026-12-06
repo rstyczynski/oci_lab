@@ -1,0 +1,29 @@
+{
+  "opened_without_repair": true,
+  "native_app": "Microsoft PowerPoint",
+  "proof_slides": [
+    2,
+    4
+  ],
+  "native_shared_title_geometry_changes": {
+    "E.3 slide": {
+      "original": [
+        {
+          "x": "723900",
+          "y": "666750"
+        }
+      ],
+      "disposable": [
+        {
+          "x": "723900",
+          "y": "740322"
+        }
+      ]
+    }
+  },
+  "native_saved_disposable_copy": true,
+  "original_sha256": "bd28fb84f205c4138960481c9ceaba5ec48fe0492a0538f630fb2ebf5f8a00c3",
+  "proof_sha256": "5275c8502fdc260c65e6eadc36f3d562322668e3c1f833e232057fc4b29bd89e",
+  "scope": "Draft v2 shared body layout proof, final-content verification remains pending",
+  "screenshots": "Native slides inspected through computer-use screenshots; no screenshot file was retained"
+}

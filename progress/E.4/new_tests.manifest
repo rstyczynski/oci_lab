@@ -1,0 +1,5 @@
+smoke:test_transitions.sh
+unit:test_transition_evidence.py
+# Integration IT-1..4: direct native E.4 walkthrough with retained OCI evidence.
+# Exact command blocks and observed outcomes are recorded in sprint_E.4_tests.md.
+integration:check-transitions.sh

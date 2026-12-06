@@ -1,0 +1,355 @@
+{
+  "scope": "One actual native E.4 lab journey with retained manual recoveries, not an unattended clean-run claim",
+  "observed_utc": "2026-12-06T12:22:28.189625+00:00",
+  "integration_gate": {
+    "gate": "A3",
+    "selector": "E4_NATIVE_EVIDENCE=\"$E4_NATIVE_EVIDENCE\" bash tests/integration/check-transitions.sh",
+    "original_exit": 0,
+    "log": "test_run_A3_integration_20261206_122228.log",
+    "original_private_log_sha256": "da5b8f69be98095266a38af3d325f2fd82ac2c443843abff3463c120a4f6fce4",
+    "observed_utc": "2026-12-06T12:22:28.189625+00:00"
+  },
+  "acceptance": {
+    "PBI-018": "PASS",
+    "PBI-019": "PASS",
+    "PBI-020": "PASS",
+    "PBI-021": "PASS"
+  },
+  "native_execution_correlations": 16,
+  "executions": {
+    "precheck": {
+      "type": "FAILOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 37
+    },
+    "failover": {
+      "type": "FAILOVER",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 164
+    },
+    "return-precheck": {
+      "type": "SWITCHOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 51
+    },
+    "return": {
+      "type": "SWITCHOVER",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 465
+    },
+    "postreturn-precheck": {
+      "type": "SWITCHOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 50
+    },
+    "postreturn-failover-precheck": {
+      "type": "FAILOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 38
+    },
+    "start-drill-precheck": {
+      "type": "START_DRILL_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 49
+    },
+    "start-drill": {
+      "type": "START_DRILL",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 247
+    },
+    "stop-drill-precheck": {
+      "type": "STOP_DRILL_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 54
+    },
+    "stop-drill": {
+      "type": "STOP_DRILL",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 331
+    },
+    "postdrill-precheck": {
+      "type": "SWITCHOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 48
+    },
+    "outward": {
+      "type": "SWITCHOVER",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 427
+    },
+    "final-return-precheck": {
+      "type": "SWITCHOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 47
+    },
+    "final-return": {
+      "type": "SWITCHOVER",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 455
+    },
+    "final-protection-precheck": {
+      "type": "SWITCHOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 49
+    },
+    "final-failover-precheck": {
+      "type": "FAILOVER_PRECHECK",
+      "state": "SUCCEEDED",
+      "native_duration_seconds": 40
+    }
+  },
+  "marker_bytes": {
+    "crash-marker-expected": 37,
+    "return-written": 44,
+    "final-write-output": 50
+  },
+  "drill": {
+    "unchanged_roles": true,
+    "native_substate": "DR_DRILL_IN_PROGRESS",
+    "primary_and_drill_guest_marker_exact": true,
+    "non_history_baseline_count": 30,
+    "non_history_final_count": 30,
+    "full_baseline_count": 40,
+    "full_final_count": 45,
+    "excluded_persistent_history_types": [
+      "drplan",
+      "drplanexecution"
+    ],
+    "temporary_resources_removed_by_native_stop_drill": true
+  },
+  "cleanup": {
+    "live_guests_before_cleanup": 4,
+    "live_volume_groups_before_cleanup": 4,
+    "live_boot_volumes_before_cleanup": 4,
+    "initial_full_inventory_count": 0,
+    "final_full_inventory_count": 0,
+    "exact_full_inventory_equality": true,
+    "managed_state_empty": true,
+    "inherited_zone_identity_state_unchanged": true,
+    "verified_utc": "2026-12-06T12:20:53Z",
+    "lab_elapsed_seconds_including_waits_and_repairs": 9032,
+    "boot_sizes_native_gb": [
+      47,
+      47,
+      47,
+      47
+    ],
+    "guest_states_before_cleanup": {
+      "RUNNING": 1,
+      "STOPPED": 3
+    },
+    "reviewed_vm_volume_group_boot_lineage_exact": true
+  },
+  "native_log_archive": {
+    "objects": 122,
+    "total_bytes": 759002,
+    "all_size_checks_passed": true,
+    "private_hash_manifest_sha256": "06e39ef42234c87959cb8c64d356baba656438e3dc5631c2f01dcbf69bead274"
+  },
+  "session_exit_files": {
+    "session-drill.exit": 1,
+    "session-drill2.exit": 0,
+    "session-drill3.exit": 1,
+    "session-final.exit": 1,
+    "session-flow.exit": 1,
+    "session-protected.exit": 0,
+    "session-readiness.exit": 1,
+    "session-resume.exit": 1,
+    "session-return.exit": 1,
+    "session-verified.exit": 1,
+    "session.exit": 1
+  },
+  "session_limits": "Original failures preserved. session-drill2 was intentionally signaled after successful native Start Drill to reload the observer; its trap wrote the last read status zero, not journey completion. Final native stages and A3 qualify each capability separately.",
+  "raw_evidence": "Protected local native responses, fixture, state, original logs and archive retained outside Git; resume locator held locally.",
+  "file_sha256": {
+    "before.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "cleanup-verified-at": "d43204bff1fe7fef42b827164ed781cd6a1c5b8720b0157a17e6d490e1d868a4",
+    "crash-marker-expected": "3172c5c8b9b242bf56a510cf4dc4bcd3696afead39541ae082641dc8190cfb84",
+    "destroy-plan.json": "1d5c3f46a4f4da2d43487284452b16733402b48071b59d3d849d7abd53908afd",
+    "disassociate-wr.json": "f3fbcbf0ace2c01fb0415f17bc2e5c3c989c2a5ab1ff45c68c606b8c6ed41bd1",
+    "drill-baseline-full.json": "62c5c0a8fc11b1a046b60f8b933f51a75d030848e367a9afef6546d1413e332f",
+    "drill-baseline.json": "8ecf4ce7dbf253ec8aa43cd694b06b3de8096760a5c8a3755f58ab6e197c44fd",
+    "drill-primary.json": "b39332190f8fe3745bd12c3a32a17ba5d0e288b49a3e787d83e8d5aa7381b096",
+    "drill-standby.json": "64a03a79f52f2b3624c3d463b68e1f05cb0a011989d6f7c08ae0281717547724",
+    "failover-plan.json": "18e74c72d456b2afa0e0009dcc0c4067e96a2144eca21fe438e46ab70754efcd",
+    "failover-submit.json": "1a175eadd09d7bdf454386804daea9a4ed962dae8905f65ad4b0f6c3b5e40859",
+    "failover.json": "71e7426a2d143993254e16624fde271b5a91b6d393d4635296ca0b8fc73c99a3",
+    "final-failover-plan.json": "e20f6c5948a9fecc19dc2b17d3162d68c898f7a3200d57e5418b0ce8c895d66e",
+    "final-failover-precheck-submit.json": "f652b25cdd31a53281320d416555b5c2cf654849fe2b54336a63103ac05a9bac",
+    "final-failover-precheck.json": "fd2217f0ed6f76b843bccd27dc1471407d828c9c546d101a937e8f098ec1ded9",
+    "final-failover-refresh-decision.json": "db0db6b49913e9587f60647d97fb51e0ed5e9134f6318f679dded7b4adc59c6a",
+    "final-primary.json": "dabdaec1f0d26e27693cbfb58cad17dfe382ad0d056b84f4bc31330a6b851fd5",
+    "final-protection-group.json": "f1a8c2b90144b40e401261e9c7b30d4a0613d440aae53921de3f2246a2b5bf86",
+    "final-protection-plan.json": "f11fc6c11b17614b5d4d43018fef2140202b08242d6336314e12bd18f4eb4971",
+    "final-protection-precheck-submit.json": "e5654bab319efb3ded4b2e6f75206e1932412b8cf5251066f75011552fd91aad",
+    "final-protection-precheck.json": "1d5dbaece93366b618c8c4987da8809c094d861dbcd4a8a8abdb4135057c88c6",
+    "final-protection-refresh-decision.json": "db0db6b49913e9587f60647d97fb51e0ed5e9134f6318f679dded7b4adc59c6a",
+    "final-protection-replica.json": "412a575c75705464709b8cbb58b5464cf3b6da03628e93119821ad987d720224",
+    "final-return-execution.json": "562e81f7178f79fc8579e276ea62ad6876822d671fd3986789af0be3fa940ac8",
+    "final-return-instance.json": "660b24d3eeff207df2da33aac54d422cafe2ed8d94aecd3724f513ad7b7b8b03",
+    "final-return-plan.json": "4e7fee2cd841b7a158039c94041cf60c586db1f109f2d214e70ead93b1478eab",
+    "final-return-precheck-submit.json": "c5555f54e84d3acf61970e5528a4cb396010d530295e2835a5eeaf90194a26b6",
+    "final-return-precheck.json": "10cf12aa0566b91950d83288c61a31f7f3a74f2b27373b2fd4b03ac78fcaaa1d",
+    "final-return-read-command.json": "b125a157fd4e19e004266beaca55e32ee230d66ccad2c478d10fbaa0e3c5f551",
+    "final-return-read-execution.json": "a7af2304fca6a7daf81de7d01423d2d6f7b63233339bf3149e8617ec77ec12eb",
+    "final-return-refresh-decision.json": "db0db6b49913e9587f60647d97fb51e0ed5e9134f6318f679dded7b4adc59c6a",
+    "final-return-submit.json": "ad5d6eb5f22ed075f0ebd8f32d29d532c17951be4b62bbc565f036985734e0bf",
+    "final-return-vnics.json": "8635d5c9db377bfcaf2831f587a979d949bcae8cb9a9b5e059dab552c1023d39",
+    "final-reverse-replica.json": "daa4864bdc0700e18ffeec07af618e21ad5b726e942ec28899a60637aea4eb50",
+    "final-reverse-volume.json": "67bfb39067e043111e4ffe271c40519feb17dd9b729ae14433b89d85dc8e8e21",
+    "final-standby.json": "b85cb213cc4d41aef7e5c43fab4c04b7ece2d53e847a83542c0d8f54dcfe57fa",
+    "final-state.json": "66082969f6dd7b41eb2ad3dc839b912e7ba334082d0b9cc187d5117bb9c5ecea",
+    "final-write-output": "be2efa368964b743e95abc930317546a4f81f5d8daba8641f1a47253e64208f7",
+    "final.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "live-boots.json": "8693fc224fca495598490c906fb73398579ba03b9fc04ce93c627ae066a5b903",
+    "live-guests.json": "8bfe126a6749608955cf317b3af85c3399fabccffa67881daebe4ed043157641",
+    "live-volume-groups.json": "d573f9c4b995aa73ba4ebc886fbf88b488d3e1952289ca4a6a48a4c07acce3c9",
+    "outward-execution.json": "24409bf0a5ae8e8e2298b748e7f52d4f40a79978511db02314ae5c7d56dc4e23",
+    "outward-instance.json": "8a7e444278cd7d588ba5fe5999e635993ec0f08369bc9ad6d7400dfd171656dc",
+    "outward-plan.json": "0e08fcdd9793ab2a2d1937f11d1b16e4a6658688db09eafdc79dc97f58c6ebe1",
+    "outward-primary.json": "0cf018383a6531bcb4c85743a25fa339dc9f87fdffe648227f191fbca292b668",
+    "outward-read-command.json": "b6f7ace1b16a969d005fe20b2883e5271f9ddf785a7ae7ce3f1cb9ef422fe0d4",
+    "outward-read-execution.json": "2a27532013f6b0dde65c838dfb0c5b3e41c134b2f77739742ccfcd8f3a9bc16d",
+    "outward-standby.json": "77e32e285a0a442b6a19c07ab485cf43b75e9a14cb25ae23519591479fb5e16f",
+    "outward-submit.json": "e2b0d95a63fea3e9602e19e3e5af0b465bd5f7d502accf6cc0183689d0b7a620",
+    "outward-vnics.json": "98bf43ae3c70206b5022e574b9514b1cf90eba63a9f5b49fae116d75edf3f36d",
+    "post-drill-final-full.json": "85e758463285184d785982577fc23af720c530f2e9d1d0c135ffb8ff2a7247ad",
+    "post-drill-final.json": "8ecf4ce7dbf253ec8aa43cd694b06b3de8096760a5c8a3755f58ab6e197c44fd",
+    "postdrill-precheck-submit.json": "7869db3c0472f26c20468245412760f7b68b1617f116d47c347db944ea10769b",
+    "postdrill-precheck.json": "5b8a60a7d82c02b528b34694431a56f6b13d8faae6a7ace2b1153e08ffe7fdcc",
+    "postreturn-failover-plan.json": "6421249a4caa9605c76618e63d0b5cf5e3656914ee494b292411461fee9a432f",
+    "postreturn-failover-precheck-submit.json": "600cdabb4afecac6b9d86fac4895511340cb00c359ffff9f2e4a227d5374ba6d",
+    "postreturn-failover-precheck.json": "3189fc1f7c917998e41d3e38ac0e4b0851aeaa83073e2fb2fce85049ec52880c",
+    "postreturn-failover-refresh-wr.json": "415a4adbcd4f5cb733fe10bf321c59b72ad1808f7617f956e954f31f9b6384a7",
+    "postreturn-failover-verify-wr.json": "07b36883d052114bb5374e0cf2762efc13b3545eb972ded2d70f360bf9d4b84c",
+    "postreturn-precheck-submit.json": "0d911669d2226500dfc5cb5f82c4cd121c962aeb8316f86c0e6852e8b855fdd1",
+    "postreturn-precheck.json": "fdf64d9c29f662a1dcea21cb20914af5e468b48cc12124d7350c858042c0ffc7",
+    "postreturn-replica.json": "844e66d03df793abfd4245dd621523e377462c30206eff6c7aebae4e04100aad",
+    "postreturn-volume-group.json": "2059d1edf427a51ba49e98d18516fd9b17237aacda7493c80a16a6b34ce4fa34",
+    "precheck-submit.json": "4241b96f51d979b7dc7b9e1361e78244aad3bf5864c4c5ba36e27f67714161c3",
+    "precheck.json": "4eb413af1779737764447452964a371710d94fd963a1005f694c2982a218df1c",
+    "return-execution.json": "779831ed5daa96d08c4914f772b9ff325edc782aa92b8396875d88aaf6cc75ce",
+    "return-plan.json": "8b0656b81ad2e9b0b538668da12dd0f86ef7016eba43df331779f28735e8a8f4",
+    "return-precheck-submit.json": "fe50611261ff82593fd55450b9ebdf2f34c4bffaa7ce76b819029c378b3af6bc",
+    "return-precheck.json": "d7543fb4daccb241811e34d009202cee0949fd370af860973f1ccd7a18781b94",
+    "return-submit.json": "17e59ddce5866831eabe2a7ec6b128e80984804b6c163f217e9d669b145c5237",
+    "return-written": "61fd1a3e1ccc727a2bec0bd6880650359c50164ca50b7de4e75db373d8d49c5c",
+    "returned-instance.json": "01357a044108a1b757271e65706920ad1d1f4d41077d4e04c659293087d2cfd8",
+    "returned-primary.json": "aeb0e29abc4468b29af8d8f3222ce059b0091c7ebe973df3bec00a98d0062546",
+    "returned-read-command.json": "b6a504c6267304f1b60a4bfb9fd0fd0e3b83deb0a208597c27e5a58749c36906",
+    "returned-read-execution.json": "0a84071d1f4c3d29291ac5857315a248c37cc2111562025fa665d9b56819a04e",
+    "returned-standby.json": "29c952168a6f477406280a728463e6ee6ad9553ffb65b8dd7798dc1637c6af3d",
+    "returned-vnics.json": "75fe7a2161af51dab02b11c144f89631af7bb9ba48bca81154e10bb28dc1ea0f",
+    "reverse-primary.json": "6323b40d4867acc947b167bfe57f77405d22f8cdc6fa0fe3ea8c1e491c208fb1",
+    "reverse-replica.json": "9252b89cd22119a61f429becbc59154eb1451907874e9ed1399a57382a46801b",
+    "reverse-standby.json": "f3bc7a20a3dfb68c1cb7bcfe2b3035b48108cf9b4fbabfeda08ae803d7a5fbbd",
+    "reverse-volume.json": "6a198078b05d5c3cebf2543bc0b54d5f579cc02a5652452e2d6201cdaa0d3992",
+    "start-drill-execution.json": "f44f2c4a8f5dbaba67d0cb576f9985e8f33063d5fc5cdf4ecd6d790f82279e29",
+    "start-drill-plan.json": "99de80511f8b2a596d3a60f1c7e075cfda44fce737df66c835dbcd7d68a6c0c1",
+    "start-drill-precheck-submit.json": "e364c6483774095106df82689db4b9597094e7ec075a04677d5bfdd32122f436",
+    "start-drill-precheck.json": "9d4def67026ec9379ebe8e320dcf15f88dd53786085c1b0b81a23fb92fd60759",
+    "start-drill-submit.json": "aac7b3e4f54571741549b6783c51413475d14633990b3ad5019a4abad45f5af5",
+    "stop-drill-execution.json": "82bc72850c7594436c9a11623bee8db9c360a3e60a4a4e477bc66bf4681c048f",
+    "stop-drill-plan.json": "c207b289c4b033c43625fbc4f73cdea6e891d4c2069cb4792badacac347323e0",
+    "stop-drill-precheck-submit.json": "6a591d83e3305398fef7c118f7354438d6ebe595ec20a5ef1186000a12837ffa",
+    "stop-drill-precheck.json": "865ec6b39ba5dc95af5a36167fb3d6b2f566dcaf10254684b30cd81372a95012",
+    "stop-drill-submit.json": "fdad34fbff599532968cb5ccd4b60c742a4be9fcb754c6618c8f278ccaa92b89",
+    "stopped-drill-primary.json": "314893fabb74d0998670b30536bd3ef54948672aad78f30e358bae297dbb5a08",
+    "stopped-drill-standby.json": "d3d43894f9ea629a5a3e827fa4c3dfc34d2b0969e75c65ea56dd7cecc25822b9",
+    "zone-after.json": "bcd146f553dbf80f0df806ed854e280fd7c87170275b0d40f697baadd1610cda",
+    "zone-before.json": "bcd146f553dbf80f0df806ed854e280fd7c87170275b0d40f697baadd1610cda",
+    "during-drill-primary-command.json": "ccb8de5d7c9cc5da168d6bef92c68a1f8f7d11aeaa0ffd05581c072a07f679d3",
+    "during-drill-primary-execution.json": "71494351724a763bbac4b07bb1b7238d4895aa6d43c9e0bad5821b3ed6cd662f",
+    "during-drill-drill-command.json": "0fdce2da984b1b20e616344047454df2846447622fe3865c664b98ffd54e0948",
+    "during-drill-drill-execution.json": "a5424422cc80af2a373b480fc1361e550824e71436b70e9c9623d2805d352c62",
+    "archived-group-original-primary": "c6dfd15bc2d51f4ef5c4073dc2c0c7d47ea09b1cbff8a26916ee518970bfd270",
+    "archived-executions-original-primary": "dc6e178ef5ad4cb91d37359ba9e02ca631fb137777403ae82c04ce00c473f899",
+    "archived-group-original-standby": "29972c6d2cc1575a9a1dc2cc70c1f07495d87297b526d1b3a07b9de487a1ace5",
+    "archived-executions-original-standby": "ed2096255cd3187128a7ae43958475ebe85189e50edf4b23df64d57a001f1559",
+    "failed-final-protection-precheck.json": "ec3f5037e3bae9570f2822dac46dc1f70fbe5b9a42f5763db1a8bb4efc7cabe1",
+    "failed-final-protection-precheck-submit.json": "227428509016e0c358c57ec60f9dfda20a78ba11c583a4a776139039003ff948",
+    "final-protection-failed-step.log": "489681448874ccb7916c7de24e6ae927f8754bbfff96e08cdebd88f2ef167d0c",
+    "final-reverse-stale-observed.json": "be83b9bcbb6523f5ec34ccf8af024d0899403a64a7fc7ea31e31b4ec39c345bc",
+    "final-reverse-stale-progress.json": "8858dd24694758a5ade950ee8f48feecc2ff9ad2716150a0fe51024023f33518"
+  },
+  "archived_execution_history": {
+    "unique_executions": 17,
+    "states": {
+      "FAILED": 1,
+      "SUCCEEDED": 16
+    }
+  },
+  "retained_failed_precheck": {
+    "original_state": "FAILED",
+    "same_plan_as_new_successful_precheck": true,
+    "cause": "Current reverse replica still PROVISIONING",
+    "native_retry_attempt": "HTTP 405 MethodNotAllowed; prechecks require a new execution",
+    "recovery": "New native precheck only after actual replica readiness; failed execution retained"
+  },
+  "repair_log_sha256": {
+    "block-05.log": "9028bfee2d99e551378b0e2236edc11f4dd14f06e57faceb73762194ed316ea3",
+    "block-16-before-settle.log": "b48badf95c7cd3ed1aee8a5d43de6ecad47d1e0658851bd570c04f2cf1a184e8",
+    "block-17.log": "82e3f928789b200e21af8e1bf0a95b42fcb1100e0a8b2b09113ac7fdadd8c2ca",
+    "block-18.log": "d26d2c5ff89c790f2a069d1dc80135cb7808b493966c1432fdb1a3dc97740aa9",
+    "block-21.log": "263c8b16751e571d7003873f333a21b54c09c25ed23b166129146a2fb8dae707",
+    "block-22.log": "f5a1a4e5f32d67f8aa7c5358dad6ea7c1aa22244bd77ee6092c651adf249d97b",
+    "block-22-resume.log": "1ca6d941ab0c2772b48b960807d678c74dc1dedca34ded24d13809080a796a84"
+  },
+  "lab_configuration": {
+    "shape": "VM.Standard.E5.Flex",
+    "ocpus": 1,
+    "memory_in_gbs": 8
+  },
+  "native_plan_preparation": {
+    "postreturn-failover": {
+      "refresh_performed": true,
+      "verify_performed": true
+    },
+    "final-return": {
+      "refresh_performed": false,
+      "verify_performed": false,
+      "native_initial_state": {
+        "state": "ACTIVE",
+        "substate": null
+      }
+    },
+    "final-protection": {
+      "refresh_performed": false,
+      "verify_performed": false,
+      "native_initial_state": {
+        "state": "ACTIVE",
+        "substate": null
+      }
+    },
+    "final-failover": {
+      "refresh_performed": false,
+      "verify_performed": false,
+      "native_initial_state": {
+        "state": "ACTIVE",
+        "substate": null
+      }
+    }
+  },
+  "strict_final_return_freshness": {
+    "completed_write_utc": "2026-12-06T11:25:11.161089+00:00",
+    "qualifying_sync_utc": "2026-12-06T11:27:57+00:00",
+    "stale_observations": [
+      {
+        "logical_source": "final-reverse-stale-observed.json",
+        "state": "AVAILABLE",
+        "last_sync_utc": "2026-12-06T11:17:56+00:00"
+      },
+      {
+        "logical_source": "final-reverse-stale-progress.json",
+        "state": "AVAILABLE",
+        "last_sync_utc": "2026-12-06T11:22:45+00:00"
+      }
+    ]
+  },
+  "qualification_source_sha256": {
+    "tests/integration/transition_evidence.py": "79b57aec15a8dae4c65133b5d62ee9c43c9069508677fcc086f44acbb7f7f5a1",
+    "tests/integration/check-transitions.sh": "57e3e16e6f2bec6e62b5ddc449dbaedc22a50600ab19db47318b06f0d8912edc",
+    "tests/smoke/test_transitions.sh": "0f868cb91191b430dacbd9ff10b34852f72fb0f2748583de554672dd640df69a",
+    "tests/unit/test_transition_evidence.py": "dc793dbbcad5e87b459b6ff26c17c7ec3318831a26ddbf4b0ff7c10d4aa3a31c"
+  }
+}

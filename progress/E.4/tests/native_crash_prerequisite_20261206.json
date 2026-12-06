@@ -1,0 +1,33 @@
+{
+  "observed_utc": "2026-12-06T10:17:10.865262+00:00",
+  "scope": "E.4 fresh native crash prerequisite, not PBI-018 completion",
+  "initial_setup_original_exit": 1,
+  "retry_apply_original_exit": 0,
+  "resumed_shell_original_exit": 1,
+  "resumed_shell_exit_reason": "local context snapshot referenced an unrestored inventory function after all native crash stages had passed; native cloud state unchanged",
+  "native_precheck": "SUCCEEDED",
+  "native_failover": "SUCCEEDED",
+  "exact_execution_plan_group_correlation": true,
+  "private_recovered_marker_exact": true,
+  "marker_bytes": 37,
+  "stop_to_marker_seconds": 466,
+  "native_precheck_duration_seconds": 37,
+  "native_failover_duration_seconds": 164,
+  "marker_completed_utc": "2026-12-06T09:57:38.095195+00:00",
+  "qualifying_replica_sync_utc": "2026-12-06T10:02:32+00:00",
+  "qualifying_sync_is_strictly_newer": true,
+  "diagnostic_causality": "Qualifying native sync timestamp predates the secondary write submission. No causal effect attributed.",
+  "partial_setup_reconciliation": "Two native inventories found no accepted primary group; reviewed retry created only missing primary group and Failover plan.",
+  "raw_evidence": "Protected local responses, state, fixture and logs retained outside Git; resume locator held locally.",
+  "file_sha256": {
+    "failover.json": "71e7426a2d143993254e16624fde271b5a91b6d393d4635296ca0b8fc73c99a3",
+    "precheck.json": "4eb413af1779737764447452964a371710d94fd963a1005f694c2982a218df1c",
+    "read-command.json": "4f4cea684cc951cdf0a7562d24ce645022c535aa3e6f6ab04500395274169a76",
+    "read-execution.json": "373f4f2b1a395949049afdfdeed0a75bc10016df7744b97a8252a83fcfe5b9a3",
+    "recovered-group.json": "c6ee6289da20ff11d5c2c74b43052a345a2ef2c8dafe7641836ec07b030f0b1b",
+    "source-before-stop.json": "94b93c0f65f45a5a1152e833e3fd01a801ae588453451f012bcf107d2809911f",
+    "source-stop.json": "4396876aa5c3809043ccd27f08aaef52718a0a795078a6836c48af0dcc93349f",
+    "replica.json": "2003f283c15a04e03a5a50abe5cf778b1d732b9336c9383d7f0e26349d7c4885",
+    "marker-recovered": "3172c5c8b9b242bf56a510cf4dc4bcd3696afead39541ae082641dc8190cfb84"
+  }
+}

@@ -63,7 +63,8 @@ follow in their existing dependency order. E.8 reviews the accumulated
 evidence for Lifecycle Architecture and a proposed Construction plan.
 Construction assignments remain open until the Product Owner decides.
 
-The planned sprints use managed mode. The [test profile](docs/test-profile.md)
+Planned sprints use managed mode unless their entry specifies YOLO. The
+[test profile](docs/test-profile.md)
 and each sprint's test design define the applicable checks. Regression is off
 by default under [P1 of the local RUP patch](RUP_patch.md#p1-apply-the-rup-strikes-back-cycle-proportionately).
 The Product Owner can opt in for a specific sprint. Review the
@@ -143,14 +144,23 @@ Backlog Items:
 
 ## Sprint E.4 - Validate failback, drills and planned transitions
 
-Status: Planned
-Mode: managed
+Status: Done
+Mode: YOLO
+Speed: NORMAL
+Time limit: none
 Test: smoke, unit, integration
 Regression: none
 
 Use the E.3 evidence to validate failback after a crash. Then verify
 recovery drill isolation and cleanup, planned switchover, and return
 switchover with guest and role checks in each direction.
+The Product Owner selected autonomous YOLO execution on 2026-12-06;
+routine phase decisions proceed without Product Owner approval pauses.
+
+Closed on 2026-12-06 after all four native outcomes, A1/A2/A3, exact teardown,
+P9 handover and P8/Phase 5 documentation acceptance. See the
+[closure record](progress/E.4/sprint_E.4_documentation.md) and
+[handover](progress/E.4/sprint_E.4_handover.md). Mode and coverage are unchanged.
 
 Backlog Items:
 

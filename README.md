@@ -143,6 +143,24 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
+### Sprint E.4 — native return, drill and planned round trip validated
+
+Closed on 2026-12-06 in YOLO mode; PBI-018–021 are Done. The actual private
+native journey passed crash return, isolated drill/Stop Drill and planned moves
+in both directions, including exact guest data, roles, protection readiness and
+complete teardown. A1/A2/A3 passed; original failed attempts and repairs remain
+visible. Start with the [native walkthrough](progress/E.4/sprint_E.4_increment_demo.md),
+matching [PowerPoint](progress/E.4/sprint_E.4_increment_demo.pptx) and
+[manual](progress/E.4/user_manual.md). [Setup](progress/E.4/sprint_E.4_setup.md),
+[design](progress/E.4/sprint_E.4_design.md),
+[implementation](progress/E.4/sprint_E.4_implementation.md),
+[tests](progress/E.4/sprint_E.4_tests.md),
+[assessment](progress/E.4/sprint_E.4_validation_assessment.md),
+[handover](progress/E.4/sprint_E.4_handover.md),
+[documentation summary](progress/E.4/sprint_E.4_documentation.md) and
+[audit](progress/E.4/sprint_E.4_documentation_audit.md) retain scope, decisions,
+evidence and limits. Later experiments and Lifecycle Architecture remain planned.
+
 ### Sprint E.3 — Native FSDR crash path validated
 
 Closed on 2026-12-06 in YOLO mode; all assigned items are Done.

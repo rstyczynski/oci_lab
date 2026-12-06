@@ -1,0 +1,6 @@
+Selector: python3 -B tests/unit/test_transition_evidence.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

@@ -24,10 +24,10 @@
 | Sprint E.3 | Done | PBI-013 | Done |
 | Sprint E.3 | Done | PBI-014 | Done |
 | Sprint E.3 | Done | PBI-017 | Done |
-| Sprint E.4 | Planned | PBI-018 | Planned |
-| Sprint E.4 | Planned | PBI-019 | Planned |
-| Sprint E.4 | Planned | PBI-020 | Planned |
-| Sprint E.4 | Planned | PBI-021 | Planned |
+| Sprint E.4 | Done | PBI-018 | Done |
+| Sprint E.4 | Done | PBI-019 | Done |
+| Sprint E.4 | Done | PBI-020 | Done |
+| Sprint E.4 | Done | PBI-021 | Done |
 | Sprint E.5 | Planned | PBI-022 | Planned |
 | Sprint E.5 | Planned | PBI-023 | Planned |
 | Sprint E.6 | Planned | PBI-024 | Planned |

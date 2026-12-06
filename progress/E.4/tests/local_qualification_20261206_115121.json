@@ -1,0 +1,19 @@
+{
+  "A1_smoke": {
+    "selector": [
+      "bash",
+      "tests/smoke/test_transitions.sh"
+    ],
+    "original_exit": 0,
+    "log": "test_run_A1_smoke_20261206_115121.log"
+  },
+  "A2_unit": {
+    "selector": [
+      "python3",
+      "-B",
+      "tests/unit/test_transition_evidence.py"
+    ],
+    "original_exit": 0,
+    "log": "test_run_A2_unit_20261206_115121.log"
+  }
+}

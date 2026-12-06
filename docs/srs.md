@@ -369,3 +369,15 @@ open follow-on design decision.
 evidence-retention limits remain open until the first live run supplies
 evidence. Estimate the run and record what it actually required.
 Existing tenancy policies, quotas and handling rules apply throughout.
+
+## E.4 acceptance evidence
+
+The [E.4 design](../progress/E.4/sprint_E.4_design.md) maps UC-03, UC-04, UC-06
+and UC-07 to unchanged PBI-018–021 acceptance signals. All four passed in a fresh
+native private lab, with guest data, roles, reverse readiness, drill cleanup and
+exact final teardown recorded in the [test record](../progress/E.4/sprint_E.4_tests.md).
+The [native walkthrough](../progress/E.4/sprint_E.4_increment_demo.md) owns operating
+steps; [assessment](../progress/E.4/sprint_E.4_validation_assessment.md) explains
+scope and limits. Synthetic checker tests establish local trust boundaries only.
+One repaired native journey does not establish production recovery objectives,
+application consistency or completion of later use cases.

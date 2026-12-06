@@ -1,6 +1,6 @@
 # Project test profile
 
-Status: E.1 native build and test commands with accepted live results
+Status: Accepted native build and qualification commands through E.4
 
 This profile specifies the commands for the [E.1 candidate architecture](architecture.md)
 and the acceptance checks for the [first release](srs.md#release-scope-and-acceptance).
@@ -121,7 +121,7 @@ validation from live evidence and tracks integration and regression.
 
 The current E.2 native test file also covers the cleanup-only Terraform
 replication-disable flag. Its saved-plan tests reject any unrelated mutation
-before that intermediate apply. The [current E.2 result](../progress/E.2/sprint_E.2_tests.md#current-outcome--2026-12-05)
+before that intermediate apply. The [current E.2 result](../progress/E.2/sprint_E.2_tests.md#current-gate-outcome)
 distinguishes passing local qualification, verified automatic teardown and
 the failed recovered-marker read on attempt 3. Attempt 4 returned the exact
 marker, but launcher interruption required cleanup reconciliation. The detached
@@ -140,8 +140,8 @@ for pinned-provider initialization, formatting and validation. A2 selects
 provider directory and runs native `tests/recovery.tftest.hcl` with mocked OCI.
 Mock apply resolves computed resource references without creating cloud resources;
 the default-off case uses plan. This checks topology, not service acceptance.
-The native A3 runner is implemented; its two complete crash-recovery attempts
-are under qualification.
+The native A3 runner completed two crash-recovery attempts with exact teardown
+in the closed E.3 sprint; the linked results retain the original run evidence.
 `Regression: none` skips all Phase B checks. The [E.3 results](../progress/E.3/sprint_E.3_tests.md)
 record actual outcomes and limits. The partial manifest cannot qualify the sprint.
 
@@ -150,7 +150,7 @@ syntax/action checks, plus `python3 -B tests/unit/test_e3_plan.py` for FSDR save
 boundaries. The [E.3 guide](../progress/E.3/user_manual.md) explains the protected
 read-only `run-e3.sh --plan-only` path. Its live scope/plan qualification does not
 count as A3; --execute now requires the protected fixture and E.3-inclusive estimate; its
-integration result remains pending.
+integration result is recorded in the closed E.3 test record.
 
 E.3's `bash tests/unit/test_e3_execution.sh` selects synthetic native submission,
 correlation, terminal-state, API-error and timeout checks for its native
@@ -175,6 +175,23 @@ private guest and exact teardown criteria. This does not revise E.1/E.2 history.
 
 E.3 also selects `bash tests/unit/test_e3_restate.sh` for guarded native
 post-failover restate and terminal cleanup work requests. It exercises the real
-two-peer archive/restate/disassociate order using synthetic APIs; live A3 must
-qualify the same path after reconciliation. See the
+two-peer archive/restate/disassociate order using synthetic APIs; the E.3 live
+A3 record separately qualifies that path after reconciliation. See the
 [accepted fold-in design](../progress/E.3/sprint_E.3_design.md#fold-in-bug-4--settle-post-failover-state-before-teardown).
+
+## E.4 qualification
+
+The [E.4 design](../progress/E.4/sprint_E.4_design.md#test-specification)
+defines SM-1, UT-1/2 and IT-1–4. A1 selects
+`bash tests/smoke/test_transitions.sh`; A2 selects
+`python3 -B tests/unit/test_transition_evidence.py`. The checker reads saved
+native evidence only. A3 first executes the
+[direct native transition walkthrough](../progress/E.4/sprint_E.4_increment_demo.md)
+on a fresh approved disposable lab, then selects
+`E4_NATIVE_EVIDENCE="$E4_NATIVE_EVIDENCE" bash tests/integration/check-transitions.sh`
+against its explicit protected evidence directory. The wrapper only qualifies
+saved actual responses; it does not deploy or transition resources. Individual
+crash-return, drill, planned-outward, planned-return and exact teardown outcomes
+are required. Regression none skips all B gates. All three gates passed in E.4;
+the [test record](../progress/E.4/sprint_E.4_tests.md) links original logs and
+sanitized qualification receipts. Older sprint evidence remains historical.

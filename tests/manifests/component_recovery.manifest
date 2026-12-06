@@ -8,3 +8,6 @@ unit:test_e3_flow.sh
 unit:test_e3_archive.sh
 integration:run-e3.sh
 unit:test_e3_restate.sh
+smoke:test_transitions.sh
+unit:test_transition_evidence.py
+integration:check-transitions.sh

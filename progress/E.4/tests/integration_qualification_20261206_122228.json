@@ -1,0 +1,8 @@
+{
+  "gate": "A3",
+  "selector": "E4_NATIVE_EVIDENCE=\"$E4_NATIVE_EVIDENCE\" bash tests/integration/check-transitions.sh",
+  "original_exit": 0,
+  "log": "test_run_A3_integration_20261206_122228.log",
+  "original_private_log_sha256": "da5b8f69be98095266a38af3d325f2fd82ac2c443843abff3463c120a4f6fce4",
+  "observed_utc": "2026-12-06T12:22:28.189625+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-12-06T11:03:04.185779+00:00",
+  "scope": "Recovery-branch assertions against retained actual pre-retry native responses; no new cloud mutation",
+  "absent_primary_guard": [
+    {
+      "logical_source": "reconcile-dr-groups.json",
+      "original_exit": 0,
+      "sha256": "db39423bc0d9bcfb105636c96f5dc2ced86a6169cde18fed9c7ab6dc8e716f88"
+    },
+    {
+      "logical_source": "reconcile-dr-groups-second.json",
+      "original_exit": 0,
+      "sha256": "db39423bc0d9bcfb105636c96f5dc2ced86a6169cde18fed9c7ab6dc8e716f88"
+    }
+  ],
+  "saved_retry_plan_actions": {
+    "unchanged_managed": 11,
+    "create": 2
+  },
+  "saved_retry_plan_sha256": "8518b09cb543a35724864a3bf508d7cf51c5fbed8e41a6ee65dcea6b5937b793",
+  "retry_plan_guard_original_exit": 0,
+  "generated_checkpoint_restore_original_exit": 0,
+  "original_failed_apply_had_checkpoint": false
+}

@@ -1,0 +1,5 @@
+Sanitized original expected-red traceback; checkout path replaced with $REPO_ROOT.
+Traceback (most recent call last):
+  File "$REPO_ROOT/tests/unit/test_transition_evidence.py", line 6, in <module>
+    import transition_evidence
+ModuleNotFoundError: No module named 'transition_evidence'
