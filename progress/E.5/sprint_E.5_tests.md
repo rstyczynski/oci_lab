@@ -67,3 +67,30 @@ Source/recovered bytes: 37. Distinct post-crash/returned bytes: 44. Native execu
 [test_run_A3_integration_20261206_184238.log](test_run_A3_integration_20261206_184238.log)
 
 [Local gate receipts](tests/local_gates.json), [repair gate receipts](tests/local_repair_gates.json), [native journey](tests/native_journey.json), [native progress](tests/native_progress.log), [source provenance](tests/source_provenance.json), [queued refinements](tests/queued_stage_refinements.json), [create plan](tests/create_plan_review.json), [source agent diagnostic](tests/source_agent_diagnostic.json), [agent recovery](tests/source_agent_recovery.json), [freshness hold](tests/readiness_hold.json), [crash checkpoint](tests/crash_recovery_checkpoint.json), [reverse write](tests/reverse_write_checkpoint.json), [return guest](tests/return_guest_checkpoint.json), [restored protection](tests/restored_protection_checkpoint.json), [archive/ledger review](tests/archive_and_ledger_review.json), [checkpoint restoration](tests/checkpoint_restore.json) and [negative evidence checks](tests/negative_evidence_checks.json) retain sanitized results. Raw state, fixture, native IDs, logs and receipts remain protected outside Git.
+
+## Manual walkthrough preparation review — 2026-12-06
+
+The Product Owner intends to execute the E.5 native walkthrough directly.
+The [followability review](tests/walkthrough_followability_review.json) records
+local validation of preparation, the 22 ordered native stages, expected results,
+cleanup/failure guidance and companion-document navigation. The optional
+unattended driver still extracts and syntax-checks all 22 main stages; the
+then-existing operator adapter compiled all 23 steps without a cloud call;
+that redundant adapter has since been removed.
+Six evidence-validator unit tests passed.
+
+Only main stage 17 differs from the original executed-stage hashes: its native
+plan-state expression now treats lifecycle ACTIVE with substate NONE (or absent)
+as ready, while preserving NEEDS_REFRESH/NEEDS_VERIFICATION. Six local jq cases
+cover ready, refresh, verify and non-active states. The then-existing operator adapter accepted the normalized expression and was
+later removed with the redundant operator workflow.
+
+The twenty-slide deck’s native journey and results retain their original review.
+The later [roadmap cleanup](tests/presentation_roadmap_cleanup.json) changes only
+slide 18 and its notes to remove duplicate operator follow-ups; all other parts
+are byte-identical to the retained qualification and visual-review evidence. Its native journey excerpts map to walkthrough stages
+1–22. Historical results and roadmap are explicitly scoped as the original E.5
+snapshot. Package integrity and slide/notes structure were checked again; no
+fresh render or native PowerPoint opening is claimed. No cloud execution,
+Product Owner reproduction or new handover acceptance is claimed. The upcoming
+manual run must record its own outcomes and assistance.

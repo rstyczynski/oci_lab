@@ -1,35 +1,149 @@
-# E.5 unattended crash recovery and return walkthrough
+# E.5 crash failover and failback walkthrough
 
-## Goal and configuration
+## Goal and starting point
 
-[PLAN](../../PLAN.md) assigns [PBI-034](../../BACKLOG.md#pbi-034-validate-unattended-crash-failover-and-failback).
-[Design](sprint_E.5_design.md) owns acceptance; [test record](sprint_E.5_tests.md)
-owns observed results. [Manual](user_manual.md) owns prerequisites and recovery.
-These are the crash-only native blocks adapted from the corrected E.4.1 journey.
-Run dependent stages in one Bash session at the Git-discovered checkout root.
-Set OCI_CLI_PROFILE, OCI_LAB_SERVICE_NAME and OCI_LAB_FIXTURE from the approved
-reservation before stage 1. The fixture and evidence directory must be protected
-outside Git; the fixture contains the confirmed E.4-inclusive estimate and scope.
-The code command must be on PATH to inspect retained local files.
+Follow this document to build a disposable private Linux VM, write test data,
+simulate its crash, recover the data in another availability domain, write newer
+data, return the workload to its original location, restore protection and remove
+all lab resources. Oracle Cloud Infrastructure (OCI) hosts the lab. Full Stack
+Disaster Recovery (FSDR) orchestrates recovery; Block Volume replicates storage;
+Compute Run Command checks guest data without SSH. An availability domain is a
+separate location within the approved OCI region.
 
-## Automation explanation
+This is the complete manual journey for the Product Owner demo and for an
+engineer following the instructions independently. Use the actual Bash commands
+below. No operator wrapper, numbered control tokens or additional sprint runbook
+is required. The same 22 native stages also support optional unattended rehearsal;
+[the operating reference](user_manual.md) explains that separate entry point.
 
-The unattended entry point extracts the first Bash block of each numbered stage
-below, syntax-checks all blocks and validates inputs before acquiring the child
-lock. It sources the native commands in order, saves a protected checkpoint after
-each successful stage, and stops on failure. It introduces no operator receipts
-or approval pauses. Terraform creates/destroys topology; native FSDR executes
-Failover and return Switchover; Block Volume replicates; Run Command checks bytes.
-Failures retain exact native requests and state. Reconcile ambiguous submission
-before resuming the missing work; never start another lab to repair this run.
+[Design](sprint_E.5_design.md) owns E.5 scope and acceptance for
+[PBI-034](../../BACKLOG.md#pbi-034-validate-unattended-crash-failover-and-failback).
+[Tests](sprint_E.5_tests.md) owns observed evidence and
+[handover](sprint_E.5_handover.md) owns the demonstration/review record.
+The [twenty-slide presentation](sprint_E.5_increment_demo.pptx) is the companion
+for explaining the journey; this document supplies the complete commands.
+Stages 1–5 map to slide 7, 6–9 to slide 8, 10–13 to slide 9, 14–16 to slide 10,
+17 to slide 11 and 18–22 to slide 12. Slides 13–19 describe the earlier E.5
+run and its roadmap snapshot; their results are not predictions for your run.
+[PLAN](../../PLAN.md) owns current sprint statuses.
 
-The native blocks retain the established e1 ownership tag key and marker file path from the validated lab schema. A fresh run_id identifies this run; historical marker values and resources are not reused.
+## Before you start
 
-The sequence covers one private boot workload in two ADs: source write,
-forced stop, Failover, exact recovered bytes, distinct write, return, renewed
-protection, archive and exact teardown. Drill and planned-round-trip cases belong
-to later sprints. Expected stage success is exit zero; a failed assertion halts
-all dependent operations. API responses and identifiers remain in protected evidence.
+Use one reserved, approved disposable child compartment, one OCI region and two
+distinct availability domains. The child must be empty of lab resources. The
+current commands also require the covering inherited Security Zone to be ACTIVE;
+they inspect and preserve it, and do not change its policy. Have the lab owner
+confirm the approved cost estimate, permissions and original clean baseline.
+
+Do not start if an earlier worker, lab or cleanup is still active. If you already
+have a numbered operator worker in another Terminal, have its coordinator
+reconcile its process, scope and state first. Do not start a parallel attempt or
+paste these Bash commands into a worker prompt. An existing child lock is a reason
+to reconcile the retained run, not to delete the lock and start over.
+
+Have the lab owner supply these four values locally:
+
+- The absolute path to the existing `oci_lab` checkout on this computer.
+- The approved API-key profile name configured in this account’s
+  `$HOME/.oci/config`, with a usable private key and the required OCI permissions.
+- The exact regional **All Services** service name for the approved region.
+- The absolute path to the approved fixture JSON outside the checkout. It
+  supplies tenancy/parent/child IDs, region/reporting region, both AD names,
+  image, shape/resources, private CIDRs and the private evidence directory.
+  It also needs `e4_estimate_confirmed: true`, positive `estimated_run_cost`,
+  `cost_currency` EUR or USD, and an integer `guest_timeout` of 1–14400 seconds.
+  Those values record the owner’s approval; do not invent them to bypass a check.
+
+The fixture and existing evidence directory must be owned by this local account,
+private to it and outside the checkout. The
+[fixture preparation reference](../E.1/user_manual.md#prepare-the-fixture) is for
+the lab owner. Keep credentials, raw OCI responses, plans, Terraform state and
+logs private. Use the existing approved fixture instead of creating a new one.
+
+Use Bash, Git, Python 3.10+, jq, OCI CLI 3.63.0, Terraform 1.16.1 and the locked
+OCI provider 9.15.0. Have the owner resolve missing tools/access before starting.
+Allow about 90 minutes through cleanup, with more time for OCI settlement or
+repairs. The earlier completed run took 1 h 7 min 35 s; that historical duration
+is not a deadline or a result for your run.
+
+## Prepare your Terminal and inputs
+
+On macOS open Terminal (Command–Space, type `Terminal`, press Return) and create
+a dedicated window. Enter `bash` at its shell prompt:
+
+```bash
+bash
+```
+
+Paste this block. At each prompt type the supplied value without surrounding
+quote characters, then press Return. It changes directories and sets local
+configuration; it sends no OCI request. If changing directory fails, stop and
+correct the checkout path before continuing.
+
+```bash
+read -r -p 'Absolute path to the existing oci_lab checkout: ' checkout
+cd "$checkout" && cd "$(git rev-parse --show-toplevel)"
+read -r -p 'Approved OCI API-key profile name: ' OCI_CLI_PROFILE
+read -r -p 'Exact regional All Services service name: ' OCI_LAB_SERVICE_NAME
+read -r -p 'Absolute path to the approved fixture JSON: ' OCI_LAB_FIXTURE
+export OCI_CLI_PROFILE OCI_LAB_SERVICE_NAME OCI_LAB_FIXTURE
+```
+
+Check the local tools and protected inputs next. This block only prints versions
+and checks files/permissions. Expected result: the versions match the toolchain,
+the files exist, and Python prints `Protected inputs passed local checks`.
+Stop if any check fails; the lab owner must correct setup before stage 1.
+
+```bash
+pwd
+git rev-parse --show-toplevel
+bash --version
+python3 --version
+jq --version
+oci --version
+terraform version
+test -r infra/lab/.terraform.lock.hcl
+test -r "$OCI_LAB_FIXTURE"
+python3 - "$OCI_LAB_FIXTURE" <<'PY_PRIVACY'
+import json, os
+from pathlib import Path
+import sys
+entered = Path(sys.argv[1])
+if not entered.is_absolute():
+    raise SystemExit("The approved fixture path must be absolute")
+fixture = entered.resolve(strict=True)
+evidence = Path(json.loads(fixture.read_text())["evidence_directory"]).resolve(strict=True)
+root = Path.cwd()
+if not evidence.is_dir():
+    raise SystemExit("The approved evidence directory must already exist")
+for path in (fixture, evidence):
+    info = path.stat()
+    if root in (path, *path.parents) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise SystemExit("Use owner-only fixture/evidence paths outside the checkout")
+print("Protected inputs passed local checks")
+PY_PRIVACY
+```
+
+## Run and inspect the native stages
+
+Keep this same Bash session through stage 22. Read each stage’s operation and
+expected result, paste its whole main Bash block once, then wait for completion
+before the next stage. Variables such as `$demo`, `$primary` and `$plan` are set
+by earlier commands; do not replace them with IDs from earlier runs. Stage 1
+prints this run’s protected evidence path: keep it locally for any recovery.
+
+`jq -e`, shell assertions and `cmp` validate retained native responses. `true`
+and JSON output are normal; a successful `cmp` prints nothing. Quiet polling can
+last several minutes. Any error/nonzero result means stop before the next stage
+and use the failure guidance below. A request ID, a RUNNING guest or empty
+Terraform state alone does not establish a successful journey.
+
+Review the saved thirteen-create plan at stage 4, exact cleanup identities at
+stage 19 and saved destroy plan at stage 21. Stages 5, 10, 14, 16, 20 and 22 make
+material cloud changes. The extra source-agent repair inside stage 7 is
+conditional; skip it when the source marker succeeds normally. The small `oci`
+and `terraform` functions apply shared timeout and environment settings while
+leaving every native operation visible.
 
 ## Stage 1. Configure one protected session
 
@@ -853,7 +967,8 @@ postreturn_precheck=$(jq -er .data.id "$demo/postreturn-precheck-submit.json")
 wait_for_transition "$postreturn_precheck" "$outward_plan" "$standby_dr" "$demo/postreturn-precheck.json"
 # Restore the normal crash plan too; Switchover readiness alone is insufficient.
 oci --region "$region" disaster-recovery dr-plan get --dr-plan-id "$plan" > "$demo/postreturn-failover-initial.json"
-plan_state=$(jq -er '.data | ."lifecycle-sub-state" // ."lifecycle-state"' "$demo/postreturn-failover-initial.json")
+plan_state=$(jq -er '.data | if ."lifecycle-state" == "ACTIVE" and ((."lifecycle-sub-state" // "NONE") == "NONE")
+      then "ACTIVE" else (."lifecycle-sub-state" // ."lifecycle-state") end' "$demo/postreturn-failover-initial.json")
 case "$plan_state" in
   NEEDS_REFRESH)
     oci --region "$region" disaster-recovery dr-plan refresh --dr-plan-id "$plan" --type DEFAULT --wait-for-state SUCCEEDED --wait-for-state FAILED --wait-for-state CANCELED --max-wait-seconds "$timeout" > "$demo/postreturn-failover-refresh-wr.json"
@@ -863,7 +978,8 @@ case "$plan_state" in
   *) printf 'Unexpected normal plan state: %s\n' "$plan_state" >&2; return 1 ;;
 esac
 oci --region "$region" disaster-recovery dr-plan get --dr-plan-id "$plan" > "$demo/postreturn-failover-plan.json"
-plan_state=$(jq -er '.data | ."lifecycle-sub-state" // ."lifecycle-state"' "$demo/postreturn-failover-plan.json")
+plan_state=$(jq -er '.data | if ."lifecycle-state" == "ACTIVE" and ((."lifecycle-sub-state" // "NONE") == "NONE")
+      then "ACTIVE" else (."lifecycle-sub-state" // ."lifecycle-state") end' "$demo/postreturn-failover-plan.json")
 jq '.data | {type,state:."lifecycle-state",groups:[."plan-groups"[] | {name:."display-name",steps:[.steps[].type]}]}' "$demo/postreturn-failover-plan.json"
 if [[ "$plan_state" == NEEDS_VERIFICATION ]]; then
     oci --region "$region" disaster-recovery dr-plan verify --dr-plan-id "$plan" --type DEFAULT --if-match "$(jq -er .etag "$demo/postreturn-failover-plan.json")" --wait-for-state SUCCEEDED --wait-for-state FAILED --wait-for-state CANCELED --max-wait-seconds "$timeout" > "$demo/postreturn-failover-verify-wr.json"
@@ -1039,6 +1155,32 @@ printf '%s\n' 'Exact baseline restored, Terraform state empty, inherited zone un
 ```
 
 
+## Completion and failure handling for the manual demo
+
+After stage 22, require the printed message `Exact baseline restored, Terraform
+state empty, inherited zone unchanged and lock released.`. The preceding
+commands verify all four conditions. Preserve this run’s evidence and note any
+unclear instruction, failed command, assistance or repair for the handover.
+Do not treat the historical result sections below as your current result.
+
+If a command fails or Terminal disconnects, stop advancing. Keep the fixture,
+evidence directory, saved plans/state and lock. Record the stage, last command
+and whether the original process is still running. A timeout does not establish
+that OCI rejected a request. Have the coordinator/lab owner inspect the exact
+native execution/work-request ID and current inventory before repeating a
+mutation. Resume only missing work in the same attempt, never an entire stage
+or a replacement lab to clear a wait.
+
+The direct manual sequence does not generate an unattended runner directory or
+its per-stage checkpoints. Stage 4 does save `$demo/session-before-apply.sh` for
+the initial apply boundary. If the Bash session is lost, the coordinator must
+restore verified retained context; do not assume later checkpoint files exist.
+Do not remove the child lock until exact cleanup has been verified. Incomplete
+cleanup needs reconciliation of the retained owned resources.
+
+The checkpoint branch below is only for a run made by the optional unattended
+driver, after its process has stopped. Skip it during a normal manual journey.
+
 ## Restore a verified checkpoint
 
 Use this local branch only after the prior runner process has stopped. Inspect
@@ -1065,7 +1207,7 @@ completed recovery above kept the same saved create plan and state. The
 [manual](user_manual.md) and [defect record](sprint_E.5_bugs.md) explain the
 observed coordinator and agent repairs.
 
-## Observed E.5 outcome and presenter map
+## Historical E.5 outcome and presenter map
 
 The fresh live run verified exact 37-byte crash recovery and distinct 44-byte return, original ACTIVE roles, both native boot lineages and fresh opposite-AD protection. Native Failover and return each ran once. After archiving 36 native log objects (239651 verified bytes), the exact final inventory matched the empty initial inventory, managed state was empty, the inherited zone was unchanged and the lock was released. [Tests](sprint_E.5_tests.md) owns receipts and [assessment](sprint_E.5_validation_assessment.md) owns conclusions.
 
@@ -1085,21 +1227,15 @@ The fresh live run verified exact 37-byte crash recovery and distinct 44-byte re
 
 Slides 1–5 establish scope, agenda and native responsibilities. Slide 6 opens the journey. Slide 7 maps stages 1–5; slide 8 maps stages 6–9; slide 9 maps stages 10–13; slide 10 maps stages 14–16; slide 11 maps stage 17; slide 12 maps stages 18–22. Slide 13 opens results; slide 14 explains local guard/checkpoint repairs; slide 15 shows source-agent failure/recovery; slide 16 gives timing; slide 17 presents conclusions; slides 18–19 distinguish delivered and registered future work; slide 20 closes with Q&A. Native command excerpts assume the complete stage configuration here.
 
-## Conclusions and registered work
+## Historical E.5 conclusions and registered work
 
 This is one fresh private boot-volume marker workload in one region and two ADs, using Compute STOP to simulate loss. It establishes point-in-time native recovery and return under an autonomous coordinator, with the recorded repairs. It does not establish application consistency, continuous availability, independent human usability, production recovery objectives, invoice cost or the Lifecycle Architecture milestone. The source plugin socket failure’s underlying cause remains unproven.
 
-PBI-034 meets its criterion. The next already planned operator exercise remains subject to its own fresh lab and helper qualification; independent human usability was not tested here. This current planning inventory is preserved Product Owner input, not future implementation:
-
-Sprint E.5.1 remains Planned: [PBI-033: Guide an independent engineer through crash failover and failback](../../BACKLOG.md#pbi-033-guide-an-independent-engineer-through-crash-failover-and-failback).
+PBI-034 meets its criterion. The next already planned operator exercise remains subject to its own fresh lab and helper qualification; independent human usability was not tested here. This is the planning snapshot at the original E.5 handover; consult PLAN for current statuses:
 
 Sprint E.6 remains Planned: [PBI-035: Validate unattended planned switchover and return](../../BACKLOG.md#pbi-035-validate-unattended-planned-switchover-and-return).
 
-Sprint E.6.1 remains Planned: [PBI-036: Guide an independent engineer through planned switchover and return](../../BACKLOG.md#pbi-036-guide-an-independent-engineer-through-planned-switchover-and-return).
-
 Sprint E.7 remains Planned: [PBI-037: Validate unattended recovery drill and Stop Drill](../../BACKLOG.md#pbi-037-validate-unattended-recovery-drill-and-stop-drill).
-
-Sprint E.7.1 remains Planned: [PBI-038: Guide an independent engineer through a recovery drill](../../BACKLOG.md#pbi-038-guide-an-independent-engineer-through-a-recovery-drill).
 
 Sprint E.8 remains Planned: [PBI-022: Recover an attached data block volume during failover](../../BACKLOG.md#pbi-022-recover-an-attached-data-block-volume-during-failover), [PBI-023: Recover OCI File Storage during failover](../../BACKLOG.md#pbi-023-recover-oci-file-storage-during-failover).
 
@@ -1109,4 +1245,4 @@ Sprint E.10 remains Planned: [PBI-026: Preserve the private application name acr
 
 Sprint E.11 remains Planned: [PBI-028: Rehearse crash failover across OCI regions](../../BACKLOG.md#pbi-028-rehearse-crash-failover-across-oci-regions), [PBI-015: Assess the Lifecycle Architecture milestone](../../BACKLOG.md#pbi-015-assess-the-lifecycle-architecture-milestone), [PBI-016: Create the Construction plan](../../BACKLOG.md#pbi-016-create-the-construction-plan).
 
-[PBI-029: Guide an engineer through the private cross-AD failover lab](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab) remains an earlier Proposed, unassigned item. No later item is delivered or activated here. The supplied E.5.1 helper needs the saved-plan type correction and qualification before its independent operator run; see [BUG-1](sprint_E.5_bugs.md#bug-1-saved-plan-boolean-representation).
+[PBI-029: Guide an engineer through the private cross-AD failover lab](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab) remains an earlier Proposed, unassigned item. No later item is delivered or activated here.

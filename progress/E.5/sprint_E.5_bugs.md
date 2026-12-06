@@ -14,12 +14,8 @@ The original stage-04 log and initial-session exit remain protected. Local
 negative plan checks and the fresh native guest checks verify the boundary.
 This was an autonomous coordinator repair, with no operator input.
 
-The supplied future operator helper still contains the original Boolean-only
-comparison. It is not the E.5 unattended entry point and was left unchanged under
-the current-sprint boundary. Before executing already planned PBI-033 in E.5.1,
-qualify that helper and apply the same type correction there. This is a known
-preparation task within the existing planned operator item, not an accepted
-E.5.1 result or a newly assigned backlog item.
+The separate future operator helper was removed at the Product Owner’s request.
+The native E.5 walkthrough retains the corrected type comparison above.
 
 ## BUG-2: Native plan readiness substate
 

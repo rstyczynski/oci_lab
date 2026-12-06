@@ -1,6 +1,10 @@
 # E.5 operating reference
 
-The [walkthrough](sprint_E.5_increment_demo.md) owns all native commands;
+Start with the [complete manual walkthrough](sprint_E.5_increment_demo.md#goal-and-starting-point).
+It contains checkout/Terminal preparation, prompts for approved configuration,
+all 22 native stages, expected results, conditional recovery and exact cleanup.
+Use it for your own execution and the Product Owner demo; no separate operator
+runbook or wrapper is needed. The walkthrough owns all native commands;
 [design](sprint_E.5_design.md) owns scope and [test record](sprint_E.5_tests.md)
 owns observed qualification. Use Git, Bash, Python 3, jq, Terraform with the
 pinned OCI provider and the configured OCI CLI API-key profile. `code` must be
@@ -13,9 +17,13 @@ the existing confirmed E.4-inclusive estimate fields and approved private scope.
 Set OCI_CLI_PROFILE to the approved profile, OCI_LAB_SERVICE_NAME to the exact
 regional All Services name, and OCI_LAB_FIXTURE to the protected absolute fixture
 path outside Git. The evidence directory must also be protected outside Git.
-The driver validates these before acquiring the exclusive child lock.
+The walkthrough’s preparation section prompts for these values and checks local
+privacy before stage 1 acquires the exclusive child lock. The optional unattended
+driver validates the same approved inputs before acquiring that lock. Never run
+the manual journey and an unattended/operator worker against the same child
+simultaneously. Reconcile any earlier process and lab before starting.
 
-## Unattended operation
+## Optional unattended operation
 
 The driver explained in the walkthrough extracts and checks the 22 native
 stages, then executes them in one Bash process. It saves logs and checkpoints
@@ -49,7 +57,9 @@ If cleanup is incomplete, retain the lock and report exact remaining resources.
 This supports one private boot-volume marker workload and two ADs in one
 region. It does not establish application consistency, independent human
 usability, production recovery targets, DNS/load-balancer continuity or an invoice.
-The operator counterpart belongs to E.5.1 and is not activated here.
+Independent followability is assessed by an engineer actually using this E.5
+walkthrough and recording any assistance or unclear steps in its handover. The
+earlier automated result does not claim that human validation already happened.
 
 ## Verified result
 

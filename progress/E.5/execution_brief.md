@@ -1,4 +1,10 @@
-# E.5 unattended failover and failback
+# E.5 implementation brief — historical planning record
+
+For a new manual execution, use the [complete E.5 walkthrough](sprint_E.5_increment_demo.md).
+This brief records the implementation plan before E.5 was completed. Its
+assembly directions, readiness state and estimates are historical; they are not
+additional steps for the Product Owner demo. The [completion record](sprint_E.5_documentation.md)
+owns the outcome.
 
 [PLAN](../../PLAN.md#sprint-e5---validate-unattended-crash-failover-and-failback)
 assigns [PBI-034](../../BACKLOG.md#pbi-034-validate-unattended-crash-failover-and-failback).
@@ -24,9 +30,9 @@ case-specific evidence check is the first execution task.
    commands](../E.4.1/sprint_E.4.1_increment_demo.md). Take the primary blocks
    from stages 1–17 and 23–27. Remove the pre-drill inventory at the end of
    stage 17. Stage 24 must use only initial, recovered and returned membership
-   and boot lineage. The crash-mode ledger in the [E.5.1 helper](../../infra/lab/operator-runbook.sh)
-   shows the subset. Leave the E.5.1 Terminal release and operator receipt
-   mechanism out of the unattended path. Do a local syntax and input check
+   and boot lineage. The [current native walkthrough](sprint_E.5_increment_demo.md)
+   contains the complete crash-mode ledger. Keep operator release/receipt
+   mechanisms out of the unattended path. Do a local syntax and input check
    before acquiring the child lock. Use the existing smoke and unit commands
    in the [test profile](../../docs/test-profile.md#e41-simulated-operator-qualification)
    once for Phase A.

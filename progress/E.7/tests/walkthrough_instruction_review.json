@@ -1,0 +1,43 @@
+{
+  "reviewed_utc": "2026-12-06T19:53:00.022464+00:00",
+  "result": "PASS_LOCAL_INSTRUCTION_CHECKS",
+  "sprint": "E.7",
+  "status": "Prepared pre-sprint instructions; isolated live qualification pending",
+  "native_stages": 16,
+  "bash_blocks_syntax_checked": 19,
+  "inline_python_bodies_compiled": 5,
+  "local_links_and_anchors_checked": 9,
+  "wrapper_invocations_or_op_helper_calls_required": false,
+  "native_stage_sha256": {
+    "1": "ce3d13c45d64466bd7cff8ddf7f0cacd425e240fa94688659270c8592340b1a8",
+    "2": "768794a38d49e7312b95978b448945f6ce7eaf73c62995a0693aac5ec8beba64",
+    "3": "5e5176e37fba2048bcb1f984207dd9205537e93776ee6282974ee4ba3982dd29",
+    "4": "4f243cfac345820f4a9abc6e7597eda9ed274b1d8865cc7d1cfad3fa05162c41",
+    "5": "bf75ecbeaa3524c49bfade32856d422f8b6a05de56ef020a0f1ef5be98606c99",
+    "6": "910f1ccc328f27dab2c92ac87521d2e12872aa899ac7c8f754062863e08eebaa",
+    "7": "d006d398f4548bf99a5e1fa428532c2ff711dea136aba035712d5238da92fabc",
+    "8": "0a8d8590573f532dc4bd2a6ec1a6d16466aeff0b8e2e38b20cffccf3febb7b00",
+    "9": "af4f0a8ca38cb7ab4b48c5198a50dee33bd96d72383662806fa583675815d85b",
+    "10": "42fdaebfe1609344cd08ee712d8866a68211afd3854d252082af627175562a36",
+    "11": "24e4e3b5766d85aada9425248b903c77661f92d310237c458f67994055c3f32c",
+    "12": "06ff6e377807f6df048365fbb923c485005c83ba3b9b58c5044ed44b3082957b",
+    "13": "65b8773062b882393cdb5b58b46a81989670e7f9fc4ff2ad9121131be09da15a",
+    "14": "f96d81700bd84a961cffa9f44fe0ed8d440d85abd19485996a8dd1a3cd1fb2af",
+    "15": "e758c559699330743dd20eb543dbb8b1a630c3f635ce97c50d64fe20589eaae3",
+    "16": "658e73a101a6174ae121a6ab51ea2a86a129c503acaef690b2cbcd7c99b60ebd"
+  },
+  "dependencies_reviewed": [
+    "All shared runtime inputs are prompted for before stage 1.",
+    "Native read/poll functions are defined inline before transition use.",
+    "Initial membership and scenario-specific return/drill records precede cleanup ledger construction.",
+    "No earlier crash Failover or E.x.1 worker is required.",
+    "Exact baseline/state/policy checks precede lock release."
+  ],
+  "scenario_checks": "Original-primary and isolated-drill guest responses, Stop Drill inventory equality and normal readiness",
+  "cloud_operations_executed": false,
+  "limits": [
+    "Syntax and dependency review do not qualify the new isolated native sequence.",
+    "No new human-followability result, demo handover or sprint start/closure is claimed.",
+    "A matching slide deck must be prepared and checked with actual sprint/demo evidence."
+  ]
+}

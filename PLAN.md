@@ -57,11 +57,19 @@ Backlog Items:
 The Product Owner approved a sequence on 2026-12-04 that validates the
 landing zone and smoke VM in E.1, native volume group recovery in E.2,
 and FSDR crash failover in E.3. This isolates storage recovery before
-orchestration is introduced. E.4 validates failback, drills and planned
-transitions. The storage, database, network and cross-region exercises
-follow in their existing dependency order. E.8 reviews the accumulated
-evidence for Lifecycle Architecture and a proposed Construction plan.
+orchestration is introduced. E.4 and E.4.1 cover the combined transition
+exercise. After E.4.1, validate each transition in its own automated sprint,
+with a complete native walkthrough and ordinary Product Owner demo/handover.
+The storage, database, network
+and cross-region exercises follow in their existing dependency order as
+E.8 through E.11. E.11 reviews the accumulated evidence for Lifecycle
+Architecture and a proposed Construction plan.
 Construction assignments remain open until the Product Owner decides.
+
+On 2026-12-06 the Product Owner removed the separate operator follow-up sprints
+as duplicate walkthrough/demo work. Independent followability and the Product
+Owner demo use each main sprint’s native walkthrough under the
+[transition sprint execution rules](RUP_patch.md#e5e7-transition-sprint-execution).
 
 Planned sprints use managed mode unless their entry specifies YOLO. The
 [test profile](docs/test-profile.md)
@@ -203,7 +211,7 @@ Regression: none
 After E.4.1 closes, run crash failover and failback in a fresh private lab
 without operator interaction. Verify exact guest data at both checkpoints,
 restored roles and protection, timing and exact teardown. Follow the
-[E.5 execution brief](progress/E.5/execution_brief.md).
+[E.5 native walkthrough](progress/E.5/sprint_E.5_increment_demo.md).
 
 Closed on 2026-12-06 after exact crash/return data, restored protection, A1/A2/A3, verified empty teardown, native P9 handover and the final documentation audit. See the [completion record](progress/E.5/sprint_E.5_documentation.md). Mode and coverage are unchanged.
 
@@ -211,7 +219,57 @@ Backlog Items:
 
 * PBI-034. Validate unattended crash failover and failback
 
-## Sprint E.6 - Validate database and combined recovery
+## Sprint E.6 - Validate unattended planned switchover and return
+
+Status: Planned
+Mode: YOLO
+Speed: NORMAL
+Time limit: none
+Test: smoke, unit, integration
+Regression: none
+
+Run both planned moves in a fresh private lab without operator interaction.
+Verify exact guest data and placement after each move, restored roles and
+protection, timing and exact teardown. Use the [native walkthrough](progress/E.6/sprint_E.6_increment_demo.md) for the manual journey and demo.
+
+Backlog Items:
+
+* PBI-035. Validate unattended planned switchover and return
+
+## Sprint E.7 - Validate unattended recovery drill and Stop Drill
+
+Status: Planned
+Mode: YOLO
+Speed: NORMAL
+Time limit: none
+Test: smoke, unit, integration
+Regression: none
+
+Run an isolated recovery drill and Stop Drill in a fresh private lab without
+operator interaction. Verify both private guests during the drill, native
+drill cleanup, restored protection, timing and exact teardown. Use the [native walkthrough](progress/E.7/sprint_E.7_increment_demo.md) for the manual journey and demo.
+
+Backlog Items:
+
+* PBI-037. Validate unattended recovery drill and Stop Drill
+
+## Sprint E.8 - Validate block volume and File Storage recovery
+
+Status: Planned
+Mode: managed
+Test: smoke, unit, integration
+Regression: none
+
+Validate an attached data block volume and a File Storage export in
+separate failover exercises. Record the mount and data checks for each
+dependency from the recovered VM.
+
+Backlog Items:
+
+* PBI-022. Recover an attached data block volume during failover
+* PBI-023. Recover OCI File Storage during failover
+
+## Sprint E.9 - Validate database and combined recovery
 
 Status: Planned
 Mode: managed
@@ -219,7 +277,7 @@ Test: smoke, unit, integration
 Regression: none
 
 Confirm feasibility and cost for both database systems. Validate database
-recovery independently, then use the E.5 evidence and the database result
+recovery independently, then use the E.8 evidence and the database result
 to validate all three dependencies in one failover.
 
 Backlog Items:
@@ -227,7 +285,7 @@ Backlog Items:
 * PBI-024. Recover Base Database Service during failover
 * PBI-025. Recover the block volume, File Storage, and database together
 
-## Sprint E.7 - Validate private DNS and load balancer continuity
+## Sprint E.10 - Validate private DNS and load balancer continuity
 
 Status: Planned
 Mode: managed
@@ -244,7 +302,7 @@ Backlog Items:
 * PBI-026. Preserve the private application name across recovery transitions
 * PBI-027. Reach the active workload through a private load balancer
 
-## Sprint E.8 - Validate cross-region recovery and assess the architecture
+## Sprint E.11 - Validate cross-region recovery and assess the architecture
 
 Status: Planned
 Mode: managed
@@ -252,7 +310,7 @@ Test: smoke, unit, integration
 Regression: none
 
 Validate recovery and cleanup across regions after estimating applicable
-transfer charges. Review the evidence and remaining risks across E.1–E.8
+transfer charges. Review the evidence and remaining risks across E.1–E.11
 and prepare a Construction plan for Product Owner review.
 
 Backlog Items:

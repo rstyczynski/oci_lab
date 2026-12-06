@@ -1,0 +1,20 @@
+{
+  "reviewed_utc": "2026-12-06T19:51:22.088442+00:00",
+  "result": "PASS",
+  "purpose": "Remove retired duplicate operator roadmap entries",
+  "presentation_sha256": "c1c629315eeb092d865ae92ffae59bc570e3feb466840b55d4b794c5ac759db6",
+  "previous_presentation_sha256": "e0111fc0f8fdbce5a6048d8a3427e88608ea5a71cbbac3ac3d4f6dd91fce01c5",
+  "slides": 20,
+  "notes": 20,
+  "changed_parts": [
+    "ppt/slides/slide18.xml",
+    "ppt/notesSlides/notesSlide18.xml"
+  ],
+  "other_parts_including_masters_layouts_relationships_byte_identical": true,
+  "package_layout_font_notes_and_import_checks": "PASS",
+  "slides_rendered": 20,
+  "visual_review": "Changed slide 18 inspected individually; other 19 slide parts are byte-identical to retained reviewed delivery.",
+  "exact_final_native_opening": false,
+  "native_layout_proof": "Existing proof reused for byte-identical masters/layouts; no fresh native opening claimed.",
+  "cloud_operations_executed": false
+}

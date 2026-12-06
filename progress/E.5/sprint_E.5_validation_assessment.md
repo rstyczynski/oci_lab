@@ -36,15 +36,9 @@ This is one fresh private boot-volume marker workload in one region and two ADs,
 
 ## Registered remaining work
 
-Sprint E.5.1 remains Planned: [PBI-033: Guide an independent engineer through crash failover and failback](../../BACKLOG.md#pbi-033-guide-an-independent-engineer-through-crash-failover-and-failback).
-
 Sprint E.6 remains Planned: [PBI-035: Validate unattended planned switchover and return](../../BACKLOG.md#pbi-035-validate-unattended-planned-switchover-and-return).
 
-Sprint E.6.1 remains Planned: [PBI-036: Guide an independent engineer through planned switchover and return](../../BACKLOG.md#pbi-036-guide-an-independent-engineer-through-planned-switchover-and-return).
-
 Sprint E.7 remains Planned: [PBI-037: Validate unattended recovery drill and Stop Drill](../../BACKLOG.md#pbi-037-validate-unattended-recovery-drill-and-stop-drill).
-
-Sprint E.7.1 remains Planned: [PBI-038: Guide an independent engineer through a recovery drill](../../BACKLOG.md#pbi-038-guide-an-independent-engineer-through-a-recovery-drill).
 
 Sprint E.8 remains Planned: [PBI-022: Recover an attached data block volume during failover](../../BACKLOG.md#pbi-022-recover-an-attached-data-block-volume-during-failover), [PBI-023: Recover OCI File Storage during failover](../../BACKLOG.md#pbi-023-recover-oci-file-storage-during-failover).
 
@@ -54,6 +48,6 @@ Sprint E.10 remains Planned: [PBI-026: Preserve the private application name acr
 
 Sprint E.11 remains Planned: [PBI-028: Rehearse crash failover across OCI regions](../../BACKLOG.md#pbi-028-rehearse-crash-failover-across-oci-regions), [PBI-015: Assess the Lifecycle Architecture milestone](../../BACKLOG.md#pbi-015-assess-the-lifecycle-architecture-milestone), [PBI-016: Create the Construction plan](../../BACKLOG.md#pbi-016-create-the-construction-plan).
 
-[PBI-029: Guide an engineer through the private cross-AD failover lab](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab) remains an earlier Proposed, unassigned item. No later item is delivered or activated here. The supplied E.5.1 helper needs the saved-plan type correction and qualification before its independent operator run; see [BUG-1](sprint_E.5_bugs.md#bug-1-saved-plan-boolean-representation).
+[PBI-029: Guide an engineer through the private cross-AD failover lab](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab) remains an earlier Proposed, unassigned item. No later item is delivered or activated here.
 
 [Tests](sprint_E.5_tests.md) owns qualification and [handover](sprint_E.5_handover.md) presents these conclusions. The [SRS](../../docs/srs.md) owns requirements and [architecture](../../docs/architecture.md) owns native responsibilities.

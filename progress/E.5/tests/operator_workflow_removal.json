@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-06T19:52:59.174417+00:00",
+  "result": "PASS",
+  "removed_operator_sprint_directories": 3,
+  "removed_duplicate_backlog_items": 3,
+  "dedicated_operator_helper_coordination_and_input_tests_removed": true,
+  "remaining_plan_board_backlog_assignments": "PASS",
+  "active_sprints_remaining": 0,
+  "combined_simulated_operator_artifacts_preserved": true,
+  "markdown_files_checked": 22,
+  "local_links_and_anchors_checked": 338,
+  "bash_blocks_syntax_checked": 74,
+  "presentation_packages_scanned_for_retired_references": 14,
+  "remaining_native_walkthroughs_preserved": [
+    "E.5",
+    "E.6",
+    "E.7"
+  ],
+  "optional_unattended_driver_extraction": "PASS: 22 stages",
+  "evidence_validator_unit_tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "prepared_native_walkthrough_checks": "PASS: 17 and 16 stages",
+  "git_diff_check": "PASS",
+  "cloud_mutations_or_private_state_deletions": false,
+  "commit_or_push_performed": false
+}

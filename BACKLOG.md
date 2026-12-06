@@ -231,3 +231,19 @@ Status: Proposed
 Run the crash recovery and return exercise end to end on a fresh private lab without operator interaction. Demonstrate recovered guest data in the standby AD and restoration of the original roles and protection after failback.
 
 Test: Verify exact marker data in both ADs at the expected checkpoints, elapsed time to guest verification and restored protection, and exact teardown in an unattended run.
+
+### PBI-035. Validate unattended planned switchover and return
+
+Status: Proposed
+
+Exercise an orderly move to the standby AD and a planned return in a fresh private lab without operator interaction. Verify that role changes, private placement and fresh data follow each move and that normal protection is ready afterward.
+
+Test: Verify both planned moves, exact guest data, original roles and restored protection, timing, and exact teardown in an unattended run.
+
+### PBI-037. Validate unattended recovery drill and Stop Drill
+
+Status: Proposed
+
+Run a recovery drill and Stop Drill in a fresh private lab without operator interaction. Verify that the primary remains available during the drill and that the lab returns to normal protection after the temporary resources are removed.
+
+Test: Verify matching data from the primary and isolated drill guest, native drill cleanup, normal protection readiness, timing, and exact teardown in an unattended run.

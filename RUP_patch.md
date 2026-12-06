@@ -647,14 +647,21 @@ unrelated cloud actions or remote pushes.
 
 ## E.5–E.7 transition sprint execution
 
-The Product Owner assigned E.5 to crash failover and failback, E.6 to
-planned switchover and return, and E.7 to Start Drill and Stop Drill.
-Each standalone automated exercise is followed by its independent-operator
-counterpart using the same sprint ID with a `.1` suffix. Each run uses a
-fresh approved private lab and verifies its own evidence and exact teardown.
-Both modes run in YOLO at NORMAL speed with no sprint time limit, with
-smoke, unit and integration coverage and no regression run.
+E.5 validates crash failover/failback, E.6 planned Switchover/return and E.7
+Start Drill/Stop Drill. Each uses a fresh approved private lab and verifies its
+own native evidence and exact teardown. Keep YOLO/NORMAL, no sprint time limit,
+smoke/unit/integration coverage and Regression none as declared in PLAN.
 
-In the automated sprints, the coordinator executes the workflow end to end,
-polls native operation state, handles recoverable failures and advances from
-verified outcomes without a routine approval or operator-input pause.
+Each main sprint delivers one complete native walkthrough and its matching
+Product Owner demo/handover under P9. Put actual copy/paste commands, approved
+inputs, expected results, inspection, failure handling and exact cleanup in that
+walkthrough. Independent followability is checked through the normal delivery;
+do not create separate operator sprints, wrapper runbooks or a step-token
+coordination framework for the same journey.
+
+Autonomous execution may rehearse the same native sequence, observe exact
+operation state and reconcile recoverable failures without routine approval
+pauses. Keep scope, state, baseline, run ownership and retained native evidence
+consistent through recovery. Never resubmit an ambiguous operation without
+inspection. Human demo questions, assistance and outcomes belong in the main
+sprint’s handover; do not infer acceptance or successful reproduction.

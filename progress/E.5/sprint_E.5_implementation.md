@@ -12,7 +12,7 @@ One fresh lab verified 37 source bytes in the standby AD, then 44 distinct post-
 
 [BUG-1 through BUG-4](sprint_E.5_bugs.md) retain the local guard/checkpoint repairs, the pre-execution substate correction and source-agent recovery. The coordinator resumed only missing work, kept the original state/baseline and accepted request, and used no operator input. The first representation rejection occurred before apply. The verified apply was not repeated, and native Failover/return were not repeated. The optional driver remains a thin native-command sequencer; its failure recovery is explicit in the walkthrough and manual.
 
-Keep this prototype and its evidence as the Elaboration validation asset. No production-readiness or reliability claim follows. Future operator helpers and sprint artifacts remain outside this implementation; the known E.5.1 type guard needs qualification in its already planned work. No remote push is authorized or performed.
+Keep this prototype and its evidence as the Elaboration validation asset. No production-readiness or reliability claim follows. The regular E.5 walkthrough and handover own independent followability; no separate operator helper is needed. No remote push is authorized or performed.
 
 ## Limits
 

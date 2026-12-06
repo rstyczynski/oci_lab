@@ -147,7 +147,15 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 The fresh private lab recovered exact guest bytes after source STOP, returned a distinct post-crash value to the original AD, restored protection and finished with exact teardown. The autonomous coordinator repaired two local stops and one source-agent fault in the same lab. This single marker experiment establishes the observed native path, with the recorded limits.
 
-Start with the [native walkthrough](progress/E.5/sprint_E.5_increment_demo.md), [matching presentation](progress/E.5/sprint_E.5_increment_demo.pptx) and [manual](progress/E.5/user_manual.md). The [completion record](progress/E.5/sprint_E.5_documentation.md), [tests](progress/E.5/sprint_E.5_tests.md), [assessment](progress/E.5/sprint_E.5_validation_assessment.md) and [handover](progress/E.5/sprint_E.5_handover.md) explain evidence and conclusions.
+Start with the [native walkthrough](progress/E.5/sprint_E.5_increment_demo.md), [matching presentation](progress/E.5/sprint_E.5_increment_demo.pptx) and [manual](progress/E.5/user_manual.md). The walkthrough includes preparation and all native commands for a manual run and the Product Owner demo; no separate operator wrapper is required. The [completion record](progress/E.5/sprint_E.5_documentation.md), [tests](progress/E.5/sprint_E.5_tests.md), [assessment](progress/E.5/sprint_E.5_validation_assessment.md) and [handover](progress/E.5/sprint_E.5_handover.md) explain evidence and conclusions.
+
+### Prepared E.6 and E.7 native walkthroughs
+
+The [E.6 planned Switchover and return walkthrough](progress/E.6/sprint_E.6_increment_demo.md)
+and [E.7 Start Drill and Stop Drill walkthrough](progress/E.7/sprint_E.7_increment_demo.md)
+contain their own setup, actual native commands, checks and exact cleanup. They
+require no E.x.1 wrapper. These are prepared instructions checked locally;
+isolated live qualification and demo acceptance remain pending their sprint runs.
 
 ### Sprint E.4.1 — corrected walkthrough reproduced
 

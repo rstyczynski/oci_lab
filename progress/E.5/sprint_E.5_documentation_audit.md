@@ -27,3 +27,79 @@ The developer operated the actual fresh lab in this chat and presented its verif
 ## Scoped local commit
 
 P8 combines the completed implementation, tests, current documentation, evidence and traceability in one local increment commit. Only E.5's assignment/closure, its required PBI definition and applicable automated policy are selected from the supplied planning input, following the prior sprint's scoped-index practice. Concurrent future planning and operator drafts remain unchanged outside the increment. The reports label that future roadmap as supplied Product Owner working-tree input, with no future implementation or activation claim. Root artifact snapshots and the scoped index review identify this boundary. No remote push is authorized or performed.
+
+## Product Owner manual-run preparation — 2026-12-06
+
+At the Product Owner’s request, rechecked E.5’s native walkthrough, manual,
+presentation, handover, completion record and execution brief as one demo delivery.
+The walkthrough now supplies Terminal/checkout preparation, explicit prompts for
+the approved runtime inputs, local privacy checks, scope and starting conditions,
+all native operations, expected results, failure handling and exact cleanup.
+The manual and README identify that same entry point for independent use and the
+Product Owner demo; no additional operator wrapper is needed. The implementation
+brief and future-roadmap paragraphs are labeled historical so they cannot be
+mistaken for new run instructions or current sprint state.
+
+One native readiness defect was corrected: stage 17 now accepts ACTIVE/NONE,
+using the corrected native plan-state normalization, while leaving
+Refresh/Verify conditional on their native states. The then-existing adapter extraction check was made compatible with the
+normalized source and was later removed with the redundant workflow. No worker
+was released or executed by this review. All other 21 main stage blocks
+retain their executed hashes from the original E.5 native receipt.
+
+The [new review receipt](tests/walkthrough_followability_review.json) records
+Bash/embedded Python syntax, local links/anchors, driver and adapter extraction,
+six evidence-validator tests and six jq readiness cases. The deck’s SHA-256 still
+matches its retained twenty-slide package/visual/native-layout qualification.
+The stage-to-slide map, earlier measurements and observed limits agree with the
+retained native journey. No presentation edit, fresh render, new native opening
+or cloud run was needed for this review. Working-tree whitespace passes.
+
+This review prepares the existing E.5 delivery for the Product Owner’s manual
+execution. It does not claim that human followability has already passed or
+alter historical qualification/acceptance. Record the new run’s data, roles,
+protection, baseline, timing, questions and assistance in the handover after it
+happens. Existing unrelated planning/status edits remain untouched. No new sprint
+was activated or closed and no commit or push was performed by this review.
+
+## Remove duplicate operator follow-ups — Product Owner decision
+
+The Product Owner explicitly requested deleting the three duplicate operator
+follow-up sprints and all their artifacts. Removed their PLAN sections, board
+rows, dedicated backlog items, repository evidence directories, operator-only
+runner/input tests and coordinator document. No new sprint was activated, no
+completion was invented and no cloud action or private Terraform-state deletion
+was performed. A read-only process check found no active operator/unattended
+worker before deletion. Existing protected native evidence remains outside Git.
+
+The main E.5/E.6/E.7 native walkthroughs and ordinary demo/handover own
+followability. Updated project navigation, the test profile and local transition
+policy accordingly. Removed obsolete roadmap references and links from E.5’s
+maintained delivery documents. The [deck cleanup receipt](tests/presentation_roadmap_cleanup.json)
+records the slide-18 roadmap/notes correction and all validation limits; the
+original package/visual/native-layout receipts remain historical evidence.
+The earlier combined simulated-operator artifacts remain outside this deletion.
+
+Validation checks the remaining plan/backlog/board assignments, all maintained
+local links/anchors, native instruction syntax, absence of retired references,
+all presentation XML, six evidence-validator tests, optional E.5 driver extraction
+and both prepared standalone walkthroughs. No new native or human reproduction
+is claimed. Changes remain local and uncommitted pending further instruction.
+
+[Removal verification](tests/operator_workflow_removal.json) records the final
+assignment, reference, instruction and link checks.
+
+## Commit and publication authorization
+
+The Product Owner subsequently requested commit and push. The reviewed increment
+combines native walkthrough preparation and its readiness correction, standalone
+planned-move/drill instructions, duplicate operator-workflow removal, reconciled
+planning/navigation/policy and the cleaned presentation roadmap. The retained
+checks passed: remaining plan/backlog/board assignments, 338 local links/anchors,
+74 Bash snippets, fourteen presentation packages scanned for retired references,
+six evidence-validator tests and all three main-sprint instruction checks.
+SRS, architecture, test profile, setup/design, implementation, functional tests,
+README and board were reconciled for the same bounded scope; there is no new
+cloud or human acceptance claim. E.6/E.7 remain Planned. The unrelated combined
+operator draft stays untracked outside this commit. Working-tree and staged
+whitespace checks must pass before the authorized commit and normal push.

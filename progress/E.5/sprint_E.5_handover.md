@@ -1,6 +1,6 @@
 # E.5 handover
 
-## Live journey and decision
+## Original live journey and decision
 
 The developer operated this actual fresh OCI lab in the current chat under YOLO, without operator input. The [native walkthrough](sprint_E.5_increment_demo.md), [matching twenty-slide presentation](sprint_E.5_increment_demo.pptx) and [manual](user_manual.md) form the handover set. [PBI-034: Validate unattended crash failover and failback](../../BACKLOG.md#pbi-034-validate-unattended-crash-failover-and-failback) owns the criterion; [tests](sprint_E.5_tests.md) owns evidence.
 
@@ -30,21 +30,15 @@ This is one fresh private boot-volume marker workload in one region and two ADs,
 
 ## Material review
 
-All twenty final slides were rendered and inspected, reusing only byte-identical previously inspected renders. Changed native command, result and closing slides were checked. Package/layout/font/import checks and native notes passed; the [qualification receipt](tests/presentation_qualification.json) records the current file. Native PowerPoint opened the draft and a disposable shared-title geometry change propagated to two inspected slides. [Native layout proof](tests/native_layout_proof.json) retains scope and limits; the delivery file was unchanged by that test. The complete native commands and inspected outputs allow the journey without an integration harness. The [E.4.1 deck](../E.4.1/sprint_E.4.1_increment_demo.pptx) supplied the established Arial, teal palette and body-layout style; current commands, results and measurements are E.5 evidence.
+All twenty final slides were rendered and inspected, reusing only byte-identical previously inspected renders. Changed native command, result and closing slides were checked. Package/layout/font/import checks and native notes passed; the [original qualification receipt](tests/presentation_qualification.json) records the closure file. Native PowerPoint opened the draft and a disposable shared-title geometry change propagated to two inspected slides. [Native layout proof](tests/native_layout_proof.json) retains scope and limits; the delivery file was unchanged by that test. The complete native commands and inspected outputs allow the journey without an integration harness. The [E.4.1 deck](../E.4.1/sprint_E.4.1_increment_demo.pptx) supplied the established Arial, teal palette and body-layout style; current commands, results and measurements are E.5 evidence.
 
-## Delivered and registered remaining work
+## Original delivery and roadmap snapshot
 
-PBI-034 is Done after every assigned criterion, the accepted handover and final audit; PLAN and the progress board record closure. No assigned criterion is deferred. The following reflects the supplied Product Owner planning input, preserved separately from implementation work:
-
-Sprint E.5.1 remains Planned: [PBI-033: Guide an independent engineer through crash failover and failback](../../BACKLOG.md#pbi-033-guide-an-independent-engineer-through-crash-failover-and-failback).
+PBI-034 is Done after every assigned criterion, the accepted handover and final audit; PLAN and the progress board record closure. No assigned criterion is deferred. The following preserves the original E.5 handover roadmap snapshot; consult [PLAN](../../PLAN.md) for current statuses:
 
 Sprint E.6 remains Planned: [PBI-035: Validate unattended planned switchover and return](../../BACKLOG.md#pbi-035-validate-unattended-planned-switchover-and-return).
 
-Sprint E.6.1 remains Planned: [PBI-036: Guide an independent engineer through planned switchover and return](../../BACKLOG.md#pbi-036-guide-an-independent-engineer-through-planned-switchover-and-return).
-
 Sprint E.7 remains Planned: [PBI-037: Validate unattended recovery drill and Stop Drill](../../BACKLOG.md#pbi-037-validate-unattended-recovery-drill-and-stop-drill).
-
-Sprint E.7.1 remains Planned: [PBI-038: Guide an independent engineer through a recovery drill](../../BACKLOG.md#pbi-038-guide-an-independent-engineer-through-a-recovery-drill).
 
 Sprint E.8 remains Planned: [PBI-022: Recover an attached data block volume during failover](../../BACKLOG.md#pbi-022-recover-an-attached-data-block-volume-during-failover), [PBI-023: Recover OCI File Storage during failover](../../BACKLOG.md#pbi-023-recover-oci-file-storage-during-failover).
 
@@ -54,4 +48,31 @@ Sprint E.10 remains Planned: [PBI-026: Preserve the private application name acr
 
 Sprint E.11 remains Planned: [PBI-028: Rehearse crash failover across OCI regions](../../BACKLOG.md#pbi-028-rehearse-crash-failover-across-oci-regions), [PBI-015: Assess the Lifecycle Architecture milestone](../../BACKLOG.md#pbi-015-assess-the-lifecycle-architecture-milestone), [PBI-016: Create the Construction plan](../../BACKLOG.md#pbi-016-create-the-construction-plan).
 
-[PBI-029: Guide an engineer through the private cross-AD failover lab](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab) remains an earlier Proposed, unassigned item. No later item is delivered or activated here. The supplied E.5.1 helper needs the saved-plan type correction and qualification before its independent operator run; see [BUG-1](sprint_E.5_bugs.md#bug-1-saved-plan-boolean-representation).
+[PBI-029: Guide an engineer through the private cross-AD failover lab](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab) remains an earlier Proposed, unassigned item. No later item is delivered or activated here.
+
+## Product Owner walkthrough review — 2026-12-06
+
+The Product Owner will run the [E.5 walkthrough](sprint_E.5_increment_demo.md)
+directly. It is the regular independent-followability and demo procedure; a
+second operator runbook is not needed. Preparation now explains the checkout,
+Bash session, approved profile/service/fixture, local privacy checks, existing-run
+exclusion and exact success/failure boundaries. Each of the 22 native stages
+already states its operation, expected result and slide mapping. Stage 17 now
+accepts native ACTIVE/NONE readiness while retaining conditional Refresh/Verify.
+
+The companion twenty-slide deck retains the original native journey and results;
+its [roadmap cleanup receipt](tests/presentation_roadmap_cleanup.json) records the
+removal of duplicate operator follow-ups from slide 18 and its notes. All other
+slide/master/layout parts remain byte-identical to the reviewed original.
+Slides 7–12 explain the same stages; the walkthrough is the copy/paste authority.
+Slides 13–19 describe the original run, measured outcomes, limitations and roadmap
+snapshot. Do not interpret that snapshot as current sprint status or those timings
+as a result for the upcoming manual run.
+
+Static preparation review and the checks in the
+[walkthrough review receipt](tests/walkthrough_followability_review.json) validate
+the published instructions locally. No new cloud journey or Product Owner
+acceptance is claimed. After the actual run, record the observed starting state,
+completed stages, exact guest data/roles/protection, cleanup outcome, elapsed
+times, questions, unclear wording and assistance here. Any failure remains part
+of that record; prior automated evidence cannot substitute for your result.
