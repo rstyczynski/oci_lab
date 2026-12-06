@@ -190,6 +190,29 @@ native-technology requirement. The
 [candidate architecture](docs/architecture.md#native-technology-responsibilities)
 describes the proposed ownership boundaries for review.
 
+## P1.5. Configure environment-specific values at runtime
+
+Supply environment-specific values through environment variables across all
+technologies. This applies to implementation code, infrastructure, scripts,
+and user-facing commands. Keep profile names, account and resource identifiers,
+regions, endpoints, and machine-specific paths out of committed executable
+defaults. For scripts and walkthroughs, put the variable names, their purpose,
+and how to set them in a configuration section before the first operation.
+Use approved external configuration for related inputs and pass values to
+each tool through its native interface. Check required inputs before making
+changes. Use the same configuration for setup, execution, and cleanup.
+
+Set shared execution defaults once at the entry point, including credentials
+selection, environment isolation, timeouts, retry policy, and working paths
+where applicable. Prefer native configuration. When a tool needs a small
+adapter to apply those defaults, keep it in the configuration section and
+forward the operation and its arguments directly.
+
+Keep the native operation and its effective target visible at each step in
+user-facing instructions. Use clearly named variables for configured or
+discovered targets, and show where they come from. Keep operation-specific
+flags, resource selectors, and checks beside the operations they govern.
+
 ## P2. Project lifecycle phases set emphasis; they do not prohibit refinement
 
 The project lifecycle remains Inception, Elaboration, Construction, and Transition. These phases establish the dominant emphasis of the work:
@@ -200,6 +223,31 @@ The project lifecycle remains Inception, Elaboration, Construction, and Transiti
 - Transition emphasizes deployment, stabilization, and user feedback.
 
 All disciplines remain open to refinement in later iterations. In particular, business modeling and requirements are mostly established early, but evidence from design, implementation, testing, or use may require them to be revisited.
+
+## P2.1. Require conclusions from every Elaboration iteration
+
+IBM RUP uses architectural prototypes to evaluate the architecture and treats
+the Iteration Assessment as the record of results, objectives met, lessons,
+and recommended changes. The evidence from Elaboration iterations informs
+the Lifecycle Architecture Milestone.
+[IBM RUP Elaboration and Iteration Assessment](https://www.redbooks.ibm.com/redbooks/pdfs/sg247362.pdf#page=69)
+· [IBM RUP work product definition](https://www.redbooks.ibm.com/redbooks/pdfs/sg247362.pdf#page=250).
+
+Every Elaboration iteration, including `E.n` and `ES.n`, must record and
+present evidence-backed conclusions before closure. Use a **Conclusions**
+section in the existing validation assessment or wrap-up. For each
+architecturally significant assumption or risk addressed, state the result
+against its evaluation criterion, link the evidence, and explain what the
+result supports or changes in the architecture. Record the observed scope,
+what remains uncertain, and any follow-up needed for the Lifecycle
+Architecture Milestone. Record failed, inconclusive, and untested outcomes
+as such.
+
+Summarize the conclusions in the Product Owner handover document and slide
+deck under [P9](#p9-demonstrate-each-sprint-increment-at-handover). A demo,
+test result, or measured value alone is insufficient. The wrap-up must
+explain what the evidence means for the architecture, even when the
+iteration delivers only an experiment, review, or design decision.
 
 ## P3. Sprint wrap-up is not necessarily project Transition
 
@@ -255,6 +303,13 @@ method-defined artifact structure unless the Product Owner explicitly asks
 for that process change.
 
 ## P8. Reconcile documentation and verify before each commit
+
+Write user-facing documentation in plain language. Keep each procedure as
+short as the task allows. Tell readers what to do, what result to expect, and
+how to check it. Show the native CLI command and its flags directly so readers
+can see what they are about to run. Apply
+[P1.5](#p15-configure-environment-specific-values-at-runtime) to shared settings
+and targets. Avoid command arrays, aliases, and wrappers that only save typing.
 
 Work may use multiple edits while completing one increment. An increment is
 an assigned PBI or a sprint-tracked child PBI with its own completion
@@ -391,6 +446,14 @@ as the final result. Include inspection commands or product screens that make
 saved output understandable to a person; a UUID or file path alone is
 insufficient.
 
+For each material operation, the walkthrough must use the technology that
+implements it under [P1.4](#p14-use-core-technologies-in-their-native-areas).
+Show the native command, API request, or product control and the result it
+produces. Explain the inputs and how to inspect the outcome through the
+technology's own interface. Keep integration test scripts, test harnesses, and
+automated assertions in test procedures or supporting evidence. The reader
+must be able to complete the demonstration without running a test harness.
+
 For a CLI product, provide a complete manual sequence in execution order.
 Establish the working directory, settings, dependencies, data and result store
 before first use. Use staged, verified inputs; do not publish nonexistent
@@ -413,8 +476,10 @@ Label optional steps, the effects of skipping them, and retained neutral or
 unknown values. Explain failure/recovery branches and any invalidation of
 derived results after a correction or configuration change.
 
-When a guided demo runner is provided, expose one documented entry point with
-preflight, live and unattended-rehearsal modes. The live mode must pause for
+An optional guided demo runner may automate the documented native sequence
+for rehearsal or presentation. Keep the direct steps runnable on their own.
+Expose one documented runner entry point with preflight, live and
+unattended-rehearsal modes. The live mode must pause for
 inspection and genuine operator input; rehearsal must identify skipped human
 checks. Match its stages and outputs to the manual sequence and current slide
 map. Preflight checks actual data, settings, model/tool dependencies and
@@ -519,6 +584,11 @@ factual accuracy and consistency. Codex may perform both responsibilities;
 parallel agents are not required. The Product Owner must be able to reproduce
 the journey and understand its outcomes from the delivered documents. Checking
 file existence or headings alone does not satisfy this quality gate.
+
+Before handover acceptance, validate that the walkthrough gives a direct
+native step and an inspectable result for each material operation. Treat any
+step that depends on a test harness to perform the operation or reveal its
+outcome as a handover blocker until the walkthrough is corrected.
 
 Before the meeting, check every factual claim against the current build,
 accepted scope, and sprint evidence. Execute each command
