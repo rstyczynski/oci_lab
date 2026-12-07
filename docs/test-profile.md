@@ -287,3 +287,14 @@ The [E.7 test record](../progress/E.7/sprint_E.7_tests.md) owns observed results
 a synthetic or historical run does not qualify this sprint.
 
 E.7 A1/A2/A3 passed with exact teardown and six actual-proof corruption rejections. Its test record retains the repaired source-reader and wrapper failures. No regression was run.
+
+## E.7.1 minimal native experiment
+
+[PLAN](../PLAN.md) explicitly selects YOLO/FAST, Test none and Regression none.
+This documentation/Elaboration follow-up reuses the qualified E.7 setup,
+publisher and native checks in a [six-stage walkthrough](../progress/E.7.1/sprint_E.7.1_increment_demo.md).
+Run one fresh unattended Start Drill/Stop Drill experiment as its acceptance
+evidence. Do not select E.7 automated suites or altered-report cases for this
+sprint. Replica readiness, native operation and guest verification timings
+remain separate. [E.7.1 results](../progress/E.7.1/sprint_E.7.1_tests.md) owns
+the actual outcome and exact teardown; earlier E.7 results qualify reuse only.

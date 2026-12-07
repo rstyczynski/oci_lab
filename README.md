@@ -144,6 +144,17 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
+### Sprint E.7.1 — minimal private drill verified
+
+The [six-stage native walkthrough](progress/E.7.1/sprint_E.7.1_increment_demo.md)
+reuses the qualified private setup and local marker publisher. One fresh unattended
+Start Drill/Stop Drill experiment passed exact 37-byte reports from both guests,
+restored protection and exact empty teardown. The
+[results](progress/E.7.1/sprint_E.7.1_tests.md) record actual acceptance and
+timing; the [handover](progress/E.7.1/sprint_E.7.1_handover.md) links the
+presentation and architectural conclusions. The sprint is closed. YOLO/FAST, Test none and
+Regression none remain unchanged.
+
 ### Sprint E.6 — unattended planned round trip verified
 
 The fresh private lab completed both native planned Switchovers, returned exact

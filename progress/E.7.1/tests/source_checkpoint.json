@@ -1,0 +1,16 @@
+{
+  "project_head_at_entry": "cdb3c2217b6a34d3c16a78a98eb83b13af167d86",
+  "method_revision": "34bcb07491218282e8c10ea0037832a0d086743d",
+  "reused_sources": {
+    "infra/lab/unattended-drill.sh": "1906716ff41f6ddad98ab6486731308243d1437f20a80f5456ea34b54e3fa255",
+    "infra/lab/main.tf": "6fecec243eeaf2c479f500793277cb61ae57806ad8fe700554efe4ec9d2a541b",
+    "infra/lab/marker_publisher.py": "108669d10990d0b09dd48819421bc1db009659f313f60c20de1cf198bfce1d0f",
+    "progress/E.7/sprint_E.7_increment_demo.md": "f7de97f2a22cd0d774d7c1ff078b4f5c7ca592d2a9cdd55196a65bbd9017c477",
+    "RUP_patch.md": "091b2bb0e8d43884cf88314835d78a2fc3478caa315f0ed966e2867dea6416c9",
+    "USER_PREFERENCES.md": "5f8a852bbc42804d3e318ac1b98cad0ef6357d6acb2820687d67bdd723afe8b7"
+  },
+  "scope": "Working-tree policy and preferences at invocation, including pre-existing P2.2. No method upgrade. The completion commit includes the authorized E.7.1 plan/board assignment and its P2.2 policy dependency; unrelated dirty files and later-sprint changes remain unstaged.",
+  "test": "none",
+  "regression": "none",
+  "speed": "FAST"
+}

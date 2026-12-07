@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-07T08:01:51.292024+00:00",
+  "markdown_files": 14,
+  "local_links_and_anchors": 293,
+  "link_errors": [],
+  "narrative_tables": 0,
+  "bash_exit_commands": 0,
+  "current_native_blocks_equal_actual_executed_blocks": 6,
+  "original_native_exit": 0,
+  "native_error_markers": [],
+  "privacy_scan": "PASS; no full native identifiers or home-directory paths in new shared text/PPTX XML",
+  "traceability_links": 11,
+  "final_pptx_hash_matches_validated_final": true,
+  "git_diff_check": "PASS",
+  "automated_suites": "Not selected; Test none, Regression none"
+}

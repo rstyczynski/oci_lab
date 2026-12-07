@@ -249,6 +249,41 @@ test result, or measured value alone is insufficient. The wrap-up must
 explain what the evidence means for the architecture, even when the
 iteration delivers only an experiment, review, or design decision.
 
+## P2.2. Run the smallest decisive Elaboration experiment
+
+Start with the architecture decision the iteration needs to make. State the
+assumption or risk, the observable result that would settle it, and the
+condition that ends the experiment. Reuse qualified setup, native operations
+and checks. Repeat work only when fresh evidence is required by the accepted
+criteria or a change makes earlier evidence insufficient. Keep the prototype
+small enough to change direction quickly when the result warrants it.
+
+Give each added check, helper and recovery branch a specific job. It must
+establish an acceptance fact, distinguish a plausible failure that affects
+the decision, or protect an authorized operation. Establish stable scope and
+identity once where possible. During read-only polling, inspect the values
+that decide whether to proceed. Avoid rechecking unchanged facts on every
+poll, printing assertion output that explains nothing, and building custom
+orchestration around a native operation.
+
+Set the measurement boundaries before running. Report time spent in the
+operation separately from setup, waiting to observe readiness, verification
+and cleanup. For a wait that can materially affect the result, record the
+observed time and the state or value that kept the gate open, at the smallest
+useful level of detail. A short existing log that captures those observations
+is sufficient. When a wait runs longer than expected, inspect the deciding
+condition and the polling behavior before extending it or adding another
+workaround. Use the existing operation deadline. If the evidence cannot
+explain a delay, report the observed interval and leave the cause open.
+
+Stop adding work once the evidence settles the architecture question and
+the accepted checks and cleanup are complete. If the result is inconclusive,
+record the missing evidence and the smallest follow-up that could resolve
+it. Keep auxiliary verifier tests and detailed diagnostics in the test
+record. Lead the Product Owner handover with what happened in the experiment,
+the measured outcome, any material failure and what the result supports or
+changes in the architecture.
+
 ## P3. Sprint wrap-up is not necessarily project Transition
 
 The RUP Strikes Back wrap-up phase completes and documents a sprint. It does not by itself mean that the product has entered the project-level Transition phase or is ready for release. Project-level Transition occurs when the project plan declares release, deployment, and adoption activities to be the dominant focus.

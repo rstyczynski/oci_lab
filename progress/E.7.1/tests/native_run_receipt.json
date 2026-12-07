@@ -1,0 +1,48 @@
+{
+  "scenario": "One fresh E.7.1 unattended Start Drill / Stop Drill experiment",
+  "original_runner_exit": 0,
+  "native_transition_submissions": {
+    "START_DRILL": 1,
+    "STOP_DRILL": 1
+  },
+  "fresh_exact_local_proofs": {
+    "primary": {
+      "exact": true,
+      "marker_bytes": 37,
+      "object_created_at": "2026-12-07T07:34:11.331000+00:00",
+      "guest_observed_at": "2026-12-07T07:34:11.314310+00:00",
+      "verified_at": "2026-12-07T07:37:36.811311+00:00"
+    },
+    "drill": {
+      "exact": true,
+      "marker_bytes": 37,
+      "object_created_at": "2026-12-07T07:37:06.367000+00:00",
+      "guest_observed_at": "2026-12-07T07:37:05.198336+00:00",
+      "verified_at": "2026-12-07T07:37:38.905893+00:00"
+    }
+  },
+  "primary_proof_after_drill_comparison": true,
+  "private_guests_and_bucket": true,
+  "normal_protection_precheck": "SUCCEEDED",
+  "original_active_roles_restored": true,
+  "temporary_non_history_inventory_equal": true,
+  "initial_inventory_count": 0,
+  "final_inventory_count": 0,
+  "terraform_managed_state_empty": true,
+  "inherited_zone_unchanged": true,
+  "child_lock_released": true,
+  "archives": {
+    "native_logs": {
+      "objects": 43,
+      "bytes": 244867
+    },
+    "proof_objects": {
+      "objects": 124,
+      "bytes": 40796
+    }
+  },
+  "cleanup_verified_at": "2026-12-07T07:58:11Z",
+  "automated_suites": "Not selected: Test none, Regression none",
+  "limits": "Trusted guest publisher, one image/region/AD pair, checkpoint availability, no human reproduction, no calibrated clocks or invoice cost",
+  "protected_evidence_locator": "${TMPDIR}/oci-e71-native.path locates recorder; demo.path inside recorder locates protected raw evidence"
+}

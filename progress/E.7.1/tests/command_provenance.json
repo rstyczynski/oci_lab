@@ -1,0 +1,14 @@
+{
+  "executed_stage_count": 6,
+  "current_code_matches_extracted_blocks": true,
+  "stage_sha256": {
+    "1": "8696f2f0388bb90f6166ae913a01d79ff1d95930b5959ea72debdcdb672934a2",
+    "2": "026a71d9d2b3ad8c320ab772b695cb3751cb624bfcd1e3052421984cc1690194",
+    "3": "662d21424183ffb69d6d69a96af03c0694d546298dc0d395c5b4101518bda97f",
+    "4": "1449027e253ba59adb8bec1038cc1ea51240530502c84342d2ffe9d5240851e5",
+    "5": "dc0ee8fbf7d9cedb7c861035ce6dac7796742af35a3e46c34b5a02ca4bea77bb",
+    "6": "4c21927df7a00d9fa31430364392c38b224a7a0a36b5658cb870d179d4c290d8"
+  },
+  "editorial_change_after_extraction": "Slide references and observed results/conclusions only; all six executable blocks remain equal to admitted source",
+  "source_record": "source_checkpoint.json"
+}

@@ -253,3 +253,19 @@ owns qualification. The [walkthrough](../progress/E.6/sprint_E.6_increment_demo.
 and [manual](../progress/E.6/user_manual.md) own operating steps. One repaired
 boot-workload run does not establish application consistency, independent human
 usability, production reliability or the Lifecycle Architecture milestone.
+
+## E.7.1 minimal private drill experiment
+
+The [E.7.1 design](../progress/E.7.1/sprint_E.7.1_design.md) reuses the qualified
+private topology and local-file publisher with native FSDR Start/Stop Drill.
+The observer reads fresh private Object Storage reports and matches exact
+local marker bytes, run and independently discovered guest identity.
+Terraform retains initial provisioning/final teardown ownership. No production
+architecture or publisher change is part of this follow-up. The
+[assessment](../progress/E.7.1/sprint_E.7.1_validation_assessment.md) owns the
+fresh experiment's conclusion and uncertainty; the
+[walkthrough](../progress/E.7.1/sprint_E.7.1_increment_demo.md) owns direct
+operating commands and the [results](../progress/E.7.1/sprint_E.7.1_tests.md)
+owns observations. The fresh run passed exact local reports, restored normal protection
+and exact teardown; its measured readiness wait remains separate from native
+operation duration. This does not accept the Lifecycle Architecture milestone.

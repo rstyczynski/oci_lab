@@ -416,3 +416,13 @@ The [E.6 assessment](../progress/E.6/sprint_E.6_validation_assessment.md) owns
 conclusions; [tests](../progress/E.6/sprint_E.6_tests.md) owns actual evidence and
 [handover](../progress/E.6/sprint_E.6_handover.md) records the source-agent
 recovery and human-usability limits.
+
+## E.7.1 minimal drill evidence
+
+UC-03, FR-04/FR-06 and exact cleanup remain unchanged. The
+[E.7.1 experiment](../progress/E.7.1/sprint_E.7.1_tests.md) maps PBI-037's fresh
+local marker reports, isolated private guest, Stop Drill, restored protection
+and exact teardown to one current execution. Its
+[assessment](../progress/E.7.1/sprint_E.7.1_validation_assessment.md) owns the
+architectural conclusion and limits. [PLAN](../PLAN.md) owns the narrowed
+walkthrough/experiment scope and absence of separate automated suites.

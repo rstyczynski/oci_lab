@@ -263,6 +263,36 @@ Backlog Items:
 
 Closed after fresh exact private bucket proofs, native Start/Stop Drill, restored protection, A1/A2/A3, exact empty teardown and the YOLO handover/documentation audit. See the [completion record](progress/E.7/sprint_E.7_documentation.md). Mode and coverage are unchanged.
 
+## Sprint E.7.1 - Validate a minimal private recovery drill
+
+Status: Done
+Mode: YOLO
+Speed: FAST
+Time limit: none
+Test: none
+Regression: none
+
+The Product Owner assigned E.7.1 as an Elaboration follow-up to E.7. Deliver a
+short walkthrough that reuses the qualified lab setup, native operations,
+and marker publication and verification. Scope is walkthrough simplification
+and one fresh unattended live experiment under [P2.2](RUP_patch.md#p22-run-the-smallest-decisive-elaboration-experiment).
+
+Run Start Drill once and verify fresh exact markers from both guests through
+private Object Storage. Each guest reads from its own boot volume. Run Stop
+Drill once, confirm temporary resource removal and normal protection, and
+verify exact teardown. Record native operation time, replica readiness wait
+and guest verification time separately. Use the live result as the acceptance
+evidence. Separate automated suites and altered-report cases are out of scope.
+
+Backlog Items:
+
+* PBI-037. Validate unattended recovery drill and Stop Drill
+
+Closed after the one fresh unattended experiment passed exact private local reports,
+normal protection, exact teardown and the YOLO handover/documentation audit.
+See the [completion record](progress/E.7.1/sprint_E.7.1_documentation.md).
+Mode, speed and coverage are unchanged.
+
 ## Sprint E.8 - Validate block volume and File Storage recovery
 
 Status: Planned

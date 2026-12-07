@@ -1,0 +1,38 @@
+{
+  "slide_count": 18,
+  "all_final_renders_individually_inspected": true,
+  "visual_result": "Readable text and commands, no clipping/overlap, correct agenda/dividers/results/closing. Figures reconciled against fresh receipts.",
+  "style_reference": "progress/E.7/sprint_E.7_increment_demo.pptx, Arial/teal hierarchy and unchanged native layout builder",
+  "native_application_review": {
+    "performed": false,
+    "attempts": "PowerPoint by bundle/name and Finder returned Computer Use error -10005 cgWindowNotFound. Document control found no connected sessions.",
+    "limit": "No fresh claim that this final file opened in PowerPoint"
+  },
+  "reused_native_layout_evidence": {
+    "source": "progress/E.6/tests/native_layout_proof.json",
+    "date": "2026-12-06",
+    "sha256": "351fb3984f571657ab9cd75afc55f82f4111a6780ede6ee621d29743f446c5b9",
+    "scope": "Unchanged shared title helper, Arial styling, title bounds and geometry; E.6 native master edit propagated to slides 4 and 2. Current builder equals E.7 builder after source-path normalization. Current content independently rendered and package/import checked."
+  },
+  "final_pptx_sha256": "8c44c49d49008dcb1fc7e65183f11cdc3566694171d5969cc236a80657ca79fb",
+  "render_sha256": {
+    "slide-01.png": "c2079977854d61568f6070abaf901c02c43ccc36b5119d7d90e943216dedd0a4",
+    "slide-02.png": "d0fbe692ce4db4308baa9197cce4e6a6ab1a493721ac7003fee75db9210d6546",
+    "slide-03.png": "5dd3970a05c2b33a2f99dabedcd67f78ddee06e7cd94b59828f2fa8a4acd4eca",
+    "slide-04.png": "6b9026846e67f51c73db5b19a56ccc00342a245451b0377e57ea78d2d498b86f",
+    "slide-05.png": "41c1717f09cb5094901ebc4a10454702eedf53b967b84cfb1ef787daa7852c86",
+    "slide-06.png": "6a723f66da38e4a868197f6afba28f7d1e34071ce3b1f87fb68f8d17d0777c74",
+    "slide-07.png": "e1b73a090abad09b83184bddd0371af790422235914e20d8a31a9e15cac25652",
+    "slide-08.png": "7b3650e3100ce50fb3b9d60ac6402d06383fff25b32db0bb055c093998c975ca",
+    "slide-09.png": "bca8839f275eeb2ebc6afb52df94ec4c651974154ff66b6e5dde0ec55e3ba4b8",
+    "slide-10.png": "acd813bfd5856a7d0d5dfe15fd71540a14878b355fb03a66e8d969648dee325d",
+    "slide-11.png": "1f890ce85e9529a012259bf7db7b43185c86b8638b2c5007a1cba5bf31c75a77",
+    "slide-12.png": "cfdd435c7744c3c681d04570f7a90636774d3c97882775f559e892317d93fd60",
+    "slide-13.png": "e96204ac03911e28bf391fa03b898ba4f143cacd3495b3919fcf683fc3e3546e",
+    "slide-14.png": "0d904909554fc0e7dcbfba9cd28dbca4e330b53645273a772f6e1a89e3a0cb29",
+    "slide-15.png": "ec67df39834e1046583cb217cf69b96f39a9bc373a7ba43308026dafd00aa74d",
+    "slide-16.png": "de0ac894cb43a444ef5b7bd77ccf5651b070f60a3d5185a9eaacf991692d92df",
+    "slide-17.png": "a1c2457c3191d0ed5debfef252845cf9bc8ee3cb343638479755c0aa20d6667b",
+    "slide-18.png": "311fb06b1e6d5f089fcd84da135b4987569acdec78945c79cbc56426c6e5eaca"
+  }
+}
