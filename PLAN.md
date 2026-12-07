@@ -293,6 +293,30 @@ normal protection, exact teardown and the YOLO handover/documentation audit.
 See the [completion record](progress/E.7.1/sprint_E.7.1_documentation.md).
 Mode, speed and coverage are unchanged.
 
+## Sprint E.7.2 - Correct the drill marker freshness checkpoint
+
+Status: Done
+Mode: YOLO
+Speed: FAST
+Time limit: none
+Test: unit
+Regression: none
+
+Correct [BUG-025](BUGS.md#bug-025) so later reports of one unchanged marker cannot advance its original write checkpoint or introduce an unnecessary replica-readiness wait.
+Use focused unit evidence under [P2.2](RUP_patch.md#p22-run-the-smallest-decisive-elaboration-experiment), preserving exact recovered-data/identity checks and reusing existing native evidence unless the correction invalidates it; E.7.1 remains Done.
+
+Backlog Items:
+
+None added. This sprint fixes the existing defect affecting PBI-037.
+
+Bug Fixes:
+
+* [BUG-025 — Replica freshness checkpoint can select a later report of an unchanged marker](BUGS.md#bug-025).
+
+Direct bug assignment follows the [project-wide bug policy](RUP_patch.md#project-wide-bug-register).
+
+Closure recorded 2026-12-07 after focused A2 (5/5), the direct synthetic-input CLI demonstration, reviewed handover materials and documentation audit. BUG-025 is verified fixed; E.7.1 remains Done. No fresh cloud run or measured savings are claimed. See the [completion record](progress/E.7.2/sprint_E.7.2_documentation.md). Mode, speed and coverage are unchanged.
+
 ## Sprint E.8 - Validate block volume and File Storage recovery
 
 Status: Planned

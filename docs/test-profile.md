@@ -298,3 +298,7 @@ evidence. Do not select E.7 automated suites or altered-report cases for this
 sprint. Replica readiness, native operation and guest verification timings
 remain separate. [E.7.1 results](../progress/E.7.1/sprint_E.7.1_tests.md) owns
 the actual outcome and exact teardown; earlier E.7 results qualify reuse only.
+
+## E.7.2 checkpoint qualification
+
+[PLAN](../PLAN.md#sprint-e72---correct-the-drill-marker-freshness-checkpoint) selects Test unit and Regression none. The [accepted specification](../progress/E.7.2/sprint_E.7.2_design.md#test-specification) selects `python3 -B tests/unit/test_marker_reports.py Checkpoints`: five focused cases for immutable first proof, intermediate replica sync, fresh-process resume, fail-closed context and independent recovered report validation, plus corrected recorder extraction. The existing recovery component script entry includes this class; the sprint manifest narrows A2 to it. Native cloud operations, Terraform topology and cleanup remain unchanged and use the explicitly versioned E.7.1 evidence. No A1/A3 or Phase B is selected. [Results](../progress/E.7.2/sprint_E.7.2_tests.md) owns actual logs, demo and limits. The [current walkthrough](../progress/E.7.2/sprint_E.7.2_increment_demo.md) provides the corrected direct sequence for later native runs.

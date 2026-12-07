@@ -65,3 +65,7 @@ For planning, backlog, or sprint-status work, use [manager.md](references/manage
 ## Scope boundary
 
 Do not copy submodule `AGENTS.md`, `HUMANS.md`, or Claude commands into the project root. Do not treat source-repository instructions as authorization to push remotely, create external repositories, or change project scope.
+
+## Project-wide bug override
+
+Before reporting, triaging, assigning or closing a bug, read root BUGS.md and the project-wide bug policy in RUP_patch.md. BUGS.md is the sole authoritative defect register; use stable global IDs and discovery/assigned-sprint metadata. Do not create a duplicate PBI merely to assign an existing bug.

@@ -26,3 +26,7 @@ Use this skill for every mutation of `PROGRESS_BOARD.md`.
 
 Stop when the source procedure does not define a valid state transition or the
 row has neither a direct sprint assignment nor an authorized P6 parent assignment.
+
+## Project-wide bug override
+
+For directly scheduled bugs, read BUGS.md and the sprint’s Bug Fixes list. Use the linked global BUG ID in the item column of the existing four-column board. The board tracks execution phase; BUGS.md owns defect status/assignment. This locally refines the product-item row constraint above under RUP_patch.md.

@@ -144,6 +144,10 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
+### Sprint E.7.2 — original marker proof retained
+
+[BUG-025](BUGS.md#bug-025) is verified fixed with five focused unit tests and a direct synthetic-input CLI demonstration. Later identical reports and resumes retain the original checkpoint; fresh recovered-guest identity/data checks remain separate. Use the [current walkthrough](progress/E.7.2/sprint_E.7.2_increment_demo.md), [matching slides](progress/E.7.2/sprint_E.7.2_increment_demo.pptx) and [operating reference](progress/E.7.2/user_manual.md). The [results](progress/E.7.2/sprint_E.7.2_tests.md), [assessment](progress/E.7.2/sprint_E.7.2_validation_assessment.md) and [handover](progress/E.7.2/sprint_E.7.2_handover.md) state evidence and limits. This is the current successor to E.7/E.7.1 source-checkpoint instructions. No fresh cloud run or measured time saving is claimed.
+
 ### Sprint E.7.1 — minimal private drill verified
 
 The [six-stage native walkthrough](progress/E.7.1/sprint_E.7.1_increment_demo.md)
@@ -268,3 +272,10 @@ Inception closed on 2026-12-04 with an approved requirements baseline,
 candidate architecture and acceptance profile for the private single-VM lab.
 The [closure summary](progress/I.1/sprint_I.1_documentation.md) links the
 review evidence and the Elaboration starting point.
+
+## Project defect register
+
+[BUGS.md](BUGS.md) is the single maintained list of project defects. It owns
+global BUG IDs, current status, discovery/assigned sprints, investigations and
+verification links. Sprint documents retain evidence and link to that register;
+legacy bug files provide compatibility links only.

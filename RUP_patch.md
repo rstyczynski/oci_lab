@@ -14,6 +14,7 @@ The project root contains the local adoption layer:
 4. `.agents/skills/rup-strikes-back/` is the Codex cycle entry point, while `rup-backlog`, `rup-sprint`, and `rup-progress` are mandatory artifact adapters. Their references map to the canonical manager, command, and phase procedures in the submodule.
 5. `BACKLOG.md` holds Product Owner priorities and backlog-item acceptance signals.
 6. `PLAN.md` holds RUP Strikes Back sprint definitions, statuses, modes, and quality expectations.
+7. Root [BUGS.md](BUGS.md) is the authoritative project-wide defect register under the [global bug policy](#project-wide-bug-register).
 
 Do not copy the submodule’s `AGENTS.md`, `HUMANS.md`, `RUP_patch.md`, or Claude command files into the project root. The local `AGENTS.md`, this patch, and the Codex skill provide the project-specific integration layer. The submodule remains the canonical generic agentic method; Codex adapters provide host-specific invocation and apply local refinements.
 
@@ -700,3 +701,52 @@ pauses. Keep scope, state, baseline, run ownership and retained native evidence
 consistent through recovery. Never resubmit an ambiguous operation without
 inspection. Human demo questions, assistance and outcomes belong in the main
 sprint’s handover; do not infer acceptance or successful reproduction.
+
+## Project-wide bug register
+
+By Product Owner direction on 2026-12-07, root [BUGS.md](BUGS.md) is the single
+authoritative defect register for this project. This overrides the pinned
+method’s sprint-local bug-storage instructions, including `/bug`, manager
+registration and wrap-up references. Read BUGS.md before reporting, triaging,
+assigning or closing a defect; update the same record throughout its lifecycle.
+The shareable proposal is [project-wide bug register](RUPStrikesBack.patch/project-wide-bug-register/README.md).
+
+Allocate stable global IDs as BUG-001, BUG-002 and so on. Read the next ID and
+existing maximum immediately before allocation; never reuse deleted IDs or
+renumber existing bugs. A sprint is metadata, never part of a bug’s identity.
+Search for an existing defect before allocating another ID. Do not merge similar
+symptoms unless the shared cause is established; retain distinct observations
+and evidence when a relationship remains uncertain.
+
+Each record identifies status, severity, affected PBI when applicable, discovery
+sprint, assigned sprint or Unassigned, symptom, root-cause confidence, proposed
+or implemented fix and verification evidence. Unknown values stay explicit.
+Use open, fixed, closed or promoted: fixed requires recorded verification;
+closed requires a stated disposition such as duplicate/superseded/rejected;
+promoted requires an actual justified PBI and link. Assignment alone leaves a
+bug open. An accepted run or workaround does not prove a recurring cause fixed.
+
+PLAN may assign an existing global bug directly under `Bug Fixes:` without
+creating a new PBI. A bug-only sprint states that no new product item is added
+and retains the original affected PBI as traceability. The four-column progress
+board uses the linked global BUG ID in its item column for that direct
+assignment. This refines P0.4’s PBI-only constraint for explicitly assigned bugs.
+All assigned bug IDs must exist in BUGS.md. Keep its assigned sprint and the
+plan/board consistent; do not assign one bug to concurrent active fix sprints.
+
+A defect discovered after closure stays in BUGS.md with its original discovery
+metadata. Assign corrective work to a new authorized sprint; keep the original
+sprint Done and preserve its actual evidence. No automatic Done-to-Progress
+transition is introduced. Fold in a bounded fix under its existing affected PBI;
+create a separate PBI only when the canonical promotion criteria are actually
+met and the Product Owner authorizes promotion, not merely to assign a bug.
+At sprint closure, every assigned bug must be verified fixed, explicitly closed,
+justifiably promoted or explicitly deferred/reassigned with the remaining risk
+and Product Owner decision recorded; never silently mark an open bug fixed.
+
+Sprint documents link to BUGS.md and retain only their execution/evidence context.
+Existing sprint-local bug files are reference-only compatibility redirects;
+they preserve legacy anchors but carry no independently maintained status or
+assignment. The full investigations and evidence links are migrated into
+BUGS.md. Preserve raw receipts, Git history and native evidence. Existing
+legacy identifiers remain aliases only; use global IDs in all new work.

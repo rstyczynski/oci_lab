@@ -32,3 +32,7 @@ Use this skill for every mutation of `PLAN.md` or a sprint's lifecycle status.
 Do not add, promote, or reprioritize a PBI here. Route those decisions to
 `rup-backlog`; stop for a Product Owner decision when the intended assignment
 or transition is ambiguous.
+
+## Project-wide bug override
+
+Read root BUGS.md for direct Bug Fixes assignments. Validate global IDs, canonical assigned sprint and absence of conflicting active assignments. Bug-only sprints need no new PBI. Keep the four-column board consistent and preserve a Done origin; use the project-wide bug policy for correction/closure.

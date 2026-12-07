@@ -269,3 +269,7 @@ operating commands and the [results](../progress/E.7.1/sprint_E.7.1_tests.md)
 owns observations. The fresh run passed exact local reports, restored normal protection
 and exact teardown; its measured readiness wait remains separate from native
 operation duration. This does not accept the Lifecycle Architecture milestone.
+
+## E.7.2 source-checkpoint correction
+
+The [E.7.2 assessment](../progress/E.7.2/sprint_E.7.2_validation_assessment.md) corrects the observer's conflation of repeated marker reports with the original durable write. The first accepted source proof is retained with run/source/AD/bytes and the pre-provisioning boundary. Later reports and resumes reuse it; conflicting or missing original evidence fails closed. Replica metadata remains readiness evidence. Fresh exact local reports from the actual drill guest remain the recovered-data proof. Native lifecycle ownership and guest publisher are unchanged. The [current walkthrough](../progress/E.7.2/sprint_E.7.2_increment_demo.md) supersedes historical E.7/E.7.1 checkpoint instructions; its changed logic is locally unit-qualified, with no new cloud timing claim.

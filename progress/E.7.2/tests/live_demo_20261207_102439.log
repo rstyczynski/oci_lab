@@ -1,0 +1,38 @@
+Staged one durable local marker and synthetic first proof at 07:20 UTC
+2026-12-07T07:20:00Z
+2026-12-07T07:20:00Z
+run-e7-marker
+{
+    "body": {
+        "availability_domain": "primary",
+        "instance_id": "vm",
+        "marker_base64": "cnVuLWU3LW1hcmtlcg==",
+        "observed_at": "2026-12-07T07:20:00Z",
+        "run_id": "run"
+    },
+    "context": {
+        "ad": "primary",
+        "after": "2026-12-07T07:19:00Z",
+        "expected_base64": "cnVuLWU3LW1hcmtlcg==",
+        "instance": "vm",
+        "run": "run"
+    },
+    "object": {
+        "name": "proofs/run/vm/first.json",
+        "size": 300,
+        "time-created": "2026-12-07T07:20:00Z"
+    }
+}
+2026-12-07T07:20:00Z
+Intermediate 07:21 sync is newer than retained proof: True
+Rejected changed original run boundary as expected
+2026-12-07T07:20:00Z
+Traceback (most recent call last):
+  File "<checkout>/infra/lab/marker_checkpoint.py", line 69, in <module>
+    print(retain(sys.argv[1]))
+          ~~~~~~^^^^^^^^^^^^^
+  File "<checkout>/infra/lab/marker_checkpoint.py", line 45, in retain
+    raise ValueError('Original run/write boundary or source identity changed')
+ValueError: Original run/write boundary or source identity changed
+
+Exit: 0

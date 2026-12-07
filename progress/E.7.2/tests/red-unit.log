@@ -1,0 +1,65 @@
+EEEEE
+======================================================================
+ERROR: test_initial_and_recovered_report_boundaries (__main__.Checkpoints.test_initial_and_recovered_report_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/unit/test_marker_reports.py", line 37, in setUp
+    spec.loader.exec_module(self.checkpoint)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/infra/lab/marker_checkpoint.py'
+
+======================================================================
+ERROR: test_missing_corrupt_original_or_derived_proof_fails_closed (__main__.Checkpoints.test_missing_corrupt_original_or_derived_proof_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/unit/test_marker_reports.py", line 37, in setUp
+    spec.loader.exec_module(self.checkpoint)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/infra/lab/marker_checkpoint.py'
+
+======================================================================
+ERROR: test_resume_and_changed_context_fail_closed (__main__.Checkpoints.test_resume_and_changed_context_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/unit/test_marker_reports.py", line 37, in setUp
+    spec.loader.exec_module(self.checkpoint)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/infra/lab/marker_checkpoint.py'
+
+======================================================================
+ERROR: test_runner_uses_current_six_stages_without_boundary_reset (__main__.Checkpoints.test_runner_uses_current_six_stages_without_boundary_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/unit/test_marker_reports.py", line 37, in setUp
+    spec.loader.exec_module(self.checkpoint)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/infra/lab/marker_checkpoint.py'
+
+======================================================================
+ERROR: test_single_write_later_reports_and_intermediate_sync (__main__.Checkpoints.test_single_write_later_reports_and_intermediate_sync)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/unit/test_marker_reports.py", line 37, in setUp
+    spec.loader.exec_module(self.checkpoint)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/infra/lab/marker_checkpoint.py'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (errors=5)

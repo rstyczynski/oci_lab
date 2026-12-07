@@ -6,6 +6,8 @@ This project uses the `RUPStrikesBack` submodule as its agentic delivery method.
 
 The Codex method entry point is `.agents/skills/rup-strikes-back/SKILL.md`. Its references map Codex invocation to the canonical manager, agent-role, and rule procedures in `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/`.
 
+The root [BUGS.md](BUGS.md) is the single authoritative defect register; use globally unique BUG IDs and record discovery/assigned sprints as metadata. Apply the [project-wide bug policy](RUP_patch.md#project-wide-bug-register) instead of the pinned sprint-local registration instructions.
+
 The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PLAN.md` is the sprint plan and identifies the active sprint. The root [RUP_patch.md](RUP_patch.md) defines local method policy. [USER_PREFERENCES.md](USER_PREFERENCES.md) records durable Product Owner preferences.
 
 The shared Codex iteration rules are in [codex_adoption.md](RUPStrikesBack/rules/generic/codex_adoption.md). Apply the project's explicit local refinements, including its phase-based sprint IDs and mandatory handover under P9.
@@ -19,7 +21,11 @@ use `.agents/skills/rup-upgrade/SKILL.md`.
 ## Mandatory RUP artifact routing
 
 RUP Strikes Back procedures are mandatory for every change to its managed
-artifacts. Before changing `BACKLOG.md`, use
+artifacts. Before changing `BUGS.md`, read and follow the
+[project-wide bug policy](RUP_patch.md#project-wide-bug-register) and the canonical
+bug procedure with that local override. Use the existing sprint/progress adapters
+for any related PLAN or board assignment changes. Do not create a second bug
+register or a new PBI merely to assign a bug. Before changing `BACKLOG.md`, use
 `.agents/skills/rup-backlog/SKILL.md`; before changing `PLAN.md` or a sprint
 status, use `.agents/skills/rup-sprint/SKILL.md`; and before changing
 `PROGRESS_BOARD.md`, use `.agents/skills/rup-progress/SKILL.md`. For an active

@@ -1,0 +1,2 @@
+# Unified-diff blank context lines require their single-space prefix.
+RUPStrikesBack.patch/project-wide-bug-register/files/method.patch -whitespace

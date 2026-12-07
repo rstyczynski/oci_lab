@@ -1,0 +1,598 @@
+--- a/rules/generic/bug_policy.md
++++ b/rules/generic/bug_policy.md
+@@ -1,176 +1,109 @@
+-# Bug Handling Policy
++# Project-wide bug management
+ 
+-Lightweight policy for handling bugs discovered during sprints.
++## One authoritative register
+ 
+----
++Maintain root BUGS.md as the single authoritative defect register for the entire
++project. Create it during bootstrap or on the first defect report in an existing
++project. Read and update it for report, triage, assignment, fix verification and
++closure. Sprint records link to bugs and retain execution evidence; do not keep
++independently editable sprint-local copies of status, ownership or investigation.
+ 
+-## Default Rule
++## Identity and record
+ 
+-Bugs discovered during a sprint are handled as part of the **current backlog item** (fold-in fix), unless they expand scope (see Promotion Criteria below).
++Allocate stable project-wide IDs BUG-001, BUG-002 and so on. The sprint is not
++part of the ID. Read the next allocation marker and actual maximum immediately
++before adding a record; never renumber or reuse allocated IDs. Reconcile concurrent
++allocations before committing. Search existing defects before creating another;
++similar symptoms do not establish the same root cause or justify merging records.
+ 
+----
++Each record includes title, severity, affected PBI when known, discovery sprint,
++assigned sprint or Unassigned, symptom, cause and confidence, correction/proposal,
++verification evidence, and status. Unknown values stay explicit. Use a stable
++explicit anchor based on the ID, so changing a title does not break references.
++Statuses: open; fixed (verified correction); closed (explicit disposition such as
++duplicate, superseded or rejected); promoted (justified separate PBI with link).
++Assignment alone does not close a bug. A workaround or accepted run does not
++establish that an intermittent cause has been fixed. Preserve failed outcomes.
+ 
+-## Where to Register a Bug
++## Fold-in and promotion
+ 
+-**Primary location:** Register bugs under the affected backlog item in:
++The default remains a bug fix under the existing affected PBI. A bug is already
++a work item; creating a new PBI is not required merely to schedule its correction.
++Promote only for actual scope expansion, cross-cutting product work or an explicit
++deferral decision that requires a separately prioritized product item. Record the
++rationale, Product Owner decision and PBI link; do not auto-promote a defect solely
++because its discovery sprint is Done. A promoted record stays in BUGS.md.
+ 
+-```
+-progress/sprint_N/sprint_N_bugs.md
+-```
++## Direct sprint assignment
+ 
+-**Secondary locations** (only when needed):
++PLAN.md may list existing global IDs under `Bug Fixes:` alongside its ordinary
++`Backlog Items:`. A bug-only sprint states that no new product backlog item is
++added. Retain the affected PBI as traceability, not as an invented new product
++requirement. Every assigned bug must exist in BUGS.md; update its assigned sprint.
++Reject assignment to two active corrective sprints at once. Preserve all prior
++sprint evidence and identifiers.
+ 
+-| Location | When to Use |
+-|----------|-------------|
+-| `sprint_N_setup.md` (`## Analysis`) | Bug changes feasibility/compatibility assumptions |
+-| `sprint_N_design.md` | Fix materially changes architecture |
+-| `sprint_N_implementation.md` | Brief pointer to bugs.md (avoid duplicating) |
++Keep the progress board's four columns. A directly assigned bug uses its linked
++global ID in the item column. The board tracks the sprint's execution phase;
++BUGS.md remains authoritative for defect status and assignment. Update both where
++an operation changes both. Bug discovery/assignment does not start a sprint.
+ 
+----
++A bug found after closure retains its discovery metadata and gets corrective
++work in a new authorized sprint. Keep the origin sprint Done. This policy adds
++no automatic Done-to-Progress transition. At corrective closure, verify each bug
++fixed, explicitly close it with a disposition, justifiably promote it, or retain
++it open with an explicit deferral/reassignment and Product Owner decision. Never
++silently mark a bug fixed to satisfy a closure checklist.
+ 
+-## Bug Entry Template
++## Fix and verification
+ 
+-Register under the affected backlog item section:
++Record the original failure, correct it within authorized scope, run the focused
++checks and required downstream gates, then link actual evidence in BUGS.md.
++Separate local logic checks, live qualification, mitigations and unknown causes.
++Apply project quality/deployment authorization normally; registration is not a
++fix or permission for an unrequested external action.
++
++## Migration
++
++Inventory every legacy defect and source heading before allocation. Allocate a
++stable global ID for every distinct recorded defect in a documented deterministic
++order. Preserve original IDs as aliases and origin/assignment as separate fields;
++do not infer chronology, merge causes, close historical open items or redo native
++experiments just to migrate documentation. Preserve full investigations and their
++relative evidence links, and all raw receipts and Git history.
++
++Rebase links when moving text into BUGS.md. Legacy files may remain only as
++reference-only redirects preserving heading anchors for old reports/slides.
++New work uses global IDs and root BUGS.md. Update instructions, adapters, bootstrap,
++PLAN and board references together. Validate duplicate IDs, next allocation,
++status/assignment consistency, source-count parity and all legacy/evidence links.
++
++## Entry template
+ 
+ ```markdown
+-## BUG-<N>: <Short title>
++<a id="bug-001"></a>
+ 
+-**Item:** <PBI-ID>
+-**Severity:** low | medium | high | critical
+-**Status:** open | fixed | promoted
++## BUG-001: Short defect title
+ 
+-- **Symptom**: exact error + where observed (command/gate/log path)
+-- **Root cause**: minimal causal explanation
+-- **Fix**: what changed (file/function-level)
+-- **Verification**: which Quality Gate/log proves resolution
++**Status:** open
++**Severity:** medium
++**Affected item:** PBI-001 or Unknown
++**Discovered in:** sprint ID or Unassigned
++**Assigned sprint:** sprint ID or Unassigned
++
++### Symptom
++
++Observed behavior and evidence.
++
++### Cause and confidence
++
++Confirmed cause, hypothesis, or Unknown.
++
++### Correction
++
++Proposed or implemented change; state which.
++
++### Verification
++
++Actual results and evidence, or Pending.
+ ```
+-
+----
+-
+-## Severity Levels
+-
+-| Level | Response | Example |
+-|-------|----------|---------|
+-| Critical | Block sprint, fix immediately | Data loss, security hole |
+-| High | Fix before sprint close | Core feature broken |
+-| Medium | Fix if time permits | Edge case failure |
+-| Low | Can defer to next sprint | Cosmetic, minor UX |
+-
+----
+-
+-## Bugs Found During Quality Gates (Phase 4)
+-
+-Expected loop — this is normal:
+-
+-```
+-Gate Fails → Record Bug → Fix Code → Re-run Gate → Pass
+-     ↑                                      │
+-     └──────────────────────────────────────┘
+-```
+-
+-**Steps:**
+-
+-1. Record bug in `sprint_N_bugs.md` using template above
+-2. Fix the code (Construction loop)
+-3. Re-run the **failing gate** (and downstream gates if required)
+-4. Log new gate run in `sprint_N_tests.md` under `## Artifacts`
+-
+----
+-
+-## Promotion Criteria
+-
+-Create a **new backlog item** in `BACKLOG.md` when ANY of these is true:
+-
+-| Criterion | Description | Example |
+-|-----------|-------------|---------|
+-| Scope expansion | Fix requires work beyond current item's requirement | Bug fix needs new API endpoint |
+-| Cross-cutting impact | Fix touches multiple backlog items/areas | Shared utility function broken |
+-| Defer decision | Bug cannot be resolved in-sprint | Needs external dependency update |
+-
+-**When promoting:**
+-
+-1. Create new item in `BACKLOG.md` following backlog item format
+-2. Update `PROGRESS_BOARD.md` with new item
+-3. Mark bug status as `promoted` with link to new item
+-4. Continue current sprint without the promoted fix
+-
+----
+-
+-## Fold-In vs Promote Decision Tree
+-
+-```
+-Bug discovered
+-    │
+-    ▼
+-Does fix exceed current item's scope?
+-    │
+-    ├── YES → Does it touch multiple items/areas?
+-    │           │
+-    │           ├── YES → PROMOTE to new backlog item
+-    │           │
+-    │           └── NO → Can it be fixed in-sprint?
+-    │                     │
+-    │                     ├── YES → PROMOTE (scope expansion)
+-    │                     │
+-    │                     └── NO → PROMOTE (defer)
+-    │
+-    └── NO → FOLD-IN (fix as part of current item)
+-```
+-
+----
+-
+-## Wrap-up Documentation (Phase 5)
+-
+-In Phase 5:
+-
+-1. Mention bug + fix briefly in sprint's `README.md` "Recent updates" section
+-2. Keep detailed narrative in sprint artifacts, not README
+-3. Ensure all bugs in `sprint_N_bugs.md` have status `fixed` or `promoted`
+-
+----
+-
+-## Example: Fold-In Bug
+-
+-```markdown
+-## BUG-1: JSON escaping fails for nested objects
+-
+-**Item:** SLI-11
+-**Severity:** high
+-**Status:** fixed
+-
+-- **Symptom**: `test_emit.sh:test_nested_json` fails with "invalid JSON at line 1"
+-- **Root cause**: `sli_escape_json()` doesn't recurse into nested objects
+-- **Fix**: Added recursive call in emit.sh:45-52
+-- **Verification**: Gate A2 Unit pass — test_run_A2_unit_20240115_143045.log
+-```
+-
+-**Why fold-in:** Fix is within SLI-11 scope (emit functionality), single file change.
+-
+----
+-
+-## Example: Promoted Bug
+-
+-```markdown
+-## BUG-2: OCI CLI version incompatibility
+-
+-**Item:** SLI-11
+-**Severity:** high
+-**Status:** promoted → SLI-15
+-
+-- **Symptom**: `test_oci_push` fails on OCI CLI 3.x with "unknown flag --raw-output"
+-- **Root cause**: OCI CLI 3.x changed JSON output flag from `--raw-output` to `--raw`
+-- **Fix**: Requires version detection and conditional flag usage across all OCI scripts
+-- **Verification**: Deferred to SLI-15
+-
+-**Promotion reason:** Cross-cutting — affects multiple scripts beyond emit.sh
+-```
+-
+-**New backlog item created:**
+-
+-```markdown
+-### SLI-15. OCI CLI 3.x compatibility
+-
+-Several scripts use OCI CLI flags that changed in version 3.x. Detect CLI version and use appropriate flags for backward compatibility.
+-
+-Test: All OCI operations pass on both CLI 2.x and 3.x.
+-```
+--- a/.claude/commands/bug.md
++++ b/.claude/commands/bug.md
+@@ -1,99 +1,49 @@
+-# /bug — Bug Management
++# /bug — Project bug management
+ 
+-Handle bugs discovered during sprints.
++Use root BUGS.md as the single authoritative project defect register.
++Apply rules/generic/bug_policy.md and project-local policy.
+ 
+ ## Usage
+ 
+ ```
+ /bug report <title> [--severity <low|medium|high|critical>] [--item <PBI-ID>]
+-/bug triage [<BUG-ID>]
+-/bug list [--sprint <N>] [--status <open|fixed|promoted>]
++/bug triage <BUG-ID>
++/bug assign <BUG-ID> --sprint <N>
++/bug list [--sprint <N>] [--status <open|fixed|closed|promoted>]
+ ```
+ 
+-## Operations
++## report
+ 
+-### report
++1. Read BUGS.md; search existing records and allocate the next unused global ID.
++2. Record symptom, severity, affected PBI and discovery sprint when known. A report
++   after sprint closure does not require inventing an active sprint or reopening one.
++3. Create/update the canonical record, preserve evidence and unknown causes, and
++   update the next-ID marker. Do not write a second authoritative sprint-local file.
+ 
+-Register a bug found during sprint work.
++## triage
+ 
+-**Steps:**
+-1. Identify current sprint from `PLAN.md` (Status: Progress)
+-2. Ask user for:
+-   - Symptom: exact error + where observed
+-   - Affected backlog item (or detect from context)
+-   - Severity: low, medium, high, critical
+-3. Create/update `progress/sprint_N/sprint_N_bugs.md`
+-4. Add entry using bug template
++Read the canonical record and apply promotion criteria. Default to a bounded bug
++fix under its existing affected PBI. If promotion is justified and authorized,
++create the PBI through the backlog procedure and link it; otherwise retain the
++bug as a bug. Do not require a new PBI merely to assign corrective work.
+ 
+-### triage
++## assign
+ 
+-Evaluate bug for promotion to backlog item.
++Read PLAN.md, BUGS.md and the progress board. Validate the target sprint and lack
++of conflicting active assignments. Through the sprint procedure, list the ID in
++`Bug Fixes:`, set the canonical assigned-sprint field, and add/update its linked
++four-column progress row. Preserve the discovery sprint. Do not start execution
++or reopen a Done origin sprint just by assigning a bug.
+ 
+-**Steps:**
+-1. Read bug entry from `progress/sprint_N/sprint_N_bugs.md`
+-2. Apply promotion criteria from `rules/generic/bug_policy.md`
+-3. If promotes:
+-   - Create new item in `BACKLOG.md`
+-   - Update `PROGRESS_BOARD.md`
+-   - Mark bug status as `promoted`
+-4. If fold-in: Confirm fix is part of current item scope
++## list
+ 
+-### list
++Read BUGS.md once. Filter by assigned sprint for `--sprint`, and by canonical
++status when provided. Show global ID, title, status, severity, discovery sprint,
++assigned sprint and affected PBI. Link evidence instead of duplicating records.
+ 
+-Show bugs, optionally filtered.
++## fixing and closure
+ 
+-**Steps:**
+-1. Read bug files from `progress/sprint_*/sprint_*_bugs.md`
+-2. Filter by sprint or status if provided
+-3. Display summary table
+-
+----
+-
+-## Default Rule
+-
+-Bugs discovered during a sprint are handled as part of the **current backlog item** (fold-in fix), unless they expand scope.
+-
+-See `rules/generic/bug_policy.md` for full specification.
+-
+-## Bug Entry Template
+-
+-```markdown
+-## BUG-<N>: <Short title>
+-
+-**Item:** <PBI-ID>
+-**Severity:** low | medium | high | critical
+-**Status:** open | fixed | promoted
+-
+-- **Symptom**: exact error + where observed (command/gate/log path)
+-- **Root cause**: minimal causal explanation
+-- **Fix**: what changed (file/function-level)
+-- **Verification**: which Quality Gate/log proves resolution
+-```
+-
+-## Promotion Criteria
+-
+-Create a **new backlog item** when ANY is true:
+-
+-| Criterion | Description |
+-|-----------|-------------|
+-| Scope expansion | Fix requires work beyond current item's requirement |
+-| Cross-cutting | Fix touches multiple backlog items/areas |
+-| Defer decision | Bug cannot be resolved in-sprint |
+-
+-## Severity Guide
+-
+-| Level | Response | Example |
+-|-------|----------|---------|
+-| Critical | Block sprint, fix immediately | Data loss, security hole |
+-| High | Fix before sprint close | Core feature broken |
+-| Medium | Fix if time permits | Edge case failure |
+-| Low | Can defer to next sprint | Cosmetic, minor UX |
+-
+-## Quality Gate Bug Loop
+-
+-When a Quality Gate fails:
+-
+-1. Record bug in `sprint_N_bugs.md`
+-2. Fix the code (Construction loop)
+-3. Re-run the failing gate
+-4. Log new gate run in `sprint_N_tests.md`
++Record the original failure, correction and required verification in the same
++BUGS.md record. Preserve earlier evidence; fixed requires a verified result.
++Handle explicit closure/disposition or deferral under bug_policy.md. A separate
++PBI is conditional promotion, not the default representation of a bug.
+--- a/.claude/commands/rup-manager.md
++++ b/.claude/commands/rup-manager.md
+@@ -247,7 +247,7 @@
+ - **Fold-in:** Fix as part of current backlog item (default)
+ - **Promote:** Create new backlog item if scope expands
+ 
+-Register bugs in `progress/sprint_N/sprint_N_bugs.md`.
++Register and maintain bugs in root `BUGS.md` with stable global IDs. Keep discovery and assigned sprint as metadata; follow `rules/generic/bug_policy.md`.
+ 
+ ---
+ 
+--- a/rules/generic/sprint_definition.md
++++ b/rules/generic/sprint_definition.md
+@@ -220,3 +220,23 @@
+ - [ ] All backlog item IDs exist in BACKLOG.md
+ - [ ] No item appears in multiple active sprints
+ - [ ] Title is concise and descriptive
++
++## Directly assigned bug fixes
++
++A sprint may assign existing root BUGS.md IDs directly under `Bug Fixes:`.
++Retain ordinary product assignments under `Backlog Items:`; a bug-only sprint
++states that none are added. Validate each ID, affected-PBI traceability, canonical
++assigned sprint and absence of conflicting active assignments. Preserve the
++four-column progress board with linked global BUG IDs in its item column.
++A bug remains open until verified fixed or explicitly resolved/deferred under
++the bug policy. A corrective sprint does not reopen a Done discovery sprint.
++
++```markdown
++Backlog Items:
++
++None added; this is a correction under the existing affected item.
++
++Bug Fixes:
++
++* BUG-001. Existing registered defect title
++```
+--- a/.claude/commands/sprint.md
++++ b/.claude/commands/sprint.md
+@@ -5,7 +5,7 @@
+ ## Usage
+ 
+ ```
+-/sprint create [<N>] [--title <title>] [--items <ID1,ID2,...>] [--mode <managed|YOLO>]
++/sprint create [<N>] [--title <title>] [--items <ID1,ID2,...>] [--mode <managed|YOLO>] [--bugs <BUG-ID1,BUG-ID2,...>]
+                      [--speed <FAST|NORMAL|DETAILED>] [--time-limit <seconds|none>]
+ /sprint status [<N>]
+ /sprint close [<N>]
+@@ -20,7 +20,7 @@
+ 
+ **Steps:**
+ 1. Read `PLAN.md` to find the next sprint ID under the adopted convention (or use the provided ID).
+-2. Read `BACKLOG.md` to validate item IDs
++2. Read `BACKLOG.md` to validate product IDs and root `BUGS.md` to validate directly assigned bug IDs. A bug-only sprint needs no duplicate PBI.
+ 3. Resolve title, mode, backlog items and any requested test settings.
+    Ask for missing selections when interactive. For automated configuration,
+    use the applicable defaults without an extra confirmation. In interactive
+@@ -31,7 +31,7 @@
+    including when NORMAL was defaulted. Validate
+    coverage and time limit against the sprint definition.
+ 5. Append sprint to `PLAN.md`
+-6. Update `PROGRESS_BOARD.md` — add items with status "Planned"
++6. Record direct bugs under `Bug Fixes:`, update their canonical assigned sprint in `BUGS.md`, and update `PROGRESS_BOARD.md` with linked global BUG IDs and Planned execution status. Reject conflicting active assignments.
+ 
+ ### status
+ 
+@@ -63,7 +63,7 @@
+ 2. When P9 applies, verify the live handover record, including the managed
+    Product Owner's recorded acceptance, or the explicit waiver in the accepted sprint
+    description. Reference a waiver in the wrap-up record.
+-3. Update sprint status to "Done" in `PLAN.md`.
++3. Reconcile every directly assigned bug in BUGS.md: verified fixed, explicitly closed, justified promotion, or open with an explicit deferral/reassignment and Product Owner decision. Then update sprint status to "Done" in `PLAN.md`.
+ 4. Update `PROGRESS_BOARD.md` and move the applicable items to "Done".
+ 5. Optionally prompt for retrospective notes.
+ 
+@@ -113,7 +113,7 @@
+ | YOLO profile | Speed shown explicitly in new entries. Time limit and coverage valid for the profile. |
+ | Test | Required, valid values |
+ | Regression | Required, valid values |
+-| Items exist | All IDs must exist in BACKLOG.md |
++| Items exist | Product IDs exist in BACKLOG.md; bug IDs exist in BUGS.md |
+ | No duplicates | Item cannot be in multiple active sprints |
+ 
+ ## Status Transitions
+@@ -126,3 +126,5 @@
+ - `Planned → Progress`: When `/sprint start` or `/rup-manager` begins
+ - `Progress → Done`: When `/sprint close` after all gates pass
+ - `Progress → Failed`: When quality gates fail after retries exhausted
++
++Direct bug assignment follows `rules/generic/bug_policy.md`; preserve discovery metadata and do not reopen a Done origin sprint.
+--- a/rules/generic/codex_adoption.md
++++ b/rules/generic/codex_adoption.md
+@@ -578,3 +578,13 @@
+ status procedure only after the demonstration decision is recorded and the
+ handover is accepted. A request for corrections leaves acceptance pending.
+ Sprint completion and remote publication follow their respective approval procedures.
++
++## Project-wide defect register
++
++Root BUGS.md is the sole authoritative defect register. Apply bug_policy.md for
++global IDs, reporting, triage, direct corrective-sprint assignment, verification,
++post-closure findings and legacy migration. Create it at bootstrap or first
++report. Sprint documents link to canonical records and preserve evidence; legacy
++bug files are compatibility references only. Direct bug assignments are valid
++PLAN items under `Bug Fixes:` and use linked global IDs in the four-column board.
++This extends P0.4's product-item-only assignment constraint for scheduled bugs.
+--- a/rules/generic/GENERAL_RULES.md
++++ b/rules/generic/GENERAL_RULES.md
+@@ -715,3 +715,11 @@
+ ## Appendix B. Git rules
+ 
+ Refer to `rules/GIT_RULES*` document for git repository rules.
++
++## Canonical defect status
++
++Root BUGS.md owns global bug identity, status, discovery and assigned sprint.
++The progress board retains four columns and may track an explicitly scheduled
++global BUG ID as well as a PBI. Its row records sprint execution phase; do not
++maintain a separate conflicting defect status in sprint-local bug lists. Apply
++bug_policy.md for direct assignment and closure, including post-closure defects.
+--- a/bootstrap/project/AGENTS.md
++++ b/bootstrap/project/AGENTS.md
+@@ -50,3 +50,11 @@
+ ## Scope
+ 
+ The submodule’s instructions describe the adopted delivery method. They do not authorize unrelated actions such as remote pushes, copying submodule policies wholesale, or changing project scope without a Product Owner request.
++
++## Project-wide bugs
++
++Root BUGS.md is the single defect register. Use globally unique BUG IDs; discovery
++and assigned sprints are metadata. Apply the shared bug policy and any local
++refinement before reporting, triaging, assigning or closing a bug. Do not create
++independently maintained sprint-local bug lists. Corrective bug-only sprints may
++list existing global IDs under `Bug Fixes:` without new product backlog items.
+--- /dev/null
++++ b/bootstrap/project/BUGS.md
+@@ -0,0 +1,8 @@
++# Project bugs
++
++This is the single authoritative defect register. Follow the adopted bug policy.
++
++Next bug ID: BUG-001.
++
++No defects registered yet. Allocate the next unused global ID when reporting a
++bug; discovery and assigned sprint are fields, not part of its identity.
+--- a/bootstrap/project/.agents/skills/rup-strikes-back/SKILL.md
++++ b/bootstrap/project/.agents/skills/rup-strikes-back/SKILL.md
+@@ -25,6 +25,7 @@
+ Use these sources for downstream planning and sprint work at the project's
+ pinned method revision.
+ 
++- Root `BUGS.md` owns stable global defect IDs, status, discovery/assigned sprints and evidence under the bug policy.
+ - `BACKLOG.md` defines Product Owner priorities and backlog-item acceptance signals.
+ - `PLAN.md` defines sprint selection, status, mode, and test/regression expectations.
+ - `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/` are the canonical RUP Strikes Back agentic method.
+@@ -65,3 +66,5 @@
+ ## Scope boundary
+ 
+ Do not copy submodule `AGENTS.md`, `HUMANS.md`, or Claude commands into the project root. Do not treat source-repository instructions as authorization to push remotely, create external repositories, or change project scope.
++
++Before bug reporting, triage, assignment or closure, read root BUGS.md and the canonical bug policy with project-local overrides. Do not create a second authoritative sprint-local list or a duplicate PBI merely to assign a bug.
+--- a/bootstrap/project/.agents/skills/rup-sprint/SKILL.md
++++ b/bootstrap/project/.agents/skills/rup-sprint/SKILL.md
+@@ -14,7 +14,7 @@
+    Treat absent local files as optional.
+ 2. Read `RUPStrikesBack/.claude/commands/sprint.md` and
+    `RUPStrikesBack/rules/generic/sprint_definition.md`.
+-3. Read `PLAN.md`, `BACKLOG.md`, and `PROGRESS_BOARD.md` before deciding the
++3. Read `PLAN.md`, `BACKLOG.md`, `BUGS.md`, and `PROGRESS_BOARD.md` before deciding the
+    affected sprint and its assigned PBIs.
+ 4. Validate numbering under the adopted convention (P0.phase), required
+    fields, valid transitions, and that every assigned PBI exists in
+@@ -32,3 +32,5 @@
+ Do not add, promote, or reprioritize a PBI here. Route those decisions to
+ `rup-backlog`; stop for a Product Owner decision when the intended assignment
+ or transition is ambiguous.
++
++A sprint may assign existing global bugs under `Bug Fixes:` without new product items. Validate each ID against BUGS.md, preserve discovery metadata, synchronize assigned sprint/board and reject conflicting active assignments. Follow the bug policy at closure; do not reopen a Done origin merely to correct its defect.
+--- a/bootstrap/project/.agents/skills/rup-progress/SKILL.md
++++ b/bootstrap/project/.agents/skills/rup-progress/SKILL.md
+@@ -26,3 +26,5 @@
+ 
+ Stop when the source procedure does not define a valid state transition or the
+ row has neither a direct sprint assignment nor an authorized P6 parent assignment.
++
++For directly scheduled bugs, read BUGS.md and the sprint’s `Bug Fixes:` assignment. Keep four columns and use the linked global BUG ID in the item column. The board tracks execution phase; BUGS.md owns defect status/assignment. Apply the bug procedure for canonical updates. Sprint-local bug files are reference-only legacy aliases. This extends the product-item row constraint above for explicitly assigned bugs.
+--- a/bootstrap/project/.agents/skills/rup-backlog/SKILL.md
++++ b/bootstrap/project/.agents/skills/rup-backlog/SKILL.md
+@@ -36,3 +36,5 @@
+ 
+ Stop for a Product Owner decision if promotion would alter an existing PBI's
+ priority, scope, or sprint assignment.
++
++For bug triage, read root BUGS.md and apply the canonical promotion criteria. Keep a bounded correction as its existing bug under the affected PBI; no new PBI is needed merely for a direct corrective-sprint assignment. A justified and authorized promotion links the canonical bug to the new PBI without duplicating its investigation/status.

@@ -36,3 +36,7 @@ a named Sprint.
 
 Stop for a Product Owner decision if promotion would alter an existing PBI's
 priority, scope, or sprint assignment.
+
+## Project-wide bug override
+
+For bug triage, read BUGS.md and the project-wide bug policy. A bounded correction remains a bug under its affected PBI. Create a new PBI only for justified and authorized promotion, never merely to assign a bug to a corrective sprint; retain the canonical bug and evidence links.
