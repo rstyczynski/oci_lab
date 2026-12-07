@@ -16,6 +16,8 @@ The native architecture completed the requested point-in-time boot-workload jour
 
 **Source STOP to recovered guest:** 7 min 40 s.
 
+Native Failover ran for **3 min 06 s**. Waiting for OCI Run Command to report success on the already running standby VM took **3 min 44 s**, about **49%** of the observed time to verify the guest. The cause of the delay remains undetermined. The later sprint plans carry forward separate measurements for native transitions and workload verification. [Timing evidence](sprint_E.5_tests.md#crash-recovery-timing-breakdown) · [Current sprint plan](../../PLAN.md#sprint-e6---validate-unattended-planned-switchover-and-return)
+
 **Return submission to verified original-AD guest:** 10 min 23 s.
 
 **Return submission to restored protection:** 14 min 49 s.
@@ -62,8 +64,10 @@ accepts native ACTIVE/NONE readiness while retaining conditional Refresh/Verify.
 
 The companion twenty-slide deck retains the original native journey and results;
 its [roadmap cleanup receipt](tests/presentation_roadmap_cleanup.json) records the
-removal of duplicate operator follow-ups from slide 18 and its notes. All other
-slide/master/layout parts remain byte-identical to the reviewed original.
+removal of duplicate operator follow-ups from slide 18 and its notes. The later
+timing review revised slides 16 and 17 and their notes using the saved native
+receipts. All twenty slides rendered, and only slides 16 and 17 changed visually.
+The revised deck passed package, layout and import checks.
 Slides 7–12 explain the same stages; the walkthrough is the copy/paste authority.
 Slides 13–19 describe the original run, measured outcomes, limitations and roadmap
 snapshot. Do not interpret that snapshot as current sprint status or those timings

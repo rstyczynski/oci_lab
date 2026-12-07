@@ -988,7 +988,7 @@ receipts. No cloud operation is repeated and the failing A3 log is retained.
 
 **Reported:** 2026-12-07
 
-**Status:** fixed
+**Status:** open
 
 **Severity:** medium
 
@@ -1050,15 +1050,25 @@ not an assertion that those events occurred in the completed experiment.
 
 ### Fix
 
-Implemented in E.7.2: [marker_checkpoint.py](infra/lab/marker_checkpoint.py) retains the full first accepted post-write source proof and its original run/source/AD/expected-bytes/boundary context. Later unchanged reports and fresh-process resumes reuse the immutable original. Missing/corrupt original proof with derived checkpoints, altered context and conflicting derived values fail closed. The [current walkthrough](progress/E.7.2/sprint_E.7.2_increment_demo.md) searches from the original pre-provisioning boundary and preserves independent fresh recovered-guest identity/data checks. The maintained recorder now uses its six native stages and no longer resets that boundary after provisioning. The guest publisher still writes/fsyncs only once.
+Pending in E.7.2. Retain the original durable-write proof so later reports of
+unchanged bytes cannot move its checkpoint. Preserve independent exact recovered
+data, identity and freshness checks and the publisher's single write/fsync.
 
 ### Verification
 
-[Focused A2 evidence](progress/E.7.2/sprint_E.7.2_tests.md) passes five tests covering repeated identical reports, a sync between first/later proofs, fresh-process resume, exact bytes, identity/freshness failures, missing original evidence and runner extraction. The [direct helper demonstration](progress/E.7.2/tests/live_demo_20261207_102439.log) shows retained 07:20 after a synthetic 07:22 report and rejects a reset boundary. These are local/synthetic service inputs; no new native run or measured time saving is claimed. Original native E.7.1 evidence is preserved, including exact recovered guest data and teardown. Its earlier recovery point's contents remain unknown. [Assessment](progress/E.7.2/sprint_E.7.2_validation_assessment.md) owns conclusions and limits.
+Pending. The Product Owner withdrew the prior E.7.2 implementation and delivery
+on 2026-12-07. Its local/synthetic checks no longer establish a delivered fix.
+The replacement must pass focused unit checks and one fresh full native drill
+procedure with the approved fixture, exact data from both guests, Start Drill,
+Stop Drill, restored protection, exact cleanup and measured timing. Original
+E.7.1 receipts remain historical evidence and do not verify the replacement.
 
 ### Follow-up assignment
 
-BUG-025 is verified fixed in E.7.2 under existing affected PBI-037; no new PBI was created. E.7.1 remains Done. [PLAN](PLAN.md#sprint-e72---correct-the-drill-marker-freshness-checkpoint) and the [completion record](progress/E.7.2/sprint_E.7.2_documentation.md) own execution/closure. The project-wide register owns this defect's status and metadata.
+BUG-025 is open and assigned directly to E.7.2 alongside existing PBI-037;
+no new PBI is created. E.7.1 remains Done. [PLAN](PLAN.md#sprint-e72---correct-the-drill-marker-freshness-checkpoint)
+records the Product Owner reset and replacement verification scope. This
+project-wide register owns the defect's status and metadata.
 
 ## Migrated source summaries
 

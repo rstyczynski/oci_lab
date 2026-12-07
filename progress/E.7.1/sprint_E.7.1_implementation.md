@@ -22,3 +22,11 @@ source path and six stages, retaining its stop/checkpoint behavior.
 Reuse the qualified recorder privately for this one experiment, pointing it at the six current walkthrough blocks. It syntax-checks, sources them in order, saves scalar/function checkpoints and stops on failure. It does not replace FSDR orchestration and is not a new supported product tool. Its protected path is retained in the local locator `oci-e71-native.path`; the runner directory's demo.path locates raw evidence after stage 1. Before stage 1 completes, block-01.log records that path. Settings/credentials/raw responses are excluded from Git.
 
 The only polling refinement records replica-wait start/end and each observed lifecycle/last-sync timestamp, checking stable identity once. The existing timeout is unchanged. This explains readiness without introducing diagnostic suites or repeated cloud experiments. The fresh experiment passed with original exit 0, both exact local reports, restored protection and exact teardown; no earlier E.7 result counts as E.7.1 acceptance. See the [native receipt](tests/native_run_receipt.json). This prototype is not production-ready. Commits wait for the completed increment and P8 audit; no push is authorized.
+
+## Post-experiment defect registration
+
+[BUG-025](../../BUGS.md#bug-025) is the open checkpoint-selection defect found
+in E.7.1 and assigned directly to E.7.2 under affected PBI-037. One original
+marker write remains sufficient. Root BUGS.md owns its status and assignment;
+the old sprint-local identifier is only a historical alias. No fix, further
+cloud execution or measured time saving is claimed by this registration.

@@ -8,9 +8,11 @@ explicit autonomous invocation. The [native walkthrough](sprint_E.7_increment_de
 [manual](user_manual.md) form the handover set. [PBI-037](../../BACKLOG.md#pbi-037-validate-unattended-recovery-drill-and-stop-drill)
 owns acceptance; [tests](sprint_E.7_tests.md) owns observations.
 
-The native Start Drill and Stop Drill each ran once. Both private guests
-published the exact 37 local marker bytes. A further primary proof was published
-after the drill-data comparison. Private Compute/bucket placement, original
+The native Start Drill and Stop Drill each ran once. The primary and drill VMs
+each read the marker from their own boot volume and published those bytes to a
+private OCI Object Storage bucket. The verifier confirmed all 37 bytes for
+each guest. The primary published another report after the drill guest's
+marker comparison. Private Compute/bucket placement, original
 protected membership and ACTIVE roles, fresh replica and normal protection
 precheck passed. Stop Drill restored the exact non-history resource baseline.
 All 43 native logs (245455 bytes) and 113 proof objects (37177 bytes) were
@@ -34,8 +36,9 @@ Formal documentation reconciliation and closure are recorded in the
 
 ## Conclusions and measurements
 
-Native SDK publication from the protected local boot file supports this observed
-private drill without Run Command. Source availability is established at the
+Marker verification through private Object Storage worked for both guests
+in this drill. Each guest used the OCI SDK to publish the marker read from its
+own boot volume. Source availability is established at the
 recorded checkpoints. It does not establish continuous application availability
 or a production recovery objective. [Assessment](sprint_E.7_validation_assessment.md)
 explains the architecture implications and limits.

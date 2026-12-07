@@ -14,7 +14,13 @@ The developer/documentor accepts the verified live handover and inspected materi
 
 Native FSDR supports this observed orderly boot-workload round trip. Exact data, placement, current lineage and restored protection each required their own check; native execution success alone did not establish them. The initial agent fault remains a reliability question. [Assessment](sprint_E.6_validation_assessment.md) gives architecture implications and limits.
 
-Outward submission to verified guest took 9 min 16 s; return submission to guest took 9 min 25 s. Return submission to restored protection took 11 min 48 s. Native Switchover start-to-end was 450.549 seconds outward and 449.986 seconds on return, excluding the later guest command service delay. OCI’s separate execution-duration-in-sec fields reported 463 and 455 seconds; their accounting differs from the timestamp subtraction and is retained without treating it as the same measure. Run Command creation-to-SUCCEEDED-update wait was 41.034 seconds outward and 62.639 seconds on return. Submission-to-exact-guest verification remains 556 and 565 seconds respectively and includes polling, metadata and byte comparison. These intervals are separate measurements; subtracting command wait from end-to-end time does not isolate native recovery. See [timing boundaries](tests/timing_breakdown.json). Archive through exact teardown took 11 min 12 s. The whole native journey, including source recovery and freshness waits, took 1 h 15 min 37 s. These are one-run observations, not recovery targets or invoice measurements.
+The **planned switchover to standby took 7 min 31 s (450.549 s)**. The **planned switchback to the original AD took 7 min 30 s (449.986 s)**. Both durations run from native OCI execution start to plan completion. From source VM stop completion, the plans finished in **5 min 57 s outward** and **6 min 03 s on return**.
+
+From source VM stop completion, destination VM launch took 2 min 54 s outward and 3 min 09 s on return. Exact guest data was verified after 7 min 27 s and 7 min 50 s, respectively.
+
+For failover, start the recovery clock when the source VM finishes stopping. For an operator-initiated failback, use graceful OCI `SOFTSTOP` and start the clock when the operator initiates shutdown. In E.6, the return VM launch took **3 min 53 s** from the start of the built-in Compute stop step, including the stop itself. [Timing conclusions](sprint_E.6_validation_assessment.md#failover-and-failback-timing)
+
+The [test record](sprint_E.6_tests.md#observed-timing-and-limits) and [timestamp evidence](tests/timing_breakdown.json) show the duration of each OCI step, from prechecks and source stop through replica restore, VM launch, reverse replication and protection group updates.
 
 ## Material review
 
@@ -38,4 +44,4 @@ E.11 remains Planned: [PBI-028: Rehearse crash failover across OCI regions](../.
 
 [PBI-029: Guide an engineer through the private cross-AD failover lab](../../BACKLOG.md#pbi-029-guide-an-engineer-through-the-private-cross-ad-failover-lab) remains Proposed and unassigned. Independent human followability, application consistency, continuous availability, production recovery objectives and the Lifecycle Architecture milestone remain unproven. No later sprint is activated by this handover.
 
-The timing refinement was revalidated against retained native start/end and command receipts. Only slide 17 changed visually; its new render and canonical PowerPoint opening were inspected, with the other nineteen renders byte-identical to the reviewed deck. The revised receipt records the final file hash.
+The updated recovery results were recalculated from the original native group receipts and exact-marker checkpoints. The revised slide 17 render was inspected and the other nineteen renders matched the reviewed deck byte for byte. The [presentation qualification](tests/presentation_qualification.json) records the current file hash and the review performed at closure.

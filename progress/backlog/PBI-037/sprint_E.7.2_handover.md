@@ -1,1 +1,0 @@
-../../E.7.2/sprint_E.7.2_handover.md

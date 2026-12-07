@@ -1,7 +1,0 @@
-Selector: python3 -B tests/unit/test_marker_reports.py Checkpoints
-.....
-----------------------------------------------------------------------
-Ran 5 tests in 0.495s
-
-OK
-Exit: 0

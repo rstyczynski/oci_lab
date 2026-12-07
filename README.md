@@ -144,9 +144,13 @@ charges, including replication traffic. [OCI Block Volume replication costs](htt
 
 ## Recent updates
 
-### Sprint E.7.2 — original marker proof retained
+### Sprint E.7.2 — replacement delivery planned
 
-[BUG-025](BUGS.md#bug-025) is verified fixed with five focused unit tests and a direct synthetic-input CLI demonstration. Later identical reports and resumes retain the original checkpoint; fresh recovered-guest identity/data checks remain separate. Use the [current walkthrough](progress/E.7.2/sprint_E.7.2_increment_demo.md), [matching slides](progress/E.7.2/sprint_E.7.2_increment_demo.pptx) and [operating reference](progress/E.7.2/user_manual.md). The [results](progress/E.7.2/sprint_E.7.2_tests.md), [assessment](progress/E.7.2/sprint_E.7.2_validation_assessment.md) and [handover](progress/E.7.2/sprint_E.7.2_handover.md) state evidence and limits. This is the current successor to E.7/E.7.1 source-checkpoint instructions. No fresh cloud run or measured time saving is claimed.
+The previous E.7.2 delivery has been withdrawn. [E.7.2 in the plan](PLAN.md#sprint-e72---correct-the-drill-marker-freshness-checkpoint)
+assigns existing PBI-037 and open [BUG-025](BUGS.md#bug-025), requiring the
+checkpoint correction and a fresh full native walkthrough with timing and exact
+cleanup verification. Execution has not started; E.7.1 remains the historical
+completed experiment below.
 
 ### Sprint E.7.1 — minimal private drill verified
 
@@ -182,7 +186,7 @@ Start with the [native walkthrough](progress/E.5/sprint_E.5_increment_demo.md), 
 ### E.6 and E.7 native walkthroughs
 
 The [E.6 planned Switchover and return walkthrough](progress/E.6/sprint_E.6_increment_demo.md)
-is live-qualified with exact cleanup and its recorded recovery limits. The
+contains its setup, native commands and exact cleanup. The
 [E.7 native drill walkthrough](progress/E.7/sprint_E.7_increment_demo.md) and
 [matching presentation](progress/E.7/sprint_E.7_increment_demo.pptx) show fresh
 exact local bucket proofs from both private guests, native Stop Drill, restored

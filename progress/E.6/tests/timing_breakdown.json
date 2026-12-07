@@ -8,7 +8,83 @@
     "native_started_at": "2026-12-06T20:29:37.410000+00:00",
     "native_ended_at": "2026-12-06T20:37:07.959000+00:00",
     "submission_to_exact_guest_seconds": 556,
-    "command_receipt_sha256": "72d4e87134458fd182ef2052dc30c19e07f9af23e6185f4ca747e970c6058e0d"
+    "command_receipt_sha256": "72d4e87134458fd182ef2052dc30c19e07f9af23e6185f4ca747e970c6058e0d",
+    "recovery_from_source_stop": {
+      "source_stop_completed_at": "2026-12-06T20:31:11.249000+00:00",
+      "destination_launch_completed_at": "2026-12-06T20:34:05.568000+00:00",
+      "exact_guest_verified_at": "2026-12-06T20:38:38Z",
+      "to_destination_launch_seconds": 174.319,
+      "to_exact_guest_verification_seconds": 446.751,
+      "oci_gaps_before_destination_launch_seconds": 26.317,
+      "to_native_plan_completion_seconds": 356.71
+    },
+    "oci_full_plan_gaps_seconds": 131.815,
+    "oci_full_plan_gaps": [
+      {
+        "after": "Plan start",
+        "before": "Prechecks - Built In",
+        "start_at": "2026-12-06T20:29:37.410000+00:00",
+        "end_at": "2026-12-06T20:29:46.953000+00:00",
+        "seconds": 9.543
+      },
+      {
+        "after": "Prechecks - Built In",
+        "before": "Compute Instances - Stop",
+        "start_at": "2026-12-06T20:29:58.918000+00:00",
+        "end_at": "2026-12-06T20:30:20.302000+00:00",
+        "seconds": 21.384
+      },
+      {
+        "after": "Compute Instances - Stop",
+        "before": "Volume Groups - Switchover",
+        "start_at": "2026-12-06T20:31:11.249000+00:00",
+        "end_at": "2026-12-06T20:31:22.115000+00:00",
+        "seconds": 10.866
+      },
+      {
+        "after": "Volume Groups - Switchover",
+        "before": "Compute Instances - Launch",
+        "start_at": "2026-12-06T20:32:39.293000+00:00",
+        "end_at": "2026-12-06T20:32:54.744000+00:00",
+        "seconds": 15.451
+      },
+      {
+        "after": "Compute Instances - Launch",
+        "before": "Volume Groups - Reverse Replication",
+        "start_at": "2026-12-06T20:34:05.568000+00:00",
+        "end_at": "2026-12-06T20:34:26.952000+00:00",
+        "seconds": 21.384
+      },
+      {
+        "after": "Volume Groups - Reverse Replication",
+        "before": "Compute Instances - Remove from DR Protection Group",
+        "start_at": "2026-12-06T20:35:47.135000+00:00",
+        "end_at": "2026-12-06T20:35:59.530000+00:00",
+        "seconds": 12.395
+      },
+      {
+        "after": "Compute Instances - Remove from DR Protection Group",
+        "before": "Volume Groups - Remove from DR Protection Group",
+        "start_at": "2026-12-06T20:36:15.270000+00:00",
+        "end_at": "2026-12-06T20:36:32.921000+00:00",
+        "seconds": 17.651
+      },
+      {
+        "after": "Volume Groups - Remove from DR Protection Group",
+        "before": "Plan completion",
+        "start_at": "2026-12-06T20:36:44.818000+00:00",
+        "end_at": "2026-12-06T20:37:07.959000+00:00",
+        "seconds": 23.141
+      }
+    ],
+    "oci_step_group_active_seconds": {
+      "Built-in prechecks": 11.965,
+      "Stop source VM": 50.947,
+      "Restore boot volume from replica": 77.178,
+      "Launch destination VM": 70.824,
+      "Reverse volume replication": 80.183,
+      "Remove old protection group members": 27.637
+    }
   },
   "return": {
     "native_service_reported_seconds": 455,
@@ -19,9 +95,94 @@
     "native_started_at": "2026-12-06T20:54:40.948000+00:00",
     "native_ended_at": "2026-12-06T21:02:10.934000+00:00",
     "submission_to_exact_guest_seconds": 565,
-    "command_receipt_sha256": "4472631d0f6cfec19e9ff6b65acb7a6d5cd071185d55fdd8f2f591f55a260731"
+    "command_receipt_sha256": "4472631d0f6cfec19e9ff6b65acb7a6d5cd071185d55fdd8f2f591f55a260731",
+    "recovery_from_source_stop": {
+      "source_stop_completed_at": "2026-12-06T20:56:07.685000+00:00",
+      "destination_launch_completed_at": "2026-12-06T20:59:16.438000+00:00",
+      "exact_guest_verified_at": "2026-12-06T21:03:58Z",
+      "to_destination_launch_seconds": 188.753,
+      "to_exact_guest_verification_seconds": 470.315,
+      "oci_gaps_before_destination_launch_seconds": 39.808,
+      "to_native_plan_completion_seconds": 363.249
+    },
+    "oci_full_plan_gaps_seconds": 123.298,
+    "oci_full_plan_gaps": [
+      {
+        "after": "Plan start",
+        "before": "Prechecks - Built In",
+        "start_at": "2026-12-06T20:54:40.948000+00:00",
+        "end_at": "2026-12-06T20:54:51.654000+00:00",
+        "seconds": 10.706
+      },
+      {
+        "after": "Prechecks - Built In",
+        "before": "Compute Instances - Stop",
+        "start_at": "2026-12-06T20:55:07.594000+00:00",
+        "end_at": "2026-12-06T20:55:23.862000+00:00",
+        "seconds": 16.268
+      },
+      {
+        "after": "Compute Instances - Stop",
+        "before": "Volume Groups - Switchover",
+        "start_at": "2026-12-06T20:56:07.685000+00:00",
+        "end_at": "2026-12-06T20:56:25.537000+00:00",
+        "seconds": 17.852
+      },
+      {
+        "after": "Volume Groups - Switchover",
+        "before": "Compute Instances - Launch",
+        "start_at": "2026-12-06T20:57:35.439000+00:00",
+        "end_at": "2026-12-06T20:57:57.395000+00:00",
+        "seconds": 21.956
+      },
+      {
+        "after": "Compute Instances - Launch",
+        "before": "Volume Groups - Reverse Replication",
+        "start_at": "2026-12-06T20:59:16.438000+00:00",
+        "end_at": "2026-12-06T20:59:29.832000+00:00",
+        "seconds": 13.394
+      },
+      {
+        "after": "Volume Groups - Reverse Replication",
+        "before": "Compute Instances - Remove from DR Protection Group",
+        "start_at": "2026-12-06T21:00:44.168000+00:00",
+        "end_at": "2026-12-06T21:01:01.917000+00:00",
+        "seconds": 17.749
+      },
+      {
+        "after": "Compute Instances - Remove from DR Protection Group",
+        "before": "Volume Groups - Remove from DR Protection Group",
+        "start_at": "2026-12-06T21:01:26.203000+00:00",
+        "end_at": "2026-12-06T21:01:34.915000+00:00",
+        "seconds": 8.712
+      },
+      {
+        "after": "Volume Groups - Remove from DR Protection Group",
+        "before": "Plan completion",
+        "start_at": "2026-12-06T21:01:54.273000+00:00",
+        "end_at": "2026-12-06T21:02:10.934000+00:00",
+        "seconds": 16.661
+      }
+    ],
+    "oci_step_group_active_seconds": {
+      "Built-in prechecks": 15.94,
+      "Stop source VM": 43.823,
+      "Restore boot volume from replica": 69.902,
+      "Launch destination VM": 79.043,
+      "Reverse volume replication": 74.336,
+      "Remove old protection group members": 43.644
+    },
+    "timing_from_oci_stop_step_start": {
+      "source_stop_step_started_at": "2026-12-06T20:55:23.862000+00:00",
+      "to_destination_launch_seconds": 232.576,
+      "to_exact_guest_verification_seconds": 514.138,
+      "to_native_plan_completion_seconds": 407.072,
+      "definition": "Elapsed from the built-in OCI Compute stop group start. This is the recorded shutdown-inclusive boundary for the E.6 return plan."
+    }
   },
   "definition": "Run Command wait is native command creation to the SUCCEEDED execution receipt update; it does not isolate queue, agent or network time. Local exact-guest verification additionally includes polling and byte comparison.",
   "measurement_limit": "Native API reported duration and start/end subtraction use distinct accounting. No unsupported VM RUNNING boundary or pure recovery estimate is inferred.",
-  "verification": "Recomputed timestamp differences from the unchanged qualified original native responses; exact guest intervals use retained local UTC checkpoints."
+  "verification": "Recomputed timestamp differences from the unchanged qualified original native responses; exact guest intervals use retained local UTC checkpoints.",
+  "recovery_definition": "Time zero is the OCI Compute Instances - Stop group end. Infrastructure recovery ends at the destination Compute Instances - Launch group end. Guest verification ends at the recorded local exact-byte comparison checkpoint, whose timestamp has whole-second precision.",
+  "oci_gap_definition": "A gap runs from one timestamped OCI group end to the next group start. The full-plan total also includes the interval before the first timestamped group and after the last group. Gaps within the recovery window already count toward elapsed time to launch. OCI receipts leave internal activity in these intervals unspecified."
 }

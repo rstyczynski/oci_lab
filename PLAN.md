@@ -295,19 +295,27 @@ Mode, speed and coverage are unchanged.
 
 ## Sprint E.7.2 - Correct the drill marker freshness checkpoint
 
-Status: Done
+Status: Planned
 Mode: YOLO
 Speed: FAST
 Time limit: none
-Test: unit
+Test: unit, integration
 Regression: none
 
-Correct [BUG-025](BUGS.md#bug-025) so later reports of one unchanged marker cannot advance its original write checkpoint or introduce an unnecessary replica-readiness wait.
-Use focused unit evidence under [P2.2](RUP_patch.md#p22-run-the-smallest-decisive-elaboration-experiment), preserving exact recovered-data/identity checks and reusing existing native evidence unless the correction invalidates it; E.7.1 remains Done.
+Deliver PBI-037 again with [BUG-025](BUGS.md#bug-025) corrected: later reports
+of one unchanged marker must not advance its original write checkpoint.
+Verify the correction with focused unit checks and one fresh unattended full
+native procedure using the approved fixture. Write and fsync one unique marker
+only, verify exact fresh local data and identity from both private guests,
+run Start Drill and Stop Drill once each, confirm normal protection and removal
+of temporary drill resources, archive evidence and verify exact teardown against
+the original baseline. Record total elapsed time, replica readiness, native
+operations and guest verification separately; local or synthetic evidence alone
+does not complete this sprint.
 
 Backlog Items:
 
-None added. This sprint fixes the existing defect affecting PBI-037.
+* PBI-037. Validate unattended recovery drill and Stop Drill
 
 Bug Fixes:
 
@@ -315,7 +323,11 @@ Bug Fixes:
 
 Direct bug assignment follows the [project-wide bug policy](RUP_patch.md#project-wide-bug-register).
 
-Closure recorded 2026-12-07 after focused A2 (5/5), the direct synthetic-input CLI demonstration, reviewed handover materials and documentation audit. BUG-025 is verified fixed; E.7.1 remains Done. No fresh cloud run or measured savings are claimed. See the [completion record](progress/E.7.2/sprint_E.7.2_documentation.md). Mode, speed and coverage are unchanged.
+Product Owner reset decision, 2026-12-07: withdraw the previous E.7.2 delivery
+and completion, remove its implementation and delivery products, and return
+E.7.2 to Planned with existing PBI-037 and BUG-025 assigned. This explicit
+withdrawal supersedes the former closure; E.7.1 remains Done with its original
+PBI-037 assignment and evidence preserved. The fresh procedure has not started.
 
 ## Sprint E.8 - Validate block volume and File Storage recovery
 
@@ -326,7 +338,7 @@ Regression: none
 
 Validate an attached data block volume and a File Storage export in
 separate failover exercises. Record the mount and data checks for each
-dependency from the recovered VM.
+dependency from the recovered VM. Report native Failover duration and any Run Command verification wait separately for each exercise.
 
 Backlog Items:
 
@@ -342,7 +354,7 @@ Regression: none
 
 Confirm feasibility and cost for both database systems. Validate database
 recovery independently, then use the E.8 evidence and the database result
-to validate all three dependencies in one failover.
+to validate all three dependencies in one failover. Report database or workload verification timing alongside native Failover duration, with any Run Command wait identified separately.
 
 Backlog Items:
 
@@ -359,7 +371,7 @@ Regression: none
 From an authorized private client, verify that the application name
 reaches the active workload after supported transitions. Confirm the
 private load balancer serves HTTP from the expected VM. Keep drill
-traffic separate and verify cleanup.
+traffic separate and verify cleanup. Time private client verification independently of native transition duration and any Run Command checks.
 
 Backlog Items:
 
@@ -375,7 +387,7 @@ Regression: none
 
 Validate recovery and cleanup across regions after estimating applicable
 transfer charges. Review the evidence and remaining risks across E.1–E.11
-and prepare a Construction plan for Product Owner review.
+and prepare a Construction plan for Product Owner review. Report native cross-region Failover duration, guest verification time and any Run Command wait separately. Assess the observed verification delay as part of the Lifecycle Architecture review.
 
 Backlog Items:
 

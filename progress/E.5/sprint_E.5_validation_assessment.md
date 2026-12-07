@@ -14,6 +14,8 @@ Two local coordinator stops exposed a native Boolean/string representation misma
 
 All 36 native log objects (239651 bytes) were archived and byte-checked before disassociation. Deletion admitted two live guests, groups and boot volumes through native lineage, then applied the reviewed saved destroy plan. Initial and final inventories both contained zero identities, managed state was empty, the inherited zone was unchanged and the lock was released.
 
+Waiting for OCI Run Command to report success added **3 min 44 s** to the time needed to verify the recovered guest, about **49%** of the **7 min 40 s** from source STOP to exact marker verification. Native FSDR Failover took **3 min 06 s** from service start to success, and OCI already reported the standby VM as RUNNING when the marker read was submitted. The receipts establish the delay from command creation to reported success. Its underlying cause remains undetermined. Later exercises should report native transition duration, Run Command wait and time to verified recovery so the architecture assessment can distinguish service execution from the verification path. [Timing evidence](sprint_E.5_tests.md#crash-recovery-timing-breakdown) · [Follow-up in PLAN](../../PLAN.md#sprint-e6---validate-unattended-planned-switchover-and-return)
+
 ## Timing and verification limits
 
 **Live start to recovered guest:** 29 min 42 s.

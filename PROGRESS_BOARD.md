@@ -33,7 +33,8 @@
 | Sprint E.6 | Done | PBI-035 | Done |
 | Sprint E.7 | Done | PBI-037 | Done |
 | Sprint E.7.1 | Done | PBI-037 | Done |
-| Sprint E.7.2 | Done | [BUG-025](BUGS.md#bug-025) | Done |
+| Sprint E.7.2 | Planned | PBI-037 | Planned |
+| Sprint E.7.2 | Planned | [BUG-025](BUGS.md#bug-025) | Planned |
 | Sprint E.8 | Planned | PBI-022 | Planned |
 | Sprint E.8 | Planned | PBI-023 | Planned |
 | Sprint E.9 | Planned | PBI-024 | Planned |

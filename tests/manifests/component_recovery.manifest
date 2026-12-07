@@ -16,4 +16,3 @@ smoke:test_marker.sh
 unit:test_marker_reports.py
 integration:check-drill.sh
 integration:drill_negative_evidence.py
-# test_marker_reports.py includes the E.7.2 Checkpoints cases.

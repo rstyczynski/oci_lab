@@ -44,6 +44,12 @@ Source/recovered bytes: 37. Distinct post-crash/returned bytes: 44. Native execu
 
 **Whole native journey including cleanup:** 1 h 7 min 35 s.
 
+### Crash recovery timing breakdown
+
+The historical run started the source STOP clock at 17:55:33 UTC. FSDR created the Failover execution at 17:55:41.792, started it at 17:55:55.236 and ended it at 17:59:00.807. Native execution took 185.571 s. The volume-group failover and Compute launch groups reported 76 s and 71 s respectively. [Native journey](tests/native_journey.json) · [Crash checkpoint](tests/crash_recovery_checkpoint.json)
+
+The run confirmed the recovered VM was RUNNING before creating the OCI Run Command marker read at 17:59:20.652 UTC. The terminal execution receipt recorded SUCCEEDED with a last update at 18:03:04.924, giving 224.272 s from command creation to the success update. The byte comparison completed by 18:03:13, for 460 s from source STOP. These measurements come from the retained native `failover-final.json`, `recovered-instance.json`, `read-command.json`, `read-execution.json`, and the UTC checkpoint files. The command receipt does not identify which part of the Run Command path consumed that wait. [Stage log](tests/native_progress.log#L20) · [Walkthrough stages 10–13](sprint_E.5_increment_demo.md#stage-10-stop-the-source-and-execute-failover)
+
 ## Artifacts
 
 [Final gate receipts](tests/final_gate_receipts.json), [destroy-plan review](tests/destroy_plan_review.json), [documentation repair](tests/documentation_guard_repair.json), [final documentation checks](tests/final_documentation_checks.json), [presentation notes](tests/notes_verification.json), [closure receipt](tests/closure_receipt.json) and [scoped index review](tests/scoped_index_review.json) complete the verification and closure record.

@@ -1215,6 +1215,8 @@ The fresh live run verified exact 37-byte crash recovery and distinct 44-byte re
 
 **Source STOP to recovered guest:** 7 min 40 s.
 
+Native Failover took **3 min 06 s**. OCI Run Command took **3 min 44 s** from standby marker-read creation to reported success on a VM already in RUNNING state. That wait accounted for about **49%** of the interval. [Timing breakdown](sprint_E.5_tests.md#crash-recovery-timing-breakdown)
+
 **Return submission to verified original-AD guest:** 10 min 23 s.
 
 **Return submission to restored protection:** 14 min 49 s.
@@ -1228,6 +1230,8 @@ The fresh live run verified exact 37-byte crash recovery and distinct 44-byte re
 Slides 1–5 establish scope, agenda and native responsibilities. Slide 6 opens the journey. Slide 7 maps stages 1–5; slide 8 maps stages 6–9; slide 9 maps stages 10–13; slide 10 maps stages 14–16; slide 11 maps stage 17; slide 12 maps stages 18–22. Slide 13 opens results; slide 14 explains local guard/checkpoint repairs; slide 15 shows source-agent failure/recovery; slide 16 gives timing; slide 17 presents conclusions; slides 18–19 distinguish delivered and registered future work; slide 20 closes with Q&A. Native command excerpts assume the complete stage configuration here.
 
 ## Historical E.5 conclusions and registered work
+
+The Run Command wait materially extended the time to verify guest data. Its cause remains undetermined. The later sprint plans carry forward separate measurements for native transition duration and workload verification, including any Run Command wait. [Validation assessment](sprint_E.5_validation_assessment.md#conclusions) · [Current sprint plan](../../PLAN.md#sprint-e6---validate-unattended-planned-switchover-and-return)
 
 This is one fresh private boot-volume marker workload in one region and two ADs, using Compute STOP to simulate loss. It establishes point-in-time native recovery and return under an autonomous coordinator, with the recorded repairs. It does not establish application consistency, continuous availability, independent human usability, production recovery objectives, invoice cost or the Lifecycle Architecture milestone. The source plugin socket failure’s underlying cause remains unproven.
 

@@ -31,17 +31,21 @@ Expected output: PASS for planned outward/return, distinct exact data, private p
 
 ## Observed timing and limits
 
-**Outward submission to verified guest:** 9 min 16 s.
+The **planned switchover to standby took 7 min 31 s (450.549 s)**. The **planned switchback to the original AD took 7 min 30 s (449.986 s)**. Both durations run from native OCI execution start to plan completion. From source VM stop completion, the plans finished in **5 min 57 s outward** and **6 min 03 s on return**.
 
-**Return submission to verified guest:** 9 min 25 s.
+**What the OCI plans did.** In plan order, the switchover spent 12 s on built-in prechecks, 51 s stopping the source VM, 77 s restoring the boot volume from the standby replica, and 71 s launching the destination VM. OCI then spent 80 s reversing volume replication and 28 s removing the old compute and volume group members from the protection group. The switchback spent 16 s, 44 s, 70 s, 79 s, 74 s and 44 s on those same steps. OCI time before, between and after those steps added 132 s outward and 123 s on return. Figures are rounded to the nearest second. The [timing evidence](tests/timing_breakdown.json) retains the exact values.
 
-**Return submission to restored protection:** 11 min 48 s.
+Recovery checkpoints below use the OCI **Compute Instances - Stop** group’s completion for each move.
 
-**Archive through exact teardown:** 11 min 12 s.
+**Outward.** Destination VM launch completed after **174.319 s (2 min 54 s)**, including **26.317 s** in OCI gaps. Exact guest data was verified after **about 447 s (7 min 27 s)**.
 
-**Whole native journey including recovery and cleanup:** 1 h 15 min 37 s.
+**Return.** Destination VM launch completed after **188.753 s (3 min 09 s)**, including **39.808 s** in OCI gaps. Exact guest data was verified after **about 470 s (7 min 50 s)**.
 
-Native Switchover start-to-end was 450.549 seconds outward and 449.986 seconds on return, excluding the later guest command service delay. OCI’s separate execution-duration-in-sec fields reported 463 and 455 seconds; their accounting differs from the timestamp subtraction and is retained without treating it as the same measure. Run Command creation-to-SUCCEEDED-update wait was 41.034 seconds outward and 62.639 seconds on return. Submission-to-exact-guest verification remains 556 and 565 seconds respectively and includes polling, metadata and byte comparison. These intervals are separate measurements; subtracting command wait from end-to-end time does not isolate native recovery. See [timing boundaries](tests/timing_breakdown.json). One marker workload in one region and two ADs establishes this observed native path with the retained coordinator recovery. It does not establish application consistency, continuous availability, independent human usability, production recovery objectives, invoice cost or the Lifecycle Architecture milestone.
+The gaps within the recovery window were **10.866 s outward / 17.852 s return** from the stop group ending to the volume-group restore starting, and **15.451 s outward / 21.956 s return** from the restore ending to VM launch starting. Across each complete native plan, gaps accounted for **131.815 s outward / 123.298 s return**, including the intervals before the first and after the last timestamped group. OCI’s timestamps establish the intervals. Internal activity during them is unknown. The [timing evidence](tests/timing_breakdown.json) lists each interval.
+
+OCI’s separate duration field reported 463 s and 455 s. The later Run Command wait, from creation to the success update, was 41.034 s outward and 62.639 s on return. Local submission-to-guest timing was 556 s outward and 565 s on return. Return submission to restored protection took 708 s. Archive through teardown took 672 s, and the whole run took 4,537 s including initial agent recovery and freshness waits.
+
+Guest verification uses a whole-second checkpoint captured after the exact byte comparison. The check ran after plan completion, so the first instant the guest could serve the data and application downtime remain unknown. The result covers one marker workload in one region and two ADs with coordinator recovery. Application consistency, continuous availability, independent human usability, production recovery objectives, invoice cost and the Lifecycle Architecture milestone remain outside the evidence.
 
 ## Artifacts
 

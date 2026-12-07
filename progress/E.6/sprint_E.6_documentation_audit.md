@@ -30,7 +30,7 @@ Reviewed [README](../../README.md), plan, progress board and backlog traceabilit
 
 The PBI-035 definition, mode, speed, time limit, Test/Regression and method pin remain unchanged. The unrelated concurrent PBI-037 rewrite is preserved and excluded. Formal Done status and the scoped completion commit follow the passed preclosure checks. No remote push is authorized. The final check receipt and closure section below record the observed result.
 
-The timing refinement was revalidated against retained native start/end and command receipts. Only slide 17 changed visually; its new render and canonical PowerPoint opening were inspected, with the other nineteen renders byte-identical to the reviewed deck. The revised receipt records the final file hash.
+At closure, the first timing refinement was revalidated against native start/end and command receipts and inspected in PowerPoint. The subsequent results revision measured recovery from source stop completion using the original OCI execution receipts and exact-marker checkpoints. The revision changed slide 17 and its notes. The new render was inspected, the other nineteen renders matched the previous renders byte for byte, and package, layout, font and import checks passed. The [presentation qualification](tests/presentation_qualification.json) records the current file hash and the original review.
 
 ## Final audit decision
 

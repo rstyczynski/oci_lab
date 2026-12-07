@@ -12,17 +12,17 @@ Native FSDR therefore supports the requested orderly boot-workload round trip in
 
 The initial source Run Command plugin fault required autonomous recovery in the same VM. A reboot and a later per-plugin disable request overlapped recovery; the original request succeeded without a duplicate write. STOPPED was never observed during that cycle, and the original full configuration was restored before transition. The evidence cannot isolate the cause or the effective repair. A read-only connection timeout during return preparation recovered without interrupting or repeating the original plan create. [Bugs](sprint_E.6_bugs.md) preserves these limits.
 
-**Outward submission to verified guest:** 9 min 16 s.
+The **planned switchover to standby took 7 min 31 s (450.549 s)**. The **planned switchback to the original AD took 7 min 30 s (449.986 s)**. Both durations run from native OCI execution start to plan completion. From source VM stop completion, the plans finished in **5 min 57 s outward** and **6 min 03 s on return**.
 
-**Return submission to verified guest:** 9 min 25 s.
+From source VM stop completion, destination VM launch took 2 min 54 s outward and 3 min 09 s on return. Exact guest data was verified after 7 min 27 s and 7 min 50 s, respectively.
 
-**Return submission to restored protection:** 11 min 48 s.
+### Failover and failback timing
 
-**Archive through exact teardown:** 11 min 12 s.
+For a failover exercise that simulates failure by stopping the source VM, start the recovery clock when the source VM finishes stopping. For human-initiated failback, request a graceful OCI `SOFTSTOP` and start the clock when the operator initiates it so the measurement includes shutdown. Retain the request and stop-completion timestamps and report destination VM launch, exact guest verification and plan completion as distinct milestones. [OCI Compute power actions](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/instance/action.html)
 
-**Whole native journey including recovery and cleanup:** 1 h 15 min 37 s.
+E.6 ran two planned Switchovers. As a shutdown-inclusive comparison for the return, from the start of OCI’s built-in Compute stop step, destination launch took **3 min 53 s**, exact guest verification took **8 min 34 s**, and plan completion took **6 min 47 s**. The built-in step start is the recorded boundary for this run. [E.6 timing evidence](tests/timing_breakdown.json)
 
-Native Switchover start-to-end was 450.549 seconds outward and 449.986 seconds on return, excluding the later guest command service delay. OCI’s separate execution-duration-in-sec fields reported 463 and 455 seconds; their accounting differs from the timestamp subtraction and is retained without treating it as the same measure. Run Command creation-to-SUCCEEDED-update wait was 41.034 seconds outward and 62.639 seconds on return. Submission-to-exact-guest verification remains 556 and 565 seconds respectively and includes polling, metadata and byte comparison. These intervals are separate measurements; subtracting command wait from end-to-end time does not isolate native recovery. See [timing boundaries](tests/timing_breakdown.json). Whole-journey time includes initial agent recovery and freshness waits. These are observations, not recovery targets. The existing approved estimate was USD 2; no invoice measurement is claimed.
+The [test record](sprint_E.6_tests.md#observed-timing-and-limits) and [timestamp evidence](tests/timing_breakdown.json) contain the stage gaps and verification delays. The approved estimate was USD 2. Invoice cost was unmeasured.
 
 ## Remaining uncertainty and next work
 

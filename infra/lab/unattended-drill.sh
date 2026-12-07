@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Execute the published E.7.2 native sequence without operator input.
+# Execute the published E.7 native sequence without operator input.
 set -euo pipefail
 umask 077
 runner_repo=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
@@ -10,17 +10,17 @@ runner_session=$(mktemp -d "${TMPDIR:-/tmp}/oci-e7-native.XXXXXXXX")
 python3 - "$runner_session" <<'PY'
 from pathlib import Path
 import hashlib, json, re, subprocess, sys
-source=Path('progress/E.7.2/sprint_E.7.2_increment_demo.md'); raw=source.read_bytes()
+source=Path('progress/E.7/sprint_E.7_increment_demo.md'); raw=source.read_bytes()
 stages=list(re.finditer(r'^## Stage (\d+)\. (.+?)\n(.*?)(?=^## |\Z)',raw.decode(),re.M|re.S))
-assert [int(m[1]) for m in stages]==list(range(1,7))
+assert [int(m[1]) for m in stages]==list(range(1,17))
 for m in stages:
     code=re.search(r'^```bash\n(.*?)^```$',m[3],re.M|re.S)[1]
     assert not re.search(r'^read ',code,re.M), 'Interactive input in unattended path'
     target=Path(sys.argv[1])/f'block-{int(m[1]):02}.sh';target.write_text(code)
     subprocess.run(['bash','-n',str(target)],check=True)
-(Path(sys.argv[1])/'provenance.json').write_text(json.dumps({'source':str(source),'sha256':hashlib.sha256(raw).hexdigest(),'stages':6},indent=2)+'\n')
+(Path(sys.argv[1])/'provenance.json').write_text(json.dumps({'source':str(source),'sha256':hashlib.sha256(raw).hexdigest(),'stages':16},indent=2)+'\n')
 PY
-printf 'Syntax checked all 6 native stages. Protected runner: %s\n' "$runner_session"
+printf 'Syntax checked all 16 native stages. Protected runner: %s\n' "$runner_session"
 [[ $runner_action == --execute ]] || exit 0
 : "${OCI_CLI_PROFILE:?Set approved API-key profile}"
 : "${OCI_LAB_SERVICE_NAME:?Set regional All Services service name}"
@@ -56,7 +56,7 @@ runner_checkpoint() {
 compgen -v > "$runner_session/initial-vars"
 printf '%s\n' "$runner_session" > "${TMPDIR:-/tmp}/oci-e7-native.path"
 trap 'runner_rc=$?; printf "%s\n" "$runner_rc" > "$runner_session/session.exit"; printf "%s stage=%s exit=%s\n" "$(date -u +%FT%TZ)" "${runner_step:-00}" "$runner_rc" >> "$runner_session/progress.log"' EXIT
-for runner_index in {1..6}; do
+for runner_index in {1..16}; do
     printf -v runner_step '%02d' "$runner_index"
     printf '%s stage=%s started\n' "$(date -u +%FT%TZ)" "$runner_step" >> "$runner_session/progress.log"
     printf '%s\n' "$runner_step" > "$runner_session/active-stage"
@@ -64,6 +64,7 @@ for runner_index in {1..6}; do
     runner_checkpoint
     if [[ $runner_step == 01 ]]; then
         printf '%s\n' "$demo" > "$runner_session/demo.path"
+        date -u +%FT%TZ > "$demo/live-started-at"
     fi
     printf '%s stage=%s passed\n' "$(date -u +%FT%TZ)" "$runner_step" >> "$runner_session/progress.log"
 done

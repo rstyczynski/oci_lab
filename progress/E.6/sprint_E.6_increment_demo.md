@@ -1064,15 +1064,19 @@ read-only evidence checker may support a test record, but this walkthrough does
 not require an integration harness to perform or inspect any material operation.
 Local instruction checks do not qualify cloud behavior or human followability.
 
-Timing checkpoints are UTC files in this run’s private evidence. Keep operator
-reading/pause time distinct from service execution duration. Record the operation
-submission-to-guest interval separately from submission-to-restored-protection;
-the native execution responses also retain their service start/end timestamps.
-Do not substitute a historical duration for a missing clock in this attempt.
+Use the native Switchover response’s **Compute Instances - Stop** group end
+as time zero for each move. Record elapsed time to the **Compute Instances -
+Launch** group end and, separately, to the local UTC checkpoint after the
+exact guest marker comparison. The guest checkpoint includes the verification
+path and can occur after the guest is ready.
 
-For each move, use the saved Switchover response to report native start-to-end
-duration. Use the corresponding marker read's native creation and terminal
-update timestamps to report the OCI Run Command wait, then use the local exact
-marker checkpoint for the end-to-end verification time. Report any observed VM
-RUNNING time separately when the evidence supports it. E.5 waited 3 min 44 s
-for Run Command on an already running recovered guest. [E.5 timing evidence](../E.5/sprint_E.5_tests.md#crash-recovery-timing-breakdown)
+Use consecutive OCI group end and start timestamps to calculate gaps. Report
+their sum from source stop completion through destination launch, and report
+the full-plan sum separately, including the intervals before the first and
+after the last timestamped group. Include these gaps in elapsed time and leave
+their internal OCI causes unspecified.
+
+Keep native plan start-to-end, command creation-to-success, and
+submission-to-restored-protection as separate clocks. Leave any missing
+milestone unmeasured. See the [recorded E.6 results](sprint_E.6_tests.md#observed-timing-and-limits)
+and [timing evidence](tests/timing_breakdown.json).

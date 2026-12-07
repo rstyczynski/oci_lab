@@ -1,16 +1,13 @@
 {
   "slides": 20,
-  "sha256": "56954626f86e28b2c1e7a3a86755dc1aa65822d2958122942bf5f1c51e069aab",
+  "sha256": "12dcf20167914929cbb0f392cb189a25c994689e0808afdf9a6d16ed5120c445",
   "all_final_slides_rendered": true,
   "fresh_full_size_review": [
-    1,
-    12,
-    14,
     17,
-    18,
     19
   ],
   "byte_identical_previously_reviewed_renders": [
+    1,
     2,
     3,
     4,
@@ -21,25 +18,70 @@
     9,
     10,
     11,
+    12,
     13,
+    14,
     15,
     16,
+    18,
     20
   ],
-  "visual_result": "readable; no observed clipping/overlap; command/result and failure/closing sequence inspected",
+  "visual_result": "Reviewed slides 17 and 19 at full size. The operation breakdown and timing conclusions are readable without clipping or overlap.",
   "package_layout_font_import": "passed bundled finalizer",
   "native_notes_count": 20,
   "all_notes_have_cues_and_sources": true,
-  "native_powerpoint": "Final canonical delivery opened without repair; result slide 17 and closing slide 20 inspected; file left unchanged",
-  "native_final_slides_reviewed": [
-    17,
-    20
+  "changed_package_parts": [
+    "ppt/notesSlides/notesSlide17.xml",
+    "ppt/notesSlides/notesSlide19.xml",
+    "ppt/slides/slide17.xml",
+    "ppt/slides/slide19.xml"
   ],
-  "timing_revision": {
-    "fresh_render_review": [
-      17
+  "previous_qualification": {
+    "slides": 20,
+    "sha256": "56954626f86e28b2c1e7a3a86755dc1aa65822d2958122942bf5f1c51e069aab",
+    "all_final_slides_rendered": true,
+    "fresh_full_size_review": [
+      1,
+      12,
+      14,
+      17,
+      18,
+      19
     ],
-    "other_19_renders": "byte-identical to reviewed final renders",
-    "native_powerpoint": "Canonical revised deck reopened without repair; revised timing slide 17 and closing slide 20 inspected; file unchanged"
-  }
+    "byte_identical_previously_reviewed_renders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      15,
+      16,
+      20
+    ],
+    "visual_result": "readable; no observed clipping/overlap; command/result and failure/closing sequence inspected",
+    "package_layout_font_import": "passed bundled finalizer",
+    "native_notes_count": 20,
+    "all_notes_have_cues_and_sources": true,
+    "native_powerpoint": "Final canonical delivery opened without repair; result slide 17 and closing slide 20 inspected; file left unchanged",
+    "native_final_slides_reviewed": [
+      17,
+      20
+    ],
+    "timing_revision": {
+      "fresh_render_review": [
+        17
+      ],
+      "other_19_renders": "byte-identical to reviewed final renders",
+      "native_powerpoint": "Canonical revised deck reopened without repair; revised timing slide 17 and closing slide 20 inspected; file unchanged"
+    }
+  },
+  "previous_recovery_results_sha256": "a46d9d31d87d9bb326563c2713fc1d6d293625b272421b4a719a4bdc3ef17bef",
+  "previous_operation_results_sha256": "e564981e56891a310a81563bbe5d01797b85bde6d20bb8b09442958404c7e56a",
+  "previous_stage_breakdown_sha256": "e6f43d42b7202036c92ace1c12d62c8e2c19c04c78df58f54a43b8f394a472b5"
 }
