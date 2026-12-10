@@ -41,7 +41,7 @@ resource "terraform_data" "html_email" {
           <p>Sent by <strong>Terraform</strong>. Sprint E.12 shows how to send an HTML email through the OCI Email Delivery HTTPS API and verify that the formatting survives delivery.</p>
           <ol>
             <li>Use Terraform 1.4 or newer and an authenticated OCI CLI. Select the region and compartment of a DKIM-enabled approved sender.</li>
-            <li>Open the exercise guide, set the sender and recipient inputs, then run <code>terraform init</code> and <code>terraform apply</code> in the example directory.</li>
+            <li>Open the exercise guide and set the sender inputs. Run <code>terraform init</code>, then <code>terraform apply -var='recipient=recipient@example.com'</code> with the intended recipient.</li>
             <li>Record the OCI envelope ID. Verify that the recipient receives the message and sees this heading and the bold Terraform text.</li>
           </ol>
           <p>The guide links the RUP Strikes Back sprint setup, the Terraform example, and the integration evidence.</p>
@@ -53,7 +53,7 @@ resource "terraform_data" "html_email" {
           Sprint E.12 shows how to send an HTML email through OCI Email Delivery HTTPS and verify its formatting.
 
           1. Use Terraform 1.4 or newer and an authenticated OCI CLI. Select the region and compartment of a DKIM-enabled approved sender.
-          2. Open the guide, set the sender and recipient inputs, then run terraform init and terraform apply in the example directory.
+          2. Open the guide and set the sender inputs. Run terraform init, then terraform apply -var='recipient=recipient@example.com' with the intended recipient.
           3. Record the OCI envelope ID. Verify that the recipient receives the message and that the HTML shows a heading and bold Terraform text.
 
           Sprint E.12 exercise guide: ${local.exercise_url}

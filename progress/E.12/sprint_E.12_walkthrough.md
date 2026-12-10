@@ -44,16 +44,15 @@ export OCI_CLI_PROFILE='<configured-profile>'
 export OCI_CLI_REGION='<approved-sender-region>'
 export TF_VAR_compartment_id='<approved-sender-compartment-ocid>'
 export TF_VAR_sender='<approved-sender-address>'
-export TF_VAR_recipient='<test-recipient-address>'
 ```
 
-Initialize and apply. Review the plan before confirming. The apply creates a
+Replace the example address with the intended recipient. Initialize and apply. Review the plan before confirming. The apply creates a
 local Terraform marker and runs the submit command once. A second ordinary
 apply with the same state does not send the message again.
 
 ```bash
 terraform init
-terraform apply
+terraform apply -var='recipient=recipient@example.com'
 ```
 
 ## 4. Verify the result and read the sprint evidence

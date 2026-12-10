@@ -22,21 +22,20 @@ export OCI_CLI_PROFILE='<configured-profile>'
 export OCI_CLI_REGION='<approved-sender-region>'
 export TF_VAR_compartment_id='<approved-sender-compartment-ocid>'
 export TF_VAR_sender='<approved-sender-address>'
-export TF_VAR_recipient='<test-recipient-address>'
 ```
 
-From this directory, initialize Terraform and apply. The apply prompts before
-sending.
+From this directory, initialize Terraform and apply. Replace the example
+address with the intended recipient. Terraform prompts before sending.
 
 ```bash
 terraform init
-terraform apply
+terraform apply -var='recipient=recipient@example.com'
 ```
 
 The OCI response ID confirms submission. Check the recipient mailbox for
 **OCI Terraform HTML email exercise | Sprint E.12** and verify the heading, bold text, and guide link. The GIF may appear as a
 static image depending on the mail client's settings. To deliberately send the email again from the same state, run
-`terraform apply -replace=terraform_data.html_email`.
+`terraform apply -replace=terraform_data.html_email -var='recipient=recipient@example.com'`.
 
 ## PBI-038 live test notes
 
